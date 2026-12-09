@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.2 — 9 décembre 2026
+Console radar retouchée d'après les retours de Mathis.
+- **CENTRE** : un seul bouton en bas à droite du scope. Un clic passe en **MAX VIEW** (navire sur l'arrière, vue maximale sur l'avant), un second revient au centre. **Clic droit sur le scope** : le navire vient à l'endroit du clic (OFF CENTRE), en mouvement relatif comme en mouvement vrai.
+- **EBL** : EBL 1 / 2 l'allume au cap ; un clic sur le trait fait apparaître une boule au bout, qu'on saisit et qu'on fait tourner à la souris ou au pavé tactile (relèvement au dixième affiché à côté).
+- **VRM** : VRM 1 / 2 l'allume ; le rayon se règle uniquement avec − et +, par 0,1 NM.
+- **RM(R)** : le bouton de mouvement passe de RM(T) (sillages vrais) à RM(R) (sillages relatifs), puis TM ; TRAILS affiche ou masque les sillages.
+- Fenêtre WIND AND DEPTH supprimée : la place va à la liste des cibles (TARGET (CPA)).
+
 ## V2.1 — 9 décembre 2026
 - Bouton **⛶ plein écran** dans l'en-tête (ou F11 dans le navigateur).
 - Console radar resserrée sur les écrans peu hauts (portable, zoom Windows à 125 %) : toutes les touches du bas restent visibles ; EBL et VRM sur deux lignes.

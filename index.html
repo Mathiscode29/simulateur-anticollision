@@ -49,7 +49,6 @@
       <div class="rbox rrange" title="Échelle (touches + et −, molette)"><div class="rh">RANGE</div><b id="rcRng">6 NM</b><div class="rpm"><button data-act="rng" data-v="1">+</button><button data-act="rng" data-v="-1">−</button></div></div>
       <button class="rbtn" data-act="rings" id="rcRings" title="Anneaux de distance affichés / masqués">RINGS</button>
       <button class="rbtn" data-act="hot" data-v="band" id="rcBand" title="Bande X (3 cm) ou S (10 cm)">TX X</button>
-      <button class="rbtn" data-act="offc" id="rcOff" title="Décentrage (mouvement relatif) : centré, vue avant, au curseur">CENTRED</button>
       <button class="rbtn" data-act="past" id="rcPast" title="Positions passées des cibles suivies">PAST POSN OFF</button>
       <button class="rbtn" data-act="hot" data-v="ais" id="rcAis" title="Symboles AIS superposés au radar">AIS ON</button>
       <span class="sp"></span>
@@ -60,22 +59,22 @@
         <div class="rvl"><button class="rbtn rlab" data-act="hot" data-v="sea" id="rcSeaAM" title="Anti-clutter mer : automatique / manuel">SEA AUTO</button><input type="range" id="rcSea" min="0" max="100"><b id="rcSeaTxt"></b></div>
       </div>
     </div>
-    <div id="radarWrap"><canvas id="radar"></canvas><button class="rbtn" id="rcCentre" data-act="centre" title="Recentrer l'affichage sur le navire">CENTRE</button></div>
+    <div id="radarWrap"><canvas id="radar"></canvas><button class="rbtn" id="rcCentre" data-act="centre" title="Clic : vue maximale sur l'avant (MAX VIEW) / navire au centre (CENTRE). Clic droit sur le scope : navire à l'endroit du clic">CENTRE</button></div>
     <div id="rcR" class="rcol">
       <div class="rbox rnav">
-        <button class="rbtn" data-act="hot" data-v="motion" id="rcMot" title="Mouvement relatif / vrai">RM(T)</button><span class="rl">HDG</span><b id="rcHdg">000.0°</b><small id="rcCog">COG</small>
+        <button class="rbtn" data-act="motionCycle" id="rcMot" title="RM(T) : mouvement relatif, sillages vrais · RM(R) : mouvement relatif, sillages relatifs · TM : mouvement vrai">RM(T)</button><span class="rl">HDG</span><b id="rcHdg">000.0°</b><small id="rcCog">COG</small>
         <button class="rbtn" data-act="hot" data-v="orient" id="rcOri" title="Orientation : nord en haut, route en haut, cap en haut">N UP</button><span class="rl" id="rcSogL">SOG</span><b id="rcSog">0.0 KT</b><button class="rbtn rsm" data-act="hot" data-v="stab" id="rcStab" title="Stabilisation : fond (GNSS) ou surface (loch)">GNSS</button>
       </div>
       <div class="rbox rrows">
         <button class="rbtn" data-act="hot" data-v="vec" id="rcVec" title="Vecteurs relatifs / vrais">R VECTORS</button><button class="rbtn" data-act="hot" data-v="vecMin" id="rcVecMin" title="Durée des vecteurs">6.0 MIN</button>
-        <button class="rbtn" data-act="hot" data-v="trail" id="rcTrail" title="Sillages : arrêt, relatifs, vrais">TRAILS</button><button class="rbtn" data-act="hot" data-v="trailMin" id="rcTrailMin" title="Durée des sillages">OFF</button>
+        <button class="rbtn" data-act="trailOn" id="rcTrail" title="Sillages affichés / masqués (relatifs en RM(R), vrais en RM(T) et TM)">TRAILS</button><button class="rbtn" data-act="hot" data-v="trailMin" id="rcTrailMin" title="Durée des sillages">OFF</button>
         <button class="rbtn" data-act="hot" data-v="cpa" id="rcCpa" title="Limite CPA de l'alerte de cible dangereuse">CPA LIM</button><button class="rbtn" data-act="hot" data-v="tcpa" id="rcTcpa" title="Limite TCPA de l'alerte de cible dangereuse">TCPA LIM</button>
       </div>
-      <div class="rbox rrows" id="rcEbl" title="Cliquer sur EBL/VRM 1 ou 2 pour l'affecter au clic sur le scope">
-        <button class="rbtn" data-act="evTool" data-v="EV1" id="rcE1">EBL 1</button><b id="rcE1v">OFF</b>
-        <button class="rbtn" data-act="evTool" data-v="EV1" id="rcV1">VRM 1</button><b id="rcV1v">OFF</b>
-        <button class="rbtn" data-act="evTool" data-v="EV2" id="rcE2">EBL 2</button><b id="rcE2v">OFF</b>
-        <button class="rbtn" data-act="evTool" data-v="EV2" id="rcV2">VRM 2</button><b id="rcV2v">OFF</b>
+      <div class="rbox" id="rcEbl" title="EBL : clic pour l'allumer, puis saisir la boule au bout du trait sur le scope et l'orienter · VRM : clic pour l'allumer, + / − par 0,1 NM">
+        <button class="rbtn" data-act="eblOn" data-v="0" id="rcE1">EBL 1</button><b id="rcE1v">OFF</b>
+        <button class="rbtn" data-act="vrmOn" data-v="0" id="rcV1">VRM 1</button><b id="rcV1v">OFF</b><span class="vpm" id="rcV1pm"><button data-act="vrmStep" data-v="0" data-to="-1">−</button><button data-act="vrmStep" data-v="0" data-to="1">+</button></span>
+        <button class="rbtn" data-act="eblOn" data-v="1" id="rcE2">EBL 2</button><b id="rcE2v">OFF</b>
+        <button class="rbtn" data-act="vrmOn" data-v="1" id="rcV2">VRM 2</button><b id="rcV2v">OFF</b><span class="vpm" id="rcV2pm"><button data-act="vrmStep" data-v="1" data-to="-1">−</button><button data-act="vrmStep" data-v="1" data-to="1">+</button></span>
       </div>
       <button class="rbox ralarm" id="rcAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">NO ALARMS</button>
       <div class="rbox rtgt">
@@ -83,11 +82,6 @@
         <div id="rcTgt"></div>
         <div id="rcSel" class="rsel"></div>
       </div>
-      <div class="rbox rwind">
-        <div class="rh">WIND AND DEPTH</div>
-        <div class="rkv"><span>REL WIND</span><b id="rcWind">—</b><span>DEPTH</span><b id="rcDep">—</b><span>BARRE</span><b id="rcRud">—</b><span>MACHINE</span><b id="rcEng">—</b></div>
-      </div>
-      <span class="sp"></span>
       <div class="rkeys">
         <button class="rbtn" data-act="hot" data-v="zone" id="rcAz" title="Zone d'acquisition automatique : arrêt, 6 NM, 12 NM">AZ</button>
         <button class="rbtn" data-act="evTool" data-v="PI" id="rcPi" title="Lignes parallèles indexées : affecter au clic sur le scope">PI</button>
@@ -332,6 +326,9 @@
         <tr><td>T</td><td>manœuvre d'essai</td></tr>
         <tr><td>Entrée</td><td>acquitter les alertes</td></tr>
         <tr><td>V</td><td>vue radar / ECDIS / visuel / passerelle</td></tr>
+        <tr><td>Console radar : CENTRE</td><td>clic : MAX VIEW (navire sur l'arrière) ↔ CENTRE ; clic droit sur le scope : navire à l'endroit du clic (OFF CENTRE)</td></tr>
+        <tr><td>Console radar : EBL / VRM</td><td>EBL 1 / 2 l'allume ; clic sur le trait puis saisir la boule au bout pour l'orienter · VRM 1 / 2 l'allume, + / − par 0,1 NM</td></tr>
+        <tr><td>Console radar : RM(T) / RM(R) / TM</td><td>mouvement relatif à sillages vrais, relatif à sillages relatifs, mouvement vrai ; TRAILS les affiche ou les masque</td></tr>
         <tr><td>Clic sur les inscriptions du scope</td><td>orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande, anti-clutter mer</td></tr>
         <tr><td>Q / D, Z, X</td><td>regard à gauche / à droite, sur l'avant, sur l'arrière</td></tr>
         <tr><td>B, molette (visuel)</td><td>jumelles 7×</td></tr>

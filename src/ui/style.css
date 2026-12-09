@@ -288,7 +288,10 @@ body.pal-night .dials canvas { background: #050607 }
 .rnav small { color: var(--dm); font-size: 10.5px }
 .rnav .rsm { padding: 3px 5px; font-size: 10.5px }
 .rrows { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
-#rcEbl { grid-template-columns: 60px 1fr 60px 1fr; align-items: center; column-gap: 6px }
+#rcEbl { display: grid; grid-template-columns: 58px 1fr 58px 1fr 50px; align-items: center; gap: 4px 5px }
+.vpm { display: inline-flex; gap: 2px; visibility: hidden }
+.vpm.on { visibility: visible }
+.vpm button { font: 700 13px/1 ui-monospace, Menlo, monospace; padding: 2px 6px; background: transparent; border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 3px }
 #rcEbl .rbtn { padding: 3px 6px }
 #rcEbl b { text-align: right; font-weight: 600 }
 .ralarm { width: 100%; text-align: center; font: 700 14px/1.25 ui-monospace, Menlo, monospace; color: var(--ok); cursor: pointer; padding: 7px; white-space: normal; max-height: 3.9em; overflow: hidden }

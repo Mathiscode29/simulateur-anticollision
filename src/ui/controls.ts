@@ -8,7 +8,7 @@ import { ACQ_TIME, STABLE_TIME, SWP, acquire, cancelTrack, seaLevel, trialRemain
 import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
-import { cursor, eblText, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
+import { brgFromOwn, cursor, eblHandle, eblHit, eblText, eblUI, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
 import { centreOnOwn, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
 import { checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
@@ -261,9 +261,39 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   // console radar (vue Radar sur ordinateur)
   hot(v) { HOT[v as HotKey]?.(); },
   rings() { R().rings = R().rings === false; },
-  offc() { const m = cyc<RadarSettings['offMode']>(['OFF', 'FWD', 'CUR'], R().offMode); SEGS.offMode.s(m); },
   past() { R().pastMin = cyc([0, 0.5, 1, 2], R().pastMin); },
-  centre() { R().offMode = 'OFF'; R().off = { x: 0, y: 0 }; resetTM(); },
+  // CENTRE ↔ MAX VIEW (navire sur l'arrière du scope, vue maximale sur l'avant)
+  centre() {
+    const Rr = R(), o = S.own;
+    if (Rr.motion === 'TM') {
+      tmMode = tmMode === 'CENTRE' ? 'MAX' : 'CENTRE'; // MAX VIEW ou décentré → CENTRE ; CENTRE → MAX VIEW
+      if (tmMode === 'MAX') resetTM(); else Rr.tmC = { x: o.x, y: o.y };
+    } else if (Rr.offMode === 'OFF') Rr.offMode = 'FWD';
+    else { Rr.offMode = 'OFF'; Rr.off = { x: 0, y: 0 }; }
+  },
+  motionCycle() {
+    const Rr = R(), kind = Rr.trailKind ?? 'TRUE';
+    if (Rr.motion === 'TM') { setMotion('RM'); setTrailKind('TRUE'); }
+    else if (kind === 'TRUE') setTrailKind('REL');
+    else { setTrailKind('TRUE'); setMotion('TM'); tmMode = 'MAX'; }
+  },
+  trailOn() { const Rr = R(); Rr.trail = Rr.trail === 'OFF' ? (Rr.trailKind ?? 'TRUE') : 'OFF'; },
+  eblOn(v) {
+    const i = +v as 0 | 1, Rr = R();
+    if (Rr.ebl[i] === null) { Rr.ebl[i] = Math.round(S.own.hdg * 10) / 10; eblUI.sel = i; }
+    else { Rr.ebl[i] = null; if (eblUI.sel === i) eblUI.sel = null; }
+    if (Rr.tool === 'EV1' || Rr.tool === 'EV2') Rr.tool = 'NONE';
+  },
+  vrmOn(v) {
+    const i = +v as 0 | 1, Rr = R();
+    Rr.vrm[i] = Rr.vrm[i] === null ? Math.max(0.1, Math.round(Rr.range * 2.5) / 10) : null;
+    if (Rr.tool === 'EV1' || Rr.tool === 'EV2') Rr.tool = 'NONE';
+  },
+  vrmStep(v, to) {
+    const i = +v as 0 | 1, Rr = R(), r = Rr.vrm[i];
+    if (r === null) return;
+    Rr.vrm[i] = clamp(Math.round((r + 0.1 * Number(to ?? 0)) * 10) / 10, 0.1, Rr.range * 1.5);
+  },
   evTool(v) { R().tool = R().tool === v ? 'NONE' : (v as RadarSettings['tool']); },
   trialKey() { setTrial(!R().trial); if (R().trial) openDrawer('radar', 'trialBox'); },
   goView(v) { closeDrawer(); SEGS.view.s(v); },
@@ -319,6 +349,11 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   },
   routeCheck() { routeCheck(); },
 };
+
+/** Mouvement vrai : navire sur l'arrière (MAX VIEW) ou au centre. */
+let tmMode: 'CENTRE' | 'MAX' | 'OFF' = 'MAX';
+/** RM(R) / RM(T) : type de sillages, appliqué aussi s'ils sont affichés. */
+function setTrailKind(k: 'REL' | 'TRUE'): void { const Rr = R(); Rr.trailKind = k; if (Rr.trail !== 'OFF') Rr.trail = k; }
 
 /** Inscriptions cliquables du scope radar : chaque clic passe à l'option suivante. */
 const cyc = <T,>(list: readonly T[], v: T): T => list[(list.indexOf(v) + 1) % list.length];
@@ -441,13 +476,17 @@ function updConsole(): void {
   tx('rcRng', `${Rr.range} NM`);
   tx('rcRings', Rr.rings === false ? 'RINGS OFF' : `RINGS ${RINGS[Rr.range]} NM`);
   tx('rcBand', `TX ${Rr.band} (${Rr.band === 'X' ? '3' : '10'} cm)`);
-  tx('rcOff', Rr.offMode === 'OFF' ? 'CENTRED' : Rr.offMode === 'FWD' ? 'OFF CENTRE FWD' : 'OFF CENTRE CURS');
   tx('rcPast', Rr.pastMin ? `PAST POSN ${Rr.pastMin < 1 ? '30 S' : Rr.pastMin + ' MIN'}` : 'PAST POSN OFF');
   tx('rcAis', S.ecdis.aisRadar ? 'AIS ON' : 'AIS OFF');
   tx('rcSeaAM', Rr.seaAuto ? 'SEA AUTO' : 'SEA MAN');
   const vid: [string, number][] = [['rcGain', Rr.gain], ['rcRain', Rr.rain], ['rcSea', Math.round(seaLevel() * 100)]];
   for (const [id, v] of vid) { const el = $in(id); if (document.activeElement !== el) el.value = String(v); tx(id + 'Txt', String(v)); }
-  tx('rcMot', Rr.motion === 'RM' ? 'RM(T)' : 'TM');
+  if (Rr.trail !== 'OFF') Rr.trailKind = Rr.trail;
+  tx('rcMot', Rr.motion === 'RM' ? `RM(${(Rr.trailKind ?? 'TRUE') === 'REL' ? 'R' : 'T'})` : 'TM');
+  const centred = Rr.motion === 'TM' ? tmMode === 'CENTRE' : Rr.offMode === 'OFF';
+  const offc = Rr.motion === 'TM' ? tmMode === 'OFF' : Rr.offMode === 'CUR';
+  tx('rcCentre', centred ? 'CENTRE' : offc ? 'OFF CENTRE' : 'MAX VIEW');
+  onOff('rcCentre', !centred);
   tx('rcOri', Rr.orient === 'NU' ? 'N UP' : Rr.orient === 'CU' ? 'C UP' : 'H UP');
   const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.3 ? brgOf(o.vx, o.vy) : o.hdg;
   tx('rcHdg', `${o.hdg.toFixed(1).padStart(5, '0')}°`);
@@ -456,13 +495,13 @@ function updConsole(): void {
   tx('rcStab', Rr.stab === 'GND' ? 'GNSS' : 'LOG');
   tx('rcSogL', Rr.stab === 'GND' ? 'SOG' : 'STW');
   tx('rcVec', `${Rr.vec === 'REL' ? 'R' : 'T'} VECTORS`); tx('rcVecMin', `${Rr.vecMin.toFixed(1)} MIN`);
-  tx('rcTrail', Rr.trail === 'OFF' ? 'TRAILS' : `${Rr.trail === 'REL' ? 'R' : 'T'} TRAILS`); tx('rcTrailMin', Rr.trail === 'OFF' ? 'OFF' : `${Rr.trailMin} MIN`);
+  tx('rcTrail', Rr.trail === 'OFF' ? 'TRAILS OFF' : `${Rr.trail === 'REL' ? 'R' : 'T'} TRAILS`); tx('rcTrailMin', `${Rr.trailMin} MIN`); onOff('rcTrail', Rr.trail !== 'OFF');
   tx('rcCpa', `CPA LIM ${Rr.cpaLim.toFixed(1)} NM`); tx('rcTcpa', `TCPA LIM ${Rr.tcpaLim} MIN`);
   for (let i = 0; i < 2; i++) {
     const b = Rr.ebl[i], r = Rr.vrm[i];
     tx(`rcE${i + 1}v`, b !== null ? eblText(b) : 'OFF');
     tx(`rcV${i + 1}v`, r !== null ? `${r.toFixed(2)} NM` : 'OFF');
-    onOff(`rcE${i + 1}`, Rr.tool === `EV${i + 1}`); onOff(`rcV${i + 1}`, Rr.tool === `EV${i + 1}`);
+    onOff(`rcE${i + 1}`, b !== null); onOff(`rcV${i + 1}`, r !== null); onOff(`rcV${i + 1}pm`, r !== null);
   }
   onOff('rcPi', Rr.tool === 'PI'); onOff('rcTrial', Rr.trial); onOff('rcAz', Rr.zone > 0);
   tx('rcAz', Rr.zone > 0 ? `AZ ${Rr.zone}` : 'AZ');
@@ -484,14 +523,6 @@ function updConsole(): void {
   const s = S.tracks.find((k) => k.n === S.sel && k.est);
   const tg = s ? S.targets.find((x) => x.id === s.tid) : undefined;
   tx('rcSel', s ? `N°${s.n}${tg && aisAssociated(s) && tg.ais ? ' ' + tg.ais.name : ''} · ${s.brg.toFixed(1)}° ${s.range.toFixed(2)} NM${s.state === 'TRK' ? ` · ${p3(s.crs)}° ${s.spd.toFixed(1)} kn${s.bcr !== null ? ` · BCR ${s.bcr >= 0 ? 'Av' : 'Ar'} ${Math.abs(s.bcr).toFixed(2)}` : ''}` : ''}` : 'Cliquer sur une ligne ou un écho');
-  // vent apparent et fonds
-  const e = S.env, wv = vec(e.windFrom + 180, e.windKn), ax = wv.x - o.vx, ay = wv.y - o.vy, aw = Math.hypot(ax, ay);
-  const rel = n360(brgOf(-ax, -ay) - o.hdg);
-  tx('rcWind', aw < 0.1 ? '0.0 KT' : `${aw.toFixed(1)} KT  ${p3(rel)}°R`);
-  tx('rcDep', $('nDep').textContent ?? '—');
-  $('rcDep').classList.toggle('over', $('nDep').classList.contains('over'));
-  tx('rcRud', `${o.ap ? `PA ${p3(o.cmdHdg)}° · ` : ''}${fmtR(o.rud)}°`);
-  tx('rcEng', `${TELE[o.tele].n} · ${Math.round(o.n * 60)} tr/min`);
   tx('rcClock', `T+${fT(S.t)} · ${SCEN[S.scen].n}`);
 }
 
@@ -747,20 +778,48 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     const rc = canvas.getBoundingClientRect();
     cursor.x = ev.clientX - rc.left; cursor.y = ev.clientY - rc.top;
   };
-  canvas.addEventListener('pointermove', (ev) => { setCursor(ev); canvas.style.cursor = hotAt(cursor.x!, cursor.y!) ? 'pointer' : ''; });
+  const nearHandle = () => {
+    if (eblUI.sel === null) return false;
+    const h = eblHandle(eblUI.sel);
+    return !!h && Math.hypot(h[0] - cursor.x!, h[1] - cursor.y!) < 14;
+  };
+  canvas.addEventListener('pointermove', (ev) => {
+    setCursor(ev);
+    if (eblUI.drag && eblUI.sel !== null) { R().ebl[eblUI.sel] = brgFromOwn(cursor.x!, cursor.y!); canvas.style.cursor = 'grabbing'; return; }
+    canvas.style.cursor = hotAt(cursor.x!, cursor.y!) ? 'pointer' : nearHandle() ? 'grab' : eblHit(cursor.x!, cursor.y!) !== null ? 'pointer' : '';
+  });
+  const endDrag = () => { if (eblUI.drag) { eblUI.drag = false; upd(); } };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  // clic droit : le navire vient à l'endroit du clic (décentrage)
+  canvas.addEventListener('contextmenu', (ev) => {
+    ev.preventDefault();
+    setCursor(ev);
+    const G = geo(), K = G.inv(cursor.x!, cursor.y!), C = G.inv(G.cx, G.cy), Rr = R(), o = S.own;
+    if (Math.hypot(cursor.x! - G.cx, cursor.y! - G.cy) > G.Rr) return;
+    if (Rr.motion === 'TM') { Rr.tmC = { x: o.x - K.x + C.x, y: o.y - K.y + C.y }; tmMode = 'OFF'; }
+    else { Rr.offMode = 'CUR'; Rr.off = { x: C.x - K.x, y: C.y - K.y }; }
+    upd();
+  });
   canvas.addEventListener('pointerleave', () => { cursor.x = null; cursor.y = null; });
   canvas.addEventListener('pointerdown', (ev) => {
     setCursor(ev);
     const hs = hotAt(cursor.x!, cursor.y!);
     if (hs) { HOT[hs](); upd(); return; }
+    if (ev.button !== 0) return;
+    // EBL : saisir la poignée pour l'orienter, ou cliquer sur le trait pour faire apparaître la poignée
+    if (nearHandle()) { eblUI.drag = true; canvas.setPointerCapture(ev.pointerId); upd(); return; }
+    const hit = eblHit(cursor.x!, cursor.y!);
+    if (hit !== null) { eblUI.sel = hit; upd(); return; }
+    eblUI.sel = null;
     const p = pickAt(cursor.x!, cursor.y!);
     if (p) acquireOrSelect(p);
     else {
-      const rel = cursorRel();
+      const rel = cursorRel(), tool = R().tool;
       if (rel) {
-        if (R().tool === 'EV1') setEV(0, rel);
-        else if (R().tool === 'EV2') setEV(1, rel);
-        else if (R().tool === 'PI') setPI(rel);
+        if (tool === 'EV1' && !radarConsole.on) setEV(0, rel);
+        else if (tool === 'EV2' && !radarConsole.on) setEV(1, rel);
+        else if (tool === 'PI') setPI(rel);
       }
     }
     upd();

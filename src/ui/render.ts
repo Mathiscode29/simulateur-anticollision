@@ -37,6 +37,37 @@ let frac = 0;
 export function setSimFrac(f: number): void { frac = clamp(f, 0, DT); }
 /** Fraction (s) du pas de simulation écoulée depuis le dernier pas, pour interpoler l'affichage. */
 export const simFrac = (): number => frac;
+/** EBL manipulable sur le scope : EBL sélectionnée (poignée affichée au bout) et glissement en cours. */
+export const eblUI = { sel: null as 0 | 1 | null, drag: false };
+/** Poignée de l'EBL i : point du trait juste à l'intérieur du bord du scope (pixels CSS). */
+export function eblHandle(i: 0 | 1): [number, number] | null {
+  const b = S.radar.ebl[i];
+  if (b === null || !W) return null;
+  const G = geo(), [ox, oy] = G.P(0, 0), a = (b - G.rot) * D2R, dx = Math.sin(a), dy = -Math.cos(a);
+  // intersection du rayon issu du porteur avec le cercle de rayon Rr − 12 centré sur le scope
+  const R = G.Rr - 12, fx = ox - G.cx, fy = oy - G.cy, bb = fx * dx + fy * dy, cc = fx * fx + fy * fy - R * R, disc = bb * bb - cc;
+  if (disc < 0) return null;
+  const t = -bb + Math.sqrt(disc);
+  return t > 0 ? [ox + dx * t, oy + dy * t] : null;
+}
+/** EBL dont le trait passe à moins de 7 px du point (entre le porteur et la poignée), ou null. */
+export function eblHit(px: number, py: number): 0 | 1 | null {
+  const G = geo(), [ox, oy] = G.P(0, 0);
+  for (const i of [0, 1] as const) {
+    const h = eblHandle(i);
+    if (!h) continue;
+    const vx = h[0] - ox, vy = h[1] - oy, L2 = vx * vx + vy * vy, t = ((px - ox) * vx + (py - oy) * vy) / L2;
+    if (t < 0.03 || t > 1.02) continue;
+    if (Math.hypot(ox + vx * t - px, oy + vy * t - py) < 7) return i;
+  }
+  return null;
+}
+/** Relèvement vrai (°, au dixième) d'un point de l'écran vu du porteur. */
+export function brgFromOwn(px: number, py: number): number {
+  const G = geo(), [ox, oy] = G.P(0, 0);
+  return Math.round(n360(Math.atan2(px - ox, oy - py) / D2R + G.rot) * 10) / 10;
+}
+
 /** Mode console (vue Radar sur ordinateur) : les cartouches sont affichés en HTML autour du scope. */
 export const radarConsole = { on: false };
 /** Inscriptions cliquables du scope : identifiant du réglage et rectangle (pixels CSS), recalculés à chaque image. */
@@ -147,7 +178,7 @@ export function eblText(b: number): string {
 export function draw(): void {
   if (!W) return;
   const R = S.radar, o = S.own, pal = PALETTES[R.palette];
-  if (R.motion === 'TM' && Math.hypot(o.x - R.tmC.x, o.y - R.tmC.y) > R.range * 0.52) resetTM();
+  if (R.motion === 'TM' && Math.hypot(o.x - R.tmC.x, o.y - R.tmC.y) > R.range * 0.75) resetTM(); // le navire ne sort pas du scope (décentrage jusqu'à 75 %)
   const G = geo(), { w, cx, cy, Rr, k, rot, P, Wp } = G;
   const now = performance.now(), blink = Math.floor(now / 450) % 2 === 0, tv = S.t - DT + frac;
   const fs = clamp(w / 68, 10, 14), sz = clamp(w / 120, 6, 10);
@@ -414,6 +445,17 @@ export function draw(): void {
     if (r !== null) { ctx.beginPath(); ctx.arc(ox, oy, r * k, 0, 7); ctx.stroke(); }
   }
   ctx.setLineDash([]);
+  // poignée de l'EBL sélectionnée : on la saisit pour orienter l'EBL
+  if (eblUI.sel !== null) {
+    const h = eblHandle(eblUI.sel);
+    if (h) {
+      ctx.fillStyle = pal.ebl; ctx.strokeStyle = pal.ppi; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(h[0], h[1], eblUI.drag ? 8 : 6.5, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.font = `600 ${fs * 0.9}px ui-monospace,Menlo,monospace`; ctx.fillStyle = pal.ebl;
+      ctx.textAlign = h[0] > cx ? 'right' : 'left'; ctx.textBaseline = h[1] > cy ? 'bottom' : 'top';
+      ctx.fillText(`EBL${eblUI.sel + 1} ${eblText(R.ebl[eblUI.sel]!)}`, h[0] + (h[0] > cx ? -12 : 12), h[1] + (h[1] > cy ? -8 : 8));
+    }
+  }
 
   // balayage continu (masqué au-delà de ×4 : la rotation devient trop rapide pour être suivie) :
   // trait de balayage et traînée lumineuse en secteurs pleins dégradés

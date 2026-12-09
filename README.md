@@ -23,7 +23,7 @@ Simulateur web pour s'entraîner à l'anticollision et à l'application du RIPAM
 
 - **☰ Exercices** (s'ouvre au démarrage) : les sept niveaux en cartes ; choisir un exercice, puis « Lancer ». L'environnement (vent, courant, trafic, avaries) est dans « Options avancées ».
 - Panneau de droite en quatre onglets : **Conduite** (barre, propulseur d'étrave, transmetteur, sifflet), **Radar** (échelle, vidéo, outils, cibles suivies, manœuvre d'essai), **ECDIS** (échelle, prédicteur, outils, route), **Journal** (journal de passerelle, mémo RIPAM, fin de l'exercice).
-- **Vue Radar en console** (ordinateur) : scope au centre, commandes autour sur le modèle des consoles de passerelle (RANGE, RINGS, GAIN / RAIN / SEA, HL, RM(T), N UP, VECTORS, TRAILS, EBL / VRM, TARGET (CPA), WIND AND DEPTH, AZ, PI, TRIAL…). Les touches BARRE, ECDIS, VISUEL, PASSERELLE, EXERCICE, JOURNAL et RÉGLAGES renvoient aux autres outils.
+- **Vue Radar en console** (ordinateur) : scope au centre, commandes autour sur le modèle des consoles de passerelle (RANGE, RINGS, GAIN / RAIN / SEA, HL, RM(T) / RM(R) / TM, N UP, VECTORS, TRAILS, EBL orientable à la souris, VRM au dixième de mille, TARGET (CPA), CENTRE / MAX VIEW, décentrage au clic droit, AZ, PI, TRIAL…). Les touches BARRE, ECDIS, VISUEL, PASSERELLE, EXERCICE, JOURNAL et RÉGLAGES renvoient aux autres outils.
 - Dans les autres vues, les inscriptions du scope radar se règlent d'un clic ; les réglages qu'on fixe une fois (présentation radar, alertes, ECDIS, affichage, son) sont dans **⚙ Réglages**.
 - À la fin, le **Bilan** s'ouvre de lui-même ; « Revoir l'exercice » lance le débrief. Touche **?** : toutes les commandes au clavier et à la souris.
 

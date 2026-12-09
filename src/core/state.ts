@@ -175,6 +175,8 @@ export interface RadarSettings {
   cpaLim: number; tcpaLim: number;
   /** Anneaux de distance affichés (défaut : oui) ; ligne de foi masquée tant que la touche HL est maintenue. */
   rings?: boolean; hlOff?: boolean;
+  /** Type de sillages retenu quand ils sont affichés : RM(R) = relatifs, RM(T) = vrais. */
+  trailKind?: 'REL' | 'TRUE';
   /** Zone d'acquisition automatique : rayon (NM), 0 = désactivée. */
   zone: number;
   trial: boolean; trialHdg: number; trialSpd: number; trialDelay: number; trialT0: number;
