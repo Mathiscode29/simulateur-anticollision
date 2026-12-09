@@ -160,7 +160,7 @@ details { margin: 8px 0 } summary { cursor: pointer; color: var(--ac); font-weig
 @media (max-width: 520px) { .bt, .stcw { display: none } }
 
 /* En-tête : exercice, bilan, palette, réglages */
-#exoBtn, #bilanBtn, #palBtn, #setBtn, header [data-act=ovHelp] { padding: 4px 8px; font-size: 12px; white-space: nowrap }
+#exoBtn, #bilanBtn, #palBtn, #fsBtn, #setBtn, header [data-act=ovHelp] { padding: 4px 8px; font-size: 12px; white-space: nowrap }
 #exoBtn { max-width: 260px; overflow: hidden; text-overflow: ellipsis }
 #setBtn, header [data-act=ovHelp] { min-width: 30px; font-size: 14px; padding: 2px 7px }
 #palBtn { min-width: 88px }
@@ -288,7 +288,7 @@ body.pal-night .dials canvas { background: #050607 }
 .rnav small { color: var(--dm); font-size: 10.5px }
 .rnav .rsm { padding: 3px 5px; font-size: 10.5px }
 .rrows { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
-#rcEbl { grid-template-columns: 76px 1fr; align-items: center; column-gap: 8px }
+#rcEbl { grid-template-columns: 60px 1fr 60px 1fr; align-items: center; column-gap: 6px }
 #rcEbl .rbtn { padding: 3px 6px }
 #rcEbl b { text-align: right; font-weight: 600 }
 .ralarm { width: 100%; text-align: center; font: 700 14px/1.25 ui-monospace, Menlo, monospace; color: var(--ok); cursor: pointer; padding: 7px; white-space: normal; max-height: 3.9em; overflow: hidden }
@@ -296,7 +296,7 @@ body.pal-night .dials canvas { background: #050607 }
 .ralarm.unack { animation: rblink 1s steps(1) infinite }
 @keyframes rblink { 50% { background: color-mix(in srgb, currentColor 22%, transparent) } }
 .rcol > * { flex: none }
-.rcol > .rtgt { flex: 1 1 auto; min-height: 64px; overflow: auto }
+.rcol > .rtgt { flex: 1 1 auto; min-height: 44px; overflow: auto }
 .rtgt table { width: 100%; border-collapse: collapse; font-size: 12.5px }
 .rtgt th { color: var(--ac); font-weight: 600; font-size: 10.5px; text-align: right; padding: 1px 4px }
 .rtgt th:first-child, .rtgt td:first-child { text-align: left }
@@ -314,4 +314,5 @@ body.pal-night .dials canvas { background: #050607 }
 .rkeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px }
 .rkeys .rbtn { text-align: center; padding: 8px 2px; font-size: 12px }
 .rclock { text-align: center; color: var(--ac); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+@media (max-height: 720px) { .rcol { font-size: 11px; gap: 4px } .rbtn { padding: 3px 6px; font-size: 11px } .rkeys .rbtn { padding: 4px 2px; font-size: 11px } .rnav b { font-size: 14px } .rrange b { font-size: 16px } .rkv { font-size: 11px; gap: 0 8px } .rh { margin-bottom: 1px } .ralarm { font-size: 11.5px; padding: 3px } .rsel { display: none } .rclock { display: none } }
 @media (max-height: 820px) { .rtgt tr.e { display: none } .rkeys .rbtn { padding: 6px 2px } .rbox { padding: 4px 6px } .rnav b { font-size: 16px } .rrows .rbtn, #rcEbl .rbtn { padding: 3px 6px } .rcol { gap: 5px } .ralarm { font-size: 12.5px; padding: 5px } }

@@ -7,6 +7,10 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.1 — 9 décembre 2026
+- Bouton **⛶ plein écran** dans l'en-tête (ou F11 dans le navigateur).
+- Console radar resserrée sur les écrans peu hauts (portable, zoom Windows à 125 %) : toutes les touches du bas restent visibles ; EBL et VRM sur deux lignes.
+
 ## V2.0 — 9 décembre 2026
 Console radar sur le modèle des consoles de passerelle utilisées en cours.
 - **Vue Radar en console** (ordinateur) : le scope au centre, les commandes autour, plus de panneau à droite. À gauche : RANGE + / −, RINGS, TX X / S, décentrage (CENTRED / OFF CENTRE), PAST POSN, AIS, HL (ligne de foi masquée tant qu'on appuie), GAIN, RAIN, SEA AUTO / MAN. À droite : RM(T) / TM, N UP / C UP / H UP, HDG, COG, SOG (ou STW selon la stabilisation), VECTORS, TRAILS, limites CPA / TCPA, EBL 1-2 et VRM 1-2 avec leurs valeurs, bandeau d'alerte (un clic acquitte), TARGET (CPA) trié par CPA croissant, WIND AND DEPTH (vent relatif, fonds, barre, machine), bouton CENTRE au bord du scope.

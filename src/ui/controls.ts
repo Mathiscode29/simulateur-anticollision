@@ -257,6 +257,7 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   ovBilan() { openOv('ovBilan'); },
   ovHelp() { openOv('ovHelp'); },
   ovClose() { closeOv(); },
+  fullscreen() { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.(); },
   // console radar (vue Radar sur ordinateur)
   hot(v) { HOT[v as HotKey]?.(); },
   rings() { R().rings = R().rings === false; },
