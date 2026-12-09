@@ -14,5 +14,6 @@ function mulberry32(a: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const SEED = Number(process.env.SEED ?? 20261209);
+const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env;
+const SEED = Number(env?.SEED ?? 20261209);
 beforeEach(() => { Math.random = mulberry32(SEED); });
