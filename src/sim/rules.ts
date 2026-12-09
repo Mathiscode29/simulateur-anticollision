@@ -154,10 +154,11 @@ export function aiStep(t: Target): void {
  * pour éviter. Si le cap ordonné mène à des fonds inférieurs au seuil dans les 1,2 NM, on retient le cap sain le plus
  * proche (tribord d'abord, par pas de 10°) ; sans issue, le navire ralentit. Seuil : 20 m pour un navire de voie ou de
  * plus de 100 m, 8 m sinon, jamais plus profond que les fonds où il se trouve moins 2 m (chenal ou bassin de port).
- * Ne s'applique pas aux navires des chenaux de port (route draguée), au mouillage, amarrés, NUC ou en manœuvre d'urgence.
+ * Ne s'applique pas aux navires des chenaux de port (route draguée), au mouillage, amarrés ou NUC ; elle vaut aussi
+ * pendant une manœuvre de dernière minute (s'échouer n'évite pas l'abordage mieux qu'un autre cap).
  */
 export function depthGuard(t: Target): void {
-  if (t.type === 'anchor' || t.type === 'nuc' || t.berthed || t.ai.last || t.stw < 1) return;
+  if (t.type === 'anchor' || t.type === 'nuc' || t.berthed || t.stw < 1) return;
   if (t.lane && CHART.fwLanes.some((l) => l.id === t.lane)) return;
   const thr = Math.min(t.lane || t.L > 100 ? 20 : 8, depthAt(t.x, t.y) - 2);
   const clear = (h: number) => [0.3, 0.7, 1.2].every((d) => { const v = vec(h, d); return depthAt(t.x + v.x, t.y + v.y) >= thr; });

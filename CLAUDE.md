@@ -70,6 +70,7 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 - Les vues (radar, ECDIS, vue extérieure) ne font que lire `S` : changer de vue n'interrompt jamais la simulation. La vue extérieure est rendue par défaut en canvas 2D « en blocs » (`outside.ts`) : priorité à la fluidité sur un ordinateur courant, sans viser le photoréalisme. Pas de bibliothèque 3D (le rendu WebGL essayé en V1.1 a été retiré en V1.3, trop lourd) ; aucune dépendance d'exécution.
 - Toute modification de `rules.ts` ou `assessment.ts` s'accompagne d'un test dans `tests/`.
 - Les jalons du débrief (TCPA 12 min, seuil tardif 5 min / 6 min en brume, R17a(ii) à TCPA 8 min, R17b) restent alignés sur les seuils de `assessment.ts` ; ils sont présentés comme des repères de bonne pratique, pas comme des valeurs du RIPAM.
+- Tests reproductibles : `tests/setup.ts` remplace `Math.random` par un générateur à graine fixe avant chaque test ; `SEED=n npm test` pour vérifier d'autres tirages avant de conclure qu'un correctif tient.
 - Les tests qui supposent un trafic sans incident forcent `S.env.faults = 'off'` (les avaries aléatoires sont « rares » par défaut).
 - Chaque cible a un nom (`vname`), repris par l'AIS : tout message concernant une cible la désigne par son nom, sa piste radar et sa position relative (`callName`).
 

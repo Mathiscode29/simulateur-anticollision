@@ -10,6 +10,8 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 ## V2.1 — 9 décembre 2026
 - Bouton **⛶ plein écran** dans l'en-tête (ou F11 dans le navigateur).
 - Console radar resserrée sur les écrans peu hauts (portable, zoom Windows à 125 %) : toutes les touches du bas restent visibles ; EBL et VRM sur deux lignes.
+- Trafic : la garde de profondeur vaut aussi pendant une manœuvre de dernière minute (un navire de la voie SW pouvait finir sur le Varne en évitant un autre navire).
+- Tests reproductibles : tirage aléatoire à graine fixe (`tests/setup.ts`, variable `SEED` pour en essayer d'autres), plus d'échec aléatoire au déploiement.
 
 ## V2.0 — 9 décembre 2026
 Console radar sur le modèle des consoles de passerelle utilisées en cours.
