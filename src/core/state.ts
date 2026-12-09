@@ -173,6 +173,8 @@ export interface RadarSettings {
   /** Outil affecté au clic sur le scope. */
   tool: 'EV1' | 'EV2' | 'PI' | 'NONE';
   cpaLim: number; tcpaLim: number;
+  /** Anneaux de distance affichés (défaut : oui) ; ligne de foi masquée tant que la touche HL est maintenue. */
+  rings?: boolean; hlOff?: boolean;
   /** Zone d'acquisition automatique : rayon (NM), 0 = désactivée. */
   zone: number;
   trial: boolean; trialHdg: number; trialSpd: number; trialDelay: number; trialT0: number;

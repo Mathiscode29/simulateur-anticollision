@@ -1,6 +1,6 @@
 /** Interface : commandes passerelle, réglages radar et ECDIS, vues, alertes, table des cibles, bilan, clavier et souris. */
 import { S, logE, ownDraft, type Compliance, type Faults, type RadarSettings, type Visibility } from '../core/state';
-import { RANGES, TELE } from '../core/data';
+import { RANGES, RINGS, TELE } from '../core/data';
 import { adiff, brgOf, clamp, fMin, fT, n360, p3, vec } from '../core/util';
 import { LEVELS, SCEN, applyScenarioEnv, newScenario } from '../sim/scenarios';
 import { legData } from '../sim/route';
@@ -8,7 +8,7 @@ import { ACQ_TIME, STABLE_TIME, SWP, acquire, cancelTrack, seaLevel, trialRemain
 import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
-import { cursor, geo, hotAt, resetTM, type HotKey } from './render';
+import { cursor, eblText, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
 import { centreOnOwn, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
 import { checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
@@ -32,6 +32,7 @@ function setView(v: View): void {
   if (v === 'debrief' && !RP.d && !(S.over && openDebrief())) { logE('Débrief : terminez d\'abord l\'exercice.', 'warn'); openOv('ovBilan'); return; }
   const was = currentView;
   currentView = v;
+  if (v !== was) closeDrawer();
   document.body.classList.remove(...VIEWS.map((x) => 'view-' + x));
   document.body.classList.add('view-' + v);
   if (v === 'debrief') showTab('debrief');
@@ -44,6 +45,21 @@ function bodyFlags(): void {
   document.body.classList.toggle('mano-on', ui.mano);
   document.body.classList.toggle('mini-on', ui.mini);
 }
+
+/** Vue Radar sur ordinateur : le panneau de droite devient un volet ouvert par les touches de la console. */
+let drawerTab = '';
+function openDrawer(tab: string, to?: string): void {
+  drawerTab = tab;
+  document.body.classList.add('drawer-on');
+  showTab(tab);
+  if (to) {
+    const el = document.getElementById(to);
+    if (el instanceof HTMLDetailsElement) el.open = true;
+    el?.scrollIntoView({ block: 'start' });
+  }
+}
+function closeDrawer(): void { document.body.classList.remove('drawer-on'); drawerTab = ''; }
+const consoleOn = () => currentView === 'radar' && window.matchMedia('(min-width: 1000px)').matches;
 
 /** Fenêtres (exercices, bilan, aide) et volet des réglages. */
 let ovOpen: string | null = null;
@@ -230,7 +246,7 @@ function acquireOrSelect(p: { tr?: number; tid?: number }): void {
   if (t) acquire(t, false);
 }
 
-const ACT: Record<string, (v: string) => void> = {
+const ACT: Record<string, (v: string, to?: string) => void> = {
   horn(v) { if (S.started && !S.over) ownSignal(v); },
   play() { if (S.over) newScenario(); S.started = true; S.paused = !S.paused; },
   hdg(v) { stepHdg(+v); },
@@ -241,6 +257,16 @@ const ACT: Record<string, (v: string) => void> = {
   ovBilan() { openOv('ovBilan'); },
   ovHelp() { openOv('ovHelp'); },
   ovClose() { closeOv(); },
+  // console radar (vue Radar sur ordinateur)
+  hot(v) { HOT[v as HotKey]?.(); },
+  rings() { R().rings = R().rings === false; },
+  offc() { const m = cyc<RadarSettings['offMode']>(['OFF', 'FWD', 'CUR'], R().offMode); SEGS.offMode.s(m); },
+  past() { R().pastMin = cyc([0, 0.5, 1, 2], R().pastMin); },
+  centre() { R().offMode = 'OFF'; R().off = { x: 0, y: 0 }; resetTM(); },
+  evTool(v) { R().tool = R().tool === v ? 'NONE' : (v as RadarSettings['tool']); },
+  trialKey() { setTrial(!R().trial); if (R().trial) openDrawer('radar', 'trialBox'); },
+  goView(v) { closeDrawer(); SEGS.view.s(v); },
+  drawer(v, to) { if (!v || (drawerTab === v && document.body.classList.contains('drawer-on') && !to)) closeDrawer(); else openDrawer(v, to); },
   manoT() { ui.mano = !ui.mano; bodyFlags(); },
   miniT() { ui.mini = !ui.mini; bodyFlags(); },
   tele(v) { S.own.tele = +v; logE(`Machine : ${TELE[+v].n}`); },
@@ -309,6 +335,7 @@ const HOT: Record<HotKey, () => void> = {
   cpa() { R().cpaLim = cyc([0.5, 1, 1.5, 2], R().cpaLim); },
   tcpa() { R().tcpaLim = cyc([6, 12, 20], R().tcpaLim); },
   ais() { S.ecdis.aisRadar = !S.ecdis.aisRadar; },
+  zone() { R().zone = cyc([0, 6, 12], R().zone); },
 };
 
 const BFT = [1, 4, 7, 11, 17, 22, 28, 34, 41, 48, 56, 64];
@@ -404,6 +431,69 @@ function updExo(): void {
   if ($('curRun').innerHTML !== cur) $('curRun').innerHTML = cur;
 }
 
+/** Console radar : cartouches, EBL/VRM, alerte, cibles, vent et fonds, autour du scope. */
+function updConsole(): void {
+  radarConsole.on = consoleOn();
+  if (!radarConsole.on) return;
+  const Rr = R(), o = S.own, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
+  const onOff = (id: string, on: boolean) => $(id).classList.toggle('on', on);
+  tx('rcRng', `${Rr.range} NM`);
+  tx('rcRings', Rr.rings === false ? 'RINGS OFF' : `RINGS ${RINGS[Rr.range]} NM`);
+  tx('rcBand', `TX ${Rr.band} (${Rr.band === 'X' ? '3' : '10'} cm)`);
+  tx('rcOff', Rr.offMode === 'OFF' ? 'CENTRED' : Rr.offMode === 'FWD' ? 'OFF CENTRE FWD' : 'OFF CENTRE CURS');
+  tx('rcPast', Rr.pastMin ? `PAST POSN ${Rr.pastMin < 1 ? '30 S' : Rr.pastMin + ' MIN'}` : 'PAST POSN OFF');
+  tx('rcAis', S.ecdis.aisRadar ? 'AIS ON' : 'AIS OFF');
+  tx('rcSeaAM', Rr.seaAuto ? 'SEA AUTO' : 'SEA MAN');
+  const vid: [string, number][] = [['rcGain', Rr.gain], ['rcRain', Rr.rain], ['rcSea', Math.round(seaLevel() * 100)]];
+  for (const [id, v] of vid) { const el = $in(id); if (document.activeElement !== el) el.value = String(v); tx(id + 'Txt', String(v)); }
+  tx('rcMot', Rr.motion === 'RM' ? 'RM(T)' : 'TM');
+  tx('rcOri', Rr.orient === 'NU' ? 'N UP' : Rr.orient === 'CU' ? 'C UP' : 'H UP');
+  const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.3 ? brgOf(o.vx, o.vy) : o.hdg;
+  tx('rcHdg', `${o.hdg.toFixed(1).padStart(5, '0')}°`);
+  tx('rcCog', `COG ${cog.toFixed(1).padStart(5, '0')}°`);
+  tx('rcSog', `${(Rr.stab === 'GND' ? sog : o.stw).toFixed(1)} KT`);
+  tx('rcStab', Rr.stab === 'GND' ? 'GNSS' : 'LOG');
+  tx('rcSogL', Rr.stab === 'GND' ? 'SOG' : 'STW');
+  tx('rcVec', `${Rr.vec === 'REL' ? 'R' : 'T'} VECTORS`); tx('rcVecMin', `${Rr.vecMin.toFixed(1)} MIN`);
+  tx('rcTrail', Rr.trail === 'OFF' ? 'TRAILS' : `${Rr.trail === 'REL' ? 'R' : 'T'} TRAILS`); tx('rcTrailMin', Rr.trail === 'OFF' ? 'OFF' : `${Rr.trailMin} MIN`);
+  tx('rcCpa', `CPA LIM ${Rr.cpaLim.toFixed(1)} NM`); tx('rcTcpa', `TCPA LIM ${Rr.tcpaLim} MIN`);
+  for (let i = 0; i < 2; i++) {
+    const b = Rr.ebl[i], r = Rr.vrm[i];
+    tx(`rcE${i + 1}v`, b !== null ? eblText(b) : 'OFF');
+    tx(`rcV${i + 1}v`, r !== null ? `${r.toFixed(2)} NM` : 'OFF');
+    onOff(`rcE${i + 1}`, Rr.tool === `EV${i + 1}`); onOff(`rcV${i + 1}`, Rr.tool === `EV${i + 1}`);
+  }
+  onOff('rcPi', Rr.tool === 'PI'); onOff('rcTrial', Rr.trial); onOff('rcAz', Rr.zone > 0);
+  tx('rcAz', Rr.zone > 0 ? `AZ ${Rr.zone}` : 'AZ');
+  // alerte la plus importante (non acquittée d'abord)
+  const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('rcAlarm');
+  tx('rcAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'NO ALARMS');
+  ab.className = `rbox ralarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
+  // cibles suivies, par CPA croissant
+  const trk = S.tracks.filter((t) => t.est).sort((a, b) => (a.state === 'TRK' ? a.cpa : 99) - (b.state === 'TRK' ? b.cpa : 99));
+  let h = '<table><tr><th>ID</th><th>TCPA MIN</th><th>CPA NM</th></tr>';
+  for (let i = 0; i < 6; i++) {
+    const t = trk[i];
+    if (!t) { h += '<tr class="e"><td>--</td><td>--.-</td><td>--.-</td></tr>'; continue; }
+    const ok = t.state === 'TRK';
+    h += `<tr data-n="${t.n}" class="${S.sel === t.n ? 'sel' : ''}${t.danger ? ' dg' : ''}"><td>${t.n}${t.state === 'LOST' ? '⚠' : t.state === 'ACQ' ? '…' : ''}</td><td>${ok && isFinite(t.tcpa) ? (t.tcpa / 60).toFixed(1) : '--.-'}</td><td>${ok ? t.cpa.toFixed(2) : '--.-'}</td></tr>`;
+  }
+  h += '</table>';
+  if ($('rcTgt').innerHTML !== h) $('rcTgt').innerHTML = h;
+  const s = S.tracks.find((k) => k.n === S.sel && k.est);
+  const tg = s ? S.targets.find((x) => x.id === s.tid) : undefined;
+  tx('rcSel', s ? `N°${s.n}${tg && aisAssociated(s) && tg.ais ? ' ' + tg.ais.name : ''} · ${s.brg.toFixed(1)}° ${s.range.toFixed(2)} NM${s.state === 'TRK' ? ` · ${p3(s.crs)}° ${s.spd.toFixed(1)} kn${s.bcr !== null ? ` · BCR ${s.bcr >= 0 ? 'Av' : 'Ar'} ${Math.abs(s.bcr).toFixed(2)}` : ''}` : ''}` : 'Cliquer sur une ligne ou un écho');
+  // vent apparent et fonds
+  const e = S.env, wv = vec(e.windFrom + 180, e.windKn), ax = wv.x - o.vx, ay = wv.y - o.vy, aw = Math.hypot(ax, ay);
+  const rel = n360(brgOf(-ax, -ay) - o.hdg);
+  tx('rcWind', aw < 0.1 ? '0.0 KT' : `${aw.toFixed(1)} KT  ${p3(rel)}°R`);
+  tx('rcDep', $('nDep').textContent ?? '—');
+  $('rcDep').classList.toggle('over', $('nDep').classList.contains('over'));
+  tx('rcRud', `${o.ap ? `PA ${p3(o.cmdHdg)}° · ` : ''}${fmtR(o.rud)}°`);
+  tx('rcEng', `${TELE[o.tele].n} · ${Math.round(o.n * 60)} tr/min`);
+  tx('rcClock', `T+${fT(S.t)} · ${SCEN[S.scen].n}`);
+}
+
 /** Console de manœuvre de la vue visuelle et propulseur d'étrave. */
 function updMano(): void {
   const o = S.own, th = o.ship.thruster, act = o.thrAct ?? 0;
@@ -427,6 +517,7 @@ export function upd(): void {
   updDebrief();
   updExo();
   updMano();
+  updConsole();
   document.body.classList.toggle('has-report', !!S.report);
   $('palBtn').textContent = R().palette === 'DAY' ? 'Jour' : R().palette === 'NIGHT' ? 'Nuit' : 'Crépuscule';
   document.querySelector('.vbar [data-act=manoT]')?.classList.toggle('on', ui.mano);
@@ -587,7 +678,7 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     if (b.dataset.tab) { showTab(b.dataset.tab); return; }
     const sg = b.closest('[data-seg]') as HTMLElement | null;
     if (sg && b.dataset.v !== undefined && SEGS[sg.dataset.seg!]) { SEGS[sg.dataset.seg!].s(b.dataset.v); upd(); return; }
-    if (b.dataset.act && ACT[b.dataset.act]) { ACT[b.dataset.act](b.dataset.v ?? ''); upd(); }
+    if (b.dataset.act && ACT[b.dataset.act]) { ACT[b.dataset.act](b.dataset.v ?? '', b.dataset.to); upd(); }
   });
   // listes rafraîchies en continu : action dès l'appui
   $('arpaTable').addEventListener('pointerdown', (ev) => {
@@ -628,6 +719,18 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   });
   $in('rudSl').addEventListener('input', (e) => { setManRud(+(e.target as HTMLInputElement).value); upd(); });
   $in('gainSl').addEventListener('input', (e) => { R().gain = +(e.target as HTMLInputElement).value; });
+  $in('rcGain').addEventListener('input', (e) => { R().gain = +(e.target as HTMLInputElement).value; upd(); });
+  $in('rcRain').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; upd(); });
+  $in('rcSea').addEventListener('input', (e) => { R().sea = +(e.target as HTMLInputElement).value; R().seaAuto = false; upd(); });
+  // HL : ligne de foi masquée tant que la touche est maintenue
+  const hl = $('rcHL');
+  hl.addEventListener('pointerdown', () => { R().hlOff = true; });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) hl.addEventListener(ev, () => { R().hlOff = false; });
+  $('rcTgt').addEventListener('pointerdown', (ev) => {
+    const tr = (ev.target as HTMLElement).closest('tr[data-n]') as HTMLElement | null;
+    if (tr) { S.sel = +tr.dataset.n!; upd(); }
+  });
+  window.addEventListener('resize', () => upd());
   $in('seaSl').addEventListener('input', (e) => { R().sea = +(e.target as HTMLInputElement).value; R().seaAuto = false; });
   $in('rainSl').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; });
   for (const id of ['wDir', 'wSpd', 'cDir', 'cSpd']) {
@@ -671,7 +774,7 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     ensureAudio();
     const k = ev.key;
     let done = true;
-    if (k === 'Escape') { if (ovOpen) closeOv(); else toggleSettings(false); ev.preventDefault(); upd(); return; }
+    if (k === 'Escape') { if (ovOpen) closeOv(); else if (document.body.classList.contains('set-open')) toggleSettings(false); else closeDrawer(); ev.preventDefault(); upd(); return; }
     if (k === '?') { if (ovOpen === 'ovHelp') closeOv(); else openOv('ovHelp'); ev.preventDefault(); return; }
     if (ovOpen) return; // fenêtre ouverte : pas de raccourcis
     if (currentView === 'debrief' && RP.d && [' ', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(k)) {

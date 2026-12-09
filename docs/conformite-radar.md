@@ -9,7 +9,7 @@ Le simulateur reste un **outil d'entraînement complémentaire, non agréé STCW
 | § MSC.192(79) | Exigence (résumé) | État | Mise en œuvre / écart |
 |---|---|---|---|
 | 5.1.2 | Bandes X et S, bande indiquée | 🟡 | Sélection X / S, indiquée en permanence. Différences modélisées : ouverture du faisceau, sensibilité au clutter et à la pluie. Pas de radars X et S simultanés. |
-| 5.3.2 | Gain, anti-clutter mer (manuel et automatique), anti-clutter pluie ; état affiché en permanence | ✅ | Trois réglages, mer en auto ou manuel, niveaux affichés sur le scope. Depuis la V1.9, les inscriptions du scope (orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande, mer auto) se règlent d'un clic, comme sur les consoles réelles. |
+| 5.3.2 | Gain, anti-clutter mer (manuel et automatique), anti-clutter pluie ; état affiché en permanence | ✅ | Trois réglages, mer en auto ou manuel, niveaux affichés sur le scope. Depuis la V2.0, en vue Radar sur ordinateur, ces réglages et états sont regroupés dans une console autour du scope (colonnes de touches et de cartouches) ; ailleurs, depuis la V1.9, les inscriptions du scope (orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande, mer auto) se règlent d'un clic, comme sur les consoles réelles. |
 | 5.10.1-2 | Échelles 0,25 / 0,5 / 0,75 / 1,5 / 3 / 6 / 12 / 24 NM, échelle affichée | ✅ | Molette ou touches + / −. |
 | 5.11.1 | Anneaux fixes équidistants, intervalle affiché | ✅ | |
 | 5.12.1 | Au moins deux VRM avec lecture numérique | ✅ | VRM 1 et 2 (clic ou touches 1 / 2). |

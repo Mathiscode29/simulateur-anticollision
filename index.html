@@ -43,11 +43,72 @@
       </div>
     </div>
   </div>
-  <div id="radarWrap"><canvas id="radar"></canvas></div>
+  <div id="rcon">
+    <div id="rcL" class="rcol">
+      <div class="rbox rrange" title="Échelle (touches + et −, molette)"><div class="rh">RANGE</div><b id="rcRng">6 NM</b><div class="rpm"><button data-act="rng" data-v="1">+</button><button data-act="rng" data-v="-1">−</button></div></div>
+      <button class="rbtn" data-act="rings" id="rcRings" title="Anneaux de distance affichés / masqués">RINGS</button>
+      <button class="rbtn" data-act="hot" data-v="band" id="rcBand" title="Bande X (3 cm) ou S (10 cm)">TX X</button>
+      <button class="rbtn" data-act="offc" id="rcOff" title="Décentrage (mouvement relatif) : centré, vue avant, au curseur">CENTRED</button>
+      <button class="rbtn" data-act="past" id="rcPast" title="Positions passées des cibles suivies">PAST POSN OFF</button>
+      <button class="rbtn" data-act="hot" data-v="ais" id="rcAis" title="Symboles AIS superposés au radar">AIS ON</button>
+      <span class="sp"></span>
+      <button class="rbtn rhl" id="rcHL" title="Maintenir enfoncé pour masquer la ligne de foi (HL OFF)">HL</button>
+      <div class="rbox rvid">
+        <div class="rvl"><button class="rbtn rlab" title="Gain">GAIN</button><input type="range" id="rcGain" min="0" max="100"><b id="rcGainTxt"></b></div>
+        <div class="rvl"><button class="rbtn rlab" title="Anti-clutter pluie">RAIN</button><input type="range" id="rcRain" min="0" max="100"><b id="rcRainTxt"></b></div>
+        <div class="rvl"><button class="rbtn rlab" data-act="hot" data-v="sea" id="rcSeaAM" title="Anti-clutter mer : automatique / manuel">SEA AUTO</button><input type="range" id="rcSea" min="0" max="100"><b id="rcSeaTxt"></b></div>
+      </div>
+    </div>
+    <div id="radarWrap"><canvas id="radar"></canvas><button class="rbtn" id="rcCentre" data-act="centre" title="Recentrer l'affichage sur le navire">CENTRE</button></div>
+    <div id="rcR" class="rcol">
+      <div class="rbox rnav">
+        <button class="rbtn" data-act="hot" data-v="motion" id="rcMot" title="Mouvement relatif / vrai">RM(T)</button><span class="rl">HDG</span><b id="rcHdg">000.0°</b><small id="rcCog">COG</small>
+        <button class="rbtn" data-act="hot" data-v="orient" id="rcOri" title="Orientation : nord en haut, route en haut, cap en haut">N UP</button><span class="rl" id="rcSogL">SOG</span><b id="rcSog">0.0 KT</b><button class="rbtn rsm" data-act="hot" data-v="stab" id="rcStab" title="Stabilisation : fond (GNSS) ou surface (loch)">GNSS</button>
+      </div>
+      <div class="rbox rrows">
+        <button class="rbtn" data-act="hot" data-v="vec" id="rcVec" title="Vecteurs relatifs / vrais">R VECTORS</button><button class="rbtn" data-act="hot" data-v="vecMin" id="rcVecMin" title="Durée des vecteurs">6.0 MIN</button>
+        <button class="rbtn" data-act="hot" data-v="trail" id="rcTrail" title="Sillages : arrêt, relatifs, vrais">TRAILS</button><button class="rbtn" data-act="hot" data-v="trailMin" id="rcTrailMin" title="Durée des sillages">OFF</button>
+        <button class="rbtn" data-act="hot" data-v="cpa" id="rcCpa" title="Limite CPA de l'alerte de cible dangereuse">CPA LIM</button><button class="rbtn" data-act="hot" data-v="tcpa" id="rcTcpa" title="Limite TCPA de l'alerte de cible dangereuse">TCPA LIM</button>
+      </div>
+      <div class="rbox rrows" id="rcEbl" title="Cliquer sur EBL/VRM 1 ou 2 pour l'affecter au clic sur le scope">
+        <button class="rbtn" data-act="evTool" data-v="EV1" id="rcE1">EBL 1</button><b id="rcE1v">OFF</b>
+        <button class="rbtn" data-act="evTool" data-v="EV1" id="rcV1">VRM 1</button><b id="rcV1v">OFF</b>
+        <button class="rbtn" data-act="evTool" data-v="EV2" id="rcE2">EBL 2</button><b id="rcE2v">OFF</b>
+        <button class="rbtn" data-act="evTool" data-v="EV2" id="rcV2">VRM 2</button><b id="rcV2v">OFF</b>
+      </div>
+      <button class="rbox ralarm" id="rcAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">NO ALARMS</button>
+      <div class="rbox rtgt">
+        <div class="rh">TARGET (CPA)</div>
+        <div id="rcTgt"></div>
+        <div id="rcSel" class="rsel"></div>
+      </div>
+      <div class="rbox rwind">
+        <div class="rh">WIND AND DEPTH</div>
+        <div class="rkv"><span>REL WIND</span><b id="rcWind">—</b><span>DEPTH</span><b id="rcDep">—</b><span>BARRE</span><b id="rcRud">—</b><span>MACHINE</span><b id="rcEng">—</b></div>
+      </div>
+      <span class="sp"></span>
+      <div class="rkeys">
+        <button class="rbtn" data-act="hot" data-v="zone" id="rcAz" title="Zone d'acquisition automatique : arrêt, 6 NM, 12 NM">AZ</button>
+        <button class="rbtn" data-act="evTool" data-v="PI" id="rcPi" title="Lignes parallèles indexées : affecter au clic sur le scope">PI</button>
+        <button class="rbtn" data-act="drawer" data-v="radar" title="Outils radar : vidéo, EBL/VRM, PI, cibles">TOOLS</button>
+        <button class="rbtn" data-act="drawer" data-v="radar" data-to="arpaTable" title="Cibles suivies : détail, annulation">ARPA</button>
+        <button class="rbtn" data-act="trialKey" id="rcTrial" title="Manœuvre d'essai (T)">TRIAL</button>
+        <button class="rbtn" data-act="drawer" data-v="conduite" title="Barre, propulseur d'étrave, transmetteur, sifflet">BARRE</button>
+        <button class="rbtn" data-act="goView" data-v="ecdis" title="Vue ECDIS">ECDIS</button>
+        <button class="rbtn" data-act="goView" data-v="visual" title="Vue extérieure">VISUEL</button>
+        <button class="rbtn" data-act="goView" data-v="bridge" title="Passerelle : visuel, radar et ECDIS">PASSERELLE</button>
+        <button class="rbtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice">EXERCICE</button>
+        <button class="rbtn" data-act="drawer" data-v="journal" title="Journal de passerelle, mémo RIPAM, fin de l'exercice">JOURNAL</button>
+        <button class="rbtn" data-act="settings" title="Réglages">RÉGLAGES</button>
+      </div>
+      <div class="rclock" id="rcClock">T+00:00:00</div>
+    </div>
+  </div>
   <div id="ecdisWrap"><canvas id="ecdis"></canvas></div>
   <div id="debriefWrap"><canvas id="debrief"></canvas></div>
 </div>
 <div id="panel">
+  <button id="panelClose" data-act="drawer" data-v="" title="Fermer le panneau (Échap)">✕ Fermer</button>
   <section class="blk" id="own">
     <div id="nav">
       <div><small>CAP GYRO</small><b id="nHdg">—</b></div>

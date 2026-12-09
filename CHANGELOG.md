@@ -7,6 +7,12 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.0 — 9 décembre 2026
+Console radar sur le modèle des consoles de passerelle utilisées en cours.
+- **Vue Radar en console** (ordinateur) : le scope au centre, les commandes autour, plus de panneau à droite. À gauche : RANGE + / −, RINGS, TX X / S, décentrage (CENTRED / OFF CENTRE), PAST POSN, AIS, HL (ligne de foi masquée tant qu'on appuie), GAIN, RAIN, SEA AUTO / MAN. À droite : RM(T) / TM, N UP / C UP / H UP, HDG, COG, SOG (ou STW selon la stabilisation), VECTORS, TRAILS, limites CPA / TCPA, EBL 1-2 et VRM 1-2 avec leurs valeurs, bandeau d'alerte (un clic acquitte), TARGET (CPA) trié par CPA croissant, WIND AND DEPTH (vent relatif, fonds, barre, machine), bouton CENTRE au bord du scope.
+- **Touches du bas** : AZ, PI, TOOLS, ARPA et TRIAL gardent leur rôle radar ; les touches sans objet ici renvoient aux autres outils : BARRE, ECDIS, VISUEL, PASSERELLE, EXERCICE, JOURNAL, RÉGLAGES. BARRE, TOOLS, ARPA, TRIAL et JOURNAL ouvrent l'ancien panneau en volet par-dessus la console (✕ ou Échap pour le refermer).
+- Couleurs du radar inchangées (palettes jour, crépuscule, nuit). Les inscriptions sur le scope restent affichées dans les vues Passerelle et Radar + ECDIS, et sur petit écran.
+
 ## V1.9 — 24 novembre 2026
 Ergonomie, manœuvre depuis la vue visuelle et prédicteur ECDIS.
 - **Moins de boutons à l'écran** : le panneau de droite passe de six onglets à quatre (Conduite, Radar avec la liste des cibles, ECDIS, Journal). Les réglages qu'on fixe une fois (présentation radar, limites CPA / TCPA, zone d'acquisition, contour de sécurité, couches ECDIS, palette, son) sont dans un volet **⚙ Réglages** qui laisse l'écran visible.

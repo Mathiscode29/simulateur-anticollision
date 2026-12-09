@@ -37,8 +37,10 @@ let frac = 0;
 export function setSimFrac(f: number): void { frac = clamp(f, 0, DT); }
 /** Fraction (s) du pas de simulation écoulée depuis le dernier pas, pour interpoler l'affichage. */
 export const simFrac = (): number => frac;
+/** Mode console (vue Radar sur ordinateur) : les cartouches sont affichés en HTML autour du scope. */
+export const radarConsole = { on: false };
 /** Inscriptions cliquables du scope : identifiant du réglage et rectangle (pixels CSS), recalculés à chaque image. */
-export type HotKey = 'orient' | 'motion' | 'range' | 'band' | 'sea' | 'vec' | 'vecMin' | 'stab' | 'trail' | 'trailMin' | 'cpa' | 'tcpa' | 'ais';
+export type HotKey = 'orient' | 'motion' | 'range' | 'band' | 'sea' | 'vec' | 'vecMin' | 'stab' | 'trail' | 'trailMin' | 'cpa' | 'tcpa' | 'ais' | 'zone';
 const hot: { k: HotKey; x: number; y: number; w: number; h: number }[] = [];
 /** Réglage sous un point du scope (pixels CSS), ou null. */
 export function hotAt(x: number, y: number): HotKey | null {
@@ -235,7 +237,7 @@ export function draw(): void {
   // anneaux de distance (centrés sur le porteur)
   ctx.strokeStyle = pal.ring; ctx.lineWidth = 1;
   const rs = RINGS[R.range];
-  for (let rr = rs; rr <= R.range + 1e-6; rr += rs) { ctx.beginPath(); ctx.arc(ox, oy, rr * k, 0, 7); ctx.stroke(); }
+  if (R.rings !== false) for (let rr = rs; rr <= R.range + 1e-6; rr += rs) { ctx.beginPath(); ctx.arc(ox, oy, rr * k, 0, 7); ctx.stroke(); }
 
   // zone d'acquisition
   if (R.zone > 0) {
@@ -277,7 +279,7 @@ export function draw(): void {
   // ligne de foi
   ctx.strokeStyle = pal.head; ctx.lineWidth = 1.3;
   const hv = vec(o.hdg, R.range * 3), hq = P(hv.x, hv.y);
-  line(ox, oy, hq[0], hq[1]);
+  if (!R.hlOff) line(ox, oy, hq[0], hq[1]);
 
   // navire porteur : contour à petite échelle, double cercle sinon (SN.1/Circ.243)
   ctx.strokeStyle = pal.own; ctx.lineWidth = 1.2;
@@ -457,8 +459,11 @@ export function draw(): void {
     if (b % 30 === 0) ctx.fillText(String(b).padStart(3, '0'), cx + s * (Rr - fs), cy - c * (Rr - fs));
   }
 
-  // cartouches permanents (MSC.192(79) 5.10.2, 5.20.3, 5.22, 5.27.3, 5.3.2.5)
+  // cartouches permanents (MSC.192(79) 5.10.2, 5.20.3, 5.22, 5.27.3, 5.3.2.5) ; en mode console, ils sont
+  // affichés par les colonnes de commandes autour du scope (vue Radar sur ordinateur)
   const lh = fs * 1.25, sea = Math.round(seaLevel() * 100);
+  hot.length = 0;
+  if (radarConsole.on) { drawCursorReadout(pal, fs, lh, w); startMsg(fs, cx, cy, Rr); return; }
   ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`; ctx.textBaseline = 'top';
   // inscriptions cliquables : chaque ligne est une suite de segments [texte, réglage associé]
   type Seg = [string, HotKey | null];
@@ -475,7 +480,6 @@ export function draw(): void {
     [[`CPA ${R.cpaLim} NM`, 'cpa'], ['  ', null], [`TCPA ${R.tcpaLim} min`, 'tcpa']],
     [[`AIS ${S.ecdis.aisRadar ? 'SUPERPOSÉ' : 'OFF'}`, 'ais']],
   ];
-  hot.length = 0;
   const segLine = (line: Seg[], x: number, y: number, right: boolean, col: string) => {
     const ws = line.map(([t]) => ctx.measureText(t).width), tot = ws.reduce((a, b) => a + b, 0);
     let xx = right ? x - tot : x;
@@ -503,6 +507,13 @@ export function draw(): void {
     if (b !== null || r !== null) BL.push(`EBL${i + 1} ${b !== null ? eblText(b) : '---'}  VRM${i + 1} ${r !== null ? r.toFixed(2) + ' NM' : '---'}`);
   }
   ctx.textAlign = 'left'; ctx.fillStyle = pal.eblTxt; BL.forEach((s, i) => ctx.fillText(s, 6, w - 5 - (BL.length - 1 - i) * lh));
+  drawCursorReadout(pal, fs, lh, w);
+  startMsg(fs, cx, cy, Rr);
+}
+
+/** Lecture du curseur (position, relèvement, distance) et condition de visibilité, en bas à droite du scope. */
+function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number): void {
+  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`; ctx.textBaseline = 'bottom';
   const cr = cursorReadout(), BR: string[] = [];
   if (cr) {
     const G2 = geo(), pc = G2.inv(cursor.x!, cursor.y!), ll = toLL(pc.x, pc.y);
@@ -511,7 +522,9 @@ export function draw(): void {
   }
   BR.push(S.env.vis === 'poor' ? 'BRUME' : S.env.night ? 'NUIT' : 'JOUR');
   ctx.textAlign = 'right'; BR.forEach((s, i) => { ctx.fillStyle = i === BR.length - 1 && S.env.vis === 'poor' ? pal.lost : pal.text; ctx.fillText(s, w - 6, w - 5 - (BR.length - 1 - i) * lh); });
+}
 
+function startMsg(fs: number, cx: number, cy: number, Rr: number): void {
   if (!S.started && !S.over) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `600 ${fs * 1.2}px system-ui,sans-serif`;
     ctx.fillStyle = 'rgba(2,5,9,.78)'; ctx.fillRect(cx - 150, cy + Rr * 0.45 - 16, 300, 32);

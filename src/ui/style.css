@@ -247,3 +247,71 @@ body.pal-night .dials canvas { background: #050607 }
 
 #nav b .sub { display: block; font-size: 11px; font-weight: 500; color: var(--dm) }
 .horn button[data-v^=P] { grid-column: span 2 }
+
+
+/* Console radar (vue Radar sur ordinateur) : commandes autour du scope, sur le modèle des consoles de passerelle.
+   Hors de cette vue, #rcon s'efface (display: contents) et le scope reste à sa place dans les autres dispositions. */
+#rcon { display: contents }
+#rcL, #rcR, #rcCentre, #panelClose { display: none }
+@media (min-width: 1000px) {
+  body.view-radar #rcon { display: flex; flex: 1; min-width: 0; height: 100%; justify-content: center; align-items: stretch; gap: 10px; padding: 8px 10px }
+  body.view-radar #rcL, body.view-radar #rcR { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden }
+  body.view-radar #rcL { width: 196px; flex: none }
+  body.view-radar #rcR { width: 330px; flex: none }
+  body.view-radar #radarWrap { flex: none; align-self: center; width: min(calc(100dvh - 60px), calc(100vw - 196px - 330px - 50px)) }
+  body.view-radar #rcCentre { display: block; position: absolute; right: 2%; bottom: 7%; z-index: 2 }
+  body.view-radar #panel { display: none }
+  body.view-radar.drawer-on #panel { display: flex; position: absolute; top: 0; right: 0; bottom: 0; width: 480px; z-index: 25; box-shadow: -8px 0 24px rgba(0,0,0,.45) }
+  body.view-radar.drawer-on #panelClose { display: block }
+}
+#panelClose { flex: none; margin: 6px 8px 2px auto; padding: 3px 10px; font-size: 12px }
+.rcol { font: 600 12px/1.25 ui-monospace, Menlo, Consolas, monospace; color: var(--tx) }
+.rcol .sp { flex: 1 }
+.rbox { border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); background: color-mix(in srgb, var(--rbg) 80%, var(--pn)); border-radius: 3px; padding: 5px 7px }
+.rh { color: var(--ac); font-size: 11px; letter-spacing: .06em; margin-bottom: 3px }
+.rbtn { font: 600 12px/1.2 ui-monospace, Menlo, Consolas, monospace; background: transparent; color: var(--tx); border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 3px; padding: 5px 7px; text-align: left; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.rbtn:hover { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 12%, transparent) }
+.rbtn.on { background: color-mix(in srgb, var(--ac) 25%, transparent); border-color: var(--ac); color: var(--tx) }
+.rrange { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 6px }
+.rrange b { font-size: 20px; grid-row: 2 }
+.rrange .rpm { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 3px }
+.rrange .rpm button { font: 700 15px/1 ui-monospace, Menlo, monospace; padding: 3px 10px; background: transparent; border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 3px }
+.rhl { text-align: center; width: 56px }
+.rvid { display: flex; flex-direction: column; gap: 5px }
+.rvl { display: grid; grid-template-columns: 74px 1fr 26px; align-items: center; gap: 5px }
+.rvl .rlab { padding: 3px 5px; font-size: 11px; text-align: center }
+.rvl input { width: 100%; min-width: 0; accent-color: var(--ac) }
+.rvl b { text-align: right; font-weight: 600; color: var(--dm) }
+.rnav { display: grid; grid-template-columns: 64px 38px 1fr auto; align-items: center; gap: 5px 6px }
+.rnav .rl { color: var(--ac); font-size: 13px }
+.rnav b { font-size: 19px }
+.rnav small { color: var(--dm); font-size: 10.5px }
+.rnav .rsm { padding: 3px 5px; font-size: 10.5px }
+.rrows { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
+#rcEbl { grid-template-columns: 76px 1fr; align-items: center; column-gap: 8px }
+#rcEbl .rbtn { padding: 3px 6px }
+#rcEbl b { text-align: right; font-weight: 600 }
+.ralarm { width: 100%; text-align: center; font: 700 14px/1.25 ui-monospace, Menlo, monospace; color: var(--ok); cursor: pointer; padding: 7px; white-space: normal; max-height: 3.9em; overflow: hidden }
+.ralarm.alarm { color: var(--bd); border-color: var(--bd) } .ralarm.warning { color: var(--wn); border-color: var(--wn) } .ralarm.caution { color: var(--ac) }
+.ralarm.unack { animation: rblink 1s steps(1) infinite }
+@keyframes rblink { 50% { background: color-mix(in srgb, currentColor 22%, transparent) } }
+.rcol > * { flex: none }
+.rcol > .rtgt { flex: 1 1 auto; min-height: 64px; overflow: auto }
+.rtgt table { width: 100%; border-collapse: collapse; font-size: 12.5px }
+.rtgt th { color: var(--ac); font-weight: 600; font-size: 10.5px; text-align: right; padding: 1px 4px }
+.rtgt th:first-child, .rtgt td:first-child { text-align: left }
+.rtgt td { text-align: right; padding: 2px 4px }
+.rtgt tr[data-n] { cursor: pointer }
+.rtgt tr[data-n]:hover td { background: color-mix(in srgb, var(--ac) 12%, transparent) }
+.rtgt tr.sel td { background: color-mix(in srgb, var(--ac) 25%, transparent) }
+.rtgt tr.dg td { color: var(--bd) }
+.rtgt tr.e td { color: var(--dm); opacity: .6 }
+.rsel { margin-top: 4px; font-size: 11px; color: var(--dm); min-height: 2.5em; font-weight: 500 }
+.rkv { display: grid; grid-template-columns: 74px 1fr; gap: 2px 8px; font-size: 12px }
+.rkv span { color: var(--ac); font-size: 11px }
+.rkv b { font-weight: 600; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.rkv b.over { color: var(--wn) }
+.rkeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px }
+.rkeys .rbtn { text-align: center; padding: 8px 2px; font-size: 12px }
+.rclock { text-align: center; color: var(--ac); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+@media (max-height: 820px) { .rtgt tr.e { display: none } .rkeys .rbtn { padding: 6px 2px } .rbox { padding: 4px 6px } .rnav b { font-size: 16px } .rrows .rbtn, #rcEbl .rbtn { padding: 3px 6px } .rcol { gap: 5px } .ralarm { font-size: 12.5px; padding: 5px } }
