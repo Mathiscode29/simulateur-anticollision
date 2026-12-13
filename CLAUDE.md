@@ -16,7 +16,8 @@ Simulateur radar/ARPA et ECDIS web pour s'entraîner à l'anticollision (RIPAM /
 src/core/   util.ts (maths, conventions), data.ts (navires, transmetteur, types de cibles), state.ts (types + état global S),
             geo.ts (WGS 84 ↔ plan local, format marin), ships/ (jeux de paramètres MMG sourcés, un fichier par navire),
             charts/ (données de carte sourcées : types.ts, pasdecalais.ts, gibraltar.ts, lehavre.ts, ouessant.ts ; fichiers *-land.ts sous ODbL ;
-            lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte ; lehavre-epaves.ts généré : épaves SHOM, CC-BY-SA)
+            lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte ; lehavre-epaves.ts généré : épaves SHOM, CC-BY-SA ;
+            calais.ts + calais-shom.ts / calais-land.ts (générés, Licence Ouverte) et calais-epaves.ts (CC-BY-SA))
 src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arrêt, critères OMI MSC.137(76)),
             physics.ts (porteur MMG, machine, vent/courant, cinématique des cibles), radar.ts (balayage, gain/mer/pluie, bandes X/S,
             grains, échos de côte et de bouées, masquage, poursuite TT, zone d'acquisition, trial), alerts.ts (alertes et acquittement, sans DOM),
@@ -27,7 +28,7 @@ src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arr
             rules.ts (roleOf + IA des cibles : évitement du porteur et des autres cibles, R17a(ii), dernière minute, garde de profondeur,
             arrivée au port),
             faults.ts (avaries machine/barre, abordage entre cibles, réparation, messages VHF/AIS nominatifs), assessment.ts (suivi des situations, évaluation, rapport),
-            scenarios.ts (32 exercices sur 7 niveaux, exercices de port, navires au mouillage, rencontres après point tournant, trafic des voies du DST), visual.ts (feux, marques,
+            scenarios.ts (33 exercices sur 8 niveaux, exercices de port, navires au mouillage, rencontres après point tournant, trafic des voies du DST), visual.ts (feux, marques,
             signaux de brume, feux et marques en 3D pour la vue extérieure), debrief.ts (enregistrement de l'exercice, analyse et moments clés
             du débrief), predict.ts (prédicteur : intégration du modèle du porteur avec les ordres en cours), sound.ts (signaux sonores R34 / R35, annexe III : émission, portée d'audibilité, suivi R35), loop.ts (pas de simulation)
 src/ui/     render.ts (scope PPI : modes RM/TM, décentrage, symboles SN.1/Circ.243, EBL/VRM/PI, curseur, côte, AIS, palettes),
@@ -47,12 +48,12 @@ tests/      rules.test.ts (moteur de règles), simulation.test.ts (scénarios sa
             gibraltar.test.ts (DST COLREG.2/Circ.66, zones de prudence, trafic des voies, exercices),
             trafic.test.ts (évitement entre cibles, avaries, changement de rôle), visuel.test.ts (feux 3D, marques de jour, familles de silhouettes),
             debrief.test.ts (enregistrement, interpolation, moments clés), mouillage-sons.test.ts (R30, R34, R35),
-            havre-ouessant.test.ts (chenal, bassins, entrée au port, R9, ville ; DST d'Ouessant),
+            havre-ouessant.test.ts (chenal, bassins, entrée au port, R9, ville ; DST d'Ouessant), calais.test.ts (carte SHOM, chenal, entrée aux postes ferries),
             manoeuvre.test.ts (propulseur d'étrave, prédicteur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
 docs/       manoeuvrabilite.md (généré), conformite-radar.md (grille MSC.192(79) / SN.1/Circ.243 / repères ECDIS, à tenir à jour),
-            carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md (sources et limites des cartes)
+            carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md, carte-calais.md (sources et limites des cartes)
 scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité), cartes/ (telecharger.sh : données ouvertes d'une zone, lancé par la GitHub Action ;
-            compiler.ts : module de fonds et de balisage réels)
+            compiler.ts : module de fonds et de balisage réels ; trait_de_cote.py : trait de côte SHOM d'une zone)
 ```
 
 Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. Toute la simulation doit tourner en test sans navigateur. L'interface lit `S` et appelle les fonctions de `sim/`.
@@ -65,7 +66,7 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 - Unités : milles nautiques, nœuds, degrés, secondes. Repère local x = est, y = nord ; caps et relèvements de 0 à 360 dans le sens horaire depuis le nord.
 - Pas de simulation fixe de 0,25 s (`DT`), indépendant de l'affichage et de l'accélération du temps. Le radar date chaque écho du passage du faisceau sur son relèvement ; l'écran radar est affiché avec un pas de retard (`tv = S.t − DT + fraction`) pour un balayage continu.
 - L'évaluation du chef de quart (`assessment.ts`) utilise la vérité terrain ; chaque message de bilan cite la règle RIPAM concernée. Exception : la tenue de route (écart, reprise de la route) relève de la bonne pratique et du plan de traversée, sans pénalité sur la note.
-- Un nouvel exercice = une entrée de `SCEN` avec niveau, description, environnement imposé éventuel et route ; le test générique de `simulation.test.ts` le couvre automatiquement. Exercice sur carte réelle : `chart: 'pdc'`, `'gib'`, `'lh'` ou `'ush'`, départ `start` et points tournants `wpts` en latitude / longitude WGS 84 ; trafic des voies avec `laneShip`, `laneMeet`, `laneMeetRoute` (au croisement de la route prévue), `laneAhead`, `laneAt`, `laneFill` (identifiants de voie : NE/SW au Pas-de-Calais et à Ouessant, W/E à Gibraltar ; voies de chenal `LHin`/`LHout`, `P2in`/`P2out` au Havre). Exercice de port : `draft` (tirant d'eau d'exercice, navire allégé, le modèle MMG restant celui en charge), `startKn`, `tele`, `xte` ; un chenal (`fairways`, R9) est un axe orienté vers le port avec largeur et profondeur draguée, prolongé dans le port par `inner` pour le trafic. Nouvelle carte : un `ChartSource` dans `src/core/charts/` (types communs dans `types.ts`), enregistré dans `SOURCES` de `sim/chart.ts`.
+- Un nouvel exercice = une entrée de `SCEN` avec niveau, description, environnement imposé éventuel et route ; le test générique de `simulation.test.ts` le couvre automatiquement. Exercice sur carte réelle : `chart: 'pdc'`, `'gib'`, `'lh'`, `'ush'` ou `'cal'`, départ `start` et points tournants `wpts` en latitude / longitude WGS 84 ; trafic des voies avec `laneShip`, `laneMeet`, `laneMeetRoute` (au croisement de la route prévue), `laneAhead`, `laneAt`, `laneFill` (identifiants de voie : NE/SW au Pas-de-Calais et à Ouessant, W/E à Gibraltar ; voies de chenal `LHin`/`LHout`, `P2in`/`P2out` au Havre, `CALin`/`CALout` à Calais). Exercice de port : `draft` (tirant d'eau d'exercice, navire allégé, le modèle MMG restant celui en charge), `startKn`, `tele`, `xte` ; un chenal (`fairways`, R9) est un axe orienté vers le port avec largeur et profondeur draguée, prolongé dans le port par `inner` pour le trafic. Nouvelle carte : un `ChartSource` dans `src/core/charts/` (types communs dans `types.ts`), enregistré dans `SOURCES` de `sim/chart.ts`.
 - Positions : le moteur travaille en plan local (NM) ; toute donnée géographique est saisie en WGS 84 et convertie par `core/geo.ts`. Affichage au format marin (51°02,345'N 001°23,456'E).
 - Console radar (V2.0) : en vue Radar sur ordinateur (≥ 1000 px), le scope est entouré de colonnes de commandes HTML (`#rcL`, `#rcR` dans `index.html`, `updConsole` dans `controls.ts`) sur le modèle des consoles de passerelle de l'ENSM ; le canvas n'y dessine plus ses cartouches (`radarConsole.on`). Les touches sans objet pour nous renvoient aux autres outils (BARRE, ECDIS, VISUEL, EXERCICE…) ; le panneau de droite s'ouvre alors en volet. Ergonomie inspirée, sans reprendre nom ni charte d'un constructeur.
 - Ergonomie (V1.9) : ce qui sert pendant le quart reste sous la main (onglets Conduite, Radar, ECDIS, Journal ; inscriptions du scope cliquables ; commandes de manœuvre dans la vue visuelle) ; ce qu'on règle une fois va dans ⚙ Réglages ; le choix de l'exercice et le bilan sont des fenêtres. Un nouveau réglage : `data-seg` + entrée de `SEGS` dans `controls.ts`, placé selon cette règle.

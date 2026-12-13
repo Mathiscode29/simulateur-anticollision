@@ -4,6 +4,7 @@
  *
  * Usage : npx tsx scripts/cartes/compiler.ts <zone> <dossier des données découpées>
  *   ex. : npx tsx scripts/cartes/compiler.ts lh ../donnees-lh/lh/decoupe
+ *         npx tsx scripts/cartes/compiler.ts cal ../donnees-cal/cal/decoupe
  *
  * Sources (Licence Ouverte 2.0) :
  *  - fonds : SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), 0,001°, référencé au zéro hydrographique (PBMA) ;
@@ -15,6 +16,7 @@ import { join } from 'node:path';
 const [zone = 'lh', dir = 'donnees/lh/decoupe'] = process.argv.slice(2);
 const FILES: Record<string, { out: string; outDangers: string; name: string; prefix: string }> = {
   lh: { out: 'src/core/charts/lehavre-shom.ts', outDangers: 'src/core/charts/lehavre-epaves.ts', name: 'LH', prefix: 'Le Havre' },
+  cal: { out: 'src/core/charts/calais-shom.ts', outDangers: 'src/core/charts/calais-epaves.ts', name: 'CAL', prefix: 'Calais' },
 };
 const Z = FILES[zone];
 if (!Z) throw new Error(`zone inconnue : ${zone}`);

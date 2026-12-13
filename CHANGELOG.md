@@ -7,6 +7,13 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.5 — 13 décembre 2026
+Calais sur données réelles du SHOM (Licence Ouverte 2.0), même procédé qu'au Havre.
+- **Nouvelle carte « Calais et ses abords »** : trait de côte de la « Limite terre-mer » du SHOM, qui comprend la digue des Ridens et le bassin Calais Port 2015 ; fonds HOMONIM ; 18 bouées officielles (CA 1 … CA 6, Calais Approche, Ridens, DKA, DW…) ; feux de port, feux directionnels, balises B 1 à B 6 et cardinale P10 du SHOM ; 123 épaves et obstructions.
+- **Bassins à leur cote d'exploitation** (Port Boulogne Calais, 2025) : bassin Calais Port 2015 à 10 m, postes ferries 10 à 12 à 11 m, avant-port à 9 m (le MNT HOMONIM est antérieur au creusement du bassin).
+- **Exercice « Entrée à Calais Port 2015, postes ferries »** (niveau 8) : chenal d'accès ouest par les bouées CA, axe du feu directionnel des Ridens, balises B 1 à B 6, arrêt devant les postes 10 à 12 ; ferry sortant, ferry entrant, pêcheur. Contour de sécurité de l'ECDIS à 10 m pour un navire allégé à moins de 10 m.
+- **Chaîne de données** : l'Action « Données des cartes » connaît la zone `cal`, récupère aussi bassins, quais et limite terre-mer de l'IGN, et tourne dans une file par zone ; `scripts/cartes/trait_de_cote.py` génère le trait de côte d'une zone.
+
 ## V2.4 — 13 décembre 2026
 Le Havre sur données réelles du SHOM (Licence Ouverte 2.0).
 - **Fonds réels** : la bathymétrie schématique est remplacée par le MNT HOMONIM du SHOM (maille ≈ 111 m, zéro hydrographique) partout où il est renseigné ; le modèle schématique ne sert plus qu'à combler les bassins et le pied de la côte. Le banc schématique de l'estuaire disparaît au profit des vrais fonds.
