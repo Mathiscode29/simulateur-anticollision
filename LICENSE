@@ -20,5 +20,10 @@ Le fichier src/core/charts/lehavre-shom.ts (fonds et bouées du Havre) est compi
 https://www.etalab.gouv.fr/licence-ouverte-open-licence/ . Source : © SHOM. Ce fichier reste soumis à cette licence ;
 la réserve de droits ci-dessus ne s'y applique pas.
 
+Le fichier src/core/charts/lehavre-epaves.ts (épaves et obstructions du Havre) est extrait de la base « Épaves et
+obstructions répertoriées par le Shom », © SHOM, sous licence Creative Commons Attribution - Partage dans les mêmes
+conditions (CC-BY-SA) : https://creativecommons.org/licenses/by-sa/4.0/deed.fr . Ce fichier reste soumis à cette
+licence ; la réserve de droits ci-dessus ne s'y applique pas.
+
 All rights reserved. No license is granted to copy, modify or distribute this work without the
 prior written permission of the author.

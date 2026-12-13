@@ -8,6 +8,7 @@
 |---|---|---|
 | Fonds | © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m), profondeurs au zéro hydrographique ; Licence Ouverte 2.0 | `src/core/charts/lehavre-shom.ts` (généré) |
 | Bouées (latérales, cardinales, eaux saines, spéciales) et leurs feux | © SHOM, base « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS), juin 2026 ; Licence Ouverte 2.0 | idem |
+| Épaves et obstructions (brassiage connu) | © SHOM, « Épaves et obstructions répertoriées par le Shom » ; CC-BY-SA | `src/core/charts/lehavre-epaves.ts` (généré, reste sous CC-BY-SA) |
 | Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 : polygones terrestres « land-polygons-split » d'OpenStreetMap, tuiles PMTiles du dépôt Yucareux/Tellus-Land-Polygons (zoom 10, ≈ 100 m), vectorisés puis simplifiés | `src/core/charts/lehavre-land.ts` (reste sous ODbL) |
 | Bassins (avant-port, bassin Théophile-Ducrocq, Port 2000) et digue sud de Port 2000 | **Retracés schématiquement** sur le trait de côte, calés sur les positions des feux de la NGA ; quai du Havre de 4,2 km (HAROPA) | idem |
 | Feux : bouée LHA, digues Nord et Sud, môles du bassin Théophile-Ducrocq, alignement du quai d'escale, cap de la Hève, Antifer | NGA List of Lights, Pub. 114 (2016), domaine public | `src/core/charts/lehavre.ts` |

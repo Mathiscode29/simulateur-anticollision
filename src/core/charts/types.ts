@@ -43,7 +43,12 @@ export interface ChartSource {
   landmarks?: Landmark[];
   /** Grille de profondeur réelle (prioritaire sur le modèle schématique là où elle est renseignée ; les bancs schématiques sont alors ignorés). */
   depthGrid?: DepthGridSource;
+  /** Épaves et obstructions ponctuelles de brassiage connu : la profondeur est ramenée au brassiage à moins de 0,03 NM. */
+  dangers?: ChartDanger[];
 }
+
+/** Épave ou obstruction : brassiage minimal (m, zéro hydrographique ; négatif = découvrant). */
+export interface ChartDanger { lat: number; lon: number; depth: number; kind: 'wreck' | 'obstn'; src: string }
 
 /**
  * Grille de profondeur relevée, en degrés : maille (lat1, lon0) = centre de la maille nord-ouest, pas `step`, nx × ny mailles,

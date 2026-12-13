@@ -13,8 +13,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [zone = 'lh', dir = 'donnees/lh/decoupe'] = process.argv.slice(2);
-const FILES: Record<string, { out: string; name: string; prefix: string }> = {
-  lh: { out: 'src/core/charts/lehavre-shom.ts', name: 'LH', prefix: 'Le Havre' },
+const FILES: Record<string, { out: string; outDangers: string; name: string; prefix: string }> = {
+  lh: { out: 'src/core/charts/lehavre-shom.ts', outDangers: 'src/core/charts/lehavre-epaves.ts', name: 'LH', prefix: 'Le Havre' },
 };
 const Z = FILES[zone];
 if (!Z) throw new Error(`zone inconnue : ${zone}`);
@@ -119,3 +119,35 @@ ${marks.map((m) => `  ${strip(m).slice(0, -1)}, src: SRC },`).join('\n')}
 `;
 writeFileSync(Z.out, src);
 console.log(`écrit : ${Z.out} (${(src.length / 1024).toFixed(0)} Kio)`);
+
+// ------------------------------------------------------------------ épaves et obstructions (CC-BY-SA : fichier séparé)
+/** Seuls les objets de brassiage connu (profondeur minimale au-dessus de l'objet, zéro hydrographique) sont retenus. */
+const dangers: { lat: number; lon: number; depth: number; kind: 'wreck' | 'obstn' }[] = [];
+for (const [cls, kind] of [['WRECKS_DIFF', 'wreck'], ['OBSTRN_DIFF', 'obstn']] as const) {
+  let fs: Feat[] = [];
+  try { fs = JSON.parse(readFileSync(join(dir, `epaves-et-obstructions-repertoriees-par-le-shom__${cls}.geojson`), 'utf8')).features; } catch { /* absent */ }
+  for (const f of fs) {
+    const b = f.properties.brassiage;
+    if (b === null || b === undefined || f.geometry?.type !== 'Point') continue;
+    const [lon, lat] = f.geometry.coordinates;
+    dangers.push({ lat: +lat.toFixed(6), lon: +lon.toFixed(6), depth: +Number(b).toFixed(1), kind });
+  }
+}
+dangers.sort((a, b) => b.lat - a.lat || a.lon - b.lon);
+console.log(`dangers : ${dangers.length} épaves et obstructions de brassiage connu`);
+const srcD = `/**
+ * ${Z.prefix} : épaves et obstructions de brassiage connu (fichier généré par scripts/cartes/compiler.ts, ne pas modifier à la main).
+ *
+ * Source : © SHOM, « Épaves et obstructions répertoriées par le Shom », sous licence Creative Commons
+ * Attribution - Partage dans les mêmes conditions (CC-BY-SA) : ce fichier reste sous cette licence (voir LICENSE).
+ * depth : brassiage minimal connu (m, zéro hydrographique ; négatif = découvrant). Données non destinées à la navigation.
+ */
+import type { ChartDanger } from './types';
+
+const SRC = 'SHOM, Épaves et obstructions (CC-BY-SA)';
+export const ${Z.name}_DANGERS: ChartDanger[] = [
+${dangers.map((d) => `  ${JSON.stringify(d).slice(0, -1)}, src: SRC },`).join('\n')}
+];
+`;
+writeFileSync(Z.outDangers, srcD);
+console.log(`écrit : ${Z.outDangers}`);

@@ -196,6 +196,7 @@ export function drawEcdis(): void {
   drawGraticule(pal, fs);
   if (E.layers.tss) drawTss(pal, fs, k);
   drawBanks(pal, fs);
+  drawDangers(pal, fs);
   drawMarks(pal, fs);
   drawRoute(pal, fs);
   drawTrack(pal);
@@ -358,6 +359,22 @@ function drawBanks(pal: EPal, fs: number): void {
     ctx.font = `${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.fillStyle = pal.dim;
     ctx.fillText(b.min < 0 ? 'découvrant' : `≈ ${b.min} m`, q[0], q[1] + 2);
     ctx.font = `italic ${fs * 0.9}px Georgia,serif`;
+  }
+}
+
+/** Épaves et obstructions (inspiré de S-52) : cercle pointillé, brassiage ; trait plein et couleur de danger sous le contour de sécurité. */
+function drawDangers(pal: EPal, fs: number): void {
+  if (!CHART.dangers.length || view.range > 6) return;
+  const k = kpx(), r = Math.max(5, 0.03 * k);
+  ctx.font = `${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const d of CHART.dangers) {
+    const q = toScr(d.x, d.y);
+    if (q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
+    const bad = d.depth < S.ecdis.safety;
+    ctx.strokeStyle = bad ? pal.danger : pal.dim; ctx.lineWidth = 1;
+    ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    if (d.kind === 'wreck') { line([q[0] - r * 0.7, q[1]], [q[0] + r * 0.7, q[1]]); line([q[0] - r * 0.25, q[1] - r * 0.4], [q[0] - r * 0.25, q[1] + r * 0.4]); line([q[0] + r * 0.25, q[1] - r * 0.4], [q[0] + r * 0.25, q[1] + r * 0.4]); }
+    if (view.range <= 3) { ctx.fillStyle = bad ? pal.danger : pal.dim; ctx.fillText(d.depth < 0 ? `${(-d.depth).toFixed(1)}↑` : d.depth.toFixed(1), q[0], q[1] + r + fs * 0.6); }
   }
 }
 

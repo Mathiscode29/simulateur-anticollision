@@ -60,4 +60,4 @@ Architecture, conventions et références : [CLAUDE.md](CLAUDE.md). Suite du pro
 
 ## Droits
 
-© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0.
+© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA.

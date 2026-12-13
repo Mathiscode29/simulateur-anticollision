@@ -16,7 +16,7 @@ Simulateur radar/ARPA et ECDIS web pour s'entraîner à l'anticollision (RIPAM /
 src/core/   util.ts (maths, conventions), data.ts (navires, transmetteur, types de cibles), state.ts (types + état global S),
             geo.ts (WGS 84 ↔ plan local, format marin), ships/ (jeux de paramètres MMG sourcés, un fichier par navire),
             charts/ (données de carte sourcées : types.ts, pasdecalais.ts, gibraltar.ts, lehavre.ts, ouessant.ts ; fichiers *-land.ts sous ODbL ;
-            lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte)
+            lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte ; lehavre-epaves.ts généré : épaves SHOM, CC-BY-SA)
 src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arrêt, critères OMI MSC.137(76)),
             physics.ts (porteur MMG, machine, vent/courant, cinématique des cibles), radar.ts (balayage, gain/mer/pluie, bandes X/S,
             grains, échos de côte et de bouées, masquage, poursuite TT, zone d'acquisition, trial), alerts.ts (alertes et acquittement, sans DOM),

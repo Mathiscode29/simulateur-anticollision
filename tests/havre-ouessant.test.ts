@@ -48,6 +48,13 @@ describe('Le Havre : carte, chenal et bassins', () => {
     expect(d).toBeLessThan(35);
     expect(Math.abs(d - 22)).toBeGreaterThan(0.5);
   });
+  it('épaves et obstructions SHOM : le fond est ramené au brassiage sur l’objet, pas à 0,1 NM', () => {
+    loadChart('lh');
+    expect(CHART.dangers.length).toBeGreaterThan(100);
+    const d = CHART.dangers.find((z) => z.depth > 0 && depthAt(z.x + 0.1, z.y) > z.depth + 3)!;
+    expect(depthAt(d.x, d.y)).toBeCloseTo(d.depth, 5);
+    expect(depthAt(d.x + 0.1, d.y)).toBeGreaterThan(d.depth + 3);
+  });
   it('ville : repères et quartiers générés sur la terre seulement', () => {
     loadChart('lh');
     expect(CHART.blocks.some((b) => b.name?.includes('Saint-Joseph') && b.h === 107)).toBe(true);

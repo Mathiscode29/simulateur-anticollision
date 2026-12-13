@@ -12,7 +12,7 @@ on:
         required: true
   push:
     branches: ['cartes/**']
-    paths: ['scripts/cartes/**', '.github/workflows/donnees-cartes.yml']
+    paths: ['scripts/cartes/telecharger.sh']
 
 permissions:
   contents: write
