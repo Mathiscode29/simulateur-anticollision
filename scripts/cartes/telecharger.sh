@@ -9,9 +9,11 @@ set -uo pipefail
 ZONE="${1:-lh}"; OUT="${2:-donnees/$ZONE}"
 case "$ZONE" in
   # emprise : lat min, lat max, lon min, lon max (identique à src/core/charts/lehavre.ts)
-  lh) S=49.36; N=49.74; W=-0.22; E=0.32; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine; NC='*LE-HAVRE*' ;;
+  lh) S=49.36; N=49.74; W=-0.22; E=0.32; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine; NC='*LE-HAVRE*'; PAYS=fr ;;
   # Calais : abords ouest (Ridens, bouées CA) et est (passe de l'Est), port et Calais Port 2015 (identique à src/core/charts/calais.ts)
-  cal) S=50.92; N=51.10; W=1.60; E=2.05; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais; NC='*CALAIS*' ;;
+  cal) S=50.92; N=51.10; W=1.60; E=2.05; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais; NC='*CALAIS*'; PAYS=fr ;;
+  # Southampton : Solent oriental (Spithead), Cowes, Southampton Water, Test et Itchen (src/core/charts/southampton.ts)
+  sot) S=50.62; N=50.93; W=-1.52; E=-0.88; PAYS=uk ;;
   *) echo "Zone inconnue : $ZONE" >&2; exit 1 ;;
 esac
 
@@ -64,6 +66,7 @@ deballe() { # $1 = fichier, $2 = dossier
   esac
 }
 
+if [ "$PAYS" = fr ]; then
 # --- 1. jeux data.gouv.fr (SHOM, IGN) ------------------------------------------------------------------
 DATASETS=(
   leves-bathymetriques
@@ -163,6 +166,11 @@ for T in surface_hydrographique construction_lineaire construction_surfacique li
 done
 log ""
 
+fi # fin des sources françaises
+
+if [ "$PAYS" = uk ]; then source "$(dirname "$0")/sources-uk.sh"; fi
+
+if [ "$PAYS" = fr ]; then
 # --- 3. OpenStreetMap / OpenSeaMap (Overpass) ----------------------------------------------------------
 log "## OpenStreetMap (marques, feux, ouvrages portuaires)"
 Q="[out:json][timeout:300];(nwr[\"seamark:type\"]($S,$W,$N,$E);way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]($S,$W,$N,$E);way[\"natural\"=\"coastline\"]($S,$W,$N,$E);way[\"waterway\"=\"dock\"]($S,$W,$N,$E);way[\"landuse\"=\"port\"]($S,$W,$N,$E););out body geom;"
@@ -179,6 +187,8 @@ log ""
 # grille de fonds au zéro hydrographique, au format texte lu par scripts/cartes/compiler.ts
 t=$(ls "$OUT"/decoupe/*HOMONIM*PBMA*.tif 2>/dev/null | head -1)
 [ -n "$t" ] && gdal_translate -q -of AAIGrid "$t" "$OUT/decoupe/fonds-pbma.asc" && log "- fonds-pbma.asc : grille HOMONIM (zéro hydrographique) pour le compilateur"
+
+fi # fin Overpass (zones françaises ; au Royaume-Uni, OSM vient des extraits Geofabrik)
 
 log "## Erreurs"
 log '```'

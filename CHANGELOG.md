@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.6 — 13 décembre 2026
+Southampton sur données ouvertes, du Spithead au quai des transbordeurs.
+- **Nouvelle carte « Southampton et le Solent »** : fonds du MNT EMODnet (CC-BY 4.0, LAT), 337 épaves et obstructions du UK Hydrographic Office (Open Government Licence), trait de côte OSM avec le Test, l'Itchen et les bassins des docks, 369 marques et feux d'OpenSeaMap (cardinales de la Bramble, feu flottant de Calshot Spit, paires latérales de Southampton Water), 2 003 bâtiments OSM (tour Spinnaker, raffinerie de Fawley, grues).
+- **Chenal R9 de ≈ 15 NM** recalé sur les paires de bouées, avec le virage d'environ 130° autour de West Bramble et le virage de Calshot, entretenu à 12,6 m (ABP).
+- **Exercices de niveau 9** : « Arrivée à Southampton jusqu'au quai des transbordeurs » (≈ 20 NM, navire allégé à 10 m, arrêt devant le poste Red Funnel de Town Quay) et « Virage de la Bramble et Calshot, de nuit ».
+- **Trafic minuté** : un navire peut attendre à quai et appareiller au bon moment pour croiser le porteur à un endroit précis du chenal (`laneMeetAt`, `fromTo`, champ `departAt`).
+- **Chaîne de données** : l'Action « Données des cartes » connaît la zone `sot` (sources britanniques dans `scripts/cartes/sources-uk.sh`) ; `scripts/cartes/compiler-uk.ts` en tire `southampton-fonds.ts` et `southampton-osm.ts`.
+
 ## V2.5 — 13 décembre 2026
 Calais sur données réelles du SHOM (Licence Ouverte 2.0), même procédé qu'au Havre.
 - **Nouvelle carte « Calais et ses abords »** : trait de côte de la « Limite terre-mer » du SHOM, qui comprend la digue des Ridens et le bassin Calais Port 2015 ; fonds HOMONIM ; 18 bouées officielles (CA 1 … CA 6, Calais Approche, Ridens, DKA, DW…) ; feux de port, feux directionnels, balises B 1 à B 6 et cardinale P10 du SHOM ; 123 épaves et obstructions.

@@ -8,18 +8,20 @@
  *  - « gib »  : détroit de Gibraltar (voir src/core/charts/gibraltar.ts) ;
  *  - « lh »   : Le Havre, son chenal et ses bassins (src/core/charts/lehavre.ts) ;
  *  - « ush »  : Ouessant et son DST (src/core/charts/ouessant.ts) ;
- *  - « cal »  : Calais, son chenal d'accès ouest et le bassin Calais Port 2015 (src/core/charts/calais.ts).
+ *  - « cal »  : Calais, son chenal d'accès ouest et le bassin Calais Port 2015 (src/core/charts/calais.ts) ;
+ *  - « sot »  : Southampton, de Spithead au quai des transbordeurs (src/core/charts/southampton.ts).
  */
 import { PAS_DE_CALAIS } from '../core/charts/pasdecalais';
 import { GIBRALTAR } from '../core/charts/gibraltar';
 import { LE_HAVRE } from '../core/charts/lehavre';
 import { OUESSANT } from '../core/charts/ouessant';
 import { CALAIS } from '../core/charts/calais';
+import { SOUTHAMPTON } from '../core/charts/southampton';
 import { band, type ChartBank, type ChartDanger, type DepthGridSource, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
 import { setGeoRef, toLL, toXY } from '../core/geo';
 import { brgOf, clamp, vec } from '../core/util';
 
-export type ChartKey = 'open' | 'pdc' | 'gib' | 'lh' | 'ush' | 'cal';
+export type ChartKey = 'open' | 'pdc' | 'gib' | 'lh' | 'ush' | 'cal' | 'sot';
 export interface XY { x: number; y: number }
 /** Voie suivie par le trafic ; arrive : voie d'entrée de port (le navire s'arrête au bout de l'axe). */
 export interface LaneG { id: string; name: string; polys: XY[][]; axis: XY[]; arrive?: boolean }
@@ -56,7 +58,7 @@ const OPEN: Chart = {
   edges: new Float64Array(0), deep: 2000, attribution: 'Zone d\'entraînement fictive en eau profonde',
 };
 
-const SOURCES: Record<Exclude<ChartKey, 'open'>, ChartSource> = { pdc: PAS_DE_CALAIS, gib: GIBRALTAR, lh: LE_HAVRE, ush: OUESSANT, cal: CALAIS };
+const SOURCES: Record<Exclude<ChartKey, 'open'>, ChartSource> = { pdc: PAS_DE_CALAIS, gib: GIBRALTAR, lh: LE_HAVRE, ush: OUESSANT, cal: CALAIS, sot: SOUTHAMPTON };
 const cache: Partial<Record<ChartKey, Chart>> = { open: OPEN };
 /** Carte courante. */
 export let CHART: Chart = OPEN;

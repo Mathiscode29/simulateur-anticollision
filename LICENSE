@@ -32,5 +32,14 @@ Source : © SHOM. Ces fichiers restent soumis à cette licence ; la réserve de 
 Le fichier src/core/charts/calais-epaves.ts (épaves et obstructions de Calais) est extrait de la base « Épaves et
 obstructions répertoriées par le Shom », © SHOM, sous licence CC-BY-SA ; il reste soumis à cette licence.
 
+Le fichier src/core/charts/southampton-osm.ts (trait de côte, balisage, chenaux balisés et bâtiments de Southampton) est
+extrait d'OpenStreetMap et d'OpenSeaMap. © contributeurs OpenStreetMap, ODbL 1.0 ; il reste soumis à cette licence.
+
+Le fichier src/core/charts/southampton-fonds.ts (fonds et épaves de Southampton) est compilé à partir du MNT EMODnet
+Bathymetry (© EMODnet Bathymetry Consortium, licence CC-BY 4.0 : https://creativecommons.org/licenses/by/4.0/) et de la
+base « Wrecks and Obstructions » du UK Hydrographic Office (contains public sector information licensed under the Open
+Government Licence v3.0, © Crown copyright : https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+Ce fichier reste soumis à ces licences ; la réserve de droits ci-dessus ne s'y applique pas.
+
 All rights reserved. No license is granted to copy, modify or distribute this work without the
 prior written permission of the author.
