@@ -13,8 +13,8 @@ import { PAS_DE_CALAIS } from '../core/charts/pasdecalais';
 import { GIBRALTAR } from '../core/charts/gibraltar';
 import { LE_HAVRE } from '../core/charts/lehavre';
 import { OUESSANT } from '../core/charts/ouessant';
-import { band, type ChartBank, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
-import { setGeoRef, toXY } from '../core/geo';
+import { band, type ChartBank, type DepthGridSource, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
+import { setGeoRef, toLL, toXY } from '../core/geo';
 import { brgOf, clamp, vec } from '../core/util';
 
 export type ChartKey = 'open' | 'pdc' | 'gib' | 'lh' | 'ush';
@@ -230,18 +230,41 @@ function buildGrid(c: Chart, s: ChartSource): Grid {
     if (j < ny - 1) { v = Math.min(v, dist[k + nx] + 1); if (i < nx - 1) v = Math.min(v, dist[k + nx + 1] + S2); if (i > 0) v = Math.min(v, dist[k + nx - 1] + S2); }
     dist[k] = v;
   }
-  const base = s.baseDepth, sc = s.coastScale ?? 1.2;
+  const base = s.baseDepth, sc = s.coastScale ?? 1.2, real = s.depthGrid ? realDepth(s.depthGrid) : null;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const k = j * nx + i;
     if (dist[k] === 0) { d[k] = LAND_D; continue; }
     const x = a.x + i * dx, y = a.y + j * dx;
     let v = base * (1 - Math.exp(-(dist[k] * dx) / sc));
-    for (const bk of c.banks) v = Math.min(v, bankDepth(bk, x, y, base));
+    // fonds relevés là où la grille réelle est renseignée ; sinon modèle schématique (bassins, abords immédiats de la côte)
+    const r = real ? real(x, y) : null;
+    if (r !== null) v = r;
+    else if (!real) for (const bk of c.banks) v = Math.min(v, bankDepth(bk, x, y, base));
     // chenaux et bassins dragués : profondeur imposée (au moins celle de la souille)
     for (const z of c.dredged) if (inPoly(z.poly, x, y)) v = Math.max(v, z.depth);
     d[k] = v;
   }
   return { x0: a.x, y0: a.y, dx, nx, ny, d };
+}
+
+/**
+ * Lecteur de grille relevée (DepthGridSource) : profondeur interpolée au point (plan local), null hors grille ou sans donnée.
+ * Interpolation bilinéaire sur les mailles renseignées (pondérée par leurs poids), pour ne pas mêler terre et mer.
+ */
+function realDepth(g: DepthGridSource): (x: number, y: number) => number | null {
+  const raw = Uint8Array.from(atob(g.data), (ch) => ch.charCodeAt(0));
+  return (x, y) => {
+    const { lat, lon } = toLL(x, y, ref);
+    const fx = (lon - g.lon0) / g.step, fy = (g.lat1 - lat) / g.step;
+    if (fx < 0 || fy < 0 || fx > g.nx - 1 || fy > g.ny - 1) return null;
+    const i = Math.min(g.nx - 2, Math.floor(fx)), j = Math.min(g.ny - 2, Math.floor(fy)), tx = fx - i, ty = fy - j;
+    let sw = 0, sv = 0;
+    for (const [di, dj, w] of [[0, 0, (1 - tx) * (1 - ty)], [1, 0, tx * (1 - ty)], [0, 1, (1 - tx) * ty], [1, 1, tx * ty]]) {
+      const b = raw[(j + dj) * g.nx + i + di];
+      if (b !== 255 && w > 0) { sw += w; sv += w * (b / 4 - 10); }
+    }
+    return sw > 0.25 ? sv / sw : null;
+  };
 }
 
 function bankDepth(b: ChartBank & XY, x: number, y: number, base: number): number {

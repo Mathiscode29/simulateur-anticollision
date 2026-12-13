@@ -41,7 +41,15 @@ export interface ChartSource {
   /** Ville et ouvrages pour la vue extérieure : quartiers en blocs générés et repères ponctuels. */
   urban?: UrbanZone[];
   landmarks?: Landmark[];
+  /** Grille de profondeur réelle (prioritaire sur le modèle schématique là où elle est renseignée ; les bancs schématiques sont alors ignorés). */
+  depthGrid?: DepthGridSource;
 }
+
+/**
+ * Grille de profondeur relevée, en degrés : maille (lat1, lon0) = centre de la maille nord-ouest, pas `step`, nx × ny mailles,
+ * rangées du nord au sud. `data` : base64, 1 octet par maille, profondeur = octet / 4 − 10 m (négatif = découvrant), 255 = sans donnée.
+ */
+export interface DepthGridSource { lat1: number; lon0: number; step: number; nx: number; ny: number; data: string; src: string }
 
 /** Chenal étroit (R9) : axe orienté vers l'intérieur du port, largeur (NM), profondeur draguée (m). */
 export interface Fairway { id: string; name: string; axis: LL[]; width: number; depth: number; src: string; inner?: LL[] }

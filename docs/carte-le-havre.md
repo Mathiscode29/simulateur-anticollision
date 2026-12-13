@@ -1,11 +1,13 @@
 # Carte du Havre — sources et limites
 
-> Carte d'entraînement **schématique, non destinée à la navigation**. Elle sert à s'exercer à l'entrée et à l'appareillage d'un grand port (chenal, musoirs, évolutions dans un bassin) ; la géométrie du port est simplifiée.
+> Carte d'entraînement **non destinée à la navigation**. Fonds et bouées viennent des données ouvertes du SHOM (V2.4) ; la géométrie des bassins et la ville restent simplifiées.
 
 ## Sources
 
 | Donnée | Source | Fichier |
 |---|---|---|
+| Fonds | © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m), profondeurs au zéro hydrographique ; Licence Ouverte 2.0 | `src/core/charts/lehavre-shom.ts` (généré) |
+| Bouées (latérales, cardinales, eaux saines, spéciales) et leurs feux | © SHOM, base « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS), juin 2026 ; Licence Ouverte 2.0 | idem |
 | Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 : polygones terrestres « land-polygons-split » d'OpenStreetMap, tuiles PMTiles du dépôt Yucareux/Tellus-Land-Polygons (zoom 10, ≈ 100 m), vectorisés puis simplifiés | `src/core/charts/lehavre-land.ts` (reste sous ODbL) |
 | Bassins (avant-port, bassin Théophile-Ducrocq, Port 2000) et digue sud de Port 2000 | **Retracés schématiquement** sur le trait de côte, calés sur les positions des feux de la NGA ; quai du Havre de 4,2 km (HAROPA) | idem |
 | Feux : bouée LHA, digues Nord et Sud, môles du bassin Théophile-Ducrocq, alignement du quai d'escale, cap de la Hève, Antifer | NGA List of Lights, Pub. 114 (2016), domaine public | `src/core/charts/lehavre.ts` |
@@ -13,8 +15,9 @@
 
 ## Ce qui est modélisé
 
-- Chenal d'accès (axe LHA – musoirs, largeur 0,16 NM, profondeur draguée **schématique** de 17,5 m), accès à Port 2000 ; bassins dragués à 14–17,5 m (valeurs schématiques, sans marée).
-- Grille de profondeur au pas de 0,04 NM ; dans les bassins et les chenaux, la profondeur est exacte jusqu'au quai.
+- Chenal d'accès : axe LHA → milieux des paires de bouées LH 3/4, 5/6, 7/8, 10/11, 13/14 → musoirs (largeur 0,16 NM, profondeur draguée **schématique** de 17,5 m) ; accès à Port 2000 par LH 17 … LH 20, LH 2000 laissée à l'est ; bassins dragués à 14–17,5 m (valeurs schématiques, sans marée).
+- Grille de profondeur au pas de 0,04 NM, tirée du MNT HOMONIM là où il est renseigné (interpolation bilinéaire sur les mailles en eau) ; ailleurs (bassins, pied de côte) modèle schématique. Dans les bassins et les chenaux, la profondeur draguée est imposée jusqu'au quai.
+- Profondeurs au zéro hydrographique, sans marée : l'eau réellement disponible est donc sous-estimée, ce qui va dans le sens de la sécurité.
 - Heurt : l'étrave ou la poupe qui touche un quai, une digue ou la berge termine l'exercice (en plus de l'échouement au centre du navire).
 - Règle 9 : temps passé sur la moitié bâbord du chenal, alerte et bilan.
 - Trafic : voies de chenal entrante (le navire réduit puis s'arrête au port) et sortante ; navires au mouillage dans une zone d'attente **indicative**.
@@ -24,4 +27,11 @@
 
 - Le porteur reste le VLCC KVLCC2 : un tirant d'eau d'exercice réduit (navire allégé) est imposé par chaque exercice, mais le modèle de manœuvrabilité est celui du navire en charge. Le porte-conteneurs et le transbordeur des pilot cards de l'ENSM conviendront mieux à ce port.
 - La géométrie des bassins est approchée : à corriger avec une source libre détaillée (trait de côte OSM à pleine résolution ou données S-100 libres du SHOM si elles couvrent un jour Le Havre).
-- Pas de marée, pas de remorqueurs, pas de pilote ; les bouées latérales du chenal sont placées schématiquement.
+- Pas de marée, pas de remorqueurs, pas de pilote.
+- Maille de 111 m : les petits fonds près des digues et le profil exact du chenal dragué sont lissés. Prochaines sources prévues : sondes du SHOM (levés bathymétriques), lidar Litto3D (1 à 5 m), courants de l'atlas baie de Seine, bâtiments IGN BD TOPO.
+- Balises fixes (BCNLAT, BCNSPP…), bouées de danger isolé et feux de port non repris du SHOM pour l'instant ; les grands feux restent ceux de la NGA.
+
+## Régénérer les données
+
+1. GitHub Action « Données des cartes » (lancement manuel, zone `lh`) : téléchargement et découpe dans la branche `donnees/lh`.
+2. `git fetch origin donnees/lh` puis `npx tsx scripts/cartes/compiler.ts lh <dossier lh/decoupe>` : réécrit `src/core/charts/lehavre-shom.ts`.

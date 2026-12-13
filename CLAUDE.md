@@ -15,7 +15,8 @@ Simulateur radar/ARPA et ECDIS web pour s'entraîner à l'anticollision (RIPAM /
 ```
 src/core/   util.ts (maths, conventions), data.ts (navires, transmetteur, types de cibles), state.ts (types + état global S),
             geo.ts (WGS 84 ↔ plan local, format marin), ships/ (jeux de paramètres MMG sourcés, un fichier par navire),
-            charts/ (données de carte sourcées : types.ts, pasdecalais.ts, gibraltar.ts, lehavre.ts, ouessant.ts ; fichiers *-land.ts sous ODbL)
+            charts/ (données de carte sourcées : types.ts, pasdecalais.ts, gibraltar.ts, lehavre.ts, ouessant.ts ; fichiers *-land.ts sous ODbL ;
+            lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte)
 src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arrêt, critères OMI MSC.137(76)),
             physics.ts (porteur MMG, machine, vent/courant, cinématique des cibles), radar.ts (balayage, gain/mer/pluie, bandes X/S,
             grains, échos de côte et de bouées, masquage, poursuite TT, zone d'acquisition, trial), alerts.ts (alertes et acquittement, sans DOM),
@@ -50,7 +51,8 @@ tests/      rules.test.ts (moteur de règles), simulation.test.ts (scénarios sa
             manoeuvre.test.ts (propulseur d'étrave, prédicteur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
 docs/       manoeuvrabilite.md (généré), conformite-radar.md (grille MSC.192(79) / SN.1/Circ.243 / repères ECDIS, à tenir à jour),
             carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md (sources et limites des cartes)
-scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité)
+scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité), cartes/ (telecharger.sh : données ouvertes d'une zone, lancé par la GitHub Action ;
+            compiler.ts : module de fonds et de balisage réels)
 ```
 
 Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. Toute la simulation doit tourner en test sans navigateur. L'interface lit `S` et appelle les fonctions de `sim/`.
@@ -100,7 +102,7 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 ## Garde-fous
 
 - Ne pas reproduire logos, noms de produits ni charte graphique de constructeurs (Wärtsilä, Furuno, JRC…). S'inspirer de l'ergonomie et suivre la norme IEC 62388.
-- Données cartographiques uniquement libres (OpenStreetMap, coordonnées publiées des DST). Les ENC du SHOM ne sont pas libres. Toute donnée dérivée d'OSM garde l'attribution « © contributeurs OpenStreetMap » et reste sous ODbL (fichier dédié, signalé dans LICENSE). Bathymétrie et bancs schématiques : toujours afficher « carte schématique, non destinée à la navigation ».
+- Données cartographiques uniquement libres (OpenStreetMap, coordonnées publiées des DST, données du SHOM et de l'IGN sous Licence Ouverte 2.0). Les ENC et cartes raster du SHOM ne sont pas libres (licence 5 postes) : jamais dans le dépôt ni sur le site public. Données réelles d'une zone : GitHub Action « Données des cartes » (`scripts/cartes/telecharger.sh`, sortie dans la branche `donnees/<zone>`, jamais dans `main`), puis `npx tsx scripts/cartes/compiler.ts <zone> <dossier>` qui écrit `src/core/charts/<zone>-shom.ts` (fichier généré, sous Licence Ouverte, signalé dans LICENSE). Toute donnée dérivée d'OSM garde l'attribution « © contributeurs OpenStreetMap » et reste sous ODbL (fichier dédié, signalé dans LICENSE). Bathymétrie et bancs schématiques : toujours afficher « carte schématique, non destinée à la navigation ».
 - L'outil est un complément d'entraînement, **pas un simulateur agréé STCW** : le rappeler dans l'interface et le README.
 - Cible prioritaire : **ordinateur** (écran ≥ 1280 px, souris et clavier). Le téléphone reste un usage de dépannage, sans être optimisé. À terme, fonctionnement hors ligne (PWA).
 - Projet **tous droits réservés** (voir LICENSE) : ne pas ajouter de licence libre ni copier de code sous licence incompatible.

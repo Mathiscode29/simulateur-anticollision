@@ -162,6 +162,10 @@ if [ -n "$ok" ]; then
 else log "- échec Overpass"; fi
 log ""
 
+# grille de fonds au zéro hydrographique, au format texte lu par scripts/cartes/compiler.ts
+t=$(ls "$OUT"/decoupe/*HOMONIM*PBMA*.tif 2>/dev/null | head -1)
+[ -n "$t" ] && gdal_translate -q -of AAIGrid "$t" "$OUT/decoupe/fonds-pbma.asc" && log "- fonds-pbma.asc : grille HOMONIM (zéro hydrographique) pour le compilateur"
+
 log "## Erreurs"
 log '```'
 tail -n 40 "$TMP/err.log" | tee -a "$R" >/dev/null

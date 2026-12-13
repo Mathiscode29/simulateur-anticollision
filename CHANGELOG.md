@@ -7,6 +7,13 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.4 — 13 décembre 2026
+Le Havre sur données réelles du SHOM (Licence Ouverte 2.0).
+- **Fonds réels** : la bathymétrie schématique est remplacée par le MNT HOMONIM du SHOM (maille ≈ 111 m, zéro hydrographique) partout où il est renseigné ; le modèle schématique ne sert plus qu'à combler les bassins et le pied de la côte. Le banc schématique de l'estuaire disparaît au profit des vrais fonds.
+- **Balisage officiel** : 122 bouées du SHOM (latérales LH 3 … LH 25, cardinales dont LH 2000, eaux saines, spéciales) à leur position, avec leur feu (rythme, couleur, période, portée). Les bouées latérales placées au jugé sont retirées.
+- **Chenal recalé** : l'axe du chenal d'accès passe par les milieux des paires de bouées LH 3/4 … LH 13/14 ; l'accès à Port 2000 laisse LH 2000 à l'est et suit LH 17 … LH 20. Points tournants des trois exercices du Havre mis à jour.
+- **Chaîne de données** : la GitHub Action « Données des cartes » télécharge et découpe les données ouvertes (SHOM, IGN, OpenStreetMap) dans la branche `donnees/lh` ; `scripts/cartes/compiler.ts` en tire `src/core/charts/lehavre-shom.ts`.
+
 ## V2.2 — 9 décembre 2026
 Console radar retouchée d'après les retours de Mathis.
 - **CENTRE** : un seul bouton en bas à droite du scope. Un clic passe en **MAX VIEW** (navire sur l'arrière, vue maximale sur l'avant), un second revient au centre. **Clic droit sur le scope** : le navire vient à l'endroit du clic (OFF CENTRE), en mouvement relatif comme en mouvement vrai.
