@@ -5,6 +5,7 @@
  * de l'échelle. Réglage au clic ou au glisser (cran le plus proche) ; un repère jaune répète le régime réel de
  * l'hélice (réponse machine), qui rejoint l'ordre avec le temps de réaction du moteur.
  */
+import { MONO, SANS } from './theme';
 import { S, logE } from '../core/state';
 import { TELE } from '../core/data';
 import { clamp } from '../core/util';
@@ -67,14 +68,14 @@ export function drawTelegraph(): void {
   ctx.fillStyle = '#25b54a'; ctx.fillRect(sx, y10, 5, yOfV(0) - y10);
   ctx.fillStyle = '#e02424'; ctx.fillRect(sx, yOfV(0), 5, ym10 - yOfV(0));
   // graduations : chaque cran, chiffres de 2 en 2
-  ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '700 12px ui-monospace,Menlo,monospace';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = `700 12px ${MONO}`;
   for (let v = -10; v <= 10; v++) {
     const y = yOfV(v), big = v % 2 === 0;
     ctx.strokeStyle = '#d8d8d8'; ctx.lineWidth = big ? 1.4 : 0.8;
     ctx.beginPath(); ctx.moveTo(sx + 6, y); ctx.lineTo(sx + (big ? 16 : 11), y); ctx.stroke();
     if (big) { ctx.fillStyle = v > 0 ? '#4fd872' : v < 0 ? '#ff5a5a' : '#f2f2f2'; ctx.fillText(String(Math.abs(v)), sx - 10, y); }
   }
-  ctx.textAlign = 'center'; ctx.font = '800 11px system-ui,sans-serif';
+  ctx.textAlign = 'center'; ctx.font = `800 11px ${SANS}`;
   ctx.fillStyle = '#4fd872'; ctx.fillText('AV', sx + sw / 2 + 4, y10 - 2 - 8 > 4 ? y10 - 2 - 8 : 6);
   ctx.fillStyle = '#ff5a5a'; ctx.fillText('AR', sx + sw / 2 + 4, Math.min(H - 6, ym10 + 10));
   // réponse machine : repère jaune sur le régime réel
@@ -94,9 +95,9 @@ export function drawTelegraph(): void {
   // lecture : ordre, régime, renversement
   const xr = x0 + L + 10, f = TELE[o.tele].f;
   ctx.textAlign = 'left';
-  ctx.fillStyle = f > 0 ? '#4fd872' : f < 0 ? '#ff5a5a' : '#f2f2f2'; ctx.font = '700 13px system-ui,sans-serif';
+  ctx.fillStyle = f > 0 ? '#4fd872' : f < 0 ? '#ff5a5a' : '#f2f2f2'; ctx.font = `700 13px ${SANS}`;
   ctx.fillText(`${NOTCH[o.tele] > 0 ? '+' : ''}${NOTCH[o.tele]}`, xr, y - 8);
-  ctx.fillStyle = '#ffd21f'; ctx.font = '600 11px ui-monospace,Menlo,monospace';
+  ctx.fillStyle = '#ffd21f'; ctx.font = `600 11px ${MONO}`;
   ctx.fillText(`${Math.round(o.n * 60)} tr/min`, xr, y + 8);
   if (o.revUntil > 0) { ctx.fillStyle = '#f2f2f2'; ctx.fillText(`renv. ${Math.max(0, Math.ceil(o.revUntil - S.t))} s`, xr, y + 22); }
   ctx.globalAlpha = 1;

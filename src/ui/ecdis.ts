@@ -9,6 +9,7 @@
  * (image des zones de profondeur, Path2D de la terre et des isobathes en coordonnées géographiques, dessinés
  * avec une seule transformation affine) ; seules les couches dynamiques sont recalculées à chaque image.
  */
+import { MONO, SANS } from './theme';
 import { lightColour } from '../sim/visual';
 import { S, ownDraft } from '../core/state';
 import { D2R, brgOf, clamp, n360, p3, vec } from '../core/util';
@@ -237,13 +238,13 @@ export function drawMini(): void {
 
 function drawMiniHud(pal: EPal, fs: number): void {
   const o = S.own, E = S.ecdis, sog = Math.hypot(o.vx, o.vy);
-  ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`;
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`;
   box(4, 4, [
     `ECDIS ${view.range} NM${mini.mode === 'AUTO' ? ' AUTO' : ''}`,
     `VF ${sog.toFixed(1)} kn  ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}°/min`,
     E.pred > 0 ? `Prédicteur ${E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s'}` : 'Prédicteur arrêté',
   ], pal, fs * 0.85, 'left', pal.text);
-  ctx.font = `${fs * 0.68}px system-ui,sans-serif`;
+  ctx.font = `${fs * 0.68}px ${SANS}`;
   box(4, H - fs * 1.3 - 6, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION'], pal, fs * 0.68, 'left', pal.danger);
 }
 
@@ -251,7 +252,7 @@ function drawGraticule(pal: EPal, fs: number): void {
   const tl = toLL(fromScr(0, 0).x, fromScr(0, 0).y), br = toLL(fromScr(W, H).x, fromScr(W, H).y);
   const spanMin = (tl.lat - br.lat) * 60, step = spanMin > 40 ? 10 : spanMin > 16 ? 5 : spanMin > 6 ? 2 : spanMin > 2.5 ? 1 : spanMin > 1 ? 0.5 : 0.2;
   ctx.strokeStyle = pal.grid; ctx.lineWidth = 1; ctx.fillStyle = pal.dim;
-  ctx.font = `${fs * 0.8}px ui-monospace,Menlo,monospace`;
+  ctx.font = `${fs * 0.8}px ${MONO}`;
   const lat0 = Math.ceil((br.lat * 60) / step) * step, lon0 = Math.ceil((tl.lon * 60) / step) * step;
   const toS = (lat: number, lon: number) => { const p = toXY(lat, lon); return toScr(p.x, p.y); };
   ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
@@ -277,7 +278,7 @@ function drawTss(pal: EPal, fs: number, k: number): void {
     ctx.setLineDash([]); ctx.globalAlpha = 1;
     if (S.ecdis.layers.names) {
       const a = f.axis[0], b = f.axis[1], q = toScr((a.x + b.x) / 2, (a.y + b.y) / 2);
-      ctx.fillStyle = pal.text; ctx.font = `600 ${fs * 0.8}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.fillText(`${f.name} (${f.depth} m)`, q[0], q[1] - 8);
+      ctx.fillStyle = pal.text; ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.textAlign = 'center'; ctx.fillText(`${f.name} (${f.depth} m)`, q[0], q[1] - 8);
     }
   }
   // zones de séparation : hachures magenta
@@ -296,8 +297,8 @@ function drawTss(pal: EPal, fs: number, k: number): void {
     polyPath(z.poly); ctx.stroke();
     const c = z.poly.reduce((s, p) => ({ x: s.x + p.x / z.poly.length, y: s.y + p.y / z.poly.length }), { x: 0, y: 0 }), q = toScr(c.x, c.y), r = fs * 0.9;
     ctx.save(); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(q[0], q[1] - r); ctx.lineTo(q[0] + r, q[1] + r * 0.75); ctx.lineTo(q[0] - r, q[1] + r * 0.75); ctx.closePath(); ctx.stroke();
-    ctx.fillStyle = pal.mag; ctx.font = `700 ${fs}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', q[0], q[1] + r * 0.15);
-    if (S.ecdis.layers.names) { ctx.font = `600 ${fs * 0.8}px system-ui,sans-serif`; ctx.fillText(z.name, q[0], q[1] + r * 2); }
+    ctx.fillStyle = pal.mag; ctx.font = `700 ${fs}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', q[0], q[1] + r * 0.15);
+    if (S.ecdis.layers.names) { ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.fillText(z.name, q[0], q[1] + r * 2); }
     ctx.restore();
   }
   // mouillages : cercle en tirets, ancre
@@ -305,8 +306,8 @@ function drawTss(pal: EPal, fs: number, k: number): void {
   for (const a of CHART.anch) {
     const q = toScr(a.x, a.y), rr = a.r * k;
     ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(4, rr), 0, 7); ctx.stroke();
-    ctx.save(); ctx.setLineDash([]); ctx.fillStyle = pal.mag; ctx.font = `700 ${fs * 1.1}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('⚓', q[0], q[1]); if (S.ecdis.layers.names) { ctx.font = `600 ${fs * 0.8}px system-ui,sans-serif`; ctx.fillText(a.name, q[0], q[1] + Math.max(4, rr) + fs * 0.8); }
+    ctx.save(); ctx.setLineDash([]); ctx.fillStyle = pal.mag; ctx.font = `700 ${fs * 1.1}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('⚓', q[0], q[1]); if (S.ecdis.layers.names) { ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.fillText(a.name, q[0], q[1] + Math.max(4, rr) + fs * 0.8); }
     ctx.restore();
   }
   ctx.setLineDash([]);
@@ -315,7 +316,7 @@ function drawTss(pal: EPal, fs: number, k: number): void {
   ctx.globalAlpha = 1;
   // zones de navigation côtière
   ctx.lineWidth = 1.2; ctx.setLineDash([3, 5]);
-  ctx.fillStyle = pal.mag; ctx.font = `600 ${fs * 0.85}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = pal.mag; ctx.font = `600 ${fs * 0.85}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const z of CHART.itz) {
     const a = toScr(z.poly[0].x, z.poly[0].y), b = toScr(z.poly[1].x, z.poly[1].y);
     line(a, b);
@@ -355,7 +356,7 @@ function drawBanks(pal: EPal, fs: number): void {
     const q = toScr(b.x, b.y);
     if (q[0] < -50 || q[1] < -20 || q[0] > W + 50 || q[1] > H + 20) continue;
     ctx.fillStyle = pal.text; ctx.fillText(b.name, q[0], q[1] - fs);
-    ctx.font = `${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.fillStyle = pal.dim;
+    ctx.font = `${fs * 0.85}px ${MONO}`; ctx.fillStyle = pal.dim;
     ctx.fillText(b.min < 0 ? 'découvrant' : `≈ ${b.min} m`, q[0], q[1] + 2);
     ctx.font = `italic ${fs * 0.9}px Georgia,serif`;
   }
@@ -365,7 +366,7 @@ const CARD: Record<string, [string, string, string]> = { N: ['#111', '#111', '#f
 
 function drawMarks(pal: EPal, fs: number): void {
   const night = S.radar.palette === 'NIGHT', dim = night ? 0.5 : 1;
-  ctx.font = `600 ${fs * 0.8}px system-ui,sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   for (const m of CHART.marks) {
     const q = toScr(m.x, m.y);
     if (q[0] < -30 || q[1] < -30 || q[0] > W + 30 || q[1] > H + 30) continue;
@@ -424,13 +425,13 @@ function drawRoute(pal: EPal, fs: number): void {
     for (const sg of [1, -1]) line(toScr(A.x + n.x * sg, A.y + n.y * sg), toScr(B.x + n.x * sg, B.y + n.y * sg));
     ctx.setLineDash([]); ctx.globalAlpha = 1;
     // route et distance des segments
-    ctx.font = `600 ${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.font = `600 ${fs * 0.8}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     for (let i = 0; i < r.wps.length - 1; i++) {
       const a = r.wps[i], b = r.wps[i + 1], m = toScr((a.x + b.x) / 2, (a.y + b.y) / 2);
       ctx.fillText(`${p3(brgOf(b.x - a.x, b.y - a.y))}° ${Math.hypot(b.x - a.x, b.y - a.y).toFixed(1)} NM`, m[0], m[1] - 4);
     }
   }
-  ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   r.wps.forEach((p, i) => {
     const q = toScr(p.x, p.y);
     ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
@@ -469,7 +470,7 @@ function aisTri(q: [number, number], hdg: number, size: number, fill: boolean): 
 
 function drawTargets(pal: EPal, fs: number): void {
   const L = S.ecdis.layers, vm = S.radar.vecMin / 60;
-  ctx.font = `600 ${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `600 ${fs * 0.8}px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const assoc = new Set<number>();
   if (L.arpa) {
     for (const tr of S.tracks) {
@@ -536,7 +537,7 @@ function drawPredictor(pal: EPal, k: number): void {
     else { const q = toScr(p.x, p.y), h = vec(p.hdg, 7); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(q[0], q[1], 2.5, 0, 7); ctx.stroke(); line(q, [q[0] + h.x, q[1] - h.y]); }
     if (last) {
       const q = toScr(p.x, p.y);
-      ctx.globalAlpha = 1; ctx.fillStyle = pal.own; ctx.font = '600 11px ui-monospace,Menlo,monospace';
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.own; ctx.font = `600 11px ${MONO}`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(`${E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s'} · ${p3(p.hdg)}° · ${p.stw.toFixed(1)} kn`, q[0] + Math.max(10, Ln * 0.3), q[1]);
     }
@@ -589,7 +590,7 @@ function box(x: number, y: number, lines: string[], pal: EPal, fs: number, align
 
 function drawHud(pal: EPal, fs: number): void {
   const o = S.own, E = S.ecdis;
-  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`;
+  ctx.font = `600 ${fs}px ${MONO}`;
   const ll = toLL(o.x, o.y), sog = Math.hypot(o.vx, o.vy), cog = sog > 0.2 ? brgOf(o.vx, o.vy) : o.hdg;
   const dep = depthAt(o.x, o.y), z = tssAt(o.x, o.y);
   box(6, 6, [
@@ -609,11 +610,11 @@ function drawHud(pal: EPal, fs: number): void {
     box(W - 6, 6 + fs * 5.2, [`WP${r.leg + 1} ${d.dtw.toFixed(1)} NM au ${p3(d.btw)}°`, `XTE ${Math.abs(d.xte).toFixed(2)} NM ${d.xte >= 0 ? 'Td' : 'Bd'}`], pal, fs * 0.92, 'right');
   }
   // bas : avertissement et attribution, lecture curseur
-  ctx.font = `${fs * 0.78}px system-ui,sans-serif`;
+  ctx.font = `${fs * 0.78}px ${SANS}`;
   box(6, H - fs * 2.6 - 10, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION', CHART.attribution], pal, fs * 0.78, 'left', pal.danger);
   if (ecur.x !== null && ecur.y !== null) {
     const p = fromScr(ecur.x, ecur.y), pl = toLL(p.x, p.y), dx = p.x - o.x, dy = p.y - o.y, dc = depthAt(p.x, p.y);
-    ctx.font = `600 ${fs * 0.9}px ui-monospace,Menlo,monospace`;
+    ctx.font = `600 ${fs * 0.9}px ${MONO}`;
     box(W - 6, H - fs * 4.1 - 10, [
       `CURSEUR ${fmtLat(pl.lat)} ${fmtLon(pl.lon)}`,
       `${n360(brgOf(dx, dy)).toFixed(1)}°T  ${Math.hypot(dx, dy).toFixed(2)} NM  fonds ${dc > 200 ? '> 200' : Math.max(0, dc).toFixed(0)} m`,

@@ -15,5 +15,9 @@ d'OpenStreetMap. © contributeurs OpenStreetMap, données disponibles sous la li
 License (ODbL) 1.0 : https://opendatacommons.org/licenses/odbl/
 Ces fichiers, et eux seuls, restent soumis à l'ODbL ; la réserve de droits ci-dessus ne s'y applique pas.
 
+Polices embarquées (dossier src/ui/fonts) : Barlow Semi Condensed (© The Barlow Project Authors) et IBM Plex Mono
+(© IBM Corp.), distribuées sous la SIL Open Font License 1.1 (textes joints : OFL-Barlow.txt, OFL-IBMPlexMono.txt).
+Ces fichiers de police, et eux seuls, restent soumis à l'OFL ; la réserve de droits ci-dessus ne s'y applique pas.
+
 All rights reserved. No license is granted to copy, modify or distribute this work without the
 prior written permission of the author.
