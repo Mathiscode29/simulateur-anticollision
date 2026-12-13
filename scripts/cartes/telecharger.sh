@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Téléchargement et découpe des données ouvertes d'une zone (exécuté par la GitHub Action « Données des cartes »).
 # Usage : scripts/cartes/telecharger.sh <zone> <dossier de sortie>
+# Une exécution par zone à la fois (groupe de concurrence par zone ou par branche).
 # Chaque source est tentée indépendamment : un échec est consigné dans RAPPORT.md sans arrêter les autres.
 # Licences : SHOM et IGN sous Licence Ouverte 2.0 (sauf épaves SHOM : CC-BY-SA), OpenStreetMap sous ODbL 1.0.
 set -uo pipefail
