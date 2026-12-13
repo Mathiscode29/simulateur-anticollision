@@ -31,7 +31,7 @@ log "## OpenStreetMap (Geofabrik)"
 pbfs=()
 for r in hampshire isle-of-wight west-sussex; do
   f="$TMP/$r.osm.pbf"
-  if telecharge "https://download.geofabrik.de/europe/united-kingdom/england/$r-latest.osm.pbf" "$f"; then
+  if telecharge "https://download.geofabrik.de/europe/united-kingdom/england/$r-latest.osm.pbf" "$f" || { sleep 60; telecharge "https://download.geofabrik.de/europe/united-kingdom/england/$r-latest.osm.pbf" "$f"; }; then
     log "- $r : $(du -h "$f" | cut -f1)"; pbfs+=("$f")
   else log "- $r : échec"; fi
 done
@@ -72,6 +72,14 @@ if telecharge "https://osmdata.openstreetmap.de/download/land-polygons-split-432
   shp=$(find "$TMP/land" -name '*.shp' | head -1)
   ogr2ogr -f GeoJSON -clipsrc "$W" "$S" "$E" "$N" "$OUT/decoupe/osm__terre.geojson" "$shp" 2>>"$TMP/err.log" \
     && log "- osm__terre.geojson : $(jq '.features|length' "$OUT/decoupe/osm__terre.geojson") polygones · $(du -h "$OUT/decoupe/osm__terre.geojson" | cut -f1)"
+  # terre nette : polygones terrestres moins les surfaces d'eau intérieures (Test, Itchen, bassins), simplifiés à ≈ 5 m
+  if [ -s "$OUT/decoupe/osm__eau.geojson" ]; then
+    ogr2ogr -f GPKG "$TMP/tw.gpkg" "$OUT/decoupe/osm__terre.geojson" -nln terre 2>>"$TMP/err.log"
+    ogr2ogr -f GPKG -update "$TMP/tw.gpkg" "$OUT/decoupe/osm__eau.geojson" -nln eau -nlt MULTIPOLYGON 2>>"$TMP/err.log"
+    ogr2ogr -f GeoJSON "$OUT/decoupe/osm__terre-nette.geojson" "$TMP/tw.gpkg" -dialect SQLite \
+      -sql "SELECT ST_SimplifyPreserveTopology(ST_Difference(ST_MakeValid(t.geom), (SELECT ST_Union(ST_MakeValid(geom)) FROM eau)), 0.00005) AS geom FROM terre t" 2>>"$TMP/err.log" \
+      && log "- osm__terre-nette.geojson : terre moins $(jq '.features|length' "$OUT/decoupe/osm__eau.geojson") surfaces d'eau · $(du -h "$OUT/decoupe/osm__terre-nette.geojson" | cut -f1)"
+  fi
   rm -rf "$TMP/land" "$f"
 else log "- échec"; fi
 log ""
