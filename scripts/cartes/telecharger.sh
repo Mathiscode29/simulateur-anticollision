@@ -68,14 +68,23 @@ DATASETS=(
   mnt-bathymetrique-de-facade-atlantique-projet-homonim-1
   balisage-maritime-aides-a-la-navigation
   atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine
-  limite-terre-mer
-  informations-portuaires-classes-dobjets-selon-s-57
   epaves-et-obstructions-repertoriees-par-le-shom
+  "@Limite terre-mer"
+  "@Informations portuaires"
+  "@Trait de côte Histolitt"
 )
+# liste des jeux du SHOM (pour les entrées « @titre », cherchées par début de titre)
+curl -sSL -A "$UA" -o "$TMP/shom.json" "https://www.data.gouv.fr/api/1/organizations/shom/datasets/?page_size=200" 2>>"$TMP/err.log"
+curl -sSL -A "$UA" -o "$TMP/shom2.json" "https://www.data.gouv.fr/api/1/organizations/shom/datasets/?page_size=200&page=2" 2>>"$TMP/err.log"
 for ds in "${DATASETS[@]}"; do
   log "## $ds"
   J="$TMP/$ds.json"
-  if ! curl -sSL --fail -A "$UA" -o "$J" "https://www.data.gouv.fr/api/1/datasets/$ds/" 2>>"$TMP/err.log"; then
+  if [[ "$ds" == @* ]]; then
+    slug=$(jq -rs --arg t "${ds#@}" '[.[].data[]?|select(.title|ascii_downcase|startswith($t|ascii_downcase))][0].slug // empty' "$TMP/shom.json" "$TMP/shom2.json" 2>/dev/null)
+    if [ -z "$slug" ]; then log "- introuvable dans la liste des jeux du SHOM"; log ""; continue; fi
+    log "- jeu \`$slug\`"; ds="$slug"; J="$TMP/$ds.json"
+    curl -sSL --fail -A "$UA" -o "$J" "https://www.data.gouv.fr/api/1/datasets/$slug/" 2>>"$TMP/err.log" || { log "- échec"; log ""; continue; }
+  elif ! curl -sSL --fail -A "$UA" -o "$J" "https://www.data.gouv.fr/api/1/datasets/$ds/" 2>>"$TMP/err.log"; then
     # slug inexact : recherche par titre
     q="${ds//-/ }"
     curl -sSL -A "$UA" -o "$TMP/s.json" "https://www.data.gouv.fr/api/1/datasets/?organization=shom&page_size=5&q=$(jq -rn --arg q "$q" '$q|@uri')" 2>>"$TMP/err.log"
@@ -94,17 +103,34 @@ for ds in "${DATASETS[@]}"; do
     f="$TMP/$ds-$i.bin"
     if telecharge "$u" "$f"; then
       mime=$(file -b --mime-type "$f"); log "  - téléchargée : $(du -h "$f" | cut -f1), $mime"
-      if [[ "$mime" == text/xml || "$mime" == text/html || "$mime" == application/xml ]]; then
+      if [[ "$mime" == application/json ]]; then
+        cp "$f" "$OUT/brut/$ds-$i.json"; log "  - liste de prépaquets conservée : brut/$ds-$i.json"
+      elif [[ "$mime" == text/xml || "$mime" == text/html || "$mime" == application/xml ]]; then
         # descripteur de service : on garde un extrait et les liens qu'il contient, pour la prochaine itération
         cp "$f" "$OUT/brut/$ds-$i.xml"
         grep -oE 'https?://[^"<> ]+' "$f" | grep -viE 'w3\.org|opengis|isotc211|inspire\.ec' | sort -u | head -40 | sed 's/^/    - lien : /' | tee -a "$R" >/dev/null
       else
         deballe "$f" "$TMP/x-$ds-$i"; decoupe "$TMP/x-$ds-$i" "$ds"
+        find "$TMP/x-$ds-$i" -iname '*LE-HAVRE*.nc' -size -95M -exec cp {} "$OUT/brut/" \; -exec sh -c 'echo "  - netCDF conservé : $(basename "$1")" >> "$2"' _ {} "$R" \;
       fi
     else log "  - échec du téléchargement"; fi
   done
   log ""
 done
+
+# --- 1 bis. SHOM : emprises des levés bathymétriques et prépaquets Litto3D --------------------------
+log "## SHOM : emprises des levés (WFS) et Litto3D"
+for L in LEVES_BATHY_APRES_2005_WFS:leves_bathy_apres_2005 LEVES_BATHY_1990-2005_WFS:leves_bathy_1990-2005 LEVES_BATHY_1970-1990_WFS:leves_bathy_1970-1990 LEVES_BATHY_AVANT_1970_WFS:leves_bathy_avant_1970; do
+  f="$OUT/brut/wfs__${L%%:*}.json"
+  if telecharge "https://services.data.shom.fr/INSPIRE/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=$L&outputFormat=application/json&srsName=EPSG:4326&bbox=$S,$W,$N,$E,urn:ogc:def:crs:EPSG::4326" "$f"; then
+    log "- $L : $(jq '.features|length' "$f" 2>/dev/null || echo '?') levés · champs : $(jq -c '.features[0].properties|keys' "$f" 2>/dev/null | cut -c1-300)"
+  else log "- $L : échec"; rm -f "$f"; fi
+done
+for g in BATHYMETRIE_L3D_MAR_NHDF_2016_2018_PACK_DL L3D_MAR_NHDF_2016_2018_PACK_DL LITTO3D_NHDF_2016_2018_PACK_DL L3D_LIDAR_NHDF_2016_2018_PACK_DL; do
+  f="$OUT/brut/prepack__$g.json"
+  if telecharge "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/$g" "$f"; then log "- prépaquets $g : $(head -c 300 "$f")"; else rm -f "$f"; log "- prépaquets $g : absent"; fi
+done
+log ""
 
 # --- 2. IGN BD TOPO : bâtiments (WFS Géoplateforme) ----------------------------------------------------
 log "## IGN BD TOPO (bâtiments)"
@@ -126,7 +152,12 @@ log ""
 # --- 3. OpenStreetMap / OpenSeaMap (Overpass) ----------------------------------------------------------
 log "## OpenStreetMap (marques, feux, ouvrages portuaires)"
 Q="[out:json][timeout:300];(nwr[\"seamark:type\"]($S,$W,$N,$E);way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]($S,$W,$N,$E);way[\"natural\"=\"coastline\"]($S,$W,$N,$E);way[\"waterway\"=\"dock\"]($S,$W,$N,$E);way[\"landuse\"=\"port\"]($S,$W,$N,$E););out body geom;"
-if curl -sSL --fail -A "$UA" --max-time 600 --data-urlencode "data=$Q" -o "$OUT/decoupe/osm__marine.json" https://overpass-api.de/api/interpreter 2>>"$TMP/err.log"; then
+ok=""
+for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass-api.de/api/interpreter; do
+  if curl -sSL --fail -A "$UA" --max-time 600 --data-urlencode "data=$Q" -o "$OUT/decoupe/osm__marine.json" "$srv" 2>>"$TMP/err.log" && jq -e '.elements' "$OUT/decoupe/osm__marine.json" >/dev/null 2>&1; then ok=1; log "- serveur : $srv"; break; fi
+  sleep 30
+done
+if [ -n "$ok" ]; then
   log "- $(jq '.elements|length' "$OUT/decoupe/osm__marine.json") éléments · dont $(jq '[.elements[]|select(.tags["seamark:type"])]|length' "$OUT/decoupe/osm__marine.json") marques"
 else log "- échec Overpass"; fi
 log ""
