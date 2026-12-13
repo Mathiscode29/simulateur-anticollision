@@ -151,6 +151,17 @@ if [ -s "$TMP/bati.list" ]; then
 fi
 log ""
 
+# --- 2 bis. IGN BD TOPO : plans d'eau, ouvrages portuaires et limite terre-mer (géométrie des bassins et des digues) ---
+log "## IGN BD TOPO (bassins, quais, digues, limite terre-mer)"
+for T in surface_hydrographique construction_lineaire construction_surfacique limite_terre_mer; do
+  u="https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:$T&SRSNAME=EPSG:4326&BBOX=$S,$W,$N,$E,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&COUNT=20000"
+  f="$OUT/decoupe/ign__$T.geojson"
+  if telecharge "$u" "$f"; then
+    log "- $T : $(jq '.features|length' "$f" 2>/dev/null || echo '?') objets · natures : $(jq -c '[.features[].properties.nature]|group_by(.)|map({(.[0]//"?"):length})|add' "$f" 2>/dev/null | cut -c1-400)"
+  else log "- $T : échec"; rm -f "$f"; fi
+done
+log ""
+
 # --- 3. OpenStreetMap / OpenSeaMap (Overpass) ----------------------------------------------------------
 log "## OpenStreetMap (marques, feux, ouvrages portuaires)"
 Q="[out:json][timeout:300];(nwr[\"seamark:type\"]($S,$W,$N,$E);way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]($S,$W,$N,$E);way[\"natural\"=\"coastline\"]($S,$W,$N,$E);way[\"waterway\"=\"dock\"]($S,$W,$N,$E);way[\"landuse\"=\"port\"]($S,$W,$N,$E););out body geom;"
