@@ -4,10 +4,7 @@
 #  - OpenStreetMap (extraits Geofabrik, polygones terrestres osmdata) : ODbL 1.0 ;
 #  - UKHO, épaves et obstructions (ADMIRALTY Marine Data Portal) : Open Government Licence v3.0 ;
 #  - NGA, List of Lights Pub. 114 : domaine public (gouvernement des États-Unis) ;
-#  - OpenSeaMap par Overpass (marques au large : Nab, New Grounds, Warner) : ODbL 1.0 ;
-#  - Copernicus Marine, modèle NWSHELF_ANALYSISFORECAST_PHY_004_013 (hauteurs d'eau et courants de marée) : licence
-#    Copernicus Marine (gratuite, produits dérivés diffusables avec la mention « Generated using E.U. Copernicus Marine
-#    Service Information »), téléchargement avec un compte (secrets COPERNICUSMARINE_SERVICE_USERNAME / _PASSWORD).
+#  - OpenSeaMap par Overpass (marques au large : Nab, New Grounds, Warner) : ODbL 1.0.
 
 # --- 1. fonds : EMODnet DTM (maille 1/16' ≈ 115 m × 73 m, profondeurs au LAT) -------------------------------
 log "## EMODnet Bathymétrie (MNT)"
@@ -145,29 +142,4 @@ done
 if [ -n "$ok" ]; then
   log "- $(jq '.elements|length' "$OUT/decoupe/osm__marques-overpass.json") marques · au sud-est de Ryde Middle : $(jq -c '[.elements[]|select(.type=="node" and .lon>-1.12 and .lat<50.76)|.tags["seamark:name"]//.tags.name//empty]' "$OUT/decoupe/osm__marques-overpass.json" | cut -c1-800)"
 else rm -f "$OUT/decoupe/osm__marques-overpass.json"; log "- échec Overpass"; fi
-log ""
-
-# --- 7. Marée : Copernicus Marine, plateau nord-ouest européen (maille ≈ 1,5 km, avec la marée) ----------------
-# Hauteur d'eau (zos) et courant de surface (uo, vo) horaires sur 62 jours, puis analyse harmonique par maille
-# (scripts/cartes/maree_harmoniques.py) : seules les constantes harmoniques (produit dérivé) vont dans le dépôt.
-log "## Copernicus Marine (marée)"
-if [ -n "${COPERNICUSMARINE_SERVICE_USERNAME:-}" ]; then
-  python3 -m pip install -q copernicusmarine numpy xarray netCDF4 2>>"$TMP/err.log"
-  P=NWSHELF_ANALYSISFORECAST_PHY_004_013
-  copernicusmarine describe --product-id "$P" > "$TMP/cm-desc.json" 2>>"$TMP/err.log" || true
-  jq -r '[..|objects|select(.dataset_id?)|.dataset_id]|unique|.[]' "$TMP/cm-desc.json" > "$TMP/cm-ids.txt" 2>/dev/null || true
-  log "- jeux de données : $(tr '\n' ' ' < "$TMP/cm-ids.txt")"
-  # jeu 2D horaire instantané (hauteur d'eau, courant de surface) ; repli sur les jeux à 15 min
-  D=$(grep -E '2D.*PT1H-i|PT1H-i.*2D' "$TMP/cm-ids.txt" | head -1); [ -z "$D" ] && D=$(grep -E 'PT15M-i' "$TMP/cm-ids.txt" | head -1)
-  log "- jeu retenu : ${D:-aucun}"
-  if [ -n "$D" ]; then
-    for v in zos uo vo; do
-      copernicusmarine subset --dataset-id "$D" -v "$v" -x "$W" -X "$E" -y "$S" -Y "$N" \
-        -t 2025-01-01T00:00:00 -T 2025-03-03T23:00:00 -o "$TMP" -f "cm-$v.nc" >>"$TMP/err.log" 2>&1 \
-        && log "- $v : $(du -h "$TMP/cm-$v.nc" | cut -f1)" || log "- $v : échec ($(tail -2 "$TMP/err.log" | tr '\n' ' ' | cut -c1-300))"
-    done
-    python3 "$(dirname "$0")/maree_harmoniques.py" "$TMP" "$OUT/decoupe/maree-harmoniques.json" "$D" >>"$OUT/RAPPORT.md" 2>>"$TMP/err.log" \
-      && log "- maree-harmoniques.json : $(du -h "$OUT/decoupe/maree-harmoniques.json" | cut -f1)" || log "- analyse harmonique : échec ($(tail -3 "$TMP/err.log" | tr '\n' ' ' | cut -c1-400))"
-  fi
-else log "- secrets COPERNICUSMARINE_SERVICE_USERNAME / _PASSWORD absents : marée non téléchargée"; fi
 log ""

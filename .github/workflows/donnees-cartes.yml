@@ -12,7 +12,7 @@ on:
         required: true
   push:
     branches: ['cartes/**']
-    paths: ['scripts/cartes/telecharger.sh', 'scripts/cartes/sources-uk.sh', 'scripts/cartes/maree_harmoniques.py']
+    paths: ['scripts/cartes/telecharger.sh', 'scripts/cartes/sources-uk.sh']
 
 permissions:
   contents: write
@@ -33,10 +33,6 @@ jobs:
       - name: Outils SIG
         run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file osmium-tool >/dev/null
       - name: Téléchargement et découpe
-        env:
-          # compte Copernicus Marine (gratuit) pour la marée des zones britanniques ; facultatif
-          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
-          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
       - name: Rapport
         run: cat "$RUNNER_TEMP/out/RAPPORT.md" >> "$GITHUB_STEP_SUMMARY"
@@ -50,6 +46,6 @@ jobs:
           # fichiers de plus de 95 Mo exclus (limite GitHub), signalés dans le rapport
           mkdir -p "$ZONE" && cp -r "$RUNNER_TEMP/out/." "$ZONE/"
           find "$ZONE" -type f -size +95M -printf '- exclu (trop lourd pour git) : %p\n' -delete >> "$ZONE/RAPPORT.md"
-          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0 ; EMODnet Bathymétrie : CC-BY 4.0 ; UKHO : Open Government Licence v3.0 ; Copernicus Marine : Generated using E.U. Copernicus Marine Service Information). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
+          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0 ; EMODnet Bathymétrie : CC-BY 4.0 ; UKHO : Open Government Licence v3.0). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
           git add -A && git commit -qm "Données $ZONE ($GITHUB_SHA)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"
