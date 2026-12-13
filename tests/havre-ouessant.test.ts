@@ -5,13 +5,13 @@ import { brgOf } from '../src/core/util';
 import { SCEN, applyScenarioEnv, laneShip, newScenario } from '../src/sim/scenarios';
 import { simStep } from '../src/sim/loop';
 import { finish } from '../src/sim/assessment';
-import { CHART, depthAt, fairwayAt, laneOf, loadChart, pointAt, polyLength, projOnPolyline, tssAt } from '../src/sim/chart';
+import { CHART, depthAt, fairwayAt, laneOf, loadChart, pointAt, polyLength, projOnPolyline, tideAt, TIDE_PERIOD, tssAt } from '../src/sim/chart';
 import { tssReport } from '../src/sim/nav';
 import { OUESSANT } from '../src/core/charts/ouessant';
 import { LE_HAVRE } from '../src/core/charts/lehavre';
 
 function start(key: string): void {
-  S.scen = key; applyScenarioEnv(key); S.env.faults = 'off'; S.env.windKn = 0; S.env.curKn = 0;
+  S.scen = key; applyScenarioEnv(key); S.env.faults = 'off'; S.env.windKn = 0; S.env.curKn = 0; S.env.tide = null;
   newScenario(); S.started = true; S.paused = false;
 }
 const run = (min: number, each?: () => void) => { for (let i = 0; i < min * 240 && !S.over; i++) { simStep(); each?.(); } };
@@ -54,6 +54,22 @@ describe('Le Havre : carte, chenal et bassins', () => {
     const d = CHART.dangers.find((z) => z.depth > 0 && depthAt(z.x + 0.1, z.y) > z.depth + 3)!;
     expect(depthAt(d.x, d.y)).toBeCloseTo(d.depth, 5);
     expect(depthAt(d.x + 0.1, d.y)).toBeGreaterThan(d.depth + 3);
+  });
+  it('courants de marée SHOM : variables dans le temps et le coefficient, appliqués aux navires', () => {
+    loadChart('lh');
+    const q = xy(49.4979, 0.0248); // chenal, entre LH 10 et LH 11
+    const a = tideAt(q.x, q.y, 1, 95)!, b = tideAt(q.x, q.y, 4, 95)!, m = tideAt(q.x, q.y, 1, 45)!;
+    expect(Math.hypot(a.x, a.y)).toBeGreaterThan(0.3);
+    expect(Math.hypot(a.x, a.y)).toBeLessThan(5);
+    expect(Math.abs(brgOf(a.x, a.y) - brgOf(b.x, b.y))).toBeGreaterThan(45); // le courant tourne avec la marée
+    expect(Math.hypot(m.x, m.y)).toBeLessThan(Math.hypot(a.x, a.y)); // morte-eau plus faible que vive-eau
+    expect(tideAt(q.x, q.y, 1 + TIDE_PERIOD, 95)!.x).toBeCloseTo(a.x, 6); // cycle de 12 h 25
+    // exercice : le courant affiché est celui de l'atlas au porteur
+    S.scen = 'lh_entree'; applyScenarioEnv('lh_entree'); S.env.faults = 'off';
+    newScenario(); S.started = true; S.paused = false; S.targets = [];
+    run(0.5);
+    const c = tideAt(S.own.x, S.own.y, S.env.tide!.hour + S.t / 3600, S.env.tide!.coef)!;
+    expect(S.env.curKn).toBeCloseTo(Math.hypot(c.x, c.y), 0);
   });
   it('ville : repères et quartiers générés sur la terre seulement', () => {
     loadChart('lh');

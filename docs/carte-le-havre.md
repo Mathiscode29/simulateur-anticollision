@@ -9,6 +9,7 @@
 | Fonds | © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m), profondeurs au zéro hydrographique ; Licence Ouverte 2.0 | `src/core/charts/lehavre-shom.ts` (généré) |
 | Bouées (latérales, cardinales, eaux saines, spéciales) et leurs feux | © SHOM, base « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS), juin 2026 ; Licence Ouverte 2.0 | idem |
 | Épaves et obstructions (brassiage connu) | © SHOM, « Épaves et obstructions répertoriées par le Shom » ; CC-BY-SA | `src/core/charts/lehavre-epaves.ts` (généré, reste sous CC-BY-SA) |
+| Courants de marée | © SHOM, atlas de courants de marée 2D n° 561 (Le Havre, maille 250 m réduite à 500 m, pas horaire de BM − 6 h à BM + 6 h, coefficients 45 et 95) ; Licence Ouverte 2.0 | `lehavre-shom.ts` (via `scripts/cartes/courants.py`) |
 | Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 : polygones terrestres « land-polygons-split » d'OpenStreetMap, tuiles PMTiles du dépôt Yucareux/Tellus-Land-Polygons (zoom 10, ≈ 100 m), vectorisés puis simplifiés | `src/core/charts/lehavre-land.ts` (reste sous ODbL) |
 | Bassins (avant-port, bassin Théophile-Ducrocq, Port 2000) et digue sud de Port 2000 | **Retracés schématiquement** sur le trait de côte, calés sur les positions des feux de la NGA ; quai du Havre de 4,2 km (HAROPA) | idem |
 | Feux : bouée LHA, digues Nord et Sud, môles du bassin Théophile-Ducrocq, alignement du quai d'escale, cap de la Hève, Antifer | NGA List of Lights, Pub. 114 (2016), domaine public | `src/core/charts/lehavre.ts` |
@@ -28,7 +29,8 @@
 
 - Le porteur reste le VLCC KVLCC2 : un tirant d'eau d'exercice réduit (navire allégé) est imposé par chaque exercice, mais le modèle de manœuvrabilité est celui du navire en charge. Le porte-conteneurs et le transbordeur des pilot cards de l'ENSM conviendront mieux à ce port.
 - La géométrie des bassins est approchée : à corriger avec une source libre détaillée (trait de côte OSM à pleine résolution ou données S-100 libres du SHOM si elles couvrent un jour Le Havre).
-- Pas de marée, pas de remorqueurs, pas de pilote.
+- Courants de marée : chaque exercice du Havre fixe l'heure par rapport à la BM du Havre et le coefficient ; le courant varie avec la position et le temps (cycle de 12 h 25), interpolé entre les coefficients 45 et 95. Hors de l'atlas (à l'ouest de 0°03'W, au nord de 49°32'N), on garde la maille du bord jusqu'à 0,12° puis le courant uniforme de l'exercice. La hauteur d'eau, elle, ne varie pas.
+- Pas de remorqueurs, pas de pilote.
 - Maille de 111 m : les petits fonds près des digues et le profil exact du chenal dragué sont lissés. Prochaines sources prévues : sondes du SHOM (levés bathymétriques), lidar Litto3D (1 à 5 m), courants de l'atlas baie de Seine, bâtiments IGN BD TOPO.
 - Balises fixes (BCNLAT, BCNSPP…), bouées de danger isolé et feux de port non repris du SHOM pour l'instant ; les grands feux restent ceux de la NGA.
 

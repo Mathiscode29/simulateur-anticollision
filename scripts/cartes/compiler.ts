@@ -7,7 +7,8 @@
  *
  * Sources (Licence Ouverte 2.0) :
  *  - fonds : SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), 0,001°, référencé au zéro hydrographique (PBMA) ;
- *  - balisage : SHOM, base de données « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS).
+ *  - balisage : SHOM, base de données « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS) ;
+ *  - courants : SHOM, atlas de courants de marée 2D (courants.json, produit par scripts/cartes/courants.py).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -94,6 +95,9 @@ console.log(`balisage : ${marks.length} bouées`, count, `· ${marks.filter((m) 
 
 // ------------------------------------------------------------------ module
 const g = grid(join(dir, 'fonds-pbma.asc'));
+/** Atlas de courants (produit par scripts/cartes/courants.py), facultatif. */
+let tide: { src: string; coefs: number[]; hours: number[]; ref: string; nx: number; ny: number } | null = null;
+try { tide = JSON.parse(readFileSync(join(dir, 'courants.json'), 'utf8')); console.log(`courants : ${tide!.src}`); } catch { console.log('courants : absents'); }
 const strip = (o: object) => JSON.stringify(o, (_k, v) => (v === undefined ? undefined : v));
 const src = `/**
  * ${Z.prefix} : données réelles compilées (fichier généré par scripts/cartes/compiler.ts, ne pas modifier à la main).
@@ -101,10 +105,11 @@ const src = `/**
  * Sources, sous Licence Ouverte 2.0 (Etalab) :
  *  - fonds : © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m),
  *    profondeurs rapportées au zéro hydrographique (plus basses mers astronomiques) ;
- *  - bouées : © SHOM, base « Balisage maritime » (aides à la navigation), mise à jour de juin 2026.
+ *  - bouées : © SHOM, base « Balisage maritime » (aides à la navigation), mise à jour de juin 2026 ;
+ *  - courants de marée : © SHOM, atlas de courants de marée 2D (vitesses de surface, coefficients 45 et 95).
  * Données d'entraînement, non destinées à la navigation.
  */
-import type { ChartMark, DepthGridSource } from './types';
+import type { ChartMark, DepthGridSource${tide ? ', TideAtlasSource' : ''} } from './types';
 
 export const ${Z.name}_DEPTH: DepthGridSource = {
   lat1: ${g.lat1}, lon0: ${g.lon0}, step: ${g.step}, nx: ${g.nx}, ny: ${g.ny},
@@ -113,6 +118,10 @@ export const ${Z.name}_DEPTH: DepthGridSource = {
 };
 
 const SRC = 'SHOM, Balisage maritime (Licence Ouverte 2.0)';
+${tide ? `
+/** Courants de marée : ${tide.src} ; ${tide.coefs.join(' et ')} × ${tide.hours.length} heures (${tide.ref} ${tide.hours[0]} h à ${tide.ref} +${tide.hours[tide.hours.length - 1]} h), ${tide.ny} × ${tide.nx} mailles. */
+export const ${Z.name}_TIDE: TideAtlasSource = ${JSON.stringify(tide)};
+` : ''}
 export const ${Z.name}_BUOYS: ChartMark[] = [
 ${marks.map((m) => `  ${strip(m).slice(0, -1)}, src: SRC },`).join('\n')}
 ];

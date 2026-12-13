@@ -13,7 +13,7 @@
 import type { ChartSource, Landmark, LL, UrbanZone } from './types';
 import { P, dm } from './types';
 import { LH_LAND } from './lehavre-land';
-import { LH_BUOYS, LH_DEPTH } from './lehavre-shom';
+import { LH_BUOYS, LH_DEPTH, LH_TIDE } from './lehavre-shom';
 import { LH_DANGERS } from './lehavre-epaves';
 
 const ll = (p: LL) => ({ lat: p[0], lon: p[1] });
@@ -111,6 +111,7 @@ export const LE_HAVRE: ChartSource = {
   baseDepth: 22, coastScale: 1.0,
   depthGrid: LH_DEPTH,
   dangers: LH_DANGERS,
+  tide: LH_TIDE,
   landBase: 5,
   relief: [
     [49.512, 0.071, 95, 0.55, true], // falaises du cap de la Hève

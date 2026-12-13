@@ -49,6 +49,11 @@ jobs:
         run: |
           export ETAPES="${ETAPES_IN:-$(cat scripts/cartes/etapes.txt 2>/dev/null)}"
           bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
+      - name: Courants de marée (atlas netCDF → courants.json)
+        run: |
+          pip install -q netCDF4
+          nc=$(ls "$RUNNER_TEMP"/out/brut/*LE-HAVRE*.nc 2>/dev/null | head -1)
+          if [ -n "$nc" ]; then python3 -I scripts/cartes/courants.py "$nc" "$RUNNER_TEMP/out/decoupe/courants.json" 2 60 | tee -a "$RUNNER_TEMP/out/RAPPORT.md"; fi
       - name: Rapport
         run: cat "$RUNNER_TEMP/out/RAPPORT.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Publication dans la branche donnees/${{ env.ZONE }}
