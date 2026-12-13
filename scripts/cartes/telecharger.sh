@@ -8,7 +8,9 @@ set -uo pipefail
 ZONE="${1:-lh}"; OUT="${2:-donnees/$ZONE}"
 case "$ZONE" in
   # emprise : lat min, lat max, lon min, lon max (identique à src/core/charts/lehavre.ts)
-  lh) S=49.36; N=49.74; W=-0.22; E=0.32 ;;
+  lh) S=49.36; N=49.74; W=-0.22; E=0.32; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine; NC='*LE-HAVRE*' ;;
+  # Calais : abords ouest (Ridens, bouées CA) et est (passe de l'Est), port et Calais Port 2015 (identique à src/core/charts/calais.ts)
+  cal) S=50.92; N=51.10; W=1.60; E=2.05; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais; NC='*CALAIS*' ;;
   *) echo "Zone inconnue : $ZONE" >&2; exit 1 ;;
 esac
 
@@ -67,7 +69,7 @@ DATASETS=(
   litto3d-partie-maritime-normandie-et-hauts-de-france-2016-2018
   mnt-bathymetrique-de-facade-atlantique-projet-homonim-1
   balisage-maritime-aides-a-la-navigation
-  atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine
+  "$COURANTS"
   epaves-et-obstructions-repertoriees-par-le-shom
   "@Limite terre-mer"
   "@Informations portuaires"
@@ -111,7 +113,7 @@ for ds in "${DATASETS[@]}"; do
         grep -oE 'https?://[^"<> ]+' "$f" | grep -viE 'w3\.org|opengis|isotc211|inspire\.ec' | sort -u | head -40 | sed 's/^/    - lien : /' | tee -a "$R" >/dev/null
       else
         deballe "$f" "$TMP/x-$ds-$i"; decoupe "$TMP/x-$ds-$i" "$ds"
-        find "$TMP/x-$ds-$i" -iname '*LE-HAVRE*.nc' -size -95M -exec cp {} "$OUT/brut/" \; -exec sh -c 'echo "  - netCDF conservé : $(basename "$1")" >> "$2"' _ {} "$R" \;
+        find "$TMP/x-$ds-$i" -iname "$NC.nc" -size -95M -exec cp {} "$OUT/brut/" \; -exec sh -c 'echo "  - netCDF conservé : $(basename "$1")" >> "$2"' _ {} "$R" \;
       fi
     else log "  - échec du téléchargement"; fi
   done

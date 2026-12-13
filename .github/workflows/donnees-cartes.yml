@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       zone:
-        description: 'Zone (lh = Le Havre)'
+        description: 'Zone (lh = Le Havre, cal = Calais)'
         default: lh
         required: true
   push:
@@ -26,7 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      ZONE: ${{ github.event.inputs.zone || 'lh' }}
+      # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal)
+      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || 'lh' }}
     steps:
       - uses: actions/checkout@v4
       - name: Outils SIG
