@@ -16,7 +16,7 @@ License (ODbL) 1.0 : https://opendatacommons.org/licenses/odbl/
 Ces fichiers, et eux seuls, restent soumis à l'ODbL ; la réserve de droits ci-dessus ne s'y applique pas.
 
 Le fichier src/core/charts/lehavre-shom.ts (fonds et bouées du Havre) est compilé à partir de données du SHOM
-(MNT bathymétrique HOMONIM, base « Balisage maritime ») diffusées sous Licence Ouverte 2.0 (Etalab) :
+(MNT bathymétrique HOMONIM, Litto3D © SHOM / IGN, sondes des levés, base « Balisage maritime », atlas de courants) diffusées sous Licence Ouverte 2.0 (Etalab) :
 https://www.etalab.gouv.fr/licence-ouverte-open-licence/ . Source : © SHOM. Ce fichier reste soumis à cette licence ;
 la réserve de droits ci-dessus ne s'y applique pas.
 

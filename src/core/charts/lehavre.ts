@@ -7,7 +7,7 @@
  *  - repères de la ville : église Saint-Joseph (107 m, 49°29'27,5"N 0°06'04"E, Wikipedia / Structurae), hôtel de ville (≈ 72 m),
  *    Porte Océane, sémaphore (hauteurs : pss-archi), pont de Normandie (pylônes de 214,77 m, travée de 856 m, Structurae) ;
  *  - Port 2000 : quai du Havre de 4,2 km (HAROPA) ; géométrie des bassins retracée schématiquement ;
- *  - fonds (MNT HOMONIM) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
+ *  - fonds (MNT HOMONIM, Litto3D © SHOM / IGN, sondes) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
  * Profondeurs draguées des bassins, zone d'attente et quartiers sont schématiques (non relevés) : carte non destinée à la navigation.
  */
 import type { ChartSource, Landmark, LL, UrbanZone } from './types';
@@ -122,5 +122,5 @@ export const LE_HAVRE: ChartSource = {
   ],
   urban: URBAN,
   landmarks: LANDMARKS,
-  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds et bouées : © SHOM (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
+  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
 };

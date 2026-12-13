@@ -6,11 +6,12 @@
  *   ex. : npx tsx scripts/cartes/compiler.ts lh ../donnees-lh/lh/decoupe
  *
  * Sources (Licence Ouverte 2.0) :
- *  - fonds : SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), 0,001°, référencé au zéro hydrographique (PBMA) ;
+ *  - fonds : SHOM, MNT HOMONIM 0,001° au zéro hydrographique (PBMA), ou la grille fusionnée fonds-zh.asc
+ *    (HOMONIM + Litto3D + sondes, produite par scripts/cartes/fusion_fonds.py) si elle existe ;
  *  - balisage : SHOM, base de données « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS) ;
  *  - courants : SHOM, atlas de courants de marée 2D (courants.json, produit par scripts/cartes/courants.py).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [zone = 'lh', dir = 'donnees/lh/decoupe'] = process.argv.slice(2);
@@ -94,7 +95,18 @@ const count = marks.reduce<Record<string, number>>((o, m) => ((o[m.kind] = (o[m.
 console.log(`balisage : ${marks.length} bouées`, count, `· ${marks.filter((m) => m.light).length} avec feu`);
 
 // ------------------------------------------------------------------ module
-const g = grid(join(dir, 'fonds-pbma.asc'));
+/** Grille fusionnée (HOMONIM + Litto3D + sondes, scripts/cartes/fusion_fonds.py) si présente, sinon HOMONIM seul. */
+const fused = existsSync(join(dir, 'fonds-zh.asc'));
+const g = grid(join(dir, fused ? 'fonds-zh.asc' : 'fonds-pbma.asc'));
+console.log(`fonds : ${fused ? 'grille fusionnée HOMONIM + Litto3D + sondes' : 'HOMONIM seul'}`);
+const DEPTH_DOC = fused
+  ? ` *  - fonds : © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m), complété et remplacé
+ *    sur l'estran et les petits fonds par Litto3D Normandie 2016-2018 (© SHOM / IGN, MNT 5 m moyenné par maille, altitudes IGN69
+ *    ramenées au zéro hydrographique : − 4,38 m au Havre) et par les sondes des levés du SHOM (plus faible sonde de la maille) ;
+ *    profondeurs rapportées au zéro hydrographique (plus basses mers astronomiques) ;`
+  : ` *  - fonds : © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m),
+ *    profondeurs rapportées au zéro hydrographique (plus basses mers astronomiques) ;`;
+const DEPTH_SRC = fused ? 'SHOM, MNT HOMONIM, Litto3D 2016-2018 et levés (zéro hydrographique), Licence Ouverte 2.0' : 'SHOM, MNT HOMONIM (zéro hydrographique), Licence Ouverte 2.0';
 /** Atlas de courants (produit par scripts/cartes/courants.py), facultatif. */
 let tide: { src: string; coefs: number[]; hours: number[]; ref: string; nx: number; ny: number } | null = null;
 try { tide = JSON.parse(readFileSync(join(dir, 'courants.json'), 'utf8')); console.log(`courants : ${tide!.src}`); } catch { console.log('courants : absents'); }
@@ -103,8 +115,7 @@ const src = `/**
  * ${Z.prefix} : données réelles compilées (fichier généré par scripts/cartes/compiler.ts, ne pas modifier à la main).
  *
  * Sources, sous Licence Ouverte 2.0 (Etalab) :
- *  - fonds : © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m),
- *    profondeurs rapportées au zéro hydrographique (plus basses mers astronomiques) ;
+${DEPTH_DOC}
  *  - bouées : © SHOM, base « Balisage maritime » (aides à la navigation), mise à jour de juin 2026 ;
  *  - courants de marée : © SHOM, atlas de courants de marée 2D (vitesses de surface, coefficients 45 et 95).
  * Données d'entraînement, non destinées à la navigation.
@@ -113,7 +124,7 @@ import type { ChartMark, DepthGridSource${tide ? ', TideAtlasSource' : ''} } fro
 
 export const ${Z.name}_DEPTH: DepthGridSource = {
   lat1: ${g.lat1}, lon0: ${g.lon0}, step: ${g.step}, nx: ${g.nx}, ny: ${g.ny},
-  src: 'SHOM, MNT HOMONIM (zéro hydrographique), Licence Ouverte 2.0',
+  src: '${DEPTH_SRC}',
   data: '${g.data}',
 };
 

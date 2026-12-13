@@ -1,12 +1,14 @@
 # Carte du Havre — sources et limites
 
-> Carte d'entraînement **non destinée à la navigation**. Fonds et bouées viennent des données ouvertes du SHOM (V2.4) ; la géométrie des bassins et la ville restent simplifiées.
+> Carte d'entraînement **non destinée à la navigation**. Fonds (HOMONIM, lidar Litto3D, sondes), bouées, épaves et courants viennent des données ouvertes du SHOM (V2.4) ; la géométrie des bassins et la ville restent simplifiées.
 
 ## Sources
 
 | Donnée | Source | Fichier |
 |---|---|---|
 | Fonds | © SHOM, MNT bathymétrique de façade Atlantique (projet HOMONIM), maille 0,001° (≈ 111 m), profondeurs au zéro hydrographique ; Licence Ouverte 2.0 | `src/core/charts/lehavre-shom.ts` (généré) |
+| Estran et petits fonds | © SHOM / IGN, Litto3D Normandie 2016-2018 (MNT 5 m, altitudes IGN69, 31 dalles de 5 km), moyenné par maille de 0,001° et ramené au zéro hydrographique (ZH = IGN69 − 4,38 m au Havre) ; Licence Ouverte 2.0 | idem (via `scripts/cartes/fusion_fonds.py`) |
+| Sondes | © SHOM, levé S200705600 (196 sondes dans l'emprise, plus faible sonde de la maille) ; Licence Ouverte 2.0 | idem |
 | Bouées (latérales, cardinales, eaux saines, spéciales) et leurs feux | © SHOM, base « Balisage maritime » (classes S-57 BOYLAT, BOYCAR, BOYSAW, BOYSPP, LIGHTS), juin 2026 ; Licence Ouverte 2.0 | idem |
 | Épaves et obstructions (brassiage connu) | © SHOM, « Épaves et obstructions répertoriées par le Shom » ; CC-BY-SA | `src/core/charts/lehavre-epaves.ts` (généré, reste sous CC-BY-SA) |
 | Courants de marée | © SHOM, atlas de courants de marée 2D n° 561 (Le Havre, maille 250 m réduite à 500 m, pas horaire de BM − 6 h à BM + 6 h, coefficients 45 et 95) ; Licence Ouverte 2.0 | `lehavre-shom.ts` (via `scripts/cartes/courants.py`) |
@@ -18,7 +20,7 @@
 ## Ce qui est modélisé
 
 - Chenal d'accès : axe LHA → milieux des paires de bouées LH 3/4, 5/6, 7/8, 10/11, 13/14 → musoirs (largeur 0,16 NM, profondeur draguée **schématique** de 17,5 m) ; accès à Port 2000 par LH 17 … LH 20, LH 2000 laissée à l'est ; bassins dragués à 14–17,5 m (valeurs schématiques, sans marée).
-- Grille de profondeur au pas de 0,04 NM, tirée du MNT HOMONIM là où il est renseigné (interpolation bilinéaire sur les mailles en eau) ; ailleurs (bassins, pied de côte) modèle schématique. Dans les bassins et les chenaux, la profondeur draguée est imposée jusqu'au quai.
+- Grille de profondeur au pas de 0,04 NM, tirée de la grille fusionnée HOMONIM + Litto3D + sondes là où elle est renseignée. Litto3D remplace HOMONIM dans 9 781 mailles (côte de la Hève à Antifer, bancs et estran de l'estuaire de la Seine), dont 3 077 que HOMONIM laissait vides. Contrôle du décalage IGN69 → zéro hydrographique : sur 983 mailles en mer couvertes par les deux sources, Litto3D ramené au ZH et HOMONIM diffèrent de + 0,08 m en médiane; interpolation bilinéaire sur les mailles en eau ; ailleurs (bassins, pied de côte) modèle schématique. Dans les bassins et les chenaux, la profondeur draguée est imposée jusqu'au quai.
 - Profondeurs au zéro hydrographique, sans marée : l'eau réellement disponible est donc sous-estimée, ce qui va dans le sens de la sécurité.
 - Heurt : l'étrave ou la poupe qui touche un quai, une digue ou la berge termine l'exercice (en plus de l'échouement au centre du navire).
 - Règle 9 : temps passé sur la moitié bâbord du chenal, alerte et bilan.
@@ -31,10 +33,11 @@
 - La géométrie des bassins est approchée : à corriger avec une source libre détaillée (trait de côte OSM à pleine résolution ou données S-100 libres du SHOM si elles couvrent un jour Le Havre).
 - Courants de marée : chaque exercice du Havre fixe l'heure par rapport à la BM du Havre et le coefficient ; le courant varie avec la position et le temps (cycle de 12 h 25), interpolé entre les coefficients 45 et 95. Hors de l'atlas (à l'ouest de 0°03'W, au nord de 49°32'N), on garde la maille du bord jusqu'à 0,12° puis le courant uniforme de l'exercice. La hauteur d'eau, elle, ne varie pas.
 - Pas de remorqueurs, pas de pilote.
-- Maille de 111 m : les petits fonds près des digues et le profil exact du chenal dragué sont lissés. Prochaines sources prévues : sondes du SHOM (levés bathymétriques), lidar Litto3D (1 à 5 m), courants de l'atlas baie de Seine, bâtiments IGN BD TOPO.
+- Maille de 111 m : le lidar Litto3D (5 m) est moyenné par maille, les petits fonds près des digues et le profil exact du chenal dragué restent lissés. Le Litto3D date de 2016-2018 : les bancs mobiles de l'estuaire ont pu bouger depuis.
+- Sondes des levés : seul le levé S200705600 est exploitable dans l'emprise ; les fichiers des levés S202303100, S200506800 et S202400900 ne contiennent aucune sonde dans la zone (coordonnées à vérifier). Prochaines sources prévues : courants de l'atlas baie de Seine, bâtiments IGN BD TOPO.
 - Balises fixes (BCNLAT, BCNSPP…), bouées de danger isolé et feux de port non repris du SHOM pour l'instant ; les grands feux restent ceux de la NGA.
 
 ## Régénérer les données
 
 1. GitHub Action « Données des cartes » (lancement manuel, zone `lh`) : téléchargement et découpe dans la branche `donnees/lh`.
-2. `git fetch origin donnees/lh` puis `npx tsx scripts/cartes/compiler.ts lh <dossier lh/decoupe>` : réécrit `src/core/charts/lehavre-shom.ts`.
+2. `git fetch origin donnees/lh`, puis `python3 -I scripts/cartes/fusion_fonds.py <dossier lh/decoupe> 4.38` (fusion HOMONIM + Litto3D + sondes dans `fonds-zh.asc` ; il faut numpy et gdal-bin), puis `npx tsx scripts/cartes/compiler.ts lh <dossier lh/decoupe>` : réécrit `src/core/charts/lehavre-shom.ts`.

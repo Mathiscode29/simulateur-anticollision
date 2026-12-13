@@ -48,6 +48,14 @@ describe('Le Havre : carte, chenal et bassins', () => {
     expect(d).toBeLessThan(35);
     expect(Math.abs(d - 22)).toBeGreaterThan(0.5);
   });
+
+  it('Litto3D : les bancs de l’estuaire découvrent (estran relevé au lidar, ramené au zéro hydrographique)', () => {
+    loadChart('lh');
+    // banc au sud du chenal de Rouen : 2,1 m dans HOMONIM, découvrant d'environ 2 m dans Litto3D 2016-2018
+    const q = xy(49.4405, 0.1635), d = depthAt(q.x, q.y);
+    expect(d).toBeLessThan(0);
+    expect(d).toBeGreaterThan(-4);
+  });
   it('épaves et obstructions SHOM : le fond est ramené au brassiage sur l’objet, pas à 0,1 NM', () => {
     loadChart('lh');
     expect(CHART.dangers.length).toBeGreaterThan(100);

@@ -52,7 +52,7 @@ tests/      rules.test.ts (moteur de règles), simulation.test.ts (scénarios sa
 docs/       manoeuvrabilite.md (généré), conformite-radar.md (grille MSC.192(79) / SN.1/Circ.243 / repères ECDIS, à tenir à jour),
             carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md (sources et limites des cartes)
 scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité), cartes/ (telecharger.sh : données ouvertes d'une zone, lancé par la GitHub Action ;
-            compiler.ts : module de fonds et de balisage réels)
+            fusion_fonds.py : fusion HOMONIM + Litto3D + sondes ; compiler.ts : module de fonds et de balisage réels)
 ```
 
 Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. Toute la simulation doit tourner en test sans navigateur. L'interface lit `S` et appelle les fonctions de `sim/`.
@@ -102,7 +102,7 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 ## Garde-fous
 
 - Ne pas reproduire logos, noms de produits ni charte graphique de constructeurs (Wärtsilä, Furuno, JRC…). S'inspirer de l'ergonomie et suivre la norme IEC 62388.
-- Données cartographiques uniquement libres (OpenStreetMap, coordonnées publiées des DST, données du SHOM et de l'IGN sous Licence Ouverte 2.0). Les ENC et cartes raster du SHOM ne sont pas libres (licence 5 postes) : jamais dans le dépôt ni sur le site public. Données réelles d'une zone : GitHub Action « Données des cartes » (`scripts/cartes/telecharger.sh`, sortie dans la branche `donnees/<zone>`, jamais dans `main`), puis (courants) `python3 -I scripts/cartes/courants.py <atlas .nc> <dossier>/courants.json` et `npx tsx scripts/cartes/compiler.ts <zone> <dossier>` qui écrit `src/core/charts/<zone>-shom.ts` (fichier généré, sous Licence Ouverte, signalé dans LICENSE). Toute donnée dérivée d'OSM garde l'attribution « © contributeurs OpenStreetMap » et reste sous ODbL (fichier dédié, signalé dans LICENSE). Bathymétrie et bancs schématiques : toujours afficher « carte schématique, non destinée à la navigation ».
+- Données cartographiques uniquement libres (OpenStreetMap, coordonnées publiées des DST, données du SHOM et de l'IGN sous Licence Ouverte 2.0). Les ENC et cartes raster du SHOM ne sont pas libres (licence 5 postes) : jamais dans le dépôt ni sur le site public. Données réelles d'une zone : GitHub Action « Données des cartes » (`scripts/cartes/telecharger.sh`, sortie dans la branche `donnees/<zone>`, jamais dans `main`), puis (courants) `python3 -I scripts/cartes/courants.py <atlas .nc> <dossier>/courants.json`, (fonds) `python3 -I scripts/cartes/fusion_fonds.py <dossier> <cote du ZH sous IGN69>` (HOMONIM + Litto3D + sondes → `fonds-zh.asc`) et `npx tsx scripts/cartes/compiler.ts <zone> <dossier>` qui écrit `src/core/charts/<zone>-shom.ts` (fichier généré, sous Licence Ouverte, signalé dans LICENSE). Toute donnée dérivée d'OSM garde l'attribution « © contributeurs OpenStreetMap » et reste sous ODbL (fichier dédié, signalé dans LICENSE). Bathymétrie et bancs schématiques : toujours afficher « carte schématique, non destinée à la navigation ».
 - L'outil est un complément d'entraînement, **pas un simulateur agréé STCW** : le rappeler dans l'interface et le README.
 - Cible prioritaire : **ordinateur** (écran ≥ 1280 px, souris et clavier). Le téléphone reste un usage de dépannage, sans être optimisé. À terme, fonctionnement hors ligne (PWA).
 - Projet **tous droits réservés** (voir LICENSE) : ne pas ajouter de licence libre ni copier de code sous licence incompatible.
