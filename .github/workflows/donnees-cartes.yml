@@ -1,0 +1,50 @@
+name: Données des cartes (téléchargement et découpe)
+
+# Télécharge les données ouvertes d'une zone (SHOM, IGN, OpenStreetMap), les découpe sur son emprise
+# et les pousse dans la branche « donnees/<zone> ». Ces données brutes ne vont jamais dans main :
+# seul le paquet compilé (léger) y entre. Voir scripts/cartes/telecharger.sh.
+on:
+  workflow_dispatch:
+    inputs:
+      zone:
+        description: 'Zone (lh = Le Havre)'
+        default: lh
+        required: true
+  push:
+    branches: ['cartes/**']
+    paths: ['scripts/cartes/**', '.github/workflows/donnees-cartes.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donnees-cartes
+  cancel-in-progress: false
+
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ZONE: ${{ github.event.inputs.zone || 'lh' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils SIG
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file >/dev/null
+      - name: Téléchargement et découpe
+        run: bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
+      - name: Rapport
+        run: cat "$RUNNER_TEMP/out/RAPPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publication dans la branche donnees/${{ env.ZONE }}
+        run: |
+          B="donnees/$ZONE"
+          cd "$RUNNER_TEMP" && rm -rf pub && mkdir pub && cd pub
+          git init -q -b "$B"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # fichiers de plus de 95 Mo exclus (limite GitHub), signalés dans le rapport
+          mkdir -p "$ZONE" && cp -r "$RUNNER_TEMP/out/." "$ZONE/"
+          find "$ZONE" -type f -size +95M -printf '- exclu (trop lourd pour git) : %p\n' -delete >> "$ZONE/RAPPORT.md"
+          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
+          git add -A && git commit -qm "Données $ZONE ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"
