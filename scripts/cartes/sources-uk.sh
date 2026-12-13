@@ -98,3 +98,19 @@ if telecharge "$P/search?q=tags%3AGlobalWrecks&f=json&num=30" "$TMP/ukho.json"; 
 else log "- portail inaccessible"; fi
 log ""
 
+# --- 5. NGA : List of Lights, Pub. 114 (feux et bouées lumineuses du Solent, domaine public) ----------------------
+# OpenSeaMap ne couvre pas la route en eau profonde de Spithead (Nab, New Grounds, Warner) : on complète par la NGA.
+log "## NGA List of Lights, Pub. 114"
+f="$OUT/brut/nga-pub114.json"; ok=""
+for q in "volume=114&output=json" "volume=114&includeRemovals=false&output=json"; do
+  code=$(curl -sSL -A "$UA" -H 'Accept: application/json' --max-time 600 -o "$TMP/nga.json" -w '%{http_code}' "https://msi.nga.mil/api/publications/ngalol/lights-buoys?$q" 2>>"$TMP/err.log")
+  log "- requête « $q » : HTTP $code, $(head -c 200 "$TMP/nga.json" | tr -d '\n')"
+  if [ "$code" = 200 ] && jq -e '.ngalol|length>0' "$TMP/nga.json" >/dev/null 2>&1; then ok=1; break; fi
+done
+if [ -n "$ok" ]; then
+  log "- $(jq '.ngalol|length' "$TMP/nga.json") feux · champs : $(jq -c '.ngalol[0]|keys' "$TMP/nga.json" | cut -c1-300)"
+  # secteur du Solent : 50°37' à 50°56' N, 0°52' à 1°31' W (positions en texte)
+  jq '{ngalol:[.ngalol[]|select((.position//"")|test("50°(3[7-9]|4[0-9]|5[0-6])"))|select((.position//"")|test("(0°5[2-9]|1°([0-2][0-9]|3[01]))[^0-9]"))]}' "$TMP/nga.json" > "$f"
+  log "- retenus (secteur du Solent) : $(jq '.ngalol|length' "$f")"
+fi
+log ""
