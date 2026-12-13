@@ -10,17 +10,19 @@ log "## EMODnet Bathymétrie (MNT)"
 R16=0.0010416666666667
 for cov in emodnet:mean; do
   f="$OUT/decoupe/emodnet__${cov#emodnet:}.tif"
-  if telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=1.0.0&request=getcoverage&coverage=$cov&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$f"; then
+  wcs2="https://ows.emodnet-bathymetry.eu/wcs?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=${cov/:/__}&SUBSET=Lat($S,$N)&SUBSET=Long($W,$E)&FORMAT=image/tiff"
+  if { telecharge "https://ows.emodnet-bathymetry.eu/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=$cov&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$f" && [ "$(file -b --mime-type "$f")" = image/tiff ]; } \
+     || { log "- WCS 1.0.0 : $(head -c 300 "$f" | tr -d '\n')"; telecharge "$wcs2" "$f" && [ "$(file -b --mime-type "$f")" = image/tiff ]; }; then
     log "- $cov : $(gdalinfo "$f" | grep -m1 'Size is') · $(gdalinfo -stats "$f" 2>/dev/null | grep -E 'STATISTICS_(MINIMUM|MAXIMUM|VALID_PERCENT)' | tr -d ' ' | tr '\n' ' ')"
     gdalinfo "$f" | grep -E 'Origin|Pixel Size|NoData' | sed 's/^/  - /' >> "$R"
-  else log "- $cov : échec"; rm -f "$f"; fi
+  else log "- $cov : échec $(head -c 300 "$f" 2>/dev/null | tr -d '\n')"; rm -f "$f"; fi
 done
 # métadonnées de la couverture (référence verticale, millésime)
-telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=2.0.1&request=DescribeCoverage&coverageId=emodnet__mean" "$OUT/brut/emodnet-describe.xml" || true
+telecharge "https://ows.emodnet-bathymetry.eu/wcs?SERVICE=WCS&VERSION=2.0.1&REQUEST=DescribeCoverage&coverageId=emodnet__mean" "$OUT/brut/emodnet-describe.xml" || true
 t="$OUT/decoupe/emodnet__mean.tif"
 [ -s "$t" ] && gdal_translate -q -of AAIGrid "$t" "$OUT/decoupe/fonds-lat.asc" && log "- fonds-lat.asc : grille EMODnet (LAT) pour le compilateur"
 # sources des sondes (qualité : quel levé couvre quelle maille)
-telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=1.0.0&request=getcoverage&coverage=emodnet:source_references&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$OUT/decoupe/emodnet__sources.tif" \
+telecharge "https://ows.emodnet-bathymetry.eu/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=emodnet:source_references&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$OUT/decoupe/emodnet__sources.tif" \
   && log "- emodnet:source_references : $(gdalinfo "$OUT/decoupe/emodnet__sources.tif" | grep -m1 'Size is')" || rm -f "$OUT/decoupe/emodnet__sources.tif"
 log ""
 
@@ -96,13 +98,3 @@ if telecharge "$P/search?q=tags%3AGlobalWrecks&f=json&num=30" "$TMP/ukho.json"; 
 else log "- portail inaccessible"; fi
 log ""
 
-# --- 5. NGA : List of Lights Pub. 114 (feux du Solent, domaine public) --------------------------------------------
-log "## NGA List of Lights, Pub. 114"
-f="$OUT/brut/nga-pub114.json"
-if telecharge "https://msi.nga.mil/api/publications/ngalol/lights-buoys?volume=114&output=json" "$f"; then
-  log "- $(jq '.ngalol|length' "$f" 2>/dev/null || echo '?') feux · champs : $(jq -c '.ngalol[0]|keys' "$f" 2>/dev/null | cut -c1-300)"
-  # on ne garde que le secteur du Solent (positions en texte « 50°45'30.0\"N \n 1°17'00.0\"W »)
-  jq '{ngalol:[.ngalol[]|select((.position//"")|test("^50°(3[7-9]|[45][0-9])"))|select((.position//"")|test("[\\n ]1°([0-9]|[1-3][0-9])\x27"))]}' "$f" > "$f.tmp" 2>/dev/null && mv "$f.tmp" "$f"
-  log "- retenus (secteur du Solent) : $(jq '.ngalol|length' "$f" 2>/dev/null)"
-else log "- échec"; rm -f "$f"; fi
-log ""
