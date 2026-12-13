@@ -46,6 +46,12 @@ if [ ${#pbfs[@]} -gt 0 ]; then
     -o "$TMP/marine.osm.pbf" --overwrite 2>>"$TMP/err.log"
   osmium export "$TMP/marine.osm.pbf" -f geojson -a type,id -o "$OUT/decoupe/osm__marine.geojson" --overwrite 2>>"$TMP/err.log" \
     && log "- osm__marine.geojson : $(jq '.features|length' "$OUT/decoupe/osm__marine.geojson") objets, dont $(jq '[.features[]|select(.properties["seamark:type"])]|length' "$OUT/decoupe/osm__marine.geojson") marques · types : $(jq -c '[.features[].properties["seamark:type"]|select(.)]|group_by(.)|map({(.[0]):length})|add' "$OUT/decoupe/osm__marine.geojson" | cut -c1-600)"
+  # plans d'eau intérieurs : dans OSM, le trait de côte ferme Southampton Water vers Hythe ; le Test, l'Itchen et les bassins
+  # sont des surfaces d'eau (natural=water, water=river/dock…) à retrancher des polygones terrestres
+  osmium tags-filter "$TMP/zone.osm.pbf" nwr/natural=water nwr/waterway=riverbank,dock,canal nwr/landuse=basin,reservoir -o "$TMP/eau.osm.pbf" --overwrite 2>>"$TMP/err.log"
+  osmium export "$TMP/eau.osm.pbf" -f geojson -a type,id --geometry-types=polygon -o "$TMP/eau.geojson" --overwrite 2>>"$TMP/err.log" \
+    && jq '{type, features:[.features[]|select(.properties.tidal=="yes" or ((.properties.water//"")|test("^(river|tidal|dock|basin|harbour|lagoon|canal|marina|bay|estuary)$")) or .properties.waterway)]}' "$TMP/eau.geojson" > "$OUT/decoupe/osm__eau.geojson" \
+    && log "- osm__eau.geojson : $(jq '.features|length' "$OUT/decoupe/osm__eau.geojson") surfaces d'eau (fleuves, bassins, marinas) · types : $(jq -c '[.features[].properties|(.water//.waterway//"?")]|group_by(.)|map({(.[0]):length})|add' "$OUT/decoupe/osm__eau.geojson" | cut -c1-300)"
   # bâtiments avec hauteur ou nombre d'étages (vue extérieure), et grands bâtiments
   osmium tags-filter "$TMP/zone.osm.pbf" nwr/building -o "$TMP/bati.osm.pbf" --overwrite 2>>"$TMP/err.log"
   osmium export "$TMP/bati.osm.pbf" -f geojsonseq -a type,id -o "$TMP/bati.geojsonseq" --overwrite 2>>"$TMP/err.log"
