@@ -1,0 +1,108 @@
+# Sources ouvertes du Royaume-Uni (inclus par telecharger.sh, variables S N W E OUT TMP UA et fonctions log/telecharge déjà définies).
+# Licences :
+#  - EMODnet Bathymétrie (MNT européen, intègre les levés de l'UKHO) : CC-BY 4.0 ;
+#  - OpenStreetMap (extraits Geofabrik, polygones terrestres osmdata) : ODbL 1.0 ;
+#  - UKHO, épaves et obstructions (ADMIRALTY Marine Data Portal) : Open Government Licence v3.0 ;
+#  - NGA, List of Lights Pub. 114 : domaine public (gouvernement des États-Unis).
+
+# --- 1. fonds : EMODnet DTM (maille 1/16' ≈ 115 m × 73 m, profondeurs au LAT) -------------------------------
+log "## EMODnet Bathymétrie (MNT)"
+R16=0.0010416666666667
+for cov in emodnet:mean; do
+  f="$OUT/decoupe/emodnet__${cov#emodnet:}.tif"
+  if telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=1.0.0&request=getcoverage&coverage=$cov&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$f"; then
+    log "- $cov : $(gdalinfo "$f" | grep -m1 'Size is') · $(gdalinfo -stats "$f" 2>/dev/null | grep -E 'STATISTICS_(MINIMUM|MAXIMUM|VALID_PERCENT)' | tr -d ' ' | tr '\n' ' ')"
+    gdalinfo "$f" | grep -E 'Origin|Pixel Size|NoData' | sed 's/^/  - /' >> "$R"
+  else log "- $cov : échec"; rm -f "$f"; fi
+done
+# métadonnées de la couverture (référence verticale, millésime)
+telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=2.0.1&request=DescribeCoverage&coverageId=emodnet__mean" "$OUT/brut/emodnet-describe.xml" || true
+t="$OUT/decoupe/emodnet__mean.tif"
+[ -s "$t" ] && gdal_translate -q -of AAIGrid "$t" "$OUT/decoupe/fonds-lat.asc" && log "- fonds-lat.asc : grille EMODnet (LAT) pour le compilateur"
+# sources des sondes (qualité : quel levé couvre quelle maille)
+telecharge "https://ows.emodnet-bathymetry.eu/wcs?service=wcs&version=1.0.0&request=getcoverage&coverage=emodnet:source_references&crs=EPSG:4326&BBOX=$W,$S,$E,$N&format=image/tiff&interpolation=nearest&resx=$R16&resy=$R16" "$OUT/decoupe/emodnet__sources.tif" \
+  && log "- emodnet:source_references : $(gdalinfo "$OUT/decoupe/emodnet__sources.tif" | grep -m1 'Size is')" || rm -f "$OUT/decoupe/emodnet__sources.tif"
+log ""
+
+# --- 2. OpenStreetMap : extraits Geofabrik (Hampshire, île de Wight) ------------------------------------------
+log "## OpenStreetMap (Geofabrik)"
+pbfs=()
+for r in hampshire isle-of-wight west-sussex; do
+  f="$TMP/$r.osm.pbf"
+  if telecharge "https://download.geofabrik.de/europe/united-kingdom/england/$r-latest.osm.pbf" "$f"; then
+    log "- $r : $(du -h "$f" | cut -f1)"; pbfs+=("$f")
+  else log "- $r : échec"; fi
+done
+if [ ${#pbfs[@]} -gt 0 ]; then
+  osmium merge "${pbfs[@]}" -o "$TMP/all.osm.pbf" --overwrite 2>>"$TMP/err.log"
+  osmium extract -b "$W,$S,$E,$N" -s smart "$TMP/all.osm.pbf" -o "$TMP/zone.osm.pbf" --overwrite 2>>"$TMP/err.log"
+  # marques et feux (OpenSeaMap), ouvrages portuaires, quais, bassins, terminaux de transbordeurs
+  osmium tags-filter "$TMP/zone.osm.pbf" \
+    nwr/seamark:type nwr/man_made=pier,breakwater,groyne,quay,lighthouse,tower,chimney,crane,storage_tank \
+    nwr/waterway=dock nwr/amenity=ferry_terminal nwr/route=ferry nwr/landuse=port,harbour,industrial nwr/industrial=port \
+    nwr/harbour nwr/natural=coastline,bare_rock,sand,mud,shoal nwr/place=island,islet \
+    -o "$TMP/marine.osm.pbf" --overwrite 2>>"$TMP/err.log"
+  osmium export "$TMP/marine.osm.pbf" -f geojson -a type,id -o "$OUT/decoupe/osm__marine.geojson" --overwrite 2>>"$TMP/err.log" \
+    && log "- osm__marine.geojson : $(jq '.features|length' "$OUT/decoupe/osm__marine.geojson") objets, dont $(jq '[.features[]|select(.properties["seamark:type"])]|length' "$OUT/decoupe/osm__marine.geojson") marques · types : $(jq -c '[.features[].properties["seamark:type"]|select(.)]|group_by(.)|map({(.[0]):length})|add' "$OUT/decoupe/osm__marine.geojson" | cut -c1-600)"
+  # bâtiments avec hauteur ou nombre d'étages (vue extérieure), et grands bâtiments
+  osmium tags-filter "$TMP/zone.osm.pbf" nwr/building -o "$TMP/bati.osm.pbf" --overwrite 2>>"$TMP/err.log"
+  osmium export "$TMP/bati.osm.pbf" -f geojsonseq -a type,id -o "$TMP/bati.geojsonseq" --overwrite 2>>"$TMP/err.log"
+  if [ -s "$TMP/bati.geojsonseq" ]; then
+    tr -d '\036' < "$TMP/bati.geojsonseq" | jq -c 'select(.geometry.type=="Polygon" or .geometry.type=="MultiPolygon") | {type, geometry, properties:(.properties|{building, height, "building:levels", name, "@id"})}' \
+      | gzip -9 > "$OUT/decoupe/osm__batiments.geojsonseq.gz"
+    log "- osm__batiments.geojsonseq.gz : $(zcat "$OUT/decoupe/osm__batiments.geojsonseq.gz" | wc -l) bâtiments, dont $(zcat "$OUT/decoupe/osm__batiments.geojsonseq.gz" | jq -c 'select(.properties.height or .properties["building:levels"])' | wc -l) avec hauteur ou étages · $(du -h "$OUT/decoupe/osm__batiments.geojsonseq.gz" | cut -f1)"
+  fi
+fi
+log ""
+
+# --- 3. OpenStreetMap : polygones terrestres (osmdata.openstreetmap.de, découpés en tuiles de 1°) --------------
+log "## OpenStreetMap : polygones terrestres"
+f="$TMP/land.zip"
+if telecharge "https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip" "$f"; then
+  log "- land-polygons-split-4326 : $(du -h "$f" | cut -f1)"
+  unzip -qo "$f" -d "$TMP/land"
+  shp=$(find "$TMP/land" -name '*.shp' | head -1)
+  ogr2ogr -f GeoJSON -clipsrc "$W" "$S" "$E" "$N" "$OUT/decoupe/osm__terre.geojson" "$shp" 2>>"$TMP/err.log" \
+    && log "- osm__terre.geojson : $(jq '.features|length' "$OUT/decoupe/osm__terre.geojson") polygones · $(du -h "$OUT/decoupe/osm__terre.geojson" | cut -f1)"
+  rm -rf "$TMP/land" "$f"
+else log "- échec"; fi
+log ""
+
+# --- 4. UKHO : épaves et obstructions (ADMIRALTY Marine Data Portal, ArcGIS) --------------------------------------
+log "## UKHO : épaves et obstructions"
+P="https://datahub.admiralty.co.uk/portal/sharing/rest"
+if telecharge "$P/search?q=tags%3AGlobalWrecks&f=json&num=30" "$TMP/ukho.json"; then
+  jq -r '.results[]|"- élément \(.id) · \(.type) · \(.title) · licence : \(.licenseInfo // "" | gsub("<[^>]*>";"") | .[0:120]) · \(.url // "")"' "$TMP/ukho.json" >> "$R"
+  cp "$TMP/ukho.json" "$OUT/brut/ukho-recherche.json"
+  # service d'entités : requête sur l'emprise, sinon téléchargement du fichier de l'élément
+  jq -r '.results[]|select(.url and (.type=="Feature Service" or .type=="Map Service"))|.url' "$TMP/ukho.json" | while read -r u; do
+    for lyr in 0 1 2; do
+      g="$OUT/decoupe/ukho__epaves-$lyr.geojson"
+      if telecharge "$u/$lyr/query?where=1%3D1&geometry=$W,$S,$E,$N&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=5000" "$g" \
+         && jq -e '.features|length>0' "$g" >/dev/null 2>&1; then
+        log "- $u/$lyr : $(jq '.features|length' "$g") objets · champs : $(jq -c '.features[0].properties|keys' "$g" | cut -c1-400)"
+      else rm -f "$g"; fi
+    done
+  done
+  jq -r '.results[]|select(.type=="CSV" or .type=="File Geodatabase" or .type=="Shapefile" or .type=="GeoJson" or .type=="Microsoft Excel")|"\(.id) \(.type)"' "$TMP/ukho.json" | head -4 | while read -r id ty; do
+    f="$TMP/ukho-$id.bin"
+    if telecharge "$P/content/items/$id/data" "$f"; then
+      log "- fichier $id ($ty) : $(du -h "$f" | cut -f1), $(file -b --mime-type "$f")"
+      mkdir -p "$TMP/x-ukho-$id"; case "$(file -b --mime-type "$f")" in application/zip) unzip -qo "$f" -d "$TMP/x-ukho-$id" ;; *) cp "$f" "$TMP/x-ukho-$id/data.csv" ;; esac
+      decoupe "$TMP/x-ukho-$id" "ukho-$id"
+      for c in "$TMP/x-ukho-$id"/*.csv; do [ -f "$c" ] && head -c 200000 "$c" > "$OUT/brut/ukho-$id-extrait.csv" && log "  - extrait CSV : $(head -1 "$c" | cut -c1-400)"; done
+    else log "- fichier $id : échec"; fi
+  done
+else log "- portail inaccessible"; fi
+log ""
+
+# --- 5. NGA : List of Lights Pub. 114 (feux du Solent, domaine public) --------------------------------------------
+log "## NGA List of Lights, Pub. 114"
+f="$OUT/brut/nga-pub114.json"
+if telecharge "https://msi.nga.mil/api/publications/ngalol/lights-buoys?volume=114&output=json" "$f"; then
+  log "- $(jq '.ngalol|length' "$f" 2>/dev/null || echo '?') feux · champs : $(jq -c '.ngalol[0]|keys' "$f" 2>/dev/null | cut -c1-300)"
+  # on ne garde que le secteur du Solent (positions en texte « 50°45'30.0\"N \n 1°17'00.0\"W »)
+  jq '{ngalol:[.ngalol[]|select((.position//"")|test("^50°(3[7-9]|[45][0-9])"))|select((.position//"")|test("[\\n ]1°([0-9]|[1-3][0-9])\x27"))]}' "$f" > "$f.tmp" 2>/dev/null && mv "$f.tmp" "$f"
+  log "- retenus (secteur du Solent) : $(jq '.ngalol|length' "$f" 2>/dev/null)"
+else log "- échec"; rm -f "$f"; fi
+log ""
