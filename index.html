@@ -100,7 +100,73 @@
       <div class="rclock" id="rcClock">T+00:00:00</div>
     </div>
   </div>
+  <div id="econ">
   <div id="ecdisWrap"><canvas id="ecdis"></canvas></div>
+  <div id="ecR" class="rcol">
+    <div class="rbox ecnav">
+      <span class="rl">HDG</span><b id="ecHdg">000.0°</b><span class="rl">COG</span><b id="ecCog">000.0°</b>
+      <span class="rl">SOG</span><b id="ecSog">0.0 KT</b><span class="rl">STW</span><b id="ecStw">0.0 KT</b>
+      <span class="rl">ROT</span><b id="ecRot">0°/MIN</b><span class="rl">DEPTH</span><b id="ecDep">---</b>
+      <span class="rl">POSN</span><b class="w3" id="ecPos">---</b>
+      <span class="rl" id="ecWpL">WPT</span><b class="w3" id="ecWp">---</b>
+      <span class="rl">XTE</span><b class="w3" id="ecXte">---</b>
+    </div>
+    <button class="rbox ralarm" id="ecAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">NO ALARMS</button>
+    <div class="rbox rrange ecscale" title="Échelle de la carte (molette sur la carte)"><div class="rh">RANGE</div><b id="ecScale">6 NM</b><div class="rpm"><button data-act="ecZoom" data-v="1" title="Portée plus grande (zoom arrière, molette)">+</button><button data-act="ecZoom" data-v="-1" title="Portée plus petite (zoom avant, molette)">−</button></div><button class="rbtn" data-act="ecCenter" id="ecCtr" title="Recentrer la carte sur le navire (la carte suit le navire)">CENTRE</button></div>
+    <div class="ecmenu">
+      <button class="rbtn" data-act="ecMenu" data-v="tools" title="Prédicteur, outil du clic, EBL / VRM, objet sélectionné">TOOLS</button>
+      <button class="rbtn" data-act="ecMenu" data-v="safety" title="Teintes, contours, profondeur de sécurité, anti-échouement, sondeur">SAFETY PARAM</button>
+      <button class="rbtn" data-act="ecMenu" data-v="route" title="Tracé et vérification de la route">ROUTE</button>
+      <button class="rbtn" data-act="ecMenu" data-v="chart" title="Couches de la carte">CHART</button>
+    </div>
+    <div class="rbox ecpane" id="ecP-tools">
+      <div class="rh">PREDICTOR</div>
+      <div class="ecseg" data-seg="pred" title="Position future du navire si les ordres (barre ou pilote, machine, propulseur) restent inchangés"><button data-v="0">OFF</button><button data-v="30">30 S</button><button data-v="60">1'</button><button data-v="120">2'</button><button data-v="180">3'</button><button data-v="360">6'</button></div>
+      <div class="rh">CLIC SUR LA CARTE</div>
+      <div class="ecseg" data-seg="ecTool"><button data-v="INFO" title="Clic sur une cible AIS, une piste radar, une bouée ou le navire">INFO</button><button data-v="EBL" title="Clic : relèvement et distance (EBL / VRM)">EBL/VRM</button><button data-v="ROUTE" title="Clic : point tournant ajouté à la route">ROUTE</button></div>
+      <div class="ecrow"><b id="ecEv">EBL --- · VRM ---</b><button class="rbtn" data-act="ecClr" title="Effacer l'EBL et le VRM">CLEAR</button></div>
+      <div class="ecinfo" id="ecPick2"></div>
+    </div>
+    <div class="rbox ecpane" id="ecP-safety">
+      <div class="ecseg ec2" data-seg="ecShades" title="Deux teintes de part et d'autre du contour de sécurité, ou quatre teintes avec les contours peu profond et profond"><button data-v="2">TWO SHADES</button><button data-v="4">FOUR SHADES</button></div>
+      <div class="ecstep" id="ecSteps">
+        <span>SHALLOW CONT.</span><b id="ecvShallow"></b><span class="vpm on"><button data-act="ecStep" data-v="ecShallow" data-to="-1">−</button><button data-act="ecStep" data-v="ecShallow" data-to="1">+</button></span>
+        <span title="Contour disponible immédiatement plus profond si la valeur n'existe pas dans la carte">SAFETY CONT.</span><b id="ecvSafety"></b><span class="vpm on"><button data-act="ecStep" data-v="ecSafety" data-to="-1">−</button><button data-act="ecStep" data-v="ecSafety" data-to="1">+</button></span>
+        <span>DEEP CONT.</span><b id="ecvDeep"></b><span class="vpm on"><button data-act="ecStep" data-v="ecDeep" data-to="-1">−</button><button data-act="ecStep" data-v="ecDeep" data-to="1">+</button></span>
+        <span title="Sondes plus faibles affichées en noir">SAFETY DEPTH</span><b id="ecvSafetyDepth"></b><span class="vpm on"><button data-act="ecStep" data-v="ecSafetyDepth" data-to="-1">−</button><button data-act="ecStep" data-v="ecSafetyDepth" data-to="1">+</button></span>
+        <span title="Alarme du sondeur : hauteur d'eau sous quille, squat estimé déduit">UKC LIMIT</span><b id="ecvUkc"></b><span class="vpm on"><button data-act="ecStep" data-v="ecUkc" data-to="-1">−</button><button data-act="ecStep" data-v="ecUkc" data-to="1">+</button></span>
+      </div>
+      <div class="rh">ANTI-GROUNDING</div>
+      <div class="ecseg" data-seg="ecLook" title="Longueur du secteur de veille : distance parcourue sur la route fond pendant ce temps"><button data-v="1">1'</button><button data-v="3">3'</button><button data-v="6">6'</button><button data-v="12">12'</button></div>
+      <div class="ecseg" data-seg="ecAg" title="Demi-ouverture du secteur de veille"><button data-v="0">±0°</button><button data-v="5">±5°</button><button data-v="10">±10°</button></div>
+      <button class="rbtn ecwide" data-act="ecAuto" title="Profondeur de sécurité = tirant d'eau + squat estimé à la vitesse actuelle en chenal + limite UKC ; contour de sécurité = contour disponible immédiatement plus profond">AUTO (TIRANT D'EAU)</button>
+      <div class="ecnote" id="ecDraft2"></div>
+      <div class="ecseg ecLay"><button data-act="layer" data-v="soundings" title="Sondes">SOUNDINGS</button><button data-act="layer" data-v="ag" title="Secteur anti-échouement">SECTOR</button><button data-act="layer" data-v="sounder" title="Sondeur">SOUNDER</button></div>
+    </div>
+    <div class="rbox ecpane" id="ecP-route">
+      <button class="rbtn ecwide" data-act="routeNew" title="La route repart de la position du navire ; cliquez ensuite sur la carte">NEW ROUTE</button>
+      <div class="ecseg ec2"><button data-act="routeUndo" title="Retirer le dernier point tournant">UNDO WP</button><button data-act="routeCheck" title="Recherche des dangers sous le contour de sécurité">CHECK ROUTE</button></div>
+      <div class="rh">XTE LIMIT</div>
+      <div class="ecseg" data-seg="xteLim"><button data-v="0.5">0.5</button><button data-v="1">1.0</button><button data-v="2">2.0 NM</button></div>
+      <div class="ecseg ec2" data-seg="routeShow"><button data-v="1">ROUTE ON</button><button data-v="0">ROUTE OFF</button></div>
+      <div class="ecnote" id="ecRouteTxt2"></div>
+    </div>
+    <div class="rbox ecpane" id="ecP-chart">
+      <div class="ecseg ecLay ec3"><button data-act="layer" data-v="tss" title="Dispositif de séparation du trafic">TSS</button><button data-act="layer" data-v="depth" title="Zones de profondeur et isobathes">DEPTH</button><button data-act="layer" data-v="names" title="Noms">NAMES</button><button data-act="layer" data-v="ais" title="Cibles AIS">AIS</button><button data-act="layer" data-v="arpa" title="Pistes radar (ARPA)">ARPA</button></div>
+      <div class="ecnote">Carte schématique, non destinée à la navigation. Squat (Barrass) et sondes : valeurs d'entraînement.</div>
+    </div>
+    <span class="sp"></span>
+    <div class="rkeys">
+      <button class="rbtn" data-act="drawer" data-v="ecdis" title="Tous les réglages ECDIS (saisie au clavier des contours)">MENU</button>
+      <button class="rbtn" data-act="drawer" data-v="conduite" title="Barre, propulseur d'étrave, transmetteur, sifflet">BARRE</button>
+      <button class="rbtn" data-act="drawer" data-v="journal" title="Journal de passerelle, mémo RIPAM, fin de l'exercice">JOURNAL</button>
+      <button class="rbtn" data-act="goView" data-v="radar" title="Vue Radar">RADAR</button>
+      <button class="rbtn" data-act="goView" data-v="visual" title="Vue extérieure">VISUEL</button>
+      <button class="rbtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice">EXERCICE</button>
+    </div>
+    <div class="rclock" id="ecClock">T+00:00:00</div>
+  </div>
+  </div>
   <div id="debriefWrap"><canvas id="debrief"></canvas></div>
 </div>
 <div id="panel">

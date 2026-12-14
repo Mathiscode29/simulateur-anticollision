@@ -11,7 +11,7 @@ import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
 import { brgFromOwn, cursor, eblHandle, eblHit, eblText, eblUI, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
-import { centreOnOwn, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
+import { centreOnOwn, ecdisConsole, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
 import { checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
 import { beep, ensureAudio, hornCfg } from './audio';
@@ -64,6 +64,24 @@ function openDrawer(tab: string, to?: string): void {
 }
 function closeDrawer(): void { document.body.classList.remove('drawer-on'); drawerTab = ''; }
 const consoleOn = () => currentView === 'radar' && window.matchMedia('(min-width: 1000px)').matches;
+/** Vue ECDIS sur ordinateur : bandeau dédié à droite de la carte (le panneau général devient un volet). */
+const ecConsoleOn = () => currentView === 'ecdis' && window.matchMedia('(min-width: 1000px)').matches;
+/** Rubrique ouverte du bandeau ECDIS (une seule à la fois, ouverte d'un clic). */
+type EcMenu = 'tools' | 'safety' | 'route' | 'chart' | '';
+let ecMenu: EcMenu = 'tools';
+/** Pas des réglages du bandeau ECDIS : contours de la carte pour les contours, 1 m / 0,5 m pour les profondeurs. */
+function ecStep(key: string, d: number): void {
+  const k = NUMS[key];
+  if (!k || !d) return;
+  const v = k.g();
+  if (key === 'ecSafetyDepth') k.s(Math.max(0, Math.round(v) + d));
+  else if (key === 'ecUkc') k.s(Math.max(0, Math.round(v * 2) / 2 + d * 0.5));
+  else {
+    const list = key === 'ecShallow' ? [0, ...CONTOURS] : CONTOURS;
+    const nv = d > 0 ? list.find((c) => c > v + 1e-9) : [...list].reverse().find((c) => c < v - 1e-9);
+    if (nv !== undefined) k.s(nv);
+  }
+}
 
 /** Fenêtres (exercices, bilan, aide) et volet des réglages. */
 let ovOpen: string | null = null;
@@ -367,6 +385,8 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   binoc() { look.binoc = !look.binoc; },
   inst() { look.inst = !look.inst; },
   ecZoom(v) { ecZoom(+v); },
+  ecMenu(v) { ecMenu = ecMenu === v ? '' : (v as EcMenu); },
+  ecStep(v, to) { ecStep(v, Number(to ?? 0)); },
   ecCenter() { centreOnOwn(); },
   ecClr() { S.ecdis.ebl = null; S.ecdis.vrm = null; },
   layer(v) { const L = S.ecdis.layers as Record<string, boolean>; L[v] = !L[v]; },
@@ -578,6 +598,55 @@ function updConsole(): void {
   tx('rcClock', `T+${fT(S.t)} · ${SCEN[S.scen].n}`);
 }
 
+/** Bandeau ECDIS : navigation, alerte, échelle et rubriques Tools / Safety parameters / Route / Chart. */
+function updEcConsole(): void {
+  ecdisConsole.on = ecConsoleOn();
+  if (!ecdisConsole.on) return;
+  const o = S.own, E = S.ecdis, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
+  const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.3 ? brgOf(o.vx, o.vy) : o.hdg, deg = (v: number) => `${v.toFixed(1).padStart(5, '0')}°`;
+  tx('ecHdg', deg(o.hdg)); tx('ecCog', sog > 0.3 ? deg(cog) : '---.-°');
+  tx('ecSog', `${sog.toFixed(1)} KT`); tx('ecStw', `${o.stw.toFixed(1)} KT`);
+  const rot = Math.round(o.rot * 60);
+  tx('ecRot', `${rot > 0 ? '+' : ''}${rot}°/MIN`);
+  const sd = S.sondeur, dep = depthAt(o.x, o.y), deb = $('ecDep');
+  tx('ecDep', dep > 200 ? '> 200 M' : `${dep.toFixed(0)} M · UKC ${sd.ukc.toFixed(1)}`);
+  deb.classList.toggle('over', dep < E.safety || (dep <= 200 && sd.ukc < E.ukcLim));
+  const ll = toLL(o.x, o.y);
+  tx('ecPos', `${fmtLat(ll.lat)}  ${fmtLon(ll.lon)}`);
+  const r = S.route, xb = $('ecXte');
+  if (r && r.wps.length > 1) {
+    const d = legData(r, o.x, o.y);
+    tx('ecXte', `${Math.abs(d.xte).toFixed(2)} NM${Math.abs(d.xte) < 0.005 ? '' : d.xte > 0 ? ' STBD' : ' PORT'}`);
+    xb.classList.toggle('over', Math.abs(d.xte) > r.xteLim);
+    tx('ecWpL', `WP${r.leg + 1}`);
+    tx('ecWp', `BRG ${p3(d.btw)}° · DIST ${d.dtw.toFixed(1)} NM`);
+  } else { tx('ecXte', '---'); xb.classList.remove('over'); tx('ecWpL', 'WPT'); tx('ecWp', '---'); }
+  const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('ecAlarm');
+  tx('ecAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'NO ALARMS');
+  ab.className = `rbox ralarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
+  tx('ecScale', `${ecView.range} NM`);
+  $('ecCtr').classList.toggle('on', ecView.follow);
+  tx('ecCtr', ecView.follow ? 'CENTRE' : 'RECENTRER');
+  document.querySelectorAll<HTMLButtonElement>('#ecR [data-act=ecMenu]').forEach((b) => b.classList.toggle('on', b.dataset.v === ecMenu));
+  document.querySelectorAll<HTMLElement>('#ecR .ecpane').forEach((p) => p.classList.toggle('on', p.id === 'ecP-' + ecMenu));
+  document.querySelectorAll<HTMLButtonElement>('#ecR .ecLay button').forEach((b) => b.classList.toggle('on', (E.layers as Record<string, boolean>)[b.dataset.v!]));
+  if (ecMenu === 'tools') {
+    tx('ecEv', `EBL ${E.ebl !== null ? E.ebl.toFixed(1) + '°' : '---'} · VRM ${E.vrm !== null ? E.vrm.toFixed(2) + ' NM' : '---'}`);
+    const info = pickedInfo().filter(Boolean);
+    const h = info.length ? info.map((s, i) => (i ? `<div>${esc(s)}</div>` : `<b>${esc(s)}</b>`)).join('') : '<span>Outil INFO : cliquer sur une cible AIS, une piste radar, une bouée ou le navire.</span>';
+    if ($('ecPick2').innerHTML !== h) $('ecPick2').innerHTML = h;
+  } else if (ecMenu === 'safety') {
+    const sc = E.shades === 4;
+    tx('ecvShallow', sc ? `${Math.min(E.shallow, E.safety)} M` : '---'); tx('ecvSafety', `${E.safety} M`); tx('ecvDeep', sc ? `${Math.max(E.deep, E.safety)} M` : '---');
+    tx('ecvSafetyDepth', `${E.safetyDepth} M`); tx('ecvUkc', `${E.ukcLim.toFixed(1)} M`);
+    $('ecSteps').classList.toggle('two', !sc);
+    tx('ecDraft2', `TE ${ownDraft(o).toFixed(1)} m${o.draft ? ' (exercice)' : ''} · Cb ${blockCoef(o).toFixed(2)} · squat ≈ ${sd.squat.toFixed(1)} m`);
+  } else if (ecMenu === 'route') {
+    tx('ecRouteTxt2', r ? `${r.wps.length} point(s) tournant(s), segment actif ${r.leg + 1}${E.routeIssues.length ? ` · ${E.routeIssues.length} danger(s) relevé(s)` : ' · aucun danger relevé'}${E.tool === 'ROUTE' ? ' · outil tracé actif' : ''}` : 'Aucune route');
+  }
+  tx('ecClock', `T+${fT(S.t)} · ${SCEN[S.scen].n}`);
+}
+
 /** Console de manœuvre de la vue visuelle et propulseur d'étrave. */
 function updMano(): void {
   const o = S.own, th = o.ship.thruster, act = o.thrAct ?? 0;
@@ -602,6 +671,7 @@ export function upd(): void {
   updExo();
   updMano();
   updConsole();
+  updEcConsole();
   document.body.classList.toggle('has-report', !!S.report);
   $('palBtn').textContent = R().palette === 'DAY' ? 'Jour' : R().palette === 'NIGHT' ? 'Nuit' : 'Crépuscule';
   document.querySelector('.vbar [data-act=manoT]')?.classList.toggle('on', ui.mano);

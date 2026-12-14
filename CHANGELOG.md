@@ -7,6 +7,13 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.2 — 14 décembre 2026
+Ergonomie de l'ECDIS, demandée par Mathis : en vue ECDIS, le panneau général (données, alertes, onglets) laisse la place à un bandeau dédié.
+- **Bandeau ECDIS** à droite de la carte, dans le style de la console radar (pupitre noir, cadres et textes vert phosphore, tableaux fermés) : cap, route fond, vitesses fond et surface, ROT, fonds et UKC, position, prochain point tournant et XTE ; alerte la plus importante (clic pour acquitter) ; portée + / − et recentrage sur le navire.
+- **Rubriques ouvertes d'un clic** : TOOLS (prédicteur, outil du clic Info / EBL-VRM / Route, effacement EBL / VRM, objet sélectionné), SAFETY PARAM (deux ou quatre teintes, contours peu profond / de sécurité / profond, profondeur de sécurité et limite UKC réglables par − / +, secteur anti-échouement, calcul depuis le tirant d'eau, sondes / secteur / sondeur), ROUTE (nouvelle route, retrait d'un point, vérification, couloir XTE), CHART (couches).
+- La carte n'affiche plus les cartouches repris par le bandeau ; avertissement « carte schématique » et lecture du curseur conservés. Touche MENU : tous les réglages ECDIS (saisie au clavier) en volet ; BARRE, JOURNAL, RADAR, VISUEL, EXERCICE comme sur la console radar.
+- Inchangé dans les vues Passerelle et sur petit écran.
+
 ## V3.1 — 14 décembre 2026
 Retouches demandées par Mathis après la V3.0.
 - **Barre supérieure moins lumineuse** de jour (gris clair au lieu du blanc) ; bouton de palette (Jour / Crépuscule / Nuit), plein écran, réglages et aide affichés en pleine couleur, le bouton de palette encadré pour être repéré.
