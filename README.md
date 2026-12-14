@@ -1,0 +1,1 @@
+Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0 ; EMODnet Bathymétrie : CC-BY 4.0 ; UKHO : Open Government Licence v3.0). Générées par la GitHub Action « Données des cartes » depuis 08469df58581a859da8f20eb52b85f9176bc11e9.
