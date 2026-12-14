@@ -7,6 +7,12 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V4.2 — 14 décembre 2026
+Retouches de la vue jumelles demandées par Mathis.
+- **Pupitre masqué aux jumelles** : écrans, barre, transmetteur et volets s'effacent ; une touche « Quitter les jumelles » (ou B, ou la molette) ramène la vue normale.
+- **Cartouche gris d'informations supprimé** (regard, météo, hauteur d'œil, signal entendu) ; les signaux sonores entendus restent consignés au Journal.
+- **Couronne des relèvements plus fine** : graduée au dixième de degré, demi-degrés et degrés marqués, chaque degré coté ; le relèvement de l'axe se lit au dixième en jaune sous la flèche blanche ; au curseur, son relèvement au dixième.
+
 ## V4.1 — 14 décembre 2026
 Demande de Mathis : représenter fidèlement les ports et leurs infrastructures, en commençant par Le Havre, Calais et Douvres (méthode de Southampton : bâtiments, grues, quais et terminaux tirés des données ouvertes).
 - **Bâti réel** à la place des quartiers schématiques :
