@@ -8,12 +8,12 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
 ## V2.6 — 13 décembre 2026
-Southampton sur données ouvertes, du Spithead au quai des transbordeurs.
-- **Nouvelle carte « Southampton et le Solent »** : fonds du MNT EMODnet (CC-BY 4.0, LAT), 337 épaves et obstructions du UK Hydrographic Office (Open Government Licence), trait de côte OSM avec le Test, l'Itchen et les bassins des docks, 369 marques et feux d'OpenSeaMap (cardinales de la Bramble, feu flottant de Calshot Spit, paires latérales de Southampton Water), 2 003 bâtiments OSM (tour Spinnaker, raffinerie de Fawley, grues).
+Southampton sur données ouvertes, du Nab Tower au quai des transbordeurs.
+- **Nouvelle carte « Southampton et le Solent »** : fonds du MNT EMODnet (CC-BY 4.0, LAT), 337 épaves et obstructions du UK Hydrographic Office (Open Government Licence), trait de côte OSM avec le Test, l'Itchen et les bassins des docks, 397 marques et feux d'OpenSeaMap (route du Nab, cardinales de la Bramble, feu flottant de Calshot Spit, paires latérales de Southampton Water), 2 003 bâtiments OSM (tour Spinnaker, raffinerie de Fawley, grues).
 - **Chenal R9 de ≈ 15 NM** recalé sur les paires de bouées, avec le virage d'environ 130° autour de West Bramble et le virage de Calshot, entretenu à 12,6 m (ABP).
-- **Exercices de niveau 9** : « Arrivée à Southampton jusqu'au quai des transbordeurs » (≈ 20 NM, navire allégé à 10 m, arrêt devant le poste Red Funnel de Town Quay) et « Virage de la Bramble et Calshot, de nuit ».
+- **Exercices de niveau 9** : « Arrivée à Southampton jusqu'au quai des transbordeurs » (≈ 28 NM depuis le Nab Tower par la route en eau profonde et Spithead, navire allégé à 10 m, arrêt devant le poste Red Funnel de Town Quay) et « Virage de la Bramble et Calshot, de nuit ».
 - **Trafic minuté** : un navire peut attendre à quai et appareiller au bon moment pour croiser le porteur à un endroit précis du chenal (`laneMeetAt`, `fromTo`, champ `departAt`).
-- **Chaîne de données** : l'Action « Données des cartes » connaît la zone `sot` (sources britanniques dans `scripts/cartes/sources-uk.sh`) ; `scripts/cartes/compiler-uk.ts` en tire `southampton-fonds.ts` et `southampton-osm.ts`.
+- **Chaîne de données** : l'Action « Données des cartes » connaît la zone `sot` (sources britanniques dans `scripts/cartes/sources-uk.sh`, marques au large par Overpass) ; `scripts/cartes/compiler-uk.ts` en tire `southampton-fonds.ts` et `southampton-osm.ts`.
 
 ## V2.5 — 13 décembre 2026
 Calais sur données réelles du SHOM (Licence Ouverte 2.0), même procédé qu'au Havre.

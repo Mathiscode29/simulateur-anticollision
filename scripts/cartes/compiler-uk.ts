@@ -83,6 +83,18 @@ const land = fc(terreFile).flatMap((f) => ringsOf(f.geometry, 2e-7)); // îlots 
 console.log(`terre (${terreFile}) : ${land.length} anneaux, ${land.reduce((s, r) => s + r.length / 2, 0)} sommets`);
 
 const marine = fc('osm__marine.geojson');
+// marques au large (Overpass) : les extraits Geofabrik des comtés s'arrêtent près de la côte (route du Nab absente)
+if (readdirSync(dir).includes('osm__marques-overpass.json')) {
+  const seen = new Set(marine.map((f) => String(f.properties['@id'] ?? '')));
+  const els = JSON.parse(readFileSync(join(dir, 'osm__marques-overpass.json'), 'utf8')).elements as { type: string; id: number; lat?: number; lon?: number; tags?: Record<string, string> }[];
+  let n = 0;
+  for (const e of els) {
+    if (e.type !== 'node' || e.lat === undefined || e.lon === undefined || seen.has(String(e.id))) continue;
+    marine.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [e.lon, e.lat] }, properties: { ...e.tags, '@id': e.id } } as unknown as Feat);
+    n++;
+  }
+  console.log(`Overpass : ${n} marques ajoutées aux extraits Geofabrik`);
+}
 const P = (f: Feat, k: string) => (f.properties[k] ?? undefined) as string | undefined;
 
 /** Feu OpenSeaMap → notation des livres des feux (ex. « Q(6)+LFl W 15s », « Fl(2) R 5s »). */
@@ -110,8 +122,9 @@ for (const f of marine) {
   const t = P(f, 'seamark:type') ?? '', name = P(f, 'seamark:name') ?? P(f, 'name') ?? '', lit = lightOf(f);
   let kind: Kind | null = null;
   if (t === 'buoy_lateral' || (t === 'beacon_lateral' && lit.light && name)) {
-    const c = P(f, `seamark:${t}:category`);
-    kind = c === 'port' ? 'lr' : c === 'starboard' ? 'lg' : null;
+    // couleur du feu ou de la marque d'abord (quelques marques OSM ont une catégorie contraire à leur couleur, ex. Dean Elbow)
+    const c = P(f, `seamark:${t}:category`), col = `${P(f, 'seamark:light:colour') ?? ''};${P(f, `seamark:${t}:colour`) ?? ''}`;
+    kind = /^red|;red$/.test(col) ? 'lr' : /^green|;green$/.test(col) ? 'lg' : c === 'port' ? 'lr' : c === 'starboard' ? 'lg' : null;
   } else if (t === 'buoy_cardinal' || t === 'beacon_cardinal') {
     kind = ({ north: 'N', east: 'E', south: 'S', west: 'W' } as const)[P(f, `seamark:${t}:category`) as 'north'] ?? null;
   } else if (t === 'buoy_safe_water') kind = 'safe';

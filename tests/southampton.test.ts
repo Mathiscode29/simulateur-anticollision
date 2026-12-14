@@ -65,6 +65,12 @@ describe('Southampton : carte, chenal et données ouvertes', () => {
     expect(m('Bourne Gap').kind).toBe('lr');
     expect(m('Calshot Spit').kind).toBe('lv');
     expect(m('West Bramble').light).toMatch(/^VQ\(9\) W/);
+    // route du Nab (marques au large, Overpass)
+    expect(m('Nab Tower').kind).toBe('light');
+    expect(m('Nab End').kind).toBe('lr');
+    expect(m('New Grounds').kind).toBe('E');
+    expect(m('Dean Elbow').kind).toBe('lg'); // catégorie OSM contraire à la couleur : la couleur l'emporte
+    expect(m('Warner').light).toBe('Q R');
     // chaque bouée latérale d'une paire est hors du chenal, le milieu dedans
     for (const [g, r] of [['Thorn Knoll', 'Bourne Gap'], ['Greenland', 'Cadland'], ['NW Netley', 'Deans Elbow']]) {
       const a = m(g), b = m(r);
@@ -104,7 +110,7 @@ describe('Southampton : carte, chenal et données ouvertes', () => {
   it('arrivée complète : en suivant les points tournants, on gagne Town Quay sans toucher (virages de la Bramble et de Calshot)', () => {
     start('sot_arrivee');
     S.targets = [];
-    runUntil(200, pilot());
+    runUntil(330, pilot());
     expect(S.grounded).toBe(false);
     expect(S.contact).toBeFalsy();
     const e = S.route!.wps[S.route!.wps.length - 1];
@@ -114,7 +120,7 @@ describe('Southampton : carte, chenal et données ouvertes', () => {
     // règle 9 suivie sur tout le chenal (le pilote de test vise l'axe : le bilan R9a peut relever la moitié bâbord)
     expect(S.tss.fw).toBeGreaterThan(60 * 60);
     expect(S.report!.global.map((m) => m.join(' ')).join(' | ')).toMatch(/R9a/);
-  }, 120000);
+  }, 180000);
   it('trafic : les voies du chenal vont de Spithead au Test', () => {
     loadChart('sot');
     const a = laneOf('SOTin')!, b = laneOf('SOTout')!;

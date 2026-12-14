@@ -17,7 +17,7 @@ import { CHART, depthAt, laneOf, loadChart, pointAt, polyLength, projOnPolyline,
 import { makeAis } from './ais';
 import { newRecording } from './debrief';
 import { toXY } from '../core/geo';
-import { SOT_AXIS } from '../core/charts/southampton';
+import { NAB_ROUTE, SOT_AXIS } from '../core/charts/southampton';
 
 export type Kind = 'headon' | 'gw' | 'so' | 'overtake' | 'overtaken' | 'fish' | 'nuc' | 'sail' | 'any';
 
@@ -258,15 +258,16 @@ export const SCEN: Record<string, Scenario> = {
 
   // ----- Southampton (fonds EMODnet, balisage OpenSeaMap ; navire allégé à 10 m)
   sot_arrivee: { n: 'Arrivée à Southampton jusqu\'au quai des transbordeurs', lvl: 9, vis: 'good', chart: 'sot', draft: 10, startKn: 10, tele: 5, xte: 0.06,
-    d: 'De Spithead au quai des transbordeurs de Town Quay (≈ 20 NM) : passer au nord de Ryde Middle, virer d\'environ 130° sur tribord autour de West Bramble, enfiler Thorn Channel, virer sur bâbord à Calshot, puis remonter Calshot Reach et Southampton Water en tenant la droite du chenal (R9). Voiliers dans Thorn Channel et à Calshot, puis, sortant de Southampton, un transbordeur, un navire à grande vitesse à 32 nœuds et un porte-conteneurs de 366 m à croiser. Navire allégé (tirant d\'eau d\'exercice 10 m, chenal entretenu à 12,6 m).',
-    start: [50.7655, -1.1450], wpts: [[50.77317, -1.19058], [50.7805, -1.2380], ...SOT_AXIS],
-    // points tournants : Browndown / NE Ryde Middle, au nord de N. Ryde Middle, puis l'axe du chenal (paires de bouées OpenSeaMap)
+    d: 'Du Nab Tower au quai des transbordeurs de Town Quay (≈ 28 NM) : remonter le chenal du Nab entre New Grounds et les bouées N, suivre la route en eau profonde (Nab End, Nab East, St Helens, Warner, Horse Elbow), passer entre les forts de Horse Sand et de No Man\'s Land, traverser Spithead au nord de Ryde Middle, virer d\'environ 130° sur tribord autour de West Bramble, enfiler Thorn Channel, virer sur bâbord à Calshot, puis remonter Calshot Reach et Southampton Water en tenant la droite du chenal (R9). Voiliers dans Thorn Channel et à Calshot, puis, sortant de Southampton, un transbordeur, un navire à grande vitesse à 32 nœuds et un porte-conteneurs de 366 m à croiser. Navire allégé (tirant d\'eau d\'exercice 10 m, chenal entretenu à 12,6 m).',
+    start: [50.6780, -0.9600], wpts: [...NAB_ROUTE, [50.77317, -1.19058], [50.7805, -1.2380], ...SOT_AXIS],
+    // points tournants : chenal du Nab, milieux des portes de la route en eau profonde, Spithead (Browndown / NE Ryde Middle,
+    // au nord de N. Ryde Middle), puis l'axe du chenal (paires de bouées OpenSeaMap)
     env: { windFrom: 240, windKn: 16, curSet: 290, curKn: 0.6, night: false },
     build() {
       const f = laneMeetAt('SOTout', 50.8330, -1.3140, 13, 8); if (f) { f.name = 'Transbordeur'; f.L = 93; }
       const c = laneMeetAt('SOTout', 50.8660, -1.3670, 10, 7.5); if (c) { c.name = 'Porte-conteneurs'; c.L = 366; }
       const h = laneMeetAt('SOTout', 50.8560, -1.3510, 32, 7.5, 0.05, { type: 'small' }); if (h) { h.name = 'Navire à grande vitesse'; h.L = 41; }
-      const w = add('headon', rnd(9, 12), pm(0.1, 0.25)); if (w) { w.name = 'Vraquier'; w.L = 190; } // sortant de Southampton vers le Nab par Spithead
+      const w = fromTo('power', 50.7135, -0.9888, 50.6900, -0.9605, 11, 10); if (w) { w.name = 'Vraquier'; w.L = 190; } // sortant par le chenal du Nab, à croiser dans le chenal
       fromTo('sail', 50.7690, -1.2975, 50.7960, -1.3035, 5, 7); // de Cowes vers la Hamble, à travers Thorn Channel
       fromTo('sail', 50.8069, -1.2762, 50.8115, -1.2960, 4.5, 7); // de Hill Head vers Calshot, à travers le chenal
       anchorZone(2);

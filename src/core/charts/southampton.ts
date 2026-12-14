@@ -34,6 +34,17 @@ export const SOT_DREDGED = 12.6;
  * Les points hors des paires de bouées sont placés au milieu des contours des chenaux balisés d'OpenSeaMap (contrôlé par
  * coupes perpendiculaires à l'axe : écart au milieu du chenal inférieur à 0,01 NM).
  */
+/**
+ * Route en eau profonde du Nab à Spithead (points tournants, pas un chenal R9) : chenal du Nab entre New Grounds (E) et les
+ * bouées jaunes N 1 … N 7, puis milieux des portes Nab End / Horse Tail, Nab East / Horse Tail, St Helens / Dean Elbow,
+ * Warner / Horse Elbow, passage entre les forts de No Man's Land et de Horse Sand, au sud d'Outer Spit, puis Spithead.
+ * Positions des bouées : OpenSeaMap (ODbL) ; fonds EMODnet ≥ 15 m le long de la route.
+ */
+export const NAB_ROUTE: LL[] = [
+  [50.7040, -0.9620], [50.7135, -0.9888], [50.7174, -1.0086], [50.7254, -1.0356], [50.7345, -1.0656],
+  [50.7450, -1.0838], [50.7540, -1.1100], [50.7655, -1.1450],
+];
+
 export const SOT_AXIS: LL[] = [
   mid('Prince Consort', 'South Bramble'),
   // virage de la Bramble : arc de 0,35 NM de rayon, tangent à la route 270° et à l'axe de Thorn Channel (041°),
