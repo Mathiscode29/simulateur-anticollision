@@ -1108,10 +1108,10 @@ function hud(hf: number, bf: number): void {
     info.push(`Relèvement curseur ${n360(cam.yaw + rel).toFixed(1)}°T`);
     ctx.strokeStyle = 'rgba(216,178,106,.7)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke();
   }
-  // cartouche : fond graphite et filet laiton, première ligne en valeur, suivantes atténuées
+  // cartouche : fond graphite et filet gris, première ligne en valeur, suivantes atténuées
   const bw = Math.max(...info.map((s) => ctx.measureText(s).width)) + 16, bh = info.length * (fs + 5) + 8;
   ctx.fillStyle = 'rgba(14,17,20,.72)'; ctx.fillRect(8, top + 36, bw, bh);
-  ctx.fillStyle = '#c9a66b'; ctx.fillRect(8, top + 36, 2, bh);
+  ctx.fillStyle = '#8c96a0'; ctx.fillRect(8, top + 36, 2, bh);
   info.forEach((s, i) => { ctx.fillStyle = i ? 'rgba(200,210,218,.85)' : 'rgba(236,240,243,.98)'; ctx.fillText(s, 18, top + 41 + i * (fs + 5)); });
 }
 

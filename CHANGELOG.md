@@ -13,7 +13,8 @@ Retouches de la console radar et nouvelle barre supérieure, demandées par Math
 - **RANGE** : le trait entre « RANGE » et l'échelle est retiré.
 - **Réglages vidéo** : le hachuré jaune des fonctions en AUTO est retiré ; la touche AUTO allumée et la réglette atténuée suffisent.
 - **Tableau des cibles** : relèvement (BRG), distance (RNG), vitesse (SOG ou STW selon la stabilisation du porteur), CPA et TCPA ; tri par CPA, TCPA ou numéro d'acquisition en cliquant sur l'en-tête de colonne (titre TARGET (CPA / TCPA / ID)). Les cibles qui s'éloignent passent en fin de liste dans le tri par TCPA.
-- **Barre supérieure** : bandeau sobre de site institutionnel (blanc de jour, noir au crépuscule et la nuit), navigation en texte sans cadres, élément actif en aplat plein contrasté, plus de témoin bleu sous les touches ni de laiton dans la barre (logo et numéro de version).
+- **Barre supérieure** : bandeau sobre de site institutionnel (blanc de jour, noir au crépuscule et la nuit), navigation en texte sans cadres, élément actif en aplat plein contrasté, plus de témoin bleu sous les touches (ni dans la barre, ni ailleurs dans l'interface).
+- **Plus de doré** dans toute l'interface : le bouton « Lancer l'exercice », le liseré des fenêtres, l'onglet actif, les repères des réglages et le cartouche de la vue extérieure passent en teinte neutre contrastée.
 
 ## V2.9 — 14 décembre 2026
 Console radar au style des consoles de passerelle, accord et anti-clutter automatiques, balayage allégé.

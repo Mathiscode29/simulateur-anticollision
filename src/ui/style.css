@@ -8,11 +8,11 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600 800; font-display: swap; src: url(./fonts/plexmono-600.woff2) format("woff2") }
 
 /* Identité graphique (V2.3) : pupitre de passerelle en graphite, couleur réservée à ce qui a un sens
-   (état actif, alerte, bâbord / tribord), laiton pour la marque et l'action principale.
+   (état actif, alerte, bâbord / tribord), action principale en aplat neutre contrasté (`--br`, plus de laiton depuis la V3.0).
    Palettes jour / crépuscule / nuit selon IEC 62288 : luminosité et saturation réduites de nuit. */
-body.pal-dusk { --bg:#0e1114; --hd:#13171b; --pn:#161a1f; --pn2:#1c2127; --pn3:#232930; --ln:#2a3139; --ln2:#38414b; --tx:#dfe4e8; --dm:#8b959e; --ac:#73b4c9; --on:#20303a; --br:#c9a66b; --brt:#15110a; --wn:#f0a830; --bd:#e5534b; --ok:#4fbf7f; --rbg:#06080a; --key:inset 0 1px 0 rgba(255,255,255,.035) }
-body.pal-day  { --bg:#c8ced3; --hd:#e1e5e8; --pn:#edf0f2; --pn2:#f8f9fa; --pn3:#ffffff; --ln:#b4bdc5; --ln2:#98a3ad; --tx:#141a1f; --dm:#55616b; --ac:#1d6c88; --on:#d3e3ea; --br:#8a6a32; --brt:#fffaf0; --wn:#a86400; --bd:#c0262d; --ok:#17783f; --rbg:#c8ced3; --key:inset 0 -1px 0 rgba(0,0,0,.06) }
-body.pal-night{ --bg:#000000; --hd:#040506; --pn:#06080a; --pn2:#0a0d10; --pn3:#0e1216; --ln:#161d23; --ln2:#202a32; --tx:#87919a; --dm:#525c64; --ac:#3d7484; --on:#0d1c24; --br:#7a6440; --brt:#000000; --wn:#8a5a10; --bd:#a51616; --ok:#2d6b45; --rbg:#000000; --key:none }
+body.pal-dusk { --bg:#0e1114; --hd:#13171b; --pn:#161a1f; --pn2:#1c2127; --pn3:#232930; --ln:#2a3139; --ln2:#38414b; --tx:#dfe4e8; --dm:#8b959e; --ac:#73b4c9; --on:#20303a; --br:#e8ecf0; --brt:#0b0f14; --wn:#f0a830; --bd:#e5534b; --ok:#4fbf7f; --rbg:#06080a; --key:inset 0 1px 0 rgba(255,255,255,.035) }
+body.pal-day  { --bg:#c8ced3; --hd:#e1e5e8; --pn:#edf0f2; --pn2:#f8f9fa; --pn3:#ffffff; --ln:#b4bdc5; --ln2:#98a3ad; --tx:#141a1f; --dm:#55616b; --ac:#1d6c88; --on:#d3e3ea; --br:#0b1726; --brt:#ffffff; --wn:#a86400; --bd:#c0262d; --ok:#17783f; --rbg:#c8ced3; --key:inset 0 -1px 0 rgba(0,0,0,.06) }
+body.pal-night{ --bg:#000000; --hd:#040506; --pn:#06080a; --pn2:#0a0d10; --pn3:#0e1216; --ln:#161d23; --ln2:#202a32; --tx:#87919a; --dm:#525c64; --ac:#3d7484; --on:#0d1c24; --br:#2a343c; --brt:#a3adb6; --wn:#8a5a10; --bd:#a51616; --ok:#2d6b45; --rbg:#000000; --key:none }
 
 * { box-sizing: border-box }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); font: 500 14px/1.38 "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; -webkit-font-smoothing: antialiased }
@@ -57,7 +57,7 @@ button:hover { border-color: var(--ln2); background: var(--pn3) }
 button:active { filter: brightness(1.15) }
 button:focus-visible { outline: 1px solid var(--ac); outline-offset: 1px }
 /* touche allumée : fond éclairé et témoin sous la touche, comme les touches rétroéclairées d'un pupitre */
-button.on { background: var(--on); border-color: color-mix(in srgb, var(--ac) 60%, var(--ln)); color: var(--tx); box-shadow: inset 0 -2px 0 var(--ac) }
+button.on { background: var(--on); border-color: color-mix(in srgb, var(--ac) 60%, var(--ln)); color: var(--tx); box-shadow: none }
 button.go { background: var(--br); border-color: var(--br); color: var(--brt); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: none }
 button.go:hover { background: color-mix(in srgb, var(--br) 88%, #fff); border-color: var(--br) }
 button.red { background: color-mix(in srgb, var(--bd) 22%, var(--pn2)); border-color: var(--bd); color: var(--tx) }
