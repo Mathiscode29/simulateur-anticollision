@@ -39,6 +39,7 @@ Trente-trois exercices sur huit niveaux, chacun avec une route prévue (affiché
 - **Le Havre (port, chenal, règle 9)** : entrée par le chenal jusqu'à l'avant-port, appareillage de nuit de l'avant-port par vent de travers, appareillage de Port 2000 ; navire allégé (tirant d'eau d'exercice), heurt de quai ou de digue détecté à l'étrave et à la poupe.
 - **Ouessant (DST, règle 10)** : remontée dans la voie montante, descente de nuit dans la voie descendante, rejoindre la voie montante par brume.
 - **Calais (port, chenal, règle 9)** : entrée par le chenal d'accès ouest (bouées CA) et le bassin Calais Port 2015 jusqu'aux postes ferries, sur carte tirée des données ouvertes du SHOM ([docs/carte-calais.md](docs/carte-calais.md)).
+- **Southampton (long chenal, règle 9)** : arrivée du Nab Tower au quai des transbordeurs de Town Quay par le virage de la Bramble, Thorn Channel, Calshot et Southampton Water (≈ 28 NM), et virage de la Bramble de nuit, sur carte tirée de données ouvertes (EMODnet, UKHO, OpenStreetMap : [docs/carte-southampton.md](docs/carte-southampton.md)).
 
 La carte du Pas-de-Calais est **schématique et non destinée à la navigation** : trait de côte © contributeurs OpenStreetMap (ODbL), dispositif de séparation du trafic d'après les positions officielles de l'OMI, bancs et isobathes modélisés. Sources et limites : [docs/carte-pas-de-calais.md](docs/carte-pas-de-calais.md). Même principe pour le détroit de Gibraltar (DST d'après COLREG.2/Circ.66) : [docs/carte-gibraltar.md](docs/carte-gibraltar.md), pour Le Havre (fonds et bouées réels du SHOM, port et ville schématiques) : [docs/carte-le-havre.md](docs/carte-le-havre.md), et pour Ouessant (DST d'après SN/Circ.232) : [docs/carte-ouessant.md](docs/carte-ouessant.md).
 
@@ -61,4 +62,4 @@ Architecture, conventions et références : [CLAUDE.md](CLAUDE.md). Suite du pro
 
 ## Droits
 
-© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA ; de même pour Calais (trait de côte, fonds et bouées © SHOM sous Licence Ouverte 2.0, épaves sous CC-BY-SA).
+© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA ; de même pour Calais (trait de côte, fonds et bouées © SHOM sous Licence Ouverte 2.0, épaves sous CC-BY-SA) ; à Southampton, fonds EMODnet (CC-BY 4.0), épaves © UKHO (Open Government Licence v3.0), côte, balisage et bâtiments © contributeurs OpenStreetMap (ODbL).

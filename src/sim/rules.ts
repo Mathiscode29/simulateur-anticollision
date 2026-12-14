@@ -172,6 +172,11 @@ export function depthGuard(t: Target): void {
 
 /** Décision d'une cible : route de base (voie, pêche), urgence, évitement du porteur et des autres cibles. */
 function aiDecide(t: Target): void {
+  // appareillage différé : le navire largue ses amarres à l'heure prévue et reprend sa voie
+  if (t.berthed && t.departAt !== undefined && S.t >= t.departAt) {
+    t.berthed = false; t.departAt = undefined; t.cmdStw = t.baseStw;
+    if (t.ais) t.ais.status = 'en route au moteur';
+  }
   if (t.type === 'anchor' || t.berthed) return; // au mouillage ou amarré : ni route ni manœuvre
   const o = S.own, a = t.ai, rx = o.x - t.x, ry = o.y - t.y, range = Math.hypot(rx, ry);
   const c = cpaOf(rx, ry, (o.vx - t.vx) * K2N, (o.vy - t.vy) * K2N);
