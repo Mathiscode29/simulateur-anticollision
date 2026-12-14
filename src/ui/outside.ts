@@ -28,7 +28,6 @@ import { D2R, K2N, adiff, brgOf, clamp, n360, p3 } from '../core/util';
 import { CHART, NRAYS, depthAt, rayIndex, type BlockG } from '../sim/chart';
 import { simFrac } from './render';
 import { dayShapes, lightColour, lightOn, mastH, navLights3D, shipKind } from '../sim/visual';
-import { OWN, audibleRange, patText, sideOf } from '../sim/sound';
 import { engineTxt } from '../sim/physics';
 import { drawOwnDeck } from './owndeck';
 import { rainAt, rainK, rainPath } from '../sim/radar';
@@ -224,9 +223,8 @@ export function drawOutside(): void {
   ctx.restore();
   if (!look.aft && !look.binoc) ownDeck(sk);
   if (wx.rain > 0.02) rainOnGlass(sk);
-  instTop = 0;
   if (look.binoc) binocMask(); else { bridgeFrame(sk); if (look.inst) instruments(bf); }
-  hud(hf, bf);
+  hud(hf);
   drawMs = drawMs * 0.9 + (performance.now() - now) * 0.1;
 }
 
@@ -1245,49 +1243,52 @@ function binocMask(): void {
   ctx.globalCompositeOperation = 'source-over';
 }
 
-function hud(hf: number, bf: number): void {
-  const o = S.own, fs = clamp(W / 90, 10, 13), top = look.binoc ? 6 : Math.max(Math.max(6, H * 0.035), instTop) + 4;
-  ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
-  // couronne des relèvements vrais : aux jumelles seulement (V3.9) ; en vue normale, les instruments prennent sa place
-  const ring = look.binoc, y1 = ring ? top + 36 : top;
-  if (ring) {
-  ctx.strokeStyle = 'rgba(230,240,245,.75)'; ctx.fillStyle = 'rgba(230,240,245,.9)'; ctx.lineWidth = 1;
-  const stepT = hf > 20 ? 5 : 1, lab = hf > 20 ? 10 : 2;
-  for (let b = Math.floor((cam.yaw - hf / 2) / stepT) * stepT; b <= cam.yaw + hf / 2; b += stepT) {
-    const rel = b - cam.yaw, x = W / 2 + Math.tan(rel * D2R) * cam.F, big = ((b % lab) + lab) % lab === 0;
-    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + (big ? 9 : 5)); ctx.stroke();
-    if (big) ctx.fillText(p3(n360(b)), x, top + 10);
+/** Couronne des relèvements vrais, aux jumelles seulement (V3.9). V4.2 (demande de Mathis) : graduée au demi-degré,
+ *  et au dixième quand le champ le permet, chaque degré coté, relèvement de l'axe au dixième en jaune sous la flèche ;
+ *  plus de cartouche d'informations (les signaux sonores entendus restent au Journal). */
+function hud(hf: number): void {
+  if (binocOn !== look.binoc) { binocOn = look.binoc; document.body.classList.toggle('binoc-on', binocOn); }
+  if (!look.binoc) return;
+  const fs = clamp(W / 110, 11, 14), base = Math.round(fs * 1.4 + 18), pxDeg = cam.F * D2R;
+  // fond sombre translucide de la couronne, filet de base
+  ctx.fillStyle = 'rgba(6,8,10,.74)'; ctx.fillRect(0, 0, W, base + 2);
+  ctx.fillStyle = 'rgba(232,240,245,.55)'; ctx.fillRect(0, base, W, 1);
+  // pas des graduations et des cotes selon le champ : demi-degré et chaque degré coté aux jumelles 7×
+  const tick = pxDeg * 0.1 >= 6 ? 0.1 : pxDeg * 0.5 >= 5 ? 0.5 : pxDeg >= 5 ? 1 : 5;
+  const lab = [1, 2, 5, 10, 30].find((l) => l * pxDeg >= fs * 3.6) ?? 30;
+  ctx.strokeStyle = 'rgba(232,240,245,.9)'; ctx.fillStyle = 'rgba(236,242,246,.95)'; ctx.lineWidth = 1;
+  ctx.font = `600 ${fs}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.beginPath();
+  // index entier de graduation (pas de cumul d'arrondis) : degré, demi-degré, dixième
+  for (let i = Math.floor((cam.yaw - hf / 2 - 1) / tick), i1 = Math.ceil((cam.yaw + hf / 2 + 1) / tick); i <= i1; i++) {
+    const b = i * tick, x = W / 2 + Math.tan((b - cam.yaw) * D2R) * cam.F, k = Math.round(b);
+    if (x < -20 || x > W + 20) continue;
+    const whole = Math.abs(b - k) < 1e-6, half = !whole && Math.abs(b * 2 - Math.round(b * 2)) < 1e-6;
+    const l = whole ? (k % 5 === 0 ? 14 : 11) : half ? 7 : 3;
+    ctx.moveTo(Math.round(x) + 0.5, base); ctx.lineTo(Math.round(x) + 0.5, base - l);
+    if (whole && k % lab === 0) ctx.fillText(p3(n360(k)), x, 4);
   }
-  ctx.fillStyle = 'rgba(236,240,243,.95)';
-  ctx.beginPath(); ctx.moveTo(W / 2, top + 26); ctx.lineTo(W / 2 - 5, top + 33); ctx.lineTo(W / 2 + 5, top + 33); ctx.fill();
+  ctx.stroke();
+  // flèche blanche de l'axe et relèvement au dixième en jaune dessous
+  ctx.fillStyle = 'rgba(240,244,246,.98)';
+  ctx.beginPath(); ctx.moveTo(W / 2, base + 2); ctx.lineTo(W / 2 - 6, base + 11); ctx.lineTo(W / 2 + 6, base + 11); ctx.fill();
+  const txt = `${n360(cam.yaw).toFixed(1).padStart(5, '0')}°`;
+  ctx.font = `600 ${fs * 1.2}px ${MONO}`;
+  const tw = ctx.measureText(txt).width + 12;
+  ctx.fillStyle = 'rgba(6,8,10,.74)'; ctx.fillRect(W / 2 - tw / 2, base + 13, tw, fs * 1.2 + 8);
+  ctx.fillStyle = '#ffd23f'; ctx.fillText(txt, W / 2, base + 17);
+  // curseur : trait sur la couronne et relèvement au dixième sous le trait
+  if (hover !== null && Math.abs(hover - W / 2) > 30) {
+    const hb = n360(cam.yaw + Math.atan((hover - W / 2) / cam.F) / D2R);
+    ctx.strokeStyle = 'rgba(236,242,246,.75)'; ctx.beginPath(); ctx.moveTo(hover + 0.5, base - 16); ctx.lineTo(hover + 0.5, base + 8); ctx.stroke();
+    ctx.font = `500 ${fs}px ${MONO}`; ctx.fillStyle = 'rgba(236,242,246,.9)'; ctx.fillText(`${hb.toFixed(1).padStart(5, '0')}°`, hover, base + 10);
   }
-  const relB = n360(look.rel + (look.aft ? 180 : 0)), side = relB === 0 ? "dans l'axe" : relB === 180 ? 'sur l\'arrière' : `${relB < 180 ? Math.round(relB) + '° Td' : Math.round(360 - relB) + '° Bd'}`;
-  ctx.textAlign = 'left';
-  const info = [`REGARD ${p3(cam.yaw)}°T (${side})${look.binoc ? ' · JUMELLES 7×' : ''}`,
-    `${S.env.night ? 'Nuit' : 'Jour'} · ${S.env.vis === 'poor' ? 'brume' : 'bonne visibilité'}${wx.rain > 0.6 ? ' · gros grain' : wx.rain > 0.05 ? ' · averse' : ''} · mer force ${bf} (≈ ${HS[bf].toString().replace('.', ',')} m) · œil à ${EYE} m`];
-  // dernier signal sonore entendu (8 s)
-  for (let k = S.snd.list.length - 1; k >= 0; k--) {
-    const s = S.snd.list[k];
-    if (S.t - s.t > 8) break;
-    if (s.src === OWN) { info.push(`♪ Votre sifflet : ${patText(s.pat)}`); break; }
-    if (Math.hypot(s.x - o.x, s.y - o.y) <= audibleRange(s.L)) { info.push(`♪ Entendu ${sideOf(s.x, s.y)} : ${patText(s.pat)}`); break; }
-  }
-  if (hover !== null) {
-    const rel = Math.atan((hover - W / 2) / cam.F) / D2R;
-    info.push(`Relèvement curseur ${n360(cam.yaw + rel).toFixed(1)}°T`);
-    if (ring) { ctx.strokeStyle = 'rgba(236,240,243,.7)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke(); }
-  }
-  // cartouche : fond graphite et filet gris, première ligne en valeur, suivantes atténuées
-  const bw = Math.max(...info.map((s) => ctx.measureText(s).width)) + 16, bh = info.length * (fs + 5) + 8;
-  ctx.fillStyle = 'rgba(14,17,20,.72)'; ctx.fillRect(8, y1, bw, bh);
-  ctx.fillStyle = '#8c96a0'; ctx.fillRect(8, y1, 2, bh);
-  info.forEach((s, i) => { ctx.fillStyle = i ? 'rgba(200,210,218,.85)' : 'rgba(236,240,243,.98)'; ctx.fillText(s, 18, y1 + 5 + i * (fs + 5)); });
 }
+/** Mode jumelles signalé au DOM (le pupitre s'efface, V4.2). */
+let binocOn = false;
 
 // ---------------------------------------------------------------- console d'instruments
 
-/** Bas du bandeau d'instruments (px), pour placer le cartouche d'information en dessous. */
-let instTop = 0;
 /** Instruments de passerelle en bandeau compact sous le haut des vitres (V3.9 : à la place de la couronne des relèvements ;
  *  présentation générique, sans charte de constructeur). */
 function instruments(bf: number): void {
@@ -1299,7 +1300,6 @@ function instruments(bf: number): void {
   g.addColorStop(0, night ? '#0c0d0e' : '#22272c'); g.addColorStop(1, night ? '#050505' : '#15181b');
   ctx.fillStyle = g; ctx.fillRect(W / 2 - pw / 2, y0, pw, hp);
   ctx.fillStyle = night ? '#1c1f22' : '#3a4148'; ctx.fillRect(W / 2 - pw / 2, y0 + hp - 2, pw, 2);
-  instTop = y0 + hp;
   const C = { face: night ? '#030202' : '#0a0d10', ink: night ? '#d9e4ea' : '#eaf4f8', acc: night ? '#e0a040' : '#ffb000', dim: night ? '#8794a0' : '#8698a6', red: night ? '#c0403a' : '#e5484d', grn: night ? '#3fa864' : '#3fbf6f' };
   const fs = Math.max(10, r * 0.27);
   const dialFace = (x: number) => { ctx.fillStyle = C.face; ctx.beginPath(); ctx.arc(x, cy, r, 0, 7); ctx.fill(); ctx.strokeStyle = C.dim; ctx.lineWidth = 1.5; ctx.stroke(); };
