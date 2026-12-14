@@ -17,6 +17,7 @@ import { CHART, depthAt, laneOf, loadChart, pointAt, polyLength, projOnPolyline,
 import { makeAis } from './ais';
 import { newRecording } from './debrief';
 import { toXY } from '../core/geo';
+import { NAB_ROUTE, SOT_AXIS } from '../core/charts/southampton';
 import { fitSafetyParams } from './securite';
 
 export type Kind = 'headon' | 'gw' | 'so' | 'overtake' | 'overtaken' | 'fish' | 'nuc' | 'sail' | 'any';
@@ -24,7 +25,7 @@ export type Kind = 'headon' | 'gw' | 'so' | 'overtake' | 'overtaken' | 'fish' | 
 export interface Scenario {
   n: string; d: string;
   /** 1 = fondamentaux, 2 = situations combinées, 3 = avancé, 4 = Pas-de-Calais (DST), 5 = détroit de Gibraltar (DST) */
-  lvl: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  lvl: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   /** Carte : large (défaut, cap initial aléatoire), Pas-de-Calais ou Gibraltar (départ et route géographiques imposés). */
   chart?: ChartKey;
   /** Départ [latitude, longitude] et points tournants géographiques (degrés décimaux, WGS 84). */
@@ -43,7 +44,7 @@ export interface Scenario {
 /** Référence de placement : porteur réel maintenant, ou porteur virtuel à un point tournant à l'instant t0 (s). */
 interface Ref { x: number; y: number; hdg: number; stw: number; vx: number; vy: number; t0: number }
 
-export const LEVELS: Record<number, string> = { 1: 'Fondamentaux', 2: 'Situations combinées', 3: 'Avancé', 4: 'Pas-de-Calais (DST, règle 10)', 5: 'Détroit de Gibraltar (DST, règle 10)', 6: 'Le Havre (port, chenal, règle 9)', 7: 'Ouessant (DST, règle 10)', 8: 'Calais (port, chenal, règle 9)' };
+export const LEVELS: Record<number, string> = { 1: 'Fondamentaux', 2: 'Situations combinées', 3: 'Avancé', 4: 'Pas-de-Calais (DST, règle 10)', 5: 'Détroit de Gibraltar (DST, règle 10)', 6: 'Le Havre (port, chenal, règle 9)', 7: 'Ouessant (DST, règle 10)', 8: 'Calais (port, chenal, règle 9)', 9: 'Southampton (long chenal, règle 9)' };
 
 const dm = (d: number, m: number): number => d + m / 60;
 /** Longitude ouest : degrés et minutes → degrés décimaux négatifs. */
@@ -257,6 +258,33 @@ export const SCEN: Record<string, Scenario> = {
       add('fish', rnd(10, 13), pm(0.3, 0.6));
     } },
 
+  // ----- Southampton (fonds EMODnet, balisage OpenSeaMap ; navire allégé à 10 m)
+  sot_arrivee: { n: 'Arrivée à Southampton jusqu\'au quai des transbordeurs', lvl: 9, vis: 'good', chart: 'sot', draft: 10, startKn: 10, tele: 5, xte: 0.06,
+    d: 'Du Nab Tower au quai des transbordeurs de Town Quay (≈ 28 NM) : remonter le chenal du Nab entre New Grounds et les bouées N, suivre la route en eau profonde (Nab End, Nab East, St Helens, Warner, Horse Elbow), passer entre les forts de Horse Sand et de No Man\'s Land, traverser Spithead au nord de Ryde Middle, virer d\'environ 130° sur tribord autour de West Bramble, enfiler Thorn Channel, virer sur bâbord à Calshot, puis remonter Calshot Reach et Southampton Water en tenant la droite du chenal (R9). Voiliers dans Thorn Channel et à Calshot, puis, sortant de Southampton, un transbordeur, un navire à grande vitesse à 32 nœuds et un porte-conteneurs de 366 m à croiser. Navire allégé (tirant d\'eau d\'exercice 10 m, chenal entretenu à 12,6 m).',
+    start: [50.6780, -0.9600], wpts: [...NAB_ROUTE, [50.77317, -1.19058], [50.7805, -1.2380], ...SOT_AXIS],
+    // points tournants : chenal du Nab, milieux des portes de la route en eau profonde, Spithead (Browndown / NE Ryde Middle,
+    // au nord de N. Ryde Middle), puis l'axe du chenal (paires de bouées OpenSeaMap)
+    env: { windFrom: 240, windKn: 16, curSet: 290, curKn: 0.6, night: false },
+    build() {
+      const f = laneMeetAt('SOTout', 50.8330, -1.3140, 13, 8); if (f) { f.name = 'Transbordeur'; f.L = 93; }
+      const c = laneMeetAt('SOTout', 50.8660, -1.3670, 10, 7.5); if (c) { c.name = 'Porte-conteneurs'; c.L = 366; }
+      const h = laneMeetAt('SOTout', 50.8560, -1.3510, 32, 7.5, 0.05, { type: 'small' }); if (h) { h.name = 'Navire à grande vitesse'; h.L = 41; }
+      const w = fromTo('power', 50.7135, -0.9888, 50.6900, -0.9605, 11, 10); if (w) { w.name = 'Vraquier'; w.L = 190; } // sortant par le chenal du Nab, à croiser dans le chenal
+      fromTo('sail', 50.7690, -1.2975, 50.7960, -1.3035, 5, 7); // de Cowes vers la Hamble, à travers Thorn Channel
+      fromTo('sail', 50.8069, -1.2762, 50.8115, -1.2960, 4.5, 7); // de Hill Head vers Calshot, à travers le chenal
+      anchorZone(2);
+    } },
+  sot_bramble: { n: 'Virage de la Bramble et Calshot, de nuit', lvl: 9, vis: 'good', chart: 'sot', draft: 10, startKn: 8, tele: 4, xte: 0.06,
+    d: 'De nuit, courant de travers : arrondir West Bramble, prendre Thorn Channel puis le virage de Calshot derrière un porte-conteneurs entrant, avec des voiliers en route vers Cowes et un pétrolier sortant de Southampton à croiser dans Calshot Reach. Repérer les feux du balisage (cardinales, latérales, feu flottant de Calshot Spit).',
+    start: [50.7790, -1.2640], wpts: SOT_AXIS.slice(0, 16),
+    env: { windFrom: 220, windKn: 18, curSet: 250, curKn: 1, night: true },
+    build() {
+      const a = laneShip('SOTin', 1.2, 0, 8); if (a) { a.name = 'Porte-conteneurs'; a.L = 300; }
+      const t = laneMeetAt('SOTout', 50.8330, -1.3140, 9, 6.5); if (t) { t.name = 'Pétrolier'; t.L = 250; }
+      fromTo('sail', 50.7690, -1.2975, 50.7960, -1.3035, 5, 6.5); // de Cowes vers la Hamble
+      fromTo('sail', 50.8069, -1.2762, 50.8000, -1.3000, 5, 6.5); // de Hill Head vers Gurnard, à travers Thorn Channel
+    } },
+
   // ----- Ouessant (DST « Off Ushant »)
   ush_ne: { n: 'Remontée dans la voie montante d\'Ouessant', lvl: 7, vis: 'good', chart: 'ush',
     d: 'Entrée par le sud dans la voie montante (028° puis 060° au coude) : un navire lent à rattraper, des chalutiers dans la voie, la voie descendante chargée au large.',
@@ -389,6 +417,44 @@ export function anchorAhead(Tmin: number, off: number): Target | null {
   return anchorAt(o.x + p.x + q.x, o.y + p.y + q.y);
 }
 /** Navire au mouillage à une position géographique (WGS 84). */
+/** Temps (s) mis par le porteur pour atteindre la projection du point q sur sa route prévue, à ownKn nœuds. */
+function ownEta(q: { x: number; y: number }, ownKn: number): number {
+  const r = S.route, me = S.own;
+  if (!r) return 0;
+  const path = [{ x: me.x, y: me.y }, ...r.wps.slice(r.leg + 1)];
+  return (projOnPolyline(path, q.x, q.y).s / Math.max(ownKn, 1)) * 3600;
+}
+
+/**
+ * Navire de voie (chenal de port) qui passera au point (lat, lon) quand le porteur, supposé à ownKn nœuds sur sa route
+ * prévue, y arrivera. S'il lui faut moins de temps que le porteur pour y parvenir depuis le début de la voie, il attend
+ * amarré au début de la voie et appareille à l'heure voulue (départ d'un quai) ; sinon il est déjà en route.
+ */
+export function laneMeetAt(id: string, lat: number, lon: number, spd: number, ownKn: number, off = 0, o: LaneOpt = {}): Target | null {
+  const l = laneOf(id);
+  if (!l) return null;
+  const q = toXY(lat, lon), tOwn = ownEta(q, ownKn), sMeet = projOnPolyline(l.axis, q.x, q.y).s, tT = (sMeet / spd) * 3600;
+  if (tT >= tOwn) return laneShip(id, sMeet - (spd * tOwn) / 3600, off, spd, o);
+  const t = laneShip(id, 0, off, spd, o);
+  if (!t) return null;
+  Object.assign(t, { stw: 0, cmdStw: 0, vx: 0, vy: 0, berthed: true, departAt: S.t + tOwn - tT });
+  if (t.ais) t.ais.status = 'Amarré';
+  return t;
+}
+
+/**
+ * Cible hors voie partant de (lat0, lon0) vers le point (lat, lon) de la route du porteur, où elle passera quand le porteur
+ * (supposé à ownKn nœuds) y arrivera, puis au-delà sur le même cap. Si elle a le temps, elle attend au départ (voilier sur
+ * coffre, devant un port) et appareille à l'heure voulue ; sinon elle est placée en route sur ce même trajet.
+ */
+export function fromTo(type: TargetType, lat0: number, lon0: number, lat: number, lon: number, spd: number, ownKn: number): Target | null {
+  const a = toXY(lat0, lon0), q = toXY(lat, lon), hdg = n360(brgOf(q.x - a.x, q.y - a.y)), L = Math.hypot(q.x - a.x, q.y - a.y);
+  const T = ownEta(q, ownKn), tT = (L / spd) * 3600, d = tT > T ? L - (spd * T) / 3600 : 0, p = vec(hdg, d);
+  const t = mkT(type, hdg, spd, a.x + p.x, a.y + p.y);
+  if (tT < T - 30) Object.assign(t, { stw: 0, cmdStw: 0, vx: 0, vy: 0, berthed: true, departAt: S.t + T - tT });
+  return t;
+}
+
 export function anchorGeo(lat: number, lon: number): Target | null {
   const p = toXY(lat, lon);
   return anchorAt(p.x, p.y);

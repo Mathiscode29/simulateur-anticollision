@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       zone:
-        description: 'Zone (lh = Le Havre, cal = Calais)'
+        description: 'Zone (lh = Le Havre, cal = Calais, sot = Southampton)'
         default: lh
         required: true
       etapes:
@@ -16,7 +16,7 @@ on:
         required: false
   push:
     branches: ['cartes/**']
-    paths: ['scripts/cartes/telecharger.sh']
+    paths: ['scripts/cartes/telecharger.sh', 'scripts/cartes/sources-uk.sh']
 
 permissions:
   contents: write
@@ -30,14 +30,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal)
-      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || 'lh' }}
+      # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal, cartes/southampton → sot)
+      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || (contains(github.ref_name, 'southampton') && 'sot') || 'lh' }}
       # sur push : étapes lues dans scripts/cartes/etapes.txt (pour ne relancer que ce qui change)
       ETAPES_IN: ${{ github.event.inputs.etapes }}
     steps:
       - uses: actions/checkout@v4
       - name: Outils SIG
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file >/dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file osmium-tool >/dev/null
       - name: Données déjà publiées (conservées, complétées par ce passage)
         run: |
           mkdir -p "$RUNNER_TEMP/out"
@@ -67,6 +67,6 @@ jobs:
           # fichiers de plus de 95 Mo exclus (limite GitHub), signalés dans le rapport
           mkdir -p "$ZONE" && cp -r "$RUNNER_TEMP/out/." "$ZONE/"
           find "$ZONE" -type f -size +95M -printf '- exclu (trop lourd pour git) : %p\n' -delete >> "$ZONE/RAPPORT.md"
-          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
+          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0 ; EMODnet Bathymétrie : CC-BY 4.0 ; UKHO : Open Government Licence v3.0). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
           git add -A && git commit -qm "Données $ZONE ($GITHUB_SHA)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"

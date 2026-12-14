@@ -78,6 +78,8 @@ export interface Target {
   lane?: string; laneDir?: 1 | -1; laneOff?: number;
   /** Navire rendu au port au bout d'une voie d'entrée : amarré, position fixe (ni dérive au vent ni au courant). */
   berthed?: boolean;
+  /** Appareillage différé (s, temps de simulation) : amarré jusque-là, il reprend ensuite sa voie à baseStw. */
+  departAt?: number;
   /** Machine en arrière pour casser l'erre (arrivée au port trop vite) : décélération ≈ 3 fois plus forte. */
   astern?: boolean;
 }
