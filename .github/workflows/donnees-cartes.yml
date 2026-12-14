@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       zone:
-        description: 'Zone (lh = Le Havre, cal = Calais, sot = Southampton, dov = Douvres)'
+        description: 'Zone (lh, cal, sot, dov, bou, dun, fol, ram, gbz, alg, tng, ceu, tar, oue, cqt)'
         default: lh
         required: true
       etapes:
