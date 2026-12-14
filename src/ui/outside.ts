@@ -17,7 +17,8 @@
  *   mouvements de plate-forme (roulis, tangage) d'amplitude modeste pour un VLCC.
  * - Feux de nuit avec halo et reflet sur l'eau, éclairage des emménagements et projecteurs de pont des chalutiers,
  *   vague d'étrave et sillage ; bouées avec voyants et rythmes IALA simplifiés, qui dansent à la houle.
- * - Console d'instruments (répétiteur gyro, axiomètre, indicateur de taux de giration ROT, loch, machine, anémomètre, sondeur).
+ * - Instruments en haut de la vue (V3.9, vue Passerelle) : répétiteur gyro, axiomètre, ROT, loch, machine, anémomètre, sondeur,
+ *   en bandeau compact ; la couronne des relèvements n'apparaît qu'aux jumelles. Le pupitre (HTML) couvre le bas de la vue.
  * Niveau de détail volontairement limité pour rester fluide.
  */
 import { MONO, SANS } from './theme';
@@ -157,16 +158,12 @@ let lastDraw = 0, drawMs = 0;
 let TV = 0;
 const vecM = (b: number, v: number) => ({ x: v * Math.sin(b * D2R), y: v * Math.cos(b * D2R) });
 
-let instH = -1;
 export function drawOutside(): void {
   if (!W || !H) return;
   const now = performance.now();
   // pleine cadence tant que le rendu est léger ; 30 i/s seulement si l'ordinateur peine (rendu > 12 ms)
   if (drawMs > 12 && now - lastDraw < 31) return;
   lastDraw = now;
-  // hauteur de la console d'instruments, pour placer les commandes de manœuvre juste au-dessus
-  const ih = look.inst && !look.binoc ? Math.round(clamp(H * 0.2, 74, 140)) : 0;
-  if (ih !== instH) { instH = ih; cv.parentElement?.style.setProperty('--insth', ih + 'px'); }
   const fr = S.paused || S.over ? 0 : simFrac();
   TV = S.t + fr;
   const O = S.own, o = { ...O, x: O.x + O.vx * K2N * fr, y: O.y + O.vy * K2N * fr, hdg: n360(O.hdg + O.rot * fr) }, sk = sky(), hf = fov();
@@ -207,6 +204,7 @@ export function drawOutside(): void {
   for (const { t, d } of ts) drawTarget(t, d, sk);
   ctx.restore();
   if (!look.aft) ownDeck(sk);
+  instTop = 0;
   if (look.binoc) binocMask(); else { bridgeFrame(sk); if (look.inst) instruments(bf); }
   hud(hf, bf);
   drawMs = drawMs * 0.9 + (performance.now() - now) * 0.1;
@@ -1060,7 +1058,6 @@ function bridgeFrame(sk: Sky): void {
   const c = sk.night ? '#020203' : '#16191c';
   ctx.fillStyle = c;
   ctx.fillRect(0, 0, W, Math.max(6, H * 0.035));
-  if (!look.inst) ctx.fillRect(0, H - Math.max(10, H * 0.06), W, H);
   for (const m of [-90, -54, -18, 18, 54, 90]) { // montants des vitres de passerelle, tous les 36°
     const rel = m - look.rel;
     if (Math.abs(rel) > fov() / 2 + 3) continue;
@@ -1080,9 +1077,11 @@ function binocMask(): void {
 }
 
 function hud(hf: number, bf: number): void {
-  const o = S.own, fs = clamp(W / 90, 10, 13), top = look.binoc ? 6 : Math.max(6, H * 0.035) + 4;
+  const o = S.own, fs = clamp(W / 90, 10, 13), top = look.binoc ? 6 : Math.max(Math.max(6, H * 0.035), instTop) + 4;
   ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
-  // bandeau de relèvements vrais
+  // couronne des relèvements vrais : aux jumelles seulement (V3.9) ; en vue normale, les instruments prennent sa place
+  const ring = look.binoc, y1 = ring ? top + 36 : top;
+  if (ring) {
   ctx.strokeStyle = 'rgba(230,240,245,.75)'; ctx.fillStyle = 'rgba(230,240,245,.9)'; ctx.lineWidth = 1;
   const stepT = hf > 20 ? 5 : 1, lab = hf > 20 ? 10 : 2;
   for (let b = Math.floor((cam.yaw - hf / 2) / stepT) * stepT; b <= cam.yaw + hf / 2; b += stepT) {
@@ -1090,8 +1089,9 @@ function hud(hf: number, bf: number): void {
     ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + (big ? 9 : 5)); ctx.stroke();
     if (big) ctx.fillText(p3(n360(b)), x, top + 10);
   }
-  ctx.fillStyle = '#d8b26a';
+  ctx.fillStyle = 'rgba(236,240,243,.95)';
   ctx.beginPath(); ctx.moveTo(W / 2, top + 26); ctx.lineTo(W / 2 - 5, top + 33); ctx.lineTo(W / 2 + 5, top + 33); ctx.fill();
+  }
   const relB = n360(look.rel + (look.aft ? 180 : 0)), side = relB === 0 ? "dans l'axe" : relB === 180 ? 'sur l\'arrière' : `${relB < 180 ? Math.round(relB) + '° Td' : Math.round(360 - relB) + '° Bd'}`;
   ctx.textAlign = 'left';
   const info = [`REGARD ${p3(cam.yaw)}°T (${side})${look.binoc ? ' · JUMELLES 7×' : ''}`,
@@ -1106,30 +1106,35 @@ function hud(hf: number, bf: number): void {
   if (hover !== null) {
     const rel = Math.atan((hover - W / 2) / cam.F) / D2R;
     info.push(`Relèvement curseur ${n360(cam.yaw + rel).toFixed(1)}°T`);
-    ctx.strokeStyle = 'rgba(216,178,106,.7)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke();
+    if (ring) { ctx.strokeStyle = 'rgba(236,240,243,.7)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke(); }
   }
   // cartouche : fond graphite et filet gris, première ligne en valeur, suivantes atténuées
   const bw = Math.max(...info.map((s) => ctx.measureText(s).width)) + 16, bh = info.length * (fs + 5) + 8;
-  ctx.fillStyle = 'rgba(14,17,20,.72)'; ctx.fillRect(8, top + 36, bw, bh);
-  ctx.fillStyle = '#8c96a0'; ctx.fillRect(8, top + 36, 2, bh);
-  info.forEach((s, i) => { ctx.fillStyle = i ? 'rgba(200,210,218,.85)' : 'rgba(236,240,243,.98)'; ctx.fillText(s, 18, top + 41 + i * (fs + 5)); });
+  ctx.fillStyle = 'rgba(14,17,20,.72)'; ctx.fillRect(8, y1, bw, bh);
+  ctx.fillStyle = '#8c96a0'; ctx.fillRect(8, y1, 2, bh);
+  info.forEach((s, i) => { ctx.fillStyle = i ? 'rgba(200,210,218,.85)' : 'rgba(236,240,243,.98)'; ctx.fillText(s, 18, y1 + 5 + i * (fs + 5)); });
 }
 
 // ---------------------------------------------------------------- console d'instruments
 
-/** Console d'instruments de passerelle (présentation générique, sans charte de constructeur). */
+/** Bas du bandeau d'instruments (px), pour placer le cartouche d'information en dessous. */
+let instTop = 0;
+/** Instruments de passerelle en bandeau compact sous le haut des vitres (V3.9 : à la place de la couronne des relèvements ;
+ *  présentation générique, sans charte de constructeur). */
 function instruments(bf: number): void {
   const o = S.own, pal = S.radar.palette, night = pal === 'NIGHT';
-  const hp = clamp(H * 0.2, 74, 140), y0 = H - hp, cy = y0 + hp * 0.52, r = hp * 0.38;
-  const g = ctx.createLinearGradient(0, y0, 0, H);
-  g.addColorStop(0, night ? '#070707' : '#262b30'); g.addColorStop(1, night ? '#000' : '#121518');
-  ctx.fillStyle = g; ctx.fillRect(0, y0, W, hp);
-  ctx.fillStyle = night ? '#111' : '#3a4148'; ctx.fillRect(0, y0, W, 2);
-  const C = { face: night ? '#030202' : '#0a0d10', ink: night ? '#b4361f' : '#eaf4f8', acc: night ? '#8a2a16' : '#ffb000', dim: night ? '#5a1c10' : '#6c8594', red: night ? '#8a1c10' : '#e5484d', grn: night ? '#3a5a20' : '#3fbf6f' };
-  const n = 7, gap = Math.min(W / n, r * 2.7), x0 = W / 2 - (gap * (n - 1)) / 2;
-  const fs = Math.max(8, r * 0.22);
+  const y0 = Math.max(6, H * 0.035), hp = clamp(H * 0.135, 72, 106), cy = y0 + hp * 0.57, r = hp * 0.36;
+  const n = 7, gap = Math.min((W - 16) / n, r * 2.75), x0 = W / 2 - (gap * (n - 1)) / 2, pw = gap * n + 8;
+  // plaque des répétiteurs suspendue sous le haut des vitres : la vue reste dégagée de part et d'autre
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + hp);
+  g.addColorStop(0, night ? '#0c0d0e' : '#22272c'); g.addColorStop(1, night ? '#050505' : '#15181b');
+  ctx.fillStyle = g; ctx.fillRect(W / 2 - pw / 2, y0, pw, hp);
+  ctx.fillStyle = night ? '#1c1f22' : '#3a4148'; ctx.fillRect(W / 2 - pw / 2, y0 + hp - 2, pw, 2);
+  instTop = y0 + hp;
+  const C = { face: night ? '#030202' : '#0a0d10', ink: night ? '#d9e4ea' : '#eaf4f8', acc: night ? '#e0a040' : '#ffb000', dim: night ? '#8794a0' : '#8698a6', red: night ? '#c0403a' : '#e5484d', grn: night ? '#3fa864' : '#3fbf6f' };
+  const fs = Math.max(10, r * 0.27);
   const dialFace = (x: number) => { ctx.fillStyle = C.face; ctx.beginPath(); ctx.arc(x, cy, r, 0, 7); ctx.fill(); ctx.strokeStyle = C.dim; ctx.lineWidth = 1.5; ctx.stroke(); };
-  const title = (x: number, t: string) => { ctx.fillStyle = C.dim; ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y0 + fs * 0.95); };
+  const title = (x: number, t: string) => { ctx.fillStyle = C.dim; ctx.font = `600 ${fs * 0.85}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y0 + fs * 1.05); };
   const digit = (x: number, y: number, t: string, big = 1) => { ctx.fillStyle = C.ink; ctx.font = `600 ${fs * big}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
   const needle = (x: number, ang: number, len: number, col: string) => {
     ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, cy + r * 0.25); ctx.lineTo(x + Math.sin(ang) * len, cy + r * 0.25 - Math.cos(ang) * len); ctx.stroke();

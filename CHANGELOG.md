@@ -7,6 +7,15 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.9 — 14 décembre 2026
+Refonte demandée par Mathis : les vues Visuel et Passerelle fusionnent en une seule vue **Passerelle**.
+- **Vue extérieure en pleine largeur**, sans le panneau de droite (il s'ouvre en volet par Menu ou Journal).
+- **Instruments en haut** (gyro, barre, ROT, loch / GNSS, machine, vent apparent, sondeur) en bandeau compact sous le haut des vitres, à la place de la couronne des relèvements ; touche I ou Instruments pour les masquer.
+- **Couronne des relèvements aux jumelles seulement** (B ou molette).
+- **Pupitre en bas**, en légère perspective : écran radar et écran ECDIS inclinés vers le chef de quart (un clic ouvre la vue Radar ou ECDIS complète), barre (mode AUTO / MANU, cap ordonné, axiomètre) et transmetteur d'ordres à manette, alarme à acquitter. Un clic sur la barre ouvre le volet de barre (pilote automatique ou barre manuelle, variations de cap, barre maximale, propulseur d'étrave) ; un clic sur le transmetteur ouvre ses crans.
+- **Barre supérieure** : Radar, ECDIS, Passerelle, Journal (le journal remplace l'ancien bouton Visuel), Débrief. La disposition « Radar + ECDIS côte à côte » est retirée.
+- Performance : vue Passerelle ≈ 1,7 à 2 ms de script par image (1 600 × 900), au niveau de l'ancienne vue Visuel et en dessous de l'ancienne vue Passerelle (≈ 2,3 ms).
+
 ## V3.8 — 14 décembre 2026
 - **Barre supérieure en mode Nuit** : le noir de la console radar ne s'applique plus qu'en vue Radar, à la demande de Mathis ; dans les autres vues (ECDIS, Visuel, Passerelle, Débrief), la barre reprend son gris anthracite d'origine.
 

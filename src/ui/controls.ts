@@ -11,7 +11,7 @@ import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
 import { brgFromOwn, cursor, eblHandle, eblHit, eblText, eblUI, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
-import { centreOnOwn, ecdisConsole, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
+import { centreOnOwn, ecdisConsole, ecur, fromScr, mini, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
 import { CHART, checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
 import { beep, ensureAudio, hornCfg } from './audio';
@@ -24,31 +24,38 @@ import { CONTOURS, blockCoef, nextContour, squatOf, suggestedSafetyDepth } from 
 import { engineTxt } from '../sim/physics';
 
 /** Vue affichée : la simulation tourne quelle que soit la vue. */
-export type View = 'radar' | 'ecdis' | 'split' | 'visual' | 'bridge' | 'debrief';
-const VIEWS: View[] = ['radar', 'ecdis', 'split', 'visual', 'bridge', 'debrief'];
-/** Vue Passerelle : visuel + radar + ECDIS (bridge) ou radar + ECDIS côte à côte (split). */
-let bridgeLayout: 'bridge' | 'split' = 'bridge';
-const isBridge = (v: View) => v === 'bridge' || v === 'split';
+export type View = 'radar' | 'ecdis' | 'bridge' | 'debrief';
+const VIEWS: View[] = ['radar', 'ecdis', 'bridge', 'debrief'];
 /** Vues parcourues par la touche V (le débrief s'ouvre depuis le bilan). */
-const CYCLE = (): View[] => ['radar', 'ecdis', 'visual', bridgeLayout];
+const CYCLE: View[] = ['radar', 'ecdis', 'bridge'];
 export let currentView: View = 'radar';
+/** Vue Passerelle (V3.9) : vue extérieure en pleine largeur, instruments en haut et pupitre en bas (écran radar, écran ECDIS,
+ *  barre, transmetteur d'ordres). Le scope radar est déplacé dans l'écran du pupitre, puis remis dans la console radar. */
+function placeRadar(v: View): void {
+  const rw = $('radarWrap'), slot = $('dkRadarSlot');
+  if (v === 'bridge') { if (rw.parentElement !== slot) slot.appendChild(rw); }
+  else if (rw.parentElement === slot) $('rcon').insertBefore(rw, $('rcR'));
+}
+/** Volet du pupitre ouvert d'un clic (barre ou transmetteur d'ordres), un seul à la fois. */
+type DeskPop = 'helm' | 'tele' | '';
+let deskPop: DeskPop = '';
+function setPop(p: DeskPop): void {
+  deskPop = p;
+  document.body.classList.remove('pop-helm', 'pop-tele');
+  if (p) document.body.classList.add('pop-' + p);
+}
 function setView(v: View): void {
   if (v === 'debrief' && !RP.d && !(S.over && openDebrief())) { logE('Débrief : terminez d\'abord l\'exercice.', 'warn'); openOv('ovBilan'); return; }
   const was = currentView;
   currentView = v;
-  if (v !== was) closeDrawer();
+  if (v !== was) { closeDrawer(); setPop(''); }
+  placeRadar(v);
   document.body.classList.remove(...VIEWS.map((x) => 'view-' + x));
   document.body.classList.add('view-' + v);
   if (v === 'debrief') showTab('debrief');
   else if (was === 'debrief') showTab('conduite');
 }
 
-/** Interface : affichage de la vue visuelle (commandes de manœuvre, ECDIS incrusté). */
-export const ui = { mano: true, mini: true };
-function bodyFlags(): void {
-  document.body.classList.toggle('mano-on', ui.mano);
-  document.body.classList.toggle('mini-on', ui.mini);
-}
 
 /** Vue Radar sur ordinateur : le panneau de droite devient un volet ouvert par les touches de la console. */
 let drawerTab = '';
@@ -64,6 +71,8 @@ function openDrawer(tab: string, to?: string): void {
 }
 function closeDrawer(): void { document.body.classList.remove('drawer-on'); drawerTab = ''; }
 const consoleOn = () => currentView === 'radar' && window.matchMedia('(min-width: 1000px)').matches;
+/** Vue Passerelle sur ordinateur : pupitre en bas, le panneau général devient un volet. */
+const deskOn = () => currentView === 'bridge';
 /** Vue ECDIS sur ordinateur : bandeau dédié à droite de la carte (le panneau général devient un volet). */
 const ecConsoleOn = () => currentView === 'ecdis' && window.matchMedia('(min-width: 1000px)').matches;
 /** Rubrique ouverte du bandeau ECDIS (une seule à la fois, ouverte d'un clic). */
@@ -185,13 +194,8 @@ const SEGS: Record<string, Seg> = {
   scen: { g: () => selScen || S.scen, s: (v) => { selScen = v; if (!S.started || S.over) { S.scen = v; applyScenarioEnv(v); syncEnv(); } } },
   routeShow: { g: () => (S.route?.show ? '1' : '0'), s: (v) => { if (S.route) S.route.show = v === '1'; } },
   xteLim: { g: () => String(S.route?.xteLim ?? 1), s: (v) => { if (S.route) S.route.xteLim = +v; } },
-  view: { g: () => (currentView === 'split' ? 'bridge' : currentView), s: (v) => {
-    if (v === 'bridge') { if (isBridge(currentView)) bridgeLayout = currentView === 'bridge' ? 'split' : 'bridge'; setView(bridgeLayout); } else setView(v as View);
-  } },
-  layout: { g: () => bridgeLayout, s: (v) => { bridgeLayout = v as typeof bridgeLayout; if (isBridge(currentView)) setView(bridgeLayout); } },
+  view: { g: () => currentView, s: (v) => setView(VIEWS.includes(v as View) ? (v as View) : 'bridge') },
   inst: { g: () => (look.inst ? '1' : '0'), s: (v) => (look.inst = v === '1') },
-  mano: { g: () => (ui.mano ? '1' : '0'), s: (v) => { ui.mano = v === '1'; bodyFlags(); } },
-  mini: { g: () => (ui.mini ? '1' : '0'), s: (v) => { ui.mini = v === '1'; bodyFlags(); } },
   pred: { g: () => String(S.ecdis.pred), s: (v) => (S.ecdis.pred = +v) },
   thr: { g: () => String(S.own.thr ?? 0), s: (v) => setThr(+v) },
   ecShades: { g: () => String(S.ecdis.shades), s: (v) => { S.ecdis.shades = +v === 2 ? 2 : 4; logE(`ECDIS : ${S.ecdis.shades} teintes de profondeur`); } },
@@ -349,8 +353,9 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   trialKey() { setTrial(!R().trial); if (R().trial) openDrawer('radar', 'trialBox'); },
   goView(v) { closeDrawer(); SEGS.view.s(v); },
   drawer(v, to) { if (!v || (drawerTab === v && document.body.classList.contains('drawer-on') && !to)) closeDrawer(); else openDrawer(v, to); },
-  manoT() { ui.mano = !ui.mano; bodyFlags(); },
-  miniT() { ui.mini = !ui.mini; bodyFlags(); },
+  journal() { ACT.drawer('journal'); },
+  pop(v) { setPop(deskPop === v ? '' : (v as DeskPop)); },
+  miniScale() { miniCycle(); },
   tele(v) { S.own.tele = +v; logE(`Machine : ${TELE[+v].n}`); },
   rng(v) { rangeStep(+v); },
   dropSel() { if (S.sel !== null) cancelTrack(S.sel); },
@@ -533,8 +538,9 @@ function updExo(): void {
 
 /** Console radar : cartouches, EBL/VRM, alerte, cibles, vent et fonds, autour du scope. */
 function updConsole(): void {
-  radarConsole.on = consoleOn();
-  if (!radarConsole.on) return;
+  // l'écran radar du pupitre (vue Passerelle) reprend la présentation de la console : scope seul, sans cartouches
+  radarConsole.on = consoleOn() || deskOn();
+  if (!consoleOn()) return;
   const Rr = R(), o = S.own, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
   const onOff = (id: string, on: boolean) => $(id).classList.toggle('on', on);
   tx('rcRng', `${Rr.range} NM`);
@@ -660,38 +666,61 @@ function updEcConsole(): void {
   $('ecSounder').classList.toggle('off', !E.layers.sounder);
 }
 
-/** Console de manœuvre de la vue visuelle et propulseur d'étrave. */
-function updMano(): void {
-  const o = S.own, th = o.ship.thruster, act = o.thrAct ?? 0;
-  $('mRudTxt').textContent = o.ap ? fmtR(o.rudCmd ?? o.rud) + '°' : fmtR(o.manRud) + '°';
-  $('mRudAct').textContent = `réel ${fmtR(o.rud)}°`;
-  $('mHelm').textContent = o.ap ? `PILOTE AUTO ${p3(o.cmdHdg)}°` : 'MANUELLE';
+/** Lever du transmetteur d'ordres du pupitre : angle de chaque cran (arrière à gauche, stop en haut, avant à droite). */
+const TELE_A = TELE.map((t, i) => (t.f < 0 ? -80 + 40 * i : t.f === 0 ? 0 : 16 * (i - TELE.findIndex((x) => x.f === 0))));
+/** Pupitre de la vue Passerelle : barre, transmetteur d'ordres, alarme, et volets de commande (propulseur d'étrave). */
+function updDesk(): void {
+  const o = S.own, th = o.ship.thruster, act = o.thrAct ?? 0, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
+  const side = (v: number) => (Math.round(v) === 0 ? '0°' : `${v < 0 ? 'Bd' : 'Td'} ${Math.abs(Math.round(v))}°`);
+  tx('mRudTxt', side(o.ap ? (o.rudCmd ?? o.rud) : o.manRud));
+  tx('mRudAct', `réel ${side(o.rud)}`);
   const sl = $in('mRudSl');
   if (document.activeElement !== sl) sl.value = String(Math.round(o.ap ? o.rud : o.manRud));
-  $('mRotTxt').textContent = `ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}°/min · cap ${o.hdg.toFixed(1)}°`;
-  $('mTeleTxt').textContent = `${engineTxt(o)}${o.revUntil > 0 ? ` · renv. ${Math.max(0, Math.ceil(o.revUntil - S.t))} s` : ''}`;
+  tx('mRotTxt', `ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}°/min · cap ${o.hdg.toFixed(1)}°`);
+  tx('mTeleTxt', `${TELE[o.tele].n} · ${engineTxt(o)}${o.revUntil > 0 ? ` · renversement ${Math.max(0, Math.ceil(o.revUntil - S.t))} s` : ''}`);
   document.querySelectorAll<HTMLButtonElement>('#mTele button').forEach((b) => b.classList.toggle('on', +b.dataset.v! === o.tele));
   const f = $('mThrFill');
   f.style.left = `${50 + Math.min(0, act) * 50}%`; f.style.width = `${Math.abs(act) * 50}%`;
   const U = Math.hypot(o.u, o.v), eff = Math.round(100 / (1 + U * U));
   const txt = th ? `${act === 0 ? 'arrêt' : `${act < 0 ? 'Bd' : 'Td'} ${Math.round(Math.abs(act) * 100)} %`} · efficacité ≈ ${eff} %` : 'pas de propulseur';
-  $('mThrTxt').textContent = txt;
+  tx('mThrTxt', txt);
   $('thrTxt').textContent = th ? `${txt} · ${th.kW} kW` : '';
+  if (!deskOn()) return;
+  // pupitre : mode de barre, cap ordonné, axiomètre (réel en aplat, ordre en repère), transmetteur
+  tx('dkMode', o.ap ? 'AUTO' : 'MANU');
+  tx('dkCmd', o.ap ? `${p3(o.cmdHdg)}°` : side(o.manRud));
+  tx('dkRudTxt', `barre ${side(o.rud)} · ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}`);
+  const rf = $('dkRudFill'), rc = $('dkRudCmd'), ra = clamp(o.rud / 35, -1, 1), rcmd = clamp((o.ap ? (o.rudCmd ?? o.rud) : o.manRud) / 35, -1, 1);
+  rf.style.left = `${50 + Math.min(0, ra) * 50}%`; rf.style.width = `${Math.abs(ra) * 50}%`;
+  rf.className = ra < 0 ? 'p' : 's';
+  rc.style.left = `${50 + rcmd * 50}%`;
+  $('dkAuto').style.display = o.ap ? '' : 'none';
+  $('dkMan').style.display = o.ap ? 'none' : '';
+  tx('dkCmd2', `${p3(o.cmdHdg)}°`);
+  tx('dkHdg2', `cap ${o.hdg.toFixed(1)}°`);
+  tx('dkTeleN', TELE[o.tele].n);
+  tx('dkRpm', engineTxt(o) + (o.revUntil > S.t ? ' · renv.' : ''));
+  const lv = $('dkLever'), tr = `rotate(${TELE_A[o.tele]}deg)`;
+  if (lv.style.transform !== tr) lv.style.transform = tr;
+  tx('dkEcScale', mini.mode === 'AUTO' ? 'AUTO' : `${mini.mode} NM`);
+  const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('dkAlarm');
+  tx('dkAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'Aucune alarme');
+  ab.className = `dkunit dkalarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
+  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=binoc]').forEach((b) => b.classList.toggle('on', look.binoc));
+  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=lookAft]').forEach((b) => b.classList.toggle('on', look.aft));
+  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=inst]').forEach((b) => b.classList.toggle('on', look.inst));
+  $('dkHelm').classList.toggle('on', deskPop === 'helm');
+  $('dkTeleU').classList.toggle('on', deskPop === 'tele');
 }
 
 export function upd(): void {
   updDebrief();
   updExo();
-  updMano();
+  updDesk();
   updConsole();
   updEcConsole();
   document.body.classList.toggle('has-report', !!S.report);
   $('palBtn').textContent = R().palette === 'DAY' ? 'Jour' : 'Nuit';
-  document.querySelector('.vbar [data-act=manoT]')?.classList.toggle('on', ui.mano);
-  document.querySelector('.vbar [data-act=miniT]')?.classList.toggle('on', ui.mini);
-  document.querySelector('.vbar [data-act=binoc]')?.classList.toggle('on', look.binoc);
-  document.querySelector('.vbar [data-act=lookAft]')?.classList.toggle('on', look.aft);
-  document.querySelector('.vbar [data-act=inst]')?.classList.toggle('on', look.inst);
   const o = S.own, Rs = S.radar, e = S.env;
   $('clock').textContent = 'T+' + fT(S.t);
   setIcon($('play'), S.paused ? 'play' : 'pause');
@@ -743,6 +772,7 @@ export function upd(): void {
     const v = k.g();
     sg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
   });
+  $('jrnBtn').classList.toggle('on', drawerTab === 'journal' && document.body.classList.contains('drawer-on'));
   document.querySelectorAll<HTMLButtonElement>('#tele button').forEach((b) => b.classList.toggle('on', +b.dataset.v! === o.tele));
   $('apBox').style.display = o.ap ? '' : 'none';
   $('manBox').style.display = o.ap ? 'none' : '';
@@ -842,12 +872,12 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   }).join('');
   $('tele').innerHTML = TELE.map((t, i) => `<button data-act="tele" data-v="${i}" class="${t.f < 0 ? 'ast' : ''}">${t.n}</button>`).reverse().join('');
   $('mTele').innerHTML = TELE.map((t, i) => `<button data-act="tele" data-v="${i}" class="${t.f < 0 ? 'ast' : t.f > 0 ? 'fw' : ''}">${t.n}</button>`).reverse().join('');
+  // graduations du transmetteur du pupitre : un trait par cran
+  $('dkTicks').innerHTML = TELE_A.map((a) => { const s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180); return `<path d="M${(50 + s * 34).toFixed(1)} ${(52 - c * 34).toFixed(1)}L${(50 + s * 44).toFixed(1)} ${(52 - c * 44).toFixed(1)}"/>`; }).join('');
   setPalette(R().palette);
-  bodyFlags();
   // fenêtres : clic sur le fond pour fermer
   document.querySelectorAll<HTMLElement>('.ov').forEach((ov) => ov.addEventListener('pointerdown', (ev) => { if (ev.target === ov) closeOv(); }));
   $in('mRudSl').addEventListener('input', (e) => { setManRud(+(e.target as HTMLInputElement).value); $in('rudSl').value = String(S.own.manRud); upd(); });
-  $('miniWrap').addEventListener('pointerdown', () => { miniCycle(); upd(); });
 
   document.addEventListener('pointerdown', ensureAudio);
   document.addEventListener('click', (ev) => {
@@ -991,7 +1021,7 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     ensureAudio();
     const k = ev.key;
     let done = true;
-    if (k === 'Escape') { if (ovOpen) closeOv(); else if (document.body.classList.contains('set-open')) toggleSettings(false); else closeDrawer(); ev.preventDefault(); upd(); return; }
+    if (k === 'Escape') { if (ovOpen) closeOv(); else if (document.body.classList.contains('set-open')) toggleSettings(false); else if (deskPop) setPop(''); else closeDrawer(); ev.preventDefault(); upd(); return; }
     if (k === '?') { if (ovOpen === 'ovHelp') closeOv(); else openOv('ovHelp'); ev.preventDefault(); return; }
     if (ovOpen) return; // fenêtre ouverte : pas de raccourcis
     if (currentView === 'debrief' && RP.d && [' ', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(k)) {
@@ -1020,7 +1050,7 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     else if (k === 'n' || k === 'N') { const seq: RadarSettings['orient'][] = R().motion === 'TM' ? ['NU', 'CU'] : ['NU', 'CU', 'HU']; setOrient(seq[(seq.indexOf(R().orient) + 1) % seq.length]); }
     else if (k === 't' || k === 'T') setTrial(!R().trial);
     else if (k === 'Enter') ackAll();
-    else if (k === 'v' || k === 'V') { const c = CYCLE(); setView(c[(Math.max(0, c.indexOf(currentView)) + 1) % c.length]); }
+    else if (k === 'v' || k === 'V') setView(CYCLE[(Math.max(-1, CYCLE.indexOf(currentView)) + 1) % CYCLE.length]);
     else if (k === 'q' || k === 'Q') lookBy(ev.shiftKey ? -2 : -10);
     else if (k === 'd' || k === 'D') lookBy(ev.shiftKey ? 2 : 10);
     else if (k === 'z' || k === 'Z') { look.rel = 0; look.aft = false; }

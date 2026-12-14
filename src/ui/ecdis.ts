@@ -332,14 +332,15 @@ function drawSounderPanel(pal: EPal, fs: number): void {
 
 // ---------------------------------------------------------------- ECDIS incrusté (vue visuelle)
 
-const mini = { cv: null as HTMLCanvasElement | null, ctx: null as CanvasRenderingContext2D | null, W: 0, H: 0, DPR: 1,
+export const mini = { cv: null as HTMLCanvasElement | null, ctx: null as CanvasRenderingContext2D | null, W: 0, H: 0, DPR: 1,
   view: { cx: 0, cy: 0, range: 0.5, follow: true, lead: 0.12 } as View, mode: 'AUTO' as 'AUTO' | number };
 const MINI_STEPS: ('AUTO' | number)[] = ['AUTO', 0.25, 0.5, 0.75, 1.5, 3];
 
 export function initMini(canvas: HTMLCanvasElement): void {
   mini.cv = canvas; mini.ctx = canvas.getContext('2d')!;
   const rs = () => {
-    const r = canvas.getBoundingClientRect();
+    // taille de mise en page (clientWidth) : l'écran du pupitre est incliné en perspective (V3.9)
+    const r = { width: canvas.clientWidth, height: canvas.clientHeight };
     mini.DPR = Math.min(2, window.devicePixelRatio || 1); mini.W = r.width; mini.H = r.height;
     canvas.width = Math.max(1, Math.round(r.width * mini.DPR)); canvas.height = Math.max(1, Math.round(r.height * mini.DPR));
   };

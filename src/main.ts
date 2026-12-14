@@ -40,10 +40,10 @@ function frame(now: number): void {
   }
   setSimFrac(acc);
   const v = currentView;
-  if (v === 'radar' || v === 'split' || v === 'bridge') draw();
-  if (v === 'ecdis' || v === 'split' || v === 'bridge') drawEcdis();
-  if (v === 'visual' || v === 'bridge') drawOutside();
-  if (v === 'visual') drawMini();
+  // vue Passerelle : vue extérieure + écrans réduits du pupitre (scope radar, ECDIS à zoom automatique)
+  if (v === 'radar' || v === 'bridge') draw();
+  if (v === 'ecdis') drawEcdis();
+  if (v === 'bridge') { drawOutside(); drawMini(); }
   if (v === 'debrief') drawDebrief();
   drawRudder();
   drawTelegraph();

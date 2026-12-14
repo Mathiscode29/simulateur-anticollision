@@ -17,7 +17,7 @@
   <button id="exoBtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg><span id="exoName">Exercices</span></button>
   <button id="bilanBtn" data-act="ovBilan" title="Bilan de l'exercice terminé">Bilan</button>
   <span class="sp"></span>
-  <div class="seg" data-seg="view" title="Vue (touche V) : la simulation continue pendant le changement"><button data-v="radar">Radar</button><button data-v="ecdis">ECDIS</button><button data-v="visual">Visuel</button><button data-v="bridge" title="Passerelle : visuel, radar et ECDIS (cliquer à nouveau : radar + ECDIS côte à côte)">Passerelle</button><button data-v="debrief" id="dbViewBtn" title="Rejeu de l'exercice terminé">Débrief</button></div>
+  <div class="seg" data-seg="view" title="Vue (touche V) : la simulation continue pendant le changement"><button data-v="radar">Radar</button><button data-v="ecdis">ECDIS</button><button data-v="bridge" title="Passerelle : vue extérieure, instruments et pupitre (radar, ECDIS, barre, machine)">Passerelle</button><button id="jrnBtn" data-act="journal" title="Journal de passerelle, mémo RIPAM, fin de l'exercice">Journal</button><button data-v="debrief" id="dbViewBtn" title="Rejeu de l'exercice terminé">Débrief</button></div>
   <button id="palBtn" data-act="pal" title="Palette d'affichage : cliquer pour passer de jour à nuit">Nuit</button>
   <button id="fsBtn" data-act="fullscreen" title="Plein écran (F11)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   <button id="setBtn" data-act="settings" title="Réglages (présentation radar, alertes, ECDIS, affichage, son)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><path d="M15 4.5v5M9 14.5v5"/></svg></button>
@@ -27,21 +27,52 @@
 <main>
 <div id="left">
   <div id="visualWrap"><canvas id="outside"></canvas>
-    <div class="vbar"><button data-act="look" data-v="-10" title="Regard à gauche (Q)">◀</button><button data-act="lookFwd" title="Regard sur l'avant (Z)">Avant</button><button data-act="look" data-v="10" title="Regard à droite (D)">▶</button><button data-act="lookAft" title="Regard sur l'arrière depuis l'aileron (X)">Arrière</button><button data-act="binoc" title="Jumelles 7× (B ou molette)">Jumelles</button><button data-act="inst" title="Console d'instruments (I)">Instruments</button><button data-act="manoT" title="Commandes de manœuvre : barre, machine, propulseur d'étrave">Commandes</button><button data-act="miniT" title="ECDIS en incrustation, zoom automatique en manœuvre">ECDIS</button></div>
-    <div id="miniWrap" title="ECDIS en incrustation : cliquer pour changer l'échelle (AUTO = zoom selon la vitesse)"><canvas id="miniEc"></canvas></div>
-    <div id="mano">
-      <div class="mcol mtele"><div class="mh">MACHINE</div><div id="mTele"></div><div class="mro" id="mTeleTxt"></div></div>
-      <div class="mcol mrud"><div class="mh">BARRE <span id="mHelm" class="mtag"></span></div>
-        <div class="mbig"><b id="mRudTxt">0</b><span id="mRudAct"></span></div>
+    <div id="desk">
+      <div class="dkbody">
+        <div class="dkscr dkl" id="dkRadar"><div class="dkslot" id="dkRadarSlot"></div><button class="dkhit" data-act="goView" data-v="radar" title="Radar : cliquer pour passer à la console radar complète"></button><span class="dklab">Radar</span></div>
+        <div class="dkmid">
+          <div class="dkkeys"><button data-act="look" data-v="-10" title="Regard à gauche (Q)"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button data-act="lookFwd" title="Regard sur l'avant (Z)">Avant</button><button data-act="look" data-v="10" title="Regard à droite (D)"><svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button data-act="lookAft" title="Regard sur l'arrière depuis l'aileron (X)">Arrière</button><button data-act="binoc" title="Jumelles 7× (B ou molette) : la couronne des relèvements apparaît">Jumelles</button><button data-act="inst" title="Instruments en haut de la vue (I)">Instruments</button><button data-act="drawer" data-v="conduite" title="Conduite complète : signaux sonores, transmetteur, propulseur">Menu</button></div>
+          <div class="dkunits">
+            <button class="dkunit" id="dkHelm" data-act="pop" data-v="helm" title="Barre : pilote automatique ou barre manuelle, cap ordonné, propulseur d'étrave">
+              <span class="dkh">Barre <em id="dkMode">AUTO</em></span>
+              <b id="dkCmd">000°</b>
+              <span class="dkrud"><i id="dkRudFill"></i><u id="dkRudCmd"></u><s></s></span>
+              <small id="dkRudTxt">barre 0°</small>
+            </button>
+            <button class="dkunit dkchad" id="dkTeleU" data-act="pop" data-v="tele" title="Transmetteur d'ordres (chadburn) : ↑ ↓ au clavier">
+              <span class="dkh">Machine</span>
+              <svg class="dkdial" viewBox="0 0 100 56" aria-hidden="true"><path class="ast" d="M10.4 47.1A40 40 0 0 1 43.1 12.6"/><path class="fw" d="M56.9 12.6A40 40 0 0 1 89.6 47.1"/><g id="dkTicks"></g><text x="16" y="54">AR</text><text x="84" y="54">AV</text><g id="dkLever"><path d="M50 52V16"/><circle cx="50" cy="14" r="4"/></g><circle class="hub" cx="50" cy="52" r="4"/></svg>
+              <b id="dkTeleN">Stop</b>
+              <small id="dkRpm"></small>
+            </button>
+            <button class="dkunit dkalarm" id="dkAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">Aucune alarme</button>
+          </div>
+        </div>
+        <div class="dkscr dkr" id="dkEcdis"><canvas id="miniEc"></canvas><button class="dkhit" data-act="goView" data-v="ecdis" title="ECDIS : cliquer pour passer à l'ECDIS complet"></button><button class="dkzoom" data-act="miniScale" id="dkEcScale" title="Échelle de l'écran ECDIS (AUTO = zoom selon la vitesse)">AUTO</button><span class="dklab">ECDIS</span></div>
+      </div>
+    </div>
+    <div class="dkpop" id="dkPop-helm">
+      <div class="dkph"><b>Barre</b><div class="seg" data-seg="ap"><button data-v="1">Auto</button><button data-v="0">Manu</button></div><span class="sp"></span><button class="dkx" data-act="pop" data-v="" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div id="dkAuto">
+        <div class="dkbig"><span>Cap ordonné</span><b id="dkCmd2">000°</b><small id="dkHdg2"></small></div>
+        <div class="dkgrid"><button data-act="hdg" data-v="-10">−10</button><button data-act="hdg" data-v="-5">−5</button><button data-act="hdg" data-v="-1">−1</button><button data-act="hdg" data-v="1">+1</button><button data-act="hdg" data-v="5">+5</button><button data-act="hdg" data-v="10">+10</button></div>
+        <div class="dkline"><span>Barre max</span><div class="seg" data-seg="rudLim"><button data-v="10">10°</button><button data-v="20">20°</button><button data-v="35">35°</button></div></div>
+      </div>
+      <div id="dkMan">
+        <div class="dkbig"><span>Barre</span><b id="mRudTxt">0</b><small id="mRudAct"></small></div>
         <input type="range" id="mRudSl" min="-35" max="35" step="1" value="0" title="Barre manuelle (← → : ±5°)">
         <div class="mrow"><button data-act="rud" data-v="-35" class="p">35</button><button data-act="rud" data-v="-20" class="p">20</button><button data-act="rud" data-v="-10" class="p">10</button><button data-act="rud" data-v="0">0</button><button data-act="rud" data-v="10" class="s">10</button><button data-act="rud" data-v="20" class="s">20</button><button data-act="rud" data-v="35" class="s">35</button></div>
-        <div class="mro" id="mRotTxt"></div>
       </div>
-      <div class="mcol mthr"><div class="mh">PROPULSEUR D'ÉTRAVE</div>
-        <div class="seg thrseg" data-seg="thr" title="Propulseur d'étrave : sens de la poussée sur l'étrave"><button data-v="-1" title="Étrave sur bâbord, pleine poussée (W)">◀◀</button><button data-v="-0.5" title="Étrave sur bâbord, demi-poussée">◀</button><button data-v="0" title="Arrêt">0</button><button data-v="0.5" title="Étrave sur tribord, demi-poussée">▶</button><button data-v="1" title="Étrave sur tribord, pleine poussée (C)">▶▶</button></div>
-        <div class="tbar"><i id="mThrFill"></i><b></b></div>
-        <div class="mro" id="mThrTxt"></div>
-      </div>
+      <div class="dkro" id="mRotTxt"></div>
+      <div class="dksec">Propulseur d'étrave</div>
+      <div class="seg thrseg" data-seg="thr" title="Propulseur d'étrave : sens de la poussée sur l'étrave"><button data-v="-1" title="Étrave sur bâbord, pleine poussée (W)">◀◀</button><button data-v="-0.5" title="Étrave sur bâbord, demi-poussée">◀</button><button data-v="0" title="Arrêt">0</button><button data-v="0.5" title="Étrave sur tribord, demi-poussée">▶</button><button data-v="1" title="Étrave sur tribord, pleine poussée (C)">▶▶</button></div>
+      <div class="tbar"><i id="mThrFill"></i><b></b></div>
+      <div class="dkro" id="mThrTxt"></div>
+    </div>
+    <div class="dkpop" id="dkPop-tele">
+      <div class="dkph"><b>Transmetteur d'ordres</b><span class="sp"></span><button class="dkx" data-act="pop" data-v="" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div id="mTele"></div>
+      <div class="dkro" id="mTeleTxt"></div>
     </div>
   </div>
   <div id="rcon">
@@ -91,8 +122,7 @@
         <button class="rbtn" data-act="trialKey" id="rcTrial" title="Manœuvre d'essai (T)">TRIAL</button>
         <button class="rbtn" data-act="drawer" data-v="conduite" title="Barre, propulseur d'étrave, transmetteur, sifflet">BARRE</button>
         <button class="rbtn" data-act="goView" data-v="ecdis" title="Vue ECDIS">ECDIS</button>
-        <button class="rbtn" data-act="goView" data-v="visual" title="Vue extérieure">VISUEL</button>
-        <button class="rbtn" data-act="goView" data-v="bridge" title="Passerelle : visuel, radar et ECDIS">PASSERELLE</button>
+        <button class="rbtn" data-act="goView" data-v="bridge" title="Passerelle : vue extérieure et pupitre">PASSERELLE</button>
         <button class="rbtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice">EXERCICE</button>
         <button class="rbtn" data-act="drawer" data-v="journal" title="Journal de passerelle, mémo RIPAM, fin de l'exercice">JOURNAL</button>
         <button class="rbtn" data-act="settings" title="Réglages">RÉGLAGES</button>
@@ -171,7 +201,7 @@
       <button data-act="drawer" data-v="conduite" title="Barre, propulseur d'étrave, transmetteur, sifflet">Barre</button>
       <button data-act="drawer" data-v="journal" title="Journal de passerelle, mémo RIPAM, fin de l'exercice">Journal</button>
       <button data-act="goView" data-v="radar" title="Vue Radar">Radar</button>
-      <button data-act="goView" data-v="visual" title="Vue extérieure">Visuel</button>
+      <button data-act="goView" data-v="bridge" title="Passerelle : vue extérieure et pupitre">Passerelle</button>
       <button data-act="ovExo" title="Choisir, lancer ou terminer un exercice">Exercice</button>
     </div>
   </div>
@@ -350,8 +380,7 @@
   </details>
   <details open><summary>Affichage</summary>
     <div class="row"><span class="lbl">Palette</span><div class="seg" data-seg="palette"><button data-v="DAY">Jour</button><button data-v="NIGHT">Nuit</button></div></div>
-    <div class="row"><span class="lbl">Vue Passerelle</span><div class="seg" data-seg="layout"><button data-v="bridge" title="Visuel en haut, radar et ECDIS en bas">Visuel + radar + ECDIS</button><button data-v="split">Radar + ECDIS</button></div></div>
-    <div class="row"><span class="lbl">Vue visuelle</span><div class="seg" data-seg="inst"><button data-v="1">Instruments</button><button data-v="0">Sans</button></div><div class="seg" data-seg="mano"><button data-v="1">Commandes</button><button data-v="0">Sans</button></div><div class="seg" data-seg="mini"><button data-v="1">ECDIS incrusté</button><button data-v="0">Sans</button></div></div>
+    <div class="row"><span class="lbl">Vue Passerelle</span><div class="seg" data-seg="inst"><button data-v="1">Instruments</button><button data-v="0">Sans</button></div></div>
   </details>
   <details open><summary>Son</summary>
     <div class="row"><span class="lbl">Sons entendus</span><div class="seg" data-seg="hornOn" title="Jouer les signaux sonores (le vôtre et ceux des navires à portée d'audibilité)"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
@@ -412,14 +441,14 @@
         <tr><td>N</td><td>orientation (north / course / head up)</td></tr>
         <tr><td>T</td><td>manœuvre d'essai</td></tr>
         <tr><td>Entrée</td><td>acquitter les alertes</td></tr>
-        <tr><td>V</td><td>vue radar / ECDIS / visuel / passerelle</td></tr>
+        <tr><td>V</td><td>vue radar / ECDIS / passerelle</td></tr>
         <tr><td>Console radar : CENTRE</td><td>clic : MAX VIEW (navire sur l'arrière) ↔ CENTRE ; clic droit sur le scope : navire à l'endroit du clic (OFF CENTRE)</td></tr>
         <tr><td>Console radar : EBL / VRM</td><td>EBL 1 / 2 l'allume ; clic sur le trait puis saisir la boule au bout pour l'orienter · VRM 1 / 2 l'allume, + / − par 0,1 NM</td></tr>
         <tr><td>Console radar : RM(T) / RM(R) / TM</td><td>mouvement relatif à sillages vrais, relatif à sillages relatifs, mouvement vrai ; TRAILS les affiche ou les masque</td></tr>
         <tr><td>Clic sur les inscriptions du scope</td><td>orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande, anti-clutter mer</td></tr>
         <tr><td>Q / D, Z, X</td><td>regard à gauche / à droite, sur l'avant, sur l'arrière</td></tr>
-        <tr><td>B, molette (visuel)</td><td>jumelles 7×</td></tr>
-        <tr><td>I</td><td>console d'instruments (vue extérieure)</td></tr>
+        <tr><td>B, molette (passerelle)</td><td>jumelles 7× (avec la couronne des relèvements)</td></tr>
+        <tr><td>I</td><td>instruments en haut de la vue Passerelle</td></tr>
         <tr><td>ECDIS : glisser, molette</td><td>déplacer la carte, échelle (E : recentrer)</td></tr>
         <tr><td>Espace</td><td>lecture / pause</td></tr>
         <tr><td>?</td><td>cette aide</td></tr>
