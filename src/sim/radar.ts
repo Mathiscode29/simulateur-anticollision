@@ -29,8 +29,18 @@ export const STABLE_TIME = 180;
 export const clutR = (): number => 0.2 + S.env.windKn * 0.05;
 /** Niveau effectif d'anti-clutter mer (0-1). */
 export const seaLevel = (): number => (S.radar.seaAuto ? clamp(0.12 + S.env.windKn / 55, 0.1, 0.85) : S.radar.sea / 100);
-/** Seuil de détection imposé par le gain. */
-export const gainThreshold = (): number => 0.12 * (1.6 - (S.radar.gain / 100) * 1.3);
+/** Niveau effectif d'anti-clutter pluie (FTC, 0-1) : en automatique, réglé sur la présence de grains. */
+export const rainLevel = (): number => (S.radar.rainAuto ? (S.env.rain ? 0.55 : 0) : S.radar.rain / 100);
+/**
+ * Accord du récepteur (TUNE, 0-100) : l'optimum dérive lentement (échauffement du magnétron, ≈ ±12 sur 30 min).
+ * En automatique, le contrôle d'accord suit l'optimum ; en manuel, un désaccord affaiblit tous les échos.
+ */
+export const tuneOptimum = (): number => 50 + 12 * Math.sin((2 * Math.PI * S.t) / 1800);
+export const tuneLevel = (): number => (S.radar.tuneAuto ? tuneOptimum() : S.radar.tune);
+/** Facteur de sensibilité dû à l'accord (1 à l'optimum, 0,1 au plus désaccordé). */
+export const tuneFactor = (): number => (S.radar.tuneAuto ? 1 : Math.max(0.1, 1 - ((tuneLevel() - tuneOptimum()) / 38) ** 2));
+/** Seuil de détection imposé par le gain (relevé par un mauvais accord). */
+export const gainThreshold = (): number => (0.12 * (1.6 - (S.radar.gain / 100) * 1.3)) / tuneFactor();
 /** Ouverture horizontale du faisceau (rad). */
 export const beamWidth = (): number => (S.radar.band === 'X' ? 1.0 : 1.8) * (Math.PI / 180);
 
@@ -142,7 +152,7 @@ export function radarStep(dt: number): void {
   }
   // pluie
   if (S.env.rain) {
-    const ftc = S.radar.rain / 100;
+    const ftc = rainLevel();
     for (const c of S.rainCells) {
       const dx = c.x - o.x, dy = c.y - o.y, rc = Math.hypot(dx, dy), bc = brgOf(dx, dy);
       const half = rc > c.r ? Math.asin(c.r / rc) * R2D : 180;
@@ -173,7 +183,7 @@ function paint(t: Target, dx: number, dy: number, b: number, tb: number): void {
   const fl = small ? 0.55 + 0.9 * Math.random() : 0.8 + 0.4 * Math.random();
   let s = (rcs * fl) / (1 + Math.pow(r / rmax, 4));
   s *= rainAttenuation(t.x, t.y);
-  if (inRain(t.x, t.y)) s *= 1 - (S.radar.rain / 100) * 0.5; // le FTC affaiblit aussi les échos dans le grain
+  if (inRain(t.x, t.y)) s *= 1 - rainLevel() * 0.5; // le FTC affaiblit aussi les échos dans le grain
   const supp = Math.max(gainThreshold(), seaLevel() * 1.4 * Math.exp(-r / clutR()));
   if (s < supp) return;
   t.echoPrev = t.echo;

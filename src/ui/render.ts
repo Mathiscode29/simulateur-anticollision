@@ -19,7 +19,7 @@ import { S } from '../core/state';
 import { RINGS } from '../core/data';
 import { D2R, K2N, adiff, brgOf, clamp, n360, vec } from '../core/util';
 import { ownWater } from '../sim/physics';
-import { SWP, seaLevel, trialRemaining, trueV } from '../sim/radar';
+import { SWP, rainLevel, seaLevel, trialRemaining, trueV } from '../sim/radar';
 import { DT } from '../sim/loop';
 import { trialPathCached } from '../sim/predict';
 import { isUnackedDanger, isUnackedLost } from '../sim/alerts';
@@ -90,6 +90,13 @@ export const PALETTES: Record<'DAY' | 'DUSK' | 'NIGHT', Pal> = {
   NIGHT: { frame: '#000000', ppi: '#020406', echo: '#9a7414', ring: '#152a35', scale: '#4b5e6b', lbl: '#4b5e6b', text: '#6d7d88', dim: '#4a5862', sym: '#2c8796', head: '#7b8a95', danger: '#a51616', lost: '#8a5a10', ebl: '#3c7d58', eblTxt: '#3c7d58', trial: '#8a5a10', own: '#7b8a95', zone: '#5c4a80', route: '#8a1c1c', cog: '#7b8a95', vec: '#2f6b22' },
 };
 
+/** Console radar (vue Radar sur ordinateur) : fond du pupitre et vert des inscriptions, repris par style.css (--rcb, --rcg). */
+export const CONSOLE: Record<'DAY' | 'DUSK' | 'NIGHT', { bg: string; g: string }> = {
+  DAY: { bg: '#050706', g: '#41d94b' },
+  DUSK: { bg: '#040605', g: '#36c03f' },
+  NIGHT: { bg: '#000000', g: '#1b6a22' },
+};
+
 export function initRender(canvas: HTMLCanvasElement): void {
   cv = canvas;
   ctx = canvas.getContext('2d')!;
@@ -137,7 +144,8 @@ function displayCentre(): { x: number; y: number } {
 /** Géométrie d'affichage : conversions géographique / relatif au porteur <-> pixels. */
 export function geo() {
   const R = S.radar, o = S.own;
-  const w = W, cx = w / 2, cy = w / 2, Rr = w / 2 - 16, k = Rr / R.range, rot = dispRot();
+  // en mode console, la graduation compas est lue à l'extérieur du scope : marge plus large
+  const w = W, cx = w / 2, cy = w / 2, Rr = w / 2 - (radarConsole.on ? clamp(w / 68, 10, 14) * 2.4 : 16), k = Rr / R.range, rot = dispRot();
   const C = displayCentre(), cr = Math.cos(rot * D2R), sr = Math.sin(rot * D2R);
   const Wp = (wx: number, wy: number): [number, number] => {
     const dx = wx - C.x, dy = wy - C.y;
@@ -187,7 +195,8 @@ export function draw(): void {
   const [ox, oy] = P(0, 0);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalAlpha = 1;
-  ctx.fillStyle = pal.frame; ctx.fillRect(0, 0, w, w);
+  const cons = radarConsole.on ? CONSOLE[R.palette] : null;
+  ctx.fillStyle = cons ? cons.bg : pal.frame; ctx.fillRect(0, 0, w, w);
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, 7); ctx.fillStyle = pal.ppi; ctx.fill(); ctx.clip();
 
@@ -466,17 +475,11 @@ export function draw(): void {
     }
   }
 
-  // balayage continu (masqué au-delà de ×4 : la rotation devient trop rapide pour être suivie) :
-  // trait de balayage et traînée lumineuse en secteurs pleins dégradés
+  // balayage : simple trait fin et discret, comme sur un radar réel (la rémanence est portée par les échos eux-mêmes).
+  // Masqué au-delà de ×4 : la rotation devient trop rapide pour être suivie.
   if (S.ts <= 4 && !S.paused) {
-    const a = (S.sweep - (360 * (S.t - tv)) / SWP - rot) * D2R, L = R.range * 3 * k, wd = 0.022, N = 16;
-    ctx.fillStyle = pal.sym;
-    for (let i = 0; i < N; i++) {
-      const b1 = a - i * wd, b0 = b1 - wd - 0.002;
-      ctx.globalAlpha = 0.16 * (1 - i / N);
-      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.arc(ox, oy, L, b0 - Math.PI / 2, b1 - Math.PI / 2); ctx.closePath(); ctx.fill();
-    }
-    ctx.strokeStyle = pal.sym; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5;
+    const a = (S.sweep - (360 * (S.t - tv)) / SWP - rot) * D2R, L = R.range * 3 * k;
+    ctx.strokeStyle = pal.sym; ctx.globalAlpha = 0.4; ctx.lineWidth = 1;
     line(ox, oy, ox + Math.sin(a) * L, oy - Math.cos(a) * L);
     ctx.globalAlpha = 1;
   }
@@ -500,21 +503,37 @@ export function draw(): void {
   }
   ctx.restore();
 
-  // graduation compas
-  ctx.strokeStyle = pal.scale; ctx.fillStyle = pal.scale; ctx.lineWidth = 1;
-  ctx.font = `${fs * 0.78}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let b = 0; b < 360; b += 5) {
-    const a = (b - rot) * D2R, l = b % 10 ? 3 : 7, s = Math.sin(a), c = Math.cos(a);
-    line(cx + s * Rr, cy - c * Rr, cx + s * (Rr + l), cy - c * (Rr + l));
-    ctx.fillStyle = pal.lbl;
-    if (b % 30 === 0) ctx.fillText(String(b).padStart(3, '0'), cx + s * (Rr - fs), cy - c * (Rr - fs));
+  // graduation compas : en mode console, traits et chiffres verts à l'extérieur du scope (tous les degrés, chiffres tous
+  // les 10°) ; sinon, traits fins et chiffres tous les 30° à l'intérieur
+  if (cons) {
+    ctx.strokeStyle = cons.g; ctx.fillStyle = cons.g; ctx.lineWidth = 1;
+    ctx.font = `600 ${fs * 0.82}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.beginPath();
+    for (let b = 0; b < 360; b++) {
+      const a = (b - rot) * D2R, l = b % 10 === 0 ? 8 : b % 5 === 0 ? 5 : 2.5, s = Math.sin(a), c = Math.cos(a);
+      ctx.moveTo(cx + s * (Rr + 1), cy - c * (Rr + 1)); ctx.lineTo(cx + s * (Rr + 1 + l), cy - c * (Rr + 1 + l));
+    }
+    ctx.stroke();
+    for (let b = 0; b < 360; b += 10) {
+      const a = (b - rot) * D2R, d = Rr + 9 + fs * 0.95;
+      ctx.fillText(String(b).padStart(3, '0'), cx + Math.sin(a) * d, cy - Math.cos(a) * d);
+    }
+  } else {
+    ctx.strokeStyle = pal.scale; ctx.fillStyle = pal.scale; ctx.lineWidth = 1;
+    ctx.font = `${fs * 0.78}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let b = 0; b < 360; b += 5) {
+      const a = (b - rot) * D2R, l = b % 10 ? 3 : 7, s = Math.sin(a), c = Math.cos(a);
+      line(cx + s * Rr, cy - c * Rr, cx + s * (Rr + l), cy - c * (Rr + l));
+      ctx.fillStyle = pal.lbl;
+      if (b % 30 === 0) ctx.fillText(String(b).padStart(3, '0'), cx + s * (Rr - fs), cy - c * (Rr - fs));
+    }
   }
 
   // cartouches permanents (MSC.192(79) 5.10.2, 5.20.3, 5.22, 5.27.3, 5.3.2.5) ; en mode console, ils sont
   // affichés par les colonnes de commandes autour du scope (vue Radar sur ordinateur)
   const lh = fs * 1.25, sea = Math.round(seaLevel() * 100);
   hot.length = 0;
-  if (radarConsole.on) { drawCursorReadout(pal, fs, lh, w); startMsg(fs, cx, cy, Rr); return; }
+  if (cons) { drawCursorReadout(pal, fs, lh, w, cons.g); startMsg(fs, cx, cy, Rr); return; }
   ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top';
   // inscriptions cliquables : chaque ligne est une suite de segments [texte, réglage associé]
   type Seg = [string, HotKey | null];
@@ -522,7 +541,7 @@ export function draw(): void {
     [[R.orient === 'NU' ? 'NORTH UP' : R.orient === 'CU' ? 'COURSE UP' : 'HEAD UP', 'orient'], [' ', null], [R.motion, 'motion'], [R.offMode !== 'OFF' && R.motion === 'RM' ? ' DÉCENTRÉ' : '', null]],
     [[`${R.range} NM  anneaux ${RINGS[R.range]} NM`, null]],
     [[`BANDE ${R.band}`, 'band'], [`  GAIN ${R.gain}`, null]],
-    [[`MER ${R.seaAuto ? 'AUTO ' : ''}${sea}`, 'sea'], [`  PLUIE ${R.rain}`, null]],
+    [[`MER ${R.seaAuto ? 'AUTO ' : ''}${sea}`, 'sea'], [`  PLUIE ${R.rainAuto ? 'AUTO ' : ''}${Math.round(rainLevel() * 100)}`, null]],
   ];
   const TR: Seg[][] = [
     [[`VECT ${R.vec === 'REL' ? 'REL' : 'VRAIS'}`, 'vec'], [' ', null], [`${R.vecMin} min`, 'vecMin']],
@@ -563,8 +582,8 @@ export function draw(): void {
 }
 
 /** Lecture du curseur (position, relèvement, distance) et condition de visibilité, en bas à droite du scope. */
-function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number): void {
-  ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'bottom';
+function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number, col = pal.text): void {
+  ctx.font = `600 ${fs}px ${col === pal.text ? MONO : SANS}`; ctx.textBaseline = 'bottom';
   const cr = cursorReadout(), BR: string[] = [];
   if (cr) {
     const G2 = geo(), pc = G2.inv(cursor.x!, cursor.y!), ll = toLL(pc.x, pc.y);
@@ -572,7 +591,7 @@ function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number): void {
     BR.push(`CURSEUR ${cr.b.toFixed(1)}°T ${cr.r.toFixed(2)} NM`);
   }
   BR.push(S.env.vis === 'poor' ? 'BRUME' : S.env.night ? 'NUIT' : 'JOUR');
-  ctx.textAlign = 'right'; BR.forEach((s, i) => { ctx.fillStyle = i === BR.length - 1 && S.env.vis === 'poor' ? pal.lost : pal.text; ctx.fillText(s, w - 6, w - 5 - (BR.length - 1 - i) * lh); });
+  ctx.textAlign = 'right'; BR.forEach((s, i) => { ctx.fillStyle = i === BR.length - 1 && S.env.vis === 'poor' ? pal.lost : col; ctx.fillText(s, w - 6, w - 5 - (BR.length - 1 - i) * lh); });
 }
 
 function startMsg(fs: number, cx: number, cy: number, Rr: number): void {
