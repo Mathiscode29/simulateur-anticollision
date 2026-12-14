@@ -30,7 +30,8 @@ src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arr
             faults.ts (avaries machine/barre, abordage entre cibles, réparation, messages VHF/AIS nominatifs), assessment.ts (suivi des situations, évaluation, rapport),
             scenarios.ts (33 exercices sur 8 niveaux, exercices de port, navires au mouillage, rencontres après point tournant, trafic des voies du DST), visual.ts (feux, marques,
             signaux de brume, feux et marques en 3D pour la vue extérieure), debrief.ts (enregistrement de l'exercice, analyse et moments clés
-            du débrief), predict.ts (prédicteur : intégration du modèle du porteur avec les ordres en cours), sound.ts (signaux sonores R34 / R35, annexe III : émission, portée d'audibilité, suivi R35), loop.ts (pas de simulation)
+            du débrief), predict.ts (prédicteur : intégration du modèle du porteur avec les ordres en cours),
+            securite.ts (paramètres de sécurité ECDIS : contours disponibles, quatre teintes, secteur anti-échouement, squat de Barrass, sondeur UKC), sound.ts (signaux sonores R34 / R35, annexe III : émission, portée d'audibilité, suivi R35), loop.ts (pas de simulation)
 src/ui/     render.ts (scope PPI : modes RM/TM, décentrage, symboles SN.1/Circ.243, EBL/VRM/PI, curseur, côte, AIS, palettes),
             ecdis.ts (vue ECDIS : couches précalculées, DST, bouées, AIS/ARPA, route, EBL/VRM, HUD, prédicteur, échelles de port,
             ECDIS incrusté de la vue visuelle à zoom automatique),
@@ -49,7 +50,7 @@ tests/      rules.test.ts (moteur de règles), simulation.test.ts (scénarios sa
             trafic.test.ts (évitement entre cibles, avaries, changement de rôle), visuel.test.ts (feux 3D, marques de jour, familles de silhouettes),
             debrief.test.ts (enregistrement, interpolation, moments clés), mouillage-sons.test.ts (R30, R34, R35),
             havre-ouessant.test.ts (chenal, bassins, entrée au port, R9, ville ; DST d'Ouessant), calais.test.ts (carte SHOM, chenal, entrée aux postes ferries),
-            manoeuvre.test.ts (propulseur d'étrave, prédicteur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
+            manoeuvre.test.ts (propulseur d'étrave, prédicteur), ecdis-securite.test.ts (contours, teintes, anti-échouement, sondeur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
 docs/       manoeuvrabilite.md (généré), conformite-radar.md (grille MSC.192(79) / SN.1/Circ.243 / repères ECDIS, à tenir à jour),
             carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md, carte-calais.md (sources et limites des cartes)
 scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité), cartes/ (telecharger.sh : données ouvertes d'une zone, lancé par la GitHub Action ;

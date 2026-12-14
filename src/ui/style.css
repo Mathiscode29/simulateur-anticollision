@@ -143,6 +143,8 @@ button:has(> .ico) { display: inline-flex; align-items: center; justify-content:
 body.pal-night #telegraph { background: #050607 }
 .tele button.ast { border-color: #6b3a3a }
 input[type=range] { width: 100%; accent-color: var(--ac) }
+input.num { width: 64px; font: 600 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: var(--tx); background: var(--pn2); border: 1px solid var(--ln); border-radius: 3px; padding: 4px 6px; text-align: right }
+input.num:focus { outline: none; border-color: var(--br) }
 h4 { display: flex; align-items: center; gap: 8px; margin: 16px 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dm) }
 h4::after { content: ""; flex: 1; height: 1px; background: var(--ln) }
 .dim { color: var(--dm) }

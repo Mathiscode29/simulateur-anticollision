@@ -5,6 +5,9 @@
  * magenta pour le DST, contour de sécurité renforcé), sans prétendre à la conformité : carte schématique
  * d'entraînement, non destinée à la navigation.
  *
+ * Paramètres de sécurité (sim/securite.ts) : deux ou quatre teintes de fonds, contours peu profond / de sécurité /
+ * profond, sondes plus faibles que la profondeur de sécurité renforcées, secteur anti-échouement, sondeur UKC.
+ *
  * Fluidité : les couches lourdes sont précalculées une fois par carte / palette / contour de sécurité
  * (image des zones de profondeur, Path2D de la terre et des isobathes en coordonnées géographiques, dessinés
  * avec une seule transformation affine) ; seules les couches dynamiques sont recalculées à chaque image.
@@ -20,6 +23,7 @@ import { trueV } from '../sim/radar';
 import { aisAssociated, aisLost, aisPos } from '../sim/ais';
 import { isUnackedDanger } from '../sim/alerts';
 import { predicted } from '../sim/predict';
+import { SOUNDER_SPAN, agSector, shadeOf } from '../sim/securite';
 
 type PalKey = 'DAY' | 'DUSK' | 'NIGHT';
 interface EPal {
@@ -99,7 +103,7 @@ let isoPaths: { level: number; path: Path2D }[] = [];
 let hatch: CanvasPattern | null = null;
 
 function ensureCaches(pal: EPal, palKey: PalKey): void {
-  const key = `${CHART.key}|${palKey}|${S.ecdis.safety}`;
+  const E = S.ecdis, key = `${CHART.key}|${palKey}|${E.safety}|${E.shallow}|${E.deep}|${E.shades}`;
   if (key === cacheKey) return;
   cacheKey = key;
   // terre
@@ -110,7 +114,8 @@ function ensureCaches(pal: EPal, palKey: PalKey): void {
   for (const u of CHART.urban) { u.poly.forEach((p, i) => (i ? urbanPath!.lineTo(p.x, p.y) : urbanPath!.moveTo(p.x, p.y))); urbanPath.closePath(); }
   // isobathes
   isoPaths = [];
-  const levels = Array.from(new Set([10, 20, 30, S.ecdis.safety])).sort((a, b) => a - b);
+  const levels = Array.from(new Set(E.shades === 4 ? [Math.min(E.shallow, E.safety), E.safety, Math.max(E.deep, E.safety), 10, 20] : [E.safety, 10, 20]))
+    .filter((v) => v > 0).sort((a, b) => a - b);
   for (const lv of levels) {
     const seg = contours(lv), p = new Path2D();
     for (let i = 0; i < seg.length; i += 4) { p.moveTo(seg[i], seg[i + 1]); p.lineTo(seg[i + 2], seg[i + 3]); }
@@ -122,12 +127,12 @@ function ensureCaches(pal: EPal, palKey: PalKey): void {
   if (g) {
     const f = 3, w = (g.nx - 1) * f, h = (g.ny - 1) * f, c = document.createElement('canvas');
     c.width = w; c.height = h;
-    const cx = c.getContext('2d')!, img = cx.createImageData(w, h), sc = S.ecdis.safety, deepC = Math.max(sc + 10, 30);
+    const cx = c.getContext('2d')!, img = cx.createImageData(w, h);
     const rgb = (s: string) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
-    const C = { it: rgb(pal.it), vs: rgb(pal.vs), ms: rgb(pal.ms), md: rgb(pal.md), dw: rgb(pal.deep), land: rgb(pal.land) };
+    const C: Record<string, number[]> = { it: rgb(pal.it), vs: rgb(pal.vs), ms: rgb(pal.ms), md: rgb(pal.md), dw: rgb(pal.deep), land: rgb(pal.land) };
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
       const x = g.x0 + (i / f) * g.dx, y = g.y0 + ((h - 1 - j) / f) * g.dx, d = depthAt(x, y);
-      const col = d <= -5 ? C.land : d < 0 ? C.it : d < 10 ? C.vs : d < sc ? C.ms : d < deepC ? C.md : C.dw;
+      const col = C[shadeOf(d, E)];
       const o = (j * w + i) * 4;
       img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = 255;
     }
@@ -197,14 +202,98 @@ export function drawEcdis(): void {
   drawGraticule(pal, fs);
   if (E.layers.tss) drawTss(pal, fs, k);
   drawBanks(pal, fs);
+  if (E.layers.soundings && E.layers.depth) drawSoundings(pal, fs);
   drawDangers(pal, fs);
   drawMarks(pal, fs);
   drawRoute(pal, fs);
   drawTrack(pal);
   drawTargets(pal, fs);
+  if (E.layers.ag && CHART.grid) drawAgSector(pal);
   drawOwn(pal, k);
   if (!isMini) drawEbl(pal, k);
-  if (isMini) drawMiniHud(pal, fs); else drawHud(pal, fs);
+  if (isMini) drawMiniHud(pal, fs); else { drawHud(pal, fs); if (E.layers.sounder) drawSounder(pal, fs); }
+}
+
+// ---------------------------------------------------------------- paramètres de sécurité
+
+/**
+ * Sondes (lues dans la grille de fonds, sur un quadrillage géographique fixe pour qu'elles ne glissent pas) :
+ * celles qui sont plus faibles que la profondeur de sécurité en noir (texte), les autres en gris (S-52).
+ */
+function drawSoundings(pal: EPal, fs: number): void {
+  const g = CHART.grid;
+  if (!g || view.range > 3) return;
+  const k = kpx(), step = [0.05, 0.1, 0.2, 0.25, 0.5, 1].find((v) => v * k >= fs * 7) ?? 1;
+  const a = fromScr(0, H), b = fromScr(W, 0), sd = S.ecdis.safetyDepth;
+  ctx.font = `${fs * 0.82}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let n = 0;
+  for (let y = Math.ceil(a.y / step) * step; y <= b.y && n < 600; y += step) {
+    for (let x = Math.ceil(a.x / step) * step; x <= b.x && n < 600; x += step) {
+      // décalage d'une rangée sur deux pour un semis moins régulier
+      const xx = x + (Math.round(y / step) % 2 ? step / 2 : 0), d = depthAt(xx, y);
+      if (d <= 0 || d > 200) continue;
+      const q = toScr(xx, y), shallow = d < sd;
+      ctx.fillStyle = shallow ? pal.text : pal.dim; ctx.globalAlpha = shallow ? 1 : 0.7;
+      ctx.font = `${shallow ? '600 ' : ''}${fs * 0.82}px ${MONO}`;
+      ctx.fillText(d < 31 ? d.toFixed(1).replace('.', ',').replace(/,0$/, '') : d.toFixed(0), q[0], q[1]);
+      n++;
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Secteur anti-échouement : tireté, rouge quand un point du secteur passe sous le contour de sécurité. */
+function drawAgSector(pal: EPal): void {
+  const sec = agSector(), hit = S.sondeur.agHit;
+  polyPath(sec.poly);
+  ctx.strokeStyle = hit ? pal.danger : pal.dim; ctx.lineWidth = hit ? 1.6 : 1; ctx.setLineDash([6, 4]);
+  ctx.stroke(); ctx.setLineDash([]);
+  if (hit) {
+    ctx.globalAlpha = 0.12; ctx.fillStyle = pal.danger; ctx.fill(); ctx.globalAlpha = 1;
+    const q = toScr(hit.x, hit.y);
+    ctx.strokeStyle = pal.danger; ctx.lineWidth = 2;
+    line([q[0] - 6, q[1] - 6], [q[0] + 6, q[1] + 6]); line([q[0] - 6, q[1] + 6], [q[0] + 6, q[1] - 6]);
+  }
+}
+
+/**
+ * Sondeur (cartouche en bas à gauche) : hauteur d'eau sous la quille sur 10 min (quille en haut), squat estimé
+ * en trait plein, limite UKC (squat + limite) en tireté, valeurs numériques.
+ */
+function drawSounder(pal: EPal, fs: number): void {
+  const sd = S.sondeur, E = S.ecdis, draft = ownDraft(), w = clamp(W * 0.26, 210, 300), h = clamp(H * 0.2, 104, 150);
+  const x0 = 6, y0 = H - fs * 2.6 - 16 - h, top = fs * 2.7, ph = h - top - 6;
+  const alarm = sd.depth < 200 && sd.ukc < E.ukcLim;
+  ctx.fillStyle = pal.hud; ctx.fillRect(x0, y0, w, h);
+  ctx.strokeStyle = alarm ? pal.danger : pal.grid; ctx.lineWidth = alarm ? 2 : 1; ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.fillStyle = alarm ? pal.danger : pal.hudTxt;
+  const deep = sd.depth >= 200;
+  ctx.fillText(deep ? 'SONDEUR  fonds > 200 m' : `SONDEUR  UKC ${sd.ukc.toFixed(1)} m`, x0 + 6, y0 + 4);
+  ctx.font = `${fs * 0.78}px ${MONO}`; ctx.fillStyle = pal.hudTxt;
+  ctx.fillText(deep ? `TE ${draft.toFixed(1)} m · limite UKC ${E.ukcLim} m` : `fonds ${sd.depth.toFixed(1)} · TE ${draft.toFixed(1)} · squat ≈ ${sd.squat.toFixed(1)} m`, x0 + 6, y0 + 4 + fs * 1.15);
+  if (deep || sd.hist.length < 1) return;
+  // échelle verticale sous la quille (comme un sondeur dont le transducteur est à la quille) : 0 en haut
+  const px0 = x0 + 6, pw = w - 12, py0 = y0 + top;
+  const maxU = Math.min(60, Math.max(2 * E.ukcLim + sd.squat + 1, ...sd.hist.map((p) => p.d - draft)) * 1.25);
+  const Y = (u: number) => py0 + (clamp(u, 0, maxU) / maxU) * ph, X = (t: number) => px0 + pw - ((S.t - t) / SOUNDER_SPAN) * pw;
+  ctx.save(); ctx.beginPath(); ctx.rect(px0, py0, pw, ph); ctx.clip();
+  // fond
+  ctx.beginPath(); ctx.moveTo(X(sd.hist[0].t), py0 + ph);
+  for (const p of sd.hist) ctx.lineTo(X(p.t), Y(p.d - draft));
+  ctx.lineTo(X(S.t), Y(sd.depth - draft)); ctx.lineTo(X(S.t), py0 + ph); ctx.closePath();
+  ctx.fillStyle = pal.land; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = pal.coast; ctx.lineWidth = 1.2; ctx.stroke();
+  // squat estimé (enfoncement sous la quille au repos) et limite UKC
+  ctx.strokeStyle = pal.text; ctx.lineWidth = 1.4;
+  ctx.beginPath(); sd.hist.forEach((p, i) => (i ? ctx.lineTo(X(p.t), Y(p.sq)) : ctx.moveTo(X(p.t), Y(p.sq)))); ctx.lineTo(X(S.t), Y(sd.squat)); ctx.stroke();
+  ctx.strokeStyle = alarm ? pal.danger : pal.route; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+  line([px0, Y(sd.squat + E.ukcLim)], [px0 + pw, Y(sd.squat + E.ukcLim)]); ctx.setLineDash([]);
+  ctx.restore();
+  ctx.font = `${fs * 0.7}px ${MONO}`; ctx.fillStyle = pal.dim; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('quille', px0 + 2, py0 + 1);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText(`${maxU.toFixed(0)} m sous quille · 10 min`, px0 + pw - 2, py0 + ph - 1);
 }
 
 // ---------------------------------------------------------------- ECDIS incrusté (vue visuelle)
@@ -375,7 +464,7 @@ function drawDangers(pal: EPal, fs: number): void {
     ctx.strokeStyle = bad ? pal.danger : pal.dim; ctx.lineWidth = 1;
     ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (d.kind === 'wreck') { line([q[0] - r * 0.7, q[1]], [q[0] + r * 0.7, q[1]]); line([q[0] - r * 0.25, q[1] - r * 0.4], [q[0] - r * 0.25, q[1] + r * 0.4]); line([q[0] + r * 0.25, q[1] - r * 0.4], [q[0] + r * 0.25, q[1] + r * 0.4]); }
-    if (view.range <= 3) { ctx.fillStyle = bad ? pal.danger : pal.dim; ctx.fillText(d.depth < 0 ? `${(-d.depth).toFixed(1)}↑` : d.depth.toFixed(1), q[0], q[1] + r + fs * 0.6); }
+    if (view.range <= 3) { ctx.fillStyle = bad ? pal.danger : d.depth < S.ecdis.safetyDepth ? pal.text : pal.dim; ctx.fillText(d.depth < 0 ? `${(-d.depth).toFixed(1)}↑` : d.depth.toFixed(1), q[0], q[1] + r + fs * 0.6); }
   }
 }
 
@@ -613,8 +702,9 @@ function drawHud(pal: EPal, fs: number): void {
   box(6, 6, [
     'ECDIS — NORD EN HAUT, MOUV. VRAI',
     CHART.name,
-    `Échelle ${view.range} NM · contour de sécurité ${E.safety} m`,
-    `Anticipation ${E.look} min · prédicteur ${E.pred > 0 ? (E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s') : 'arrêté'}${view.follow ? '' : ' · CARTE DÉPLACÉE'}`,
+    `Échelle ${view.range} NM · ${E.shades} teintes · contour de sécurité ${E.safety} m`,
+    `Profondeur de sécurité ${E.safetyDepth} m · contours ${E.shades === 4 ? `${Math.min(E.shallow, E.safety)} / ${E.safety} / ${Math.max(E.deep, E.safety)} m` : `${E.safety} m`}`,
+    `Anti-échouement ${E.look} min ±${E.agAngle}° · prédicteur ${E.pred > 0 ? (E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s') : 'arrêté'}${view.follow ? '' : ' · CARTE DÉPLACÉE'}`,
   ], pal, fs * 0.92, 'left', pal.text);
   box(W - 6, 6, [
     `${fmtLat(ll.lat)}  ${fmtLon(ll.lon)}`,

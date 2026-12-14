@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.7 — 14 décembre 2026
+Module ECDIS : paramètres de sécurité, quatre teintes, anti-échouement et sondeur.
+- **Panneau « Paramètres de sécurité »** dans l'onglet ECDIS : teintes des fonds (2 ou 4), contours peu profond, de sécurité et profond, profondeur de sécurité, limite UKC du sondeur, anticipation et ouverture du secteur anti-échouement. Le contour de sécurité retenu est un contour de la carte (2, 5, 10, 15, 20, 30, 50, 100, 200 m) : une valeur intermédiaire donne le contour immédiatement plus profond, comme sur un ECDIS (MSC.232(82)). Bouton « Calcul depuis le tirant d'eau » : profondeur de sécurité = tirant d'eau + squat estimé + limite UKC.
+- **Quatre teintes** (inspirées de S-52) : très petits fonds, petits fonds, fonds moyens, grands fonds, séparés par les contours peu profond / de sécurité / profond ; mode deux teintes de part et d'autre du contour de sécurité.
+- **Sondes** sur la carte à 3 NM et moins, en noir sous la profondeur de sécurité, en gris au-delà (même règle pour le brassiage des épaves).
+- **Anti-échouement** : secteur de veille tracé devant le navire sur la route fond (longueur = anticipation, ouverture réglable), qui passe en rouge et marque le premier point sous le contour de sécurité ; l'alarme dit s'il s'agit du contour, de fonds inférieurs au tirant d'eau ou de la terre, et dans combien de temps.
+- **Sondeur UKC** : cartouche en bas de l'ECDIS (hauteur d'eau sous quille sur 10 min, squat estimé, limite UKC), alerte sous la limite et alarme sous la moitié ; l'UKC affiché par le panneau de navigation et la console de la vue visuelle déduit le squat. Squat estimé par la formule de Barrass (Cb·V²/100, doublé en chenal) : valeur d'entraînement, sans marée ; l'échouement reste jugé sur le tirant d'eau statique.
+
 ## V2.5 — 13 décembre 2026
 Calais sur données réelles du SHOM (Licence Ouverte 2.0), même procédé qu'au Havre.
 - **Nouvelle carte « Calais et ses abords »** : trait de côte de la « Limite terre-mer » du SHOM, qui comprend la digue des Ridens et le bassin Calais Port 2015 ; fonds HOMONIM ; 18 bouées officielles (CA 1 … CA 6, Calais Approche, Ridens, DKA, DW…) ; feux de port, feux directionnels, balises B 1 à B 6 et cardinale P10 du SHOM ; 123 épaves et obstructions.

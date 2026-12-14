@@ -119,10 +119,19 @@ export interface TssWatch {
 
 /** Réglages ECDIS : contour de sécurité, anticipation, outils et couches. */
 export interface EcdisSettings {
+  /** Contour de sécurité (m, un contour disponible : voir sim/securite.ts) et anticipation de l'alarme anti-échouement (min). */
   safety: number; look: number;
+  /** Contours peu profond et profond (m) des quatre teintes, profondeur de sécurité (m, sondes renforcées). */
+  shallow: number; deep: number; safetyDepth: number;
+  /** Teintes de profondeur : deux (de part et d'autre du contour de sécurité) ou quatre. */
+  shades: 2 | 4;
+  /** Demi-ouverture du secteur anti-échouement (°). */
+  agAngle: number;
+  /** Limite d'alarme du sondeur : hauteur d'eau sous quille dynamique minimale (m). */
+  ukcLim: number;
   ebl: number | null; vrm: number | null;
   tool: 'INFO' | 'EBL' | 'ROUTE';
-  layers: { tss: boolean; depth: boolean; names: boolean; ais: boolean; arpa: boolean };
+  layers: { tss: boolean; depth: boolean; names: boolean; ais: boolean; arpa: boolean; soundings: boolean; sounder: boolean; ag: boolean };
   /** Symboles AIS superposés au radar. */
   aisRadar: boolean;
   /** Prédicteur de position (s) : intégration du modèle du porteur avec les ordres en cours ; 0 = arrêt. */
@@ -225,6 +234,21 @@ export interface State {
   rec: Recording | null;
   /** Signaux sonores (R34, R35) : file des signaux émis, réglage du signal de brume automatique du porteur, suivi R35. */
   snd: SoundState;
+  /** Sondeur et secteur anti-échouement (sim/securite.ts). */
+  sondeur: Sounder;
+}
+
+/** Point du secteur anti-échouement où la profondeur passe sous le contour de sécurité. */
+export interface AgHit { x: number; y: number; dist: number; depth: number; land: boolean }
+/** Sondeur : historique des fonds sous le navire, dernière mesure, UKC minimal de l'exercice. */
+export interface Sounder {
+  hist: { t: number; d: number; sq: number }[];
+  acc: number;
+  depth: number; squat: number; ukc: number; minUkc: number;
+  agHit: AgHit | null;
+}
+export function newSounder(): Sounder {
+  return { hist: [], acc: 1e9, depth: 2000, squat: 0, ukc: Infinity, minUkc: Infinity, agHit: null };
 }
 
 /** Signal sonore : P = son prolongé (≈ 5 s), C = son bref (≈ 1 s), B = cloche (5 s), G = gong (5 s). */
@@ -272,10 +296,11 @@ export const S: State = {
     cpaLim: 1, tcpaLim: 12, zone: 0, trial: false, trialHdg: 0, trialSpd: 0, trialDelay: 0, trialT0: 0, palette: 'DUSK',
   },
   alerts: [], rainCells: [], silencedUntil: 0, route: null,
-  chart: 'open', coast: null, markEcho: {}, ownTrack: [], tss: newTssWatch(), grounded: false, navAlerts: [], rec: null, snd: newSoundState(),
+  chart: 'open', coast: null, markEcho: {}, ownTrack: [], tss: newTssWatch(), grounded: false, navAlerts: [], rec: null, snd: newSoundState(), sondeur: newSounder(),
   ecdis: {
-    safety: 30, look: 6, ebl: null, vrm: null, tool: 'INFO',
-    layers: { tss: true, depth: true, names: true, ais: true, arpa: true }, aisRadar: true, routeIssues: [], pred: 120,
+    safety: 30, look: 6, shallow: 10, deep: 50, safetyDepth: 30, shades: 4, agAngle: 5, ukcLim: 2,
+    ebl: null, vrm: null, tool: 'INFO',
+    layers: { tss: true, depth: true, names: true, ais: true, arpa: true, soundings: true, sounder: true, ag: true }, aisRadar: true, routeIssues: [], pred: 120,
   },
 };
 

@@ -19,6 +19,7 @@ import { RP, currentKey, openDebrief, seek, situationRows, stepKey, togglePlay }
 import { fmtT } from '../sim/debrief';
 import { fmtLat, fmtLon, toLL } from '../core/geo';
 import { aisAssociated } from '../sim/ais';
+import { CONTOURS, blockCoef, nextContour, squatOf, suggestedSafetyDepth } from '../sim/securite';
 
 /** Vue affichée : la simulation tourne quelle que soit la vue. */
 export type View = 'radar' | 'ecdis' | 'split' | 'visual' | 'bridge' | 'debrief';
@@ -169,7 +170,8 @@ const SEGS: Record<string, Seg> = {
   mini: { g: () => (ui.mini ? '1' : '0'), s: (v) => { ui.mini = v === '1'; bodyFlags(); } },
   pred: { g: () => String(S.ecdis.pred), s: (v) => (S.ecdis.pred = +v) },
   thr: { g: () => String(S.own.thr ?? 0), s: (v) => setThr(+v) },
-  ecSafety: { g: () => String(S.ecdis.safety), s: (v) => { S.ecdis.safety = +v; logE(`ECDIS : contour de sécurité ${v} m`); } },
+  ecShades: { g: () => String(S.ecdis.shades), s: (v) => { S.ecdis.shades = +v === 2 ? 2 : 4; logE(`ECDIS : ${S.ecdis.shades} teintes de profondeur`); } },
+  ecAg: { g: () => String(S.ecdis.agAngle), s: (v) => (S.ecdis.agAngle = +v) },
   ecLook: { g: () => String(S.ecdis.look), s: (v) => (S.ecdis.look = +v) },
   ecTool: { g: () => S.ecdis.tool, s: (v) => (S.ecdis.tool = v as typeof S.ecdis.tool) },
   aisRadar: { g: () => (S.ecdis.aisRadar ? '1' : '0'), s: (v) => (S.ecdis.aisRadar = v === '1') },
@@ -179,6 +181,29 @@ const SEGS: Record<string, Seg> = {
   dbMode: { g: () => RP.mode, s: (v) => { RP.mode = v as typeof RP.mode; RP.view.fit = true; } },
   dbAuto: { g: () => (RP.autoPause ? '1' : '0'), s: (v) => (RP.autoPause = v === '1') },
 };
+
+/** Paramètres de sécurité saisis au clavier (champs numériques `data-num`). */
+const NUMS: Record<string, { g: () => number; s: (v: number) => void }> = {
+  ecShallow: { g: () => S.ecdis.shallow, s: (v) => { S.ecdis.shallow = clamp(v, 0, 200); logE(`ECDIS : contour peu profond ${S.ecdis.shallow} m`); } },
+  ecSafety: { g: () => S.ecdis.safety, s: (v) => {
+    const c = nextContour(v); S.ecdis.safety = c;
+    logE(c !== v ? `ECDIS : contour de sécurité demandé ${v} m, contour de ${c} m retenu (contour disponible immédiatement plus profond)` : `ECDIS : contour de sécurité ${c} m`);
+    routeCheck();
+  } },
+  ecDeep: { g: () => S.ecdis.deep, s: (v) => { S.ecdis.deep = clamp(v, 1, 200); logE(`ECDIS : contour profond ${S.ecdis.deep} m`); } },
+  ecSafetyDepth: { g: () => S.ecdis.safetyDepth, s: (v) => { S.ecdis.safetyDepth = clamp(v, 0, 200); logE(`ECDIS : profondeur de sécurité ${S.ecdis.safetyDepth} m`); } },
+  ecUkc: { g: () => S.ecdis.ukcLim, s: (v) => { S.ecdis.ukcLim = clamp(v, 0, 20); logE(`Sondeur : limite UKC ${S.ecdis.ukcLim} m`); } },
+};
+
+/** Profondeur et contour de sécurité déduits du tirant d'eau, du squat estimé à la vitesse actuelle et de la limite UKC. */
+function ecAuto(): void {
+  const E = S.ecdis, o = S.own, sdp = suggestedSafetyDepth(o.stw, E.ukcLim);
+  E.safetyDepth = sdp; E.safety = nextContour(sdp);
+  if (E.shallow >= E.safety) E.shallow = [...CONTOURS].reverse().find((c) => c < E.safety) ?? 0;
+  if (E.deep <= E.safety) E.deep = CONTOURS.find((c) => c > E.safety) ?? E.safety;
+  logE(`ECDIS : profondeur de sécurité ${sdp} m (TE ${ownDraft(o).toFixed(1)} m + squat ≈ ${squatOf(o.stw, true).toFixed(1)} m à ${o.stw.toFixed(1)} kn + UKC ${E.ukcLim} m), contour de sécurité ${E.safety} m`);
+  routeCheck();
+}
 
 function routeCheck(): void {
   const r = S.route;
@@ -338,6 +363,7 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   ecCenter() { centreOnOwn(); },
   ecClr() { S.ecdis.ebl = null; S.ecdis.vrm = null; },
   layer(v) { const L = S.ecdis.layers as Record<string, boolean>; L[v] = !L[v]; },
+  ecAuto() { ecAuto(); },
   routeNew() {
     const o = S.own;
     S.route = { wps: [{ x: o.x, y: o.y }], leg: 0, xteLim: S.route?.xteLim ?? 1, show: true, maxXte: 0, tOver: 0 };
@@ -586,12 +612,17 @@ export function upd(): void {
   const ll = toLL(o.x, o.y), dep = depthAt(o.x, o.y), zone = tssAt(o.x, o.y);
   $('nPos').textContent = `${fmtLat(ll.lat)} ${fmtLon(ll.lon)}`;
   const db = $('nDep');
-  db.textContent = dep > 200 ? '> 200 m' : `${dep.toFixed(0)} m · ${(dep - ownDraft(o)).toFixed(0)} m s/q`;
-  db.classList.toggle('over', dep < S.ecdis.safety);
+  db.textContent = dep > 200 ? '> 200 m' : `${dep.toFixed(0)} m · UKC ${S.sondeur.ukc.toFixed(1)} m`;
+  db.classList.toggle('over', dep < S.ecdis.safety || (dep <= 200 && S.sondeur.ukc < S.ecdis.ukcLim));
   $('nZone').textContent = zone.name;
   $('ecRng').textContent = ecView.range + ' NM';
-  $('ecDraft').textContent = `tirant d'eau ${ownDraft(o).toFixed(1)} m${o.draft ? ' (exercice)' : ''}`;
-  document.querySelectorAll<HTMLButtonElement>('#ecLayers button').forEach((b) => b.classList.toggle('on', (S.ecdis.layers as Record<string, boolean>)[b.dataset.v!]));
+  $('ecDraft').textContent = `TE ${ownDraft(o).toFixed(1)} m${o.draft ? ' (exercice)' : ''} · Cb ${blockCoef(o).toFixed(2)} · squat ≈ ${S.sondeur.squat.toFixed(1)} m`;
+  $('ecScTxt').textContent = S.ecdis.shades === 4 && (S.ecdis.shallow >= S.ecdis.safety || S.ecdis.deep <= S.ecdis.safety) ? 'contours peu profond / profond ramenés au contour de sécurité' : '';
+  document.querySelectorAll<HTMLInputElement>('input[data-num]').forEach((el) => {
+    const k = NUMS[el.dataset.num!];
+    if (k && document.activeElement !== el) el.value = String(k.g());
+  });
+  document.querySelectorAll<HTMLButtonElement>('#ecLayers button, #ecLayers2 button').forEach((b) => b.classList.toggle('on', (S.ecdis.layers as Record<string, boolean>)[b.dataset.v!]));
   const info = pickedInfo().filter(Boolean);
   const pickHtml = info.length ? info.map((s, i) => (i ? `<div>${esc(s)}</div>` : `<b>${esc(s)}</b>`)).join('') : '<span class="dim">Outil Info : cliquez sur une cible AIS, une piste radar, une bouée ou le navire.</span>';
   if ($('ecPick').innerHTML !== pickHtml) $('ecPick').innerHTML = pickHtml;
@@ -766,6 +797,11 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   window.addEventListener('resize', () => upd());
   $in('seaSl').addEventListener('input', (e) => { R().sea = +(e.target as HTMLInputElement).value; R().seaAuto = false; });
   $in('rainSl').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; });
+  document.querySelectorAll<HTMLInputElement>('input[data-num]').forEach((el) => el.addEventListener('change', () => {
+    const k = NUMS[el.dataset.num!], v = parseFloat(el.value.replace(',', '.'));
+    if (k && Number.isFinite(v)) k.s(v);
+    el.blur(); upd();
+  }));
   for (const id of ['wDir', 'wSpd', 'cDir', 'cSpd']) {
     $in(id).addEventListener('input', () => {
       const e = S.env;

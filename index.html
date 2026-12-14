@@ -193,13 +193,23 @@
     <div class="row"><span class="lbl">Échelle</span><button data-act="ecZoom" data-v="-1">−</button><b id="ecRng" class="mono" style="min-width:70px;text-align:center">6 NM</b><button data-act="ecZoom" data-v="1">+</button><button data-act="ecCenter">Centrer sur le navire</button></div>
     <div class="row"><span class="lbl">Prédicteur</span><div class="seg" data-seg="pred" title="Position future du navire si les ordres (barre ou pilote, machine, propulseur) restent inchangés"><button data-v="0">Off</button><button data-v="30">30 s</button><button data-v="60">1 min</button><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="360">6 min</button></div></div>
     <div class="row"><span class="lbl">Clic sur la carte</span><div class="seg" data-seg="ecTool"><button data-v="INFO">Info</button><button data-v="EBL">EBL/VRM</button><button data-v="ROUTE">Tracé de route</button></div></div>
+    <h4>Paramètres de sécurité</h4>
+    <div class="row"><span class="lbl">Teintes des fonds</span><div class="seg" data-seg="ecShades" title="Deux teintes de part et d'autre du contour de sécurité, ou quatre teintes avec les contours peu profond et profond"><button data-v="2">2 teintes</button><button data-v="4">4 teintes</button></div></div>
+    <div class="row"><span class="lbl">Contour peu profond</span><input class="num" type="number" data-num="ecShallow" min="0" max="200" step="1"> m</div>
+    <div class="row" title="S'il n'existe pas dans la carte, l'ECDIS prend le contour immédiatement plus profond (2, 5, 10, 15, 20, 30, 50, 100, 200 m)"><span class="lbl">Contour de sécurité</span><input class="num" type="number" data-num="ecSafety" min="1" max="200" step="1"> m <span id="ecScTxt" class="dim small"></span></div>
+    <div class="row"><span class="lbl">Contour profond</span><input class="num" type="number" data-num="ecDeep" min="1" max="200" step="1"> m</div>
+    <div class="row" title="Sondes plus faibles que cette profondeur affichées en noir"><span class="lbl">Profondeur de sécurité</span><input class="num" type="number" data-num="ecSafetyDepth" min="0" max="200" step="0.5"> m</div>
+    <div class="row" title="Alarme du sondeur : hauteur d'eau sous quille, squat estimé déduit"><span class="lbl">Limite UKC (sondeur)</span><input class="num" type="number" data-num="ecUkc" min="0" max="20" step="0.5"> m</div>
+    <div class="row"><span class="lbl">Anti-échouement</span><div class="seg" data-seg="ecLook" title="Longueur du secteur de veille : distance parcourue sur la route fond pendant ce temps"><button data-v="1">1</button><button data-v="3">3</button><button data-v="6">6</button><button data-v="12">12 min</button></div><div class="seg" data-seg="ecAg" title="Demi-ouverture du secteur de veille"><button data-v="0">±0°</button><button data-v="5">±5°</button><button data-v="10">±10°</button></div></div>
+    <div class="row"><button data-act="ecAuto" title="Profondeur de sécurité = tirant d'eau + squat estimé à la vitesse actuelle en chenal + limite UKC ; contour de sécurité = contour disponible immédiatement plus profond">Calcul depuis le tirant d'eau</button><span id="ecDraft" class="dim small"></span></div>
+    <div class="row"><span class="lbl">Affichage</span><div class="seg" id="ecLayers2"><button data-act="layer" data-v="soundings">Sondes</button><button data-act="layer" data-v="ag">Secteur</button><button data-act="layer" data-v="sounder">Sondeur</button></div></div>
     <h4>Route</h4>
     <div class="row"><button data-act="routeNew" title="La route repart de la position du navire ; cliquez ensuite sur la carte (outil Tracé de route)">Nouvelle route depuis le navire</button><button data-act="routeUndo">Retirer le dernier WP</button><button data-act="routeCheck">Vérifier la route</button></div>
     <div class="row"><button data-act="ecClr">Effacer EBL/VRM</button></div>
     <p class="dim small" id="ecRouteTxt"></p>
     <h4>Objet sélectionné</h4>
     <div id="ecPick" class="card small"><span class="dim">Outil Info : cliquez sur une cible AIS, une piste radar, une bouée ou le navire.</span></div>
-    <p class="dim small">Contour de sécurité, anticipation et couches : Réglages. Carte d'entraînement schématique, non destinée à la navigation. Trait de côte © contributeurs OpenStreetMap (ODbL) ; DST : positions officielles OMI ; bancs et isobathes schématiques ; positions de bouées marquées ≈ approchées.</p>
+    <p class="dim small">Couches de la carte : Réglages. Squat estimé par la formule de Barrass, sans marée : valeurs d'entraînement. Carte d'entraînement schématique, non destinée à la navigation. Trait de côte © contributeurs OpenStreetMap (ODbL) ; DST : positions officielles OMI ; bancs et isobathes schématiques ; positions de bouées marquées ≈ approchées.</p>
   </section>
 
   <section class="tab" id="t-journal">
@@ -258,8 +268,6 @@
     <div class="row"><span class="lbl">Zone d'acquisition</span><div class="seg" data-seg="zone"><button data-v="0">Off</button><button data-v="6">6 NM</button><button data-v="12">12 NM</button></div></div>
   </details>
   <details open><summary>ECDIS</summary>
-    <div class="row"><span class="lbl">Contour de sécurité</span><div class="seg" data-seg="ecSafety"><button data-v="10">10 m</button><button data-v="15">15 m</button><button data-v="20">20 m</button><button data-v="30">30 m</button></div><span id="ecDraft" class="dim small"></span></div>
-    <div class="row"><span class="lbl">Anticipation</span><div class="seg" data-seg="ecLook"><button data-v="3">3 min</button><button data-v="6">6 min</button><button data-v="12">12 min</button></div></div>
     <div class="row"><span class="lbl">Couches</span><div class="seg" id="ecLayers"><button data-act="layer" data-v="tss">DST</button><button data-act="layer" data-v="depth">Fonds</button><button data-act="layer" data-v="names">Noms</button><button data-act="layer" data-v="ais">AIS</button><button data-act="layer" data-v="arpa">ARPA</button></div></div>
   </details>
   <details open><summary>Affichage</summary>

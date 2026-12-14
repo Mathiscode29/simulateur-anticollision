@@ -7,7 +7,7 @@
  * (WGS 84), trafic qui suit les voies du DST (laneShip, laneMeet, laneMeetRoute, laneAhead, laneAt, laneFill).
  * Navires au mouillage : anchorAhead (sur l'avant du porteur) et anchorGeo (position géographique).
  */
-import { S, logE, newSoundState, newTssWatch, type Behaviour, type Env, type Route, type Target, type TargetType, type Visibility } from '../core/state';
+import { S, logE, newSoundState, newSounder, newTssWatch, ownDraft, type Behaviour, type Env, type Route, type Target, type TargetType, type Visibility } from '../core/state';
 import { DEFAULT_SHIP, SHIPS, SHIP_NAMES, TELE, TELE_SEA, TT } from '../core/data';
 import { K2N, adiff, brgOf, clamp, n360, p3, pick, pm, rnd, vec } from '../core/util';
 import { gv, initOwnDynamics } from './physics';
@@ -17,6 +17,7 @@ import { CHART, depthAt, laneOf, loadChart, pointAt, polyLength, projOnPolyline,
 import { makeAis } from './ais';
 import { newRecording } from './debrief';
 import { toXY } from '../core/geo';
+import { fitSafetyParams } from './securite';
 
 export type Kind = 'headon' | 'gw' | 'so' | 'overtake' | 'overtaken' | 'fish' | 'nuc' | 'sail' | 'any';
 
@@ -515,7 +516,7 @@ export function newScenario(): void {
     t: 0, targets: [], tracks: [], clutter: [], hist: [], enc: {}, log: [], sweep: 0, sel: null, trackSeq: 1,
     aiAcc: 0, encAcc: 0, histAcc: 0, spdPoor: [0, 0], over: false, collided: null, report: null, started: false, paused: true,
     alerts: [], rainCells: [], silencedUntil: 0, route,
-    chart: chart.key, coast: null, markEcho: {}, ownTrack: [], tss: newTssWatch(), grounded: false, contact: null, navAlerts: [], snd: newSoundState(),
+    chart: chart.key, coast: null, markEcho: {}, ownTrack: [], tss: newTssWatch(), grounded: false, contact: null, navAlerts: [], snd: newSoundState(), sondeur: newSounder(),
   });
   Object.assign(S.ecdis, { ebl: null, vrm: null, routeIssues: [] });
   S.rec = newRecording();
@@ -526,6 +527,7 @@ export function newScenario(): void {
   if (sc.xte) S.radar.range = 1.5; // exercice de port : échelle courte
   // contour de sécurité : navire allégé 10 m sous 10 m de tirant d'eau (Calais, bassin à 10 m), 15 m au-delà (Le Havre, 17,5 m), 30 m sinon
   S.ecdis.safety = sc.draft ? (sc.draft < 10 ? 10 : 15) : [10, 15].includes(S.ecdis.safety) ? 30 : S.ecdis.safety;
+  fitSafetyParams(S.ecdis, ownDraft(S.own));
   sc.build();
   logE(`Exercice : ${sc.n} — ${sh.n}, route ${p3(H)}°, ${TELE[tele0].n}${sc.draft ? `, tirant d'eau d'exercice ${sc.draft.toFixed(1)} m` : ''}`);
 }

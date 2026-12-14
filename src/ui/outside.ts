@@ -21,7 +21,7 @@
  * Niveau de détail volontairement limité pour rester fluide.
  */
 import { MONO, SANS } from './theme';
-import { S, ownDraft, type Target } from '../core/state';
+import { S, type Target } from '../core/state';
 import { TELE } from '../core/data';
 import { D2R, K2N, adiff, brgOf, clamp, n360, p3 } from '../core/util';
 import { CHART, NRAYS, depthAt, rayIndex, type BlockG } from '../sim/chart';
@@ -1143,7 +1143,7 @@ function instruments(bf: number): void {
   digit(x, cy + r * 0.62, `${aspd.toFixed(0)} kn ${afrom <= 180 ? 'Td' : 'Bd'} ${Math.round(afrom <= 180 ? afrom : 360 - afrom)}°`, 0.72);
   title(x, `VENT APP. · F${bf}`);
   // 7. sondeur
-  const dp = depthAt(o.x, o.y), ukc = dp - ownDraft(o);
-  lcd((x += gap), dp > 200 ? ['> 200 m', 'sous quille'] : [`${ukc.toFixed(1)} m`, `fonds ${dp.toFixed(0)} m`], 'SONDEUR');
+  const dp = depthAt(o.x, o.y), ukc = S.sondeur.ukc;
+  lcd((x += gap), dp > 200 ? ['> 200 m', 'sous quille'] : [`${ukc.toFixed(1)} m`, `fonds ${dp.toFixed(0)} m`], 'SONDEUR · UKC');
   ctx.textBaseline = 'alphabetic';
 }
