@@ -7,13 +7,13 @@
  *  - repères de la ville : église Saint-Joseph (107 m, 49°29'27,5"N 0°06'04"E, Wikipedia / Structurae), hôtel de ville (≈ 72 m),
  *    Porte Océane, sémaphore (hauteurs : pss-archi), pont de Normandie (pylônes de 214,77 m, travée de 856 m, Structurae) ;
  *  - Port 2000 : quai du Havre de 4,2 km (HAROPA) ; géométrie des bassins retracée schématiquement ;
- *  - fonds (MNT HOMONIM) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
+ *  - fonds (MNT HOMONIM, Litto3D © SHOM / IGN, sondes) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
  * Profondeurs draguées des bassins, zone d'attente et quartiers sont schématiques (non relevés) : carte non destinée à la navigation.
  */
 import type { ChartSource, Landmark, LL, UrbanZone } from './types';
 import { P, dm } from './types';
 import { LH_LAND } from './lehavre-land';
-import { LH_BUOYS, LH_DEPTH } from './lehavre-shom';
+import { LH_BUOYS, LH_DEPTH, LH_TIDE } from './lehavre-shom';
 import { LH_DANGERS } from './lehavre-epaves';
 
 const ll = (p: LL) => ({ lat: p[0], lon: p[1] });
@@ -111,6 +111,7 @@ export const LE_HAVRE: ChartSource = {
   baseDepth: 22, coastScale: 1.0,
   depthGrid: LH_DEPTH,
   dangers: LH_DANGERS,
+  tide: LH_TIDE,
   landBase: 5,
   relief: [
     [49.512, 0.071, 95, 0.55, true], // falaises du cap de la Hève
@@ -121,5 +122,5 @@ export const LE_HAVRE: ChartSource = {
   ],
   urban: URBAN,
   landmarks: LANDMARKS,
-  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds et bouées : © SHOM (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
+  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
 };

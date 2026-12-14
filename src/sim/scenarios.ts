@@ -215,7 +215,8 @@ export const SCEN: Record<string, Scenario> = {
     d: 'Du milieu du chenal aux musoirs puis à l\'avant-port : tenir la droite du chenal (R9), croiser un porte-conteneurs sortant, se laisser dépasser par un transbordeur, réduire l\'erre et évoluer dans l\'avant-port. Navire allégé (tirant d\'eau d\'exercice 13,5 m).',
     start: [49.5086, -0.0277], wpts: [[49.5060, -0.0145], [49.4979, 0.0248], [49.4913, 0.0584], [49.4858, 0.0870], [49.4832, 0.1000]],
     // points tournants : milieux des paires de bouées LH 7/8, 10/11, 13/14 (balisage SHOM), musoirs, avant-port
-    env: { windFrom: 230, windKn: 15, curSet: 100, curKn: 1, night: false },
+    // courant de marée de l'atlas du SHOM : BM + 1 h au Havre, coefficient 70
+    env: { windFrom: 230, windKn: 15, night: false, tide: { hour: 1, coef: 70 } },
     build() {
       const c = laneShip('LHout', 0.2, 0, 10); if (c) { c.name = 'Porte-conteneurs'; c.L = 300; }
       const o = S.own, q = vec(o.hdg, -1.5), f = mkT('power', o.hdg, 17, o.x + q.x, o.y + q.y);
@@ -226,7 +227,7 @@ export const SCEN: Record<string, Scenario> = {
   lh_sortie: { n: 'Appareillage de l\'avant-port, de nuit', lvl: 6, vis: 'good', chart: 'lh', draft: 13.5, startKn: 0, tele: 2, xte: 0.08,
     d: 'Navire stoppé dans l\'avant-port, vent de travers : prendre de l\'erre, passer les musoirs, suivre le chenal en tenant la droite et croiser le trafic entrant (porte-conteneurs, transbordeur).',
     start: [49.4829, 0.1030], wpts: [[49.4859, 0.0905], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165], [49.5330, -0.2150]],
-    env: { windFrom: 250, windKn: 20, curSet: 280, curKn: 0.8, night: true },
+    env: { windFrom: 250, windKn: 20, night: true, tide: { hour: 4, coef: 95 } },
     build() {
       const a = laneShip('LHin', 4.5, 0, 12); if (a) { a.name = 'Porte-conteneurs'; a.L = 330; }
       const f = laneShip('LHin', 8.5, 0, 18); if (f) { f.name = 'Transbordeur'; f.L = 185; }
@@ -236,7 +237,7 @@ export const SCEN: Record<string, Scenario> = {
   lh_p2000: { n: 'Appareillage de Port 2000', lvl: 6, vis: 'good', chart: 'lh', draft: 14.5, startKn: 0, tele: 2, xte: 0.1,
     d: 'Porte-conteneurs à quai au fond de Port 2000 (évolution du navire stoppé), sortie par l\'accès de Port 2000, croisement d\'un porte-conteneurs entrant, puis le chenal d\'accès jusqu\'à LHA.',
     start: [49.4628, 0.1480], wpts: [[49.4636, 0.1060], [49.4719, 0.0977], [49.4772, 0.0890], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165]],
-    env: { windFrom: 270, windKn: 22, curSet: 95, curKn: 1.2, night: false },
+    env: { windFrom: 270, windKn: 22, night: false, tide: { hour: -1, coef: 45 } },
     build() {
       const a = laneShip('P2in', 2.2, 0, 11); if (a) { a.name = 'Porte-conteneurs'; a.L = 366; }
       const b = laneShip('LHin', 3, 0, 12); if (b) b.name = 'Pétrolier';
@@ -473,6 +474,7 @@ export function applyScenarioEnv(key: string): void {
   const sc = SCEN[key];
   if (sc.vis) S.env.vis = sc.vis;
   S.env.rain = false;
+  S.env.tide = null;
   if (sc.env) Object.assign(S.env, sc.env);
 }
 

@@ -17,7 +17,7 @@ import { LE_HAVRE } from '../core/charts/lehavre';
 import { OUESSANT } from '../core/charts/ouessant';
 import { CALAIS } from '../core/charts/calais';
 import { SOUTHAMPTON } from '../core/charts/southampton';
-import { band, type ChartBank, type ChartDanger, type DepthGridSource, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
+import { band, type ChartBank, type ChartDanger, type DepthGridSource, type TideAtlasSource, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
 import { setGeoRef, toLL, toXY } from '../core/geo';
 import { brgOf, clamp, vec } from '../core/util';
 
@@ -39,6 +39,8 @@ export interface Chart {
   marks: (ChartMark & XY)[]; banks: (ChartBank & XY)[];
   /** Épaves et obstructions (plan local) ; dangerCells : index des mailles de la grille → dangers proches. */
   dangers: (ChartDanger & XY)[]; dangerCells: Map<number, (ChartDanger & XY)[]>;
+  /** Atlas de courants de marée décodé (null : courant uniforme de l'environnement). */
+  tide: TideAtlas | null;
   fairways: FairwayG[]; fwLanes: LaneG[]; dredged: { poly: XY[]; depth: number }[]; maxDredged: number; blocks: BlockG[]; urban: { name: string; poly: XY[] }[];
   /** Relief de la vue extérieure (plan local) : altitude de base et sommets. */
   landBase: number; relief: { x: number; y: number; h: number; r: number; cliff: boolean }[];
@@ -53,7 +55,7 @@ export interface Chart {
 /** Zone d'entraînement au large : 47°30'N 006°30'W, plus de 2 000 m d'eau (pas de terre). */
 const OPEN: Chart = {
   key: 'open', name: 'Zone d\'entraînement au large (eau profonde)', lat0: 47.5, lon0: -6.5,
-  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], dangers: [], dangerCells: new Map(), grid: null, landBase: 18, relief: [],
+  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], dangers: [], dangerCells: new Map(), tide: null, grid: null, landBase: 18, relief: [],
   fairways: [], fwLanes: [], dredged: [], maxDredged: 0, blocks: [], urban: [],
   edges: new Float64Array(0), deep: 2000, attribution: 'Zone d\'entraînement fictive en eau profonde',
 };
@@ -91,6 +93,7 @@ function compile(s: ChartSource): Chart {
     marks: s.marks.map((m) => ({ ...m, ...toXY(m.lat, m.lon, ref) })),
     banks: s.banks.map((b) => ({ ...b, ...toXY(b.lat, b.lon, ref) })),
     dangers: (s.dangers ?? []).map((d) => ({ ...d, ...toXY(d.lat, d.lon, ref) })), dangerCells: new Map(),
+    tide: s.tide ? decodeTide(s.tide) : null,
     grid: null, edges: Float64Array.from(e), deep: s.baseDepth, attribution: s.attribution,
     fairways: (s.fairways ?? []).map((f) => ({ id: f.id, name: f.name, axis: f.axis.map(llxy), poly: band(f.axis, f.width).map(llxy), width: f.width, depth: f.depth })),
     fwLanes: [], dredged: [], maxDredged: 0, blocks: [], urban: (s.urban ?? []).map((u) => ({ name: u.name, poly: u.pts.map(llxy) })),
@@ -124,6 +127,62 @@ function compile(s: ChartSource): Chart {
     }
   }
   return c;
+}
+
+// ---------------------------------------------------------------- courants de marée
+
+export interface TideAtlas { s: TideAtlasSource; u: Int8Array; v: Int8Array; ref: { lat0: number; lon0: number } }
+const b64i8 = (b: string): Int8Array => { const u = Uint8Array.from(atob(b), (ch) => ch.charCodeAt(0)); return new Int8Array(u.buffer); };
+function decodeTide(s: TideAtlasSource): TideAtlas { return { s, u: b64i8(s.u), v: b64i8(s.v), ref: { ...ref } }; }
+
+/** Période de la marée semi-diurne (h) : au-delà de BM + 6 h, l'atlas reprend à BM − 6 h du cycle suivant (palier de 0,42 h). */
+export const TIDE_PERIOD = 12.42;
+/** Marge hors de l'atlas où l'on garde la maille du bord la plus proche (degrés) ; au-delà, courant uniforme de l'environnement. */
+const TIDE_EDGE = 0.12;
+
+/**
+ * Courant de marée (kn, x vers l'est, y vers le nord) au point (plan local), `hour` heures après la BM (ou PM) du port de
+ * référence, pour un coefficient `coef` (interpolation linéaire entre les coefficients de l'atlas, extrapolée au-delà).
+ * Interpolation bilinéaire en espace sur les mailles en eau, linéaire en temps. null hors de l'atlas ou à terre.
+ */
+export function tideAt(x: number, y: number, hour: number, coef: number, c: Chart = CHART): XY | null {
+  const T = c.tide;
+  if (!T) return null;
+  const a = T.s, { lat, lon } = toLL(x, y, T.ref);
+  let fy = (lat - a.lat0) / a.dlat, fx = (lon - a.lon0) / a.dlon;
+  const my = TIDE_EDGE / Math.abs(a.dlat), mx = TIDE_EDGE / Math.abs(a.dlon);
+  if (fy < -my || fx < -mx || fy > a.ny - 1 + my || fx > a.nx - 1 + mx) return null;
+  fy = clamp(fy, 0, a.ny - 1.0001); fx = clamp(fx, 0, a.nx - 1.0001);
+  const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
+  // temps : heure ramenée dans [−6, +6] du cycle
+  const h0 = a.hours[0], h1 = a.hours[a.hours.length - 1];
+  let h = ((((hour - h0) % TIDE_PERIOD) + TIDE_PERIOD) % TIDE_PERIOD) + h0;
+  h = clamp(h, h0, h1);
+  let kh = 0; while (kh < a.hours.length - 2 && a.hours[kh + 1] <= h) kh++;
+  const th = (h - a.hours[kh]) / (a.hours[kh + 1] - a.hours[kh]);
+  // coefficient
+  const c0 = a.coefs[0], c1 = a.coefs[a.coefs.length - 1], tc = a.coefs.length > 1 ? (coef - c0) / (c1 - c0) : 0;
+  const nh = a.hours.length, cell = a.nx * a.ny;
+  const at = (arr: Int8Array, kc: number, k: number): number | null => {
+    let sw = 0, sv = 0;
+    for (const [di, dj, w] of [[0, 0, (1 - tx) * (1 - ty)], [1, 0, tx * (1 - ty)], [0, 1, (1 - tx) * ty], [1, 1, tx * ty]]) {
+      const b = arr[(kc * nh + k) * cell + (j + dj) * a.nx + i + di];
+      if (b !== 127 && w > 0) { sw += w; sv += w * b; }
+    }
+    return sw > 0.25 ? (sv / sw) * 0.025 : null;
+  };
+  const one = (arr: Int8Array): number | null => {
+    const vals: number[] = [];
+    for (const kc of a.coefs.length > 1 ? [0, a.coefs.length - 1] : [0]) {
+      const p = at(arr, kc, kh), q = at(arr, kc, kh + 1);
+      if (p === null || q === null) return null;
+      vals.push(p + (q - p) * th);
+    }
+    return vals.length > 1 ? vals[0] + (vals[1] - vals[0]) * tc : vals[0];
+  };
+  const u = one(T.u), v = one(T.v);
+  if (u === null || v === null) return null;
+  return { x: u / 0.514444, y: v / 0.514444 };
 }
 
 /** Hachage déterministe dans [0, 1[. */

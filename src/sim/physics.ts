@@ -9,6 +9,19 @@ import { S, type OwnShip, type Target } from '../core/state';
 import { TELE } from '../core/data';
 import { D2R, K2N, MS, R2D, adiff, clamp, n360, vec, type Vec } from '../core/util';
 import { mmgStep, rpsForSpeed, type MMGParams } from './mmg';
+import { tideAt } from './chart';
+
+/**
+ * Courant au point (kn) : atlas de marée de la carte si l'exercice l'active (S.env.tide), sinon courant uniforme de l'environnement.
+ */
+export function currentAt(x: number, y: number): Vec {
+  const e = S.env;
+  if (e.tide) {
+    const c = tideAt(x, y, e.tide.hour + S.t / 3600, e.tide.coef);
+    if (c) return c;
+  }
+  return vec(e.curSet, e.curKn);
+}
 
 /** Régime « allure mer » mis en cache par jeu de paramètres MMG. */
 const nSeaCache = new WeakMap<MMGParams, number>();
@@ -25,14 +38,14 @@ export function initOwnDynamics(o: OwnShip, stwKn: number): void {
 }
 
 /** Vecteur vitesse fond (kn) pour un cap, une vitesse surface et un coefficient de prise au vent. */
-export function gv(hdg: number, stw: number, windage: number): Vec {
+export function gv(hdg: number, stw: number, windage: number, x?: number, y?: number): Vec {
   const e = S.env;
   const w = vec(hdg, stw);
   const wt = vec(e.windFrom + 180, e.windKn);
   const n = vec(hdg + 90, 1);
   const wp = wt.x * n.x + wt.y * n.y;
   const lf = (windage * 1.5) / (1 + Math.abs(stw) / 8);
-  const c = vec(e.curSet, e.curKn);
+  const c = x === undefined || y === undefined ? vec(e.curSet, e.curKn) : currentAt(x, y);
   return { x: w.x + n.x * wp * lf + c.x, y: w.y + n.y * wp * lf + c.y };
 }
 
@@ -96,7 +109,9 @@ export function stepOwnMMG(o: OwnShip, p: MMGParams, dt: number, now = S.t): voi
   o.rot = o.r * R2D;
   o.hdg = n360(o.hdg + o.rot * dt);
   o.stw = o.u / MS;
-  const c = vec(e.curSet, e.curKn);
+  const c = currentAt(o.x, o.y);
+  // courant de marée : l'environnement affiche le courant local au porteur
+  if (e.tide && o === S.own) { e.curKn = Math.round(Math.hypot(c.x, c.y) * 10) / 10; e.curSet = Math.round(n360(Math.atan2(c.x, c.y) * R2D)); }
   const f2 = vec(o.hdg, 1), s2 = vec(o.hdg + 90, 1);
   o.vx = (f2.x * o.u + s2.x * o.v) / MS + c.x;
   o.vy = (f2.y * o.u + s2.y * o.v) / MS + c.y;
@@ -116,7 +131,7 @@ export function stepT(t: Target, dt: number): void {
   t.rot += (rr - t.rot) * Math.min(1, dt / t.tau);
   t.hdg = n360(t.hdg + t.rot * dt);
   t.stw += ((t.cmdStw - t.stw) / (t.cmdStw < t.stw ? (t.astern ? t.dec * 0.35 : t.dec) : t.acc)) * dt; // un NUC (consigne 0) perd son erre
-  const g = gv(t.hdg, t.stw, t.wind);
+  const g = gv(t.hdg, t.stw, t.wind, t.x, t.y);
   t.vx = g.x; t.vy = g.y;
   t.x += g.x * K2N * dt; t.y += g.y * K2N * dt;
 }

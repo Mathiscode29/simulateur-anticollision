@@ -45,6 +45,18 @@ export interface ChartSource {
   depthGrid?: DepthGridSource;
   /** Épaves et obstructions ponctuelles de brassiage connu : la profondeur est ramenée au brassiage à moins de 0,03 NM. */
   dangers?: ChartDanger[];
+  /** Atlas de courants de marée (grille régulière, heures par rapport à la BM ou la PM du port de référence). */
+  tide?: TideAtlasSource;
+}
+
+/**
+ * Atlas de courants de marée : mailles (lat0 + j·dlat, lon0 + i·dlon), rangées du sud au nord ; pour chaque coefficient
+ * (coefs, en général 45 et 95) et chaque heure (hours, par rapport à la BM ou la PM de `port`), U puis V en base64,
+ * un octet signé par maille : vitesse = octet × 0,025 m/s, 127 = terre ou sans donnée. Ordre : [coef][heure][j][i].
+ */
+export interface TideAtlasSource {
+  src: string; port: string; ref: 'BM' | 'PM'; coefs: number[]; hours: number[];
+  lat0: number; dlat: number; ny: number; lon0: number; dlon: number; nx: number; u: string; v: string;
 }
 
 /** Épave ou obstruction : brassiage minimal (m, zéro hydrographique ; négatif = découvrant). */

@@ -14,6 +14,7 @@
  *  - cibles AIS en superposition (triangles), priorité à l'AIS pour une piste associée (MSC.192(79) 5.33) ;
  *  - palettes jour / crépuscule / nuit.
  */
+import { MONO, SANS } from './theme';
 import { S } from '../core/state';
 import { RINGS } from '../core/data';
 import { D2R, adiff, brgOf, clamp, n360, vec } from '../core/util';
@@ -83,8 +84,8 @@ export const cursor: { x: number | null; y: number | null } = { x: null, y: null
 
 interface Pal { frame: string; ppi: string; echo: string; ring: string; scale: string; lbl: string; text: string; dim: string; sym: string; head: string; danger: string; lost: string; ebl: string; eblTxt: string; trial: string; own: string; zone: string; route: string; cog: string; vec: string }
 export const PALETTES: Record<'DAY' | 'DUSK' | 'NIGHT', Pal> = {
-  DAY: { frame: '#d5dde4', ppi: '#0b2c4d', echo: '#ffd84a', ring: '#4f86ab', scale: '#25384a', lbl: '#a9c9e0', text: '#0d1b26', dim: '#4d6475', sym: '#33e6ff', head: '#ffffff', danger: '#ff2b2b', lost: '#ffb020', ebl: '#86ffbe', eblTxt: '#0a6b3a', trial: '#ff9f1c', own: '#ffffff', zone: '#c38bff', route: '#ff3b30', cog: '#ffffff', vec: '#5ee82f' },
-  DUSK: { frame: '#020509', ppi: '#04182a', echo: '#ffd23f', ring: '#1f5d74', scale: '#8fb5cc', lbl: '#8fb5cc', text: '#bfe3f5', dim: '#7f9fb3', sym: '#5ff3ff', head: '#e8f4ff', danger: '#ff3b3b', lost: '#ffb020', ebl: '#7dffb0', eblTxt: '#7dffb0', trial: '#ff9f1c', own: '#e8f4ff', zone: '#b58cff', route: '#ff4646', cog: '#e8f4ff', vec: '#5ee82f' },
+  DAY: { frame: '#c8ced3', ppi: '#0b2c4d', echo: '#ffd84a', ring: '#4f86ab', scale: '#25384a', lbl: '#a9c9e0', text: '#0d1b26', dim: '#4d6475', sym: '#33e6ff', head: '#ffffff', danger: '#ff2b2b', lost: '#ffb020', ebl: '#86ffbe', eblTxt: '#0a6b3a', trial: '#ff9f1c', own: '#ffffff', zone: '#c38bff', route: '#ff3b30', cog: '#ffffff', vec: '#5ee82f' },
+  DUSK: { frame: '#06080a', ppi: '#04182a', echo: '#ffd23f', ring: '#1f5d74', scale: '#8fb5cc', lbl: '#8fb5cc', text: '#bfe3f5', dim: '#7f9fb3', sym: '#5ff3ff', head: '#e8f4ff', danger: '#ff3b3b', lost: '#ffb020', ebl: '#7dffb0', eblTxt: '#7dffb0', trial: '#ff9f1c', own: '#e8f4ff', zone: '#b58cff', route: '#ff4646', cog: '#e8f4ff', vec: '#5ee82f' },
   NIGHT: { frame: '#000000', ppi: '#020406', echo: '#9a7414', ring: '#152a35', scale: '#4b5e6b', lbl: '#4b5e6b', text: '#6d7d88', dim: '#4a5862', sym: '#2c8796', head: '#7b8a95', danger: '#a51616', lost: '#8a5a10', ebl: '#3c7d58', eblTxt: '#3c7d58', trial: '#8a5a10', own: '#7b8a95', zone: '#5c4a80', route: '#8a1c1c', cog: '#7b8a95', vec: '#2f6b22' },
 };
 
@@ -288,7 +289,7 @@ export function draw(): void {
     ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
     for (const sg of [1, -1]) { const a = Wp(A.x + n.x * sg, A.y + n.y * sg), b = Wp(B.x + n.x * sg, B.y + n.y * sg); line(a[0], a[1], b[0], b[1]); }
     ctx.setLineDash([]);
-    ctx.font = `600 ${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.font = `600 ${fs * 0.8}px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     rt.wps.forEach((p, i) => {
       if (i === 0) return;
       const q = Wp(p.x, p.y);
@@ -375,7 +376,7 @@ export function draw(): void {
   }
 
   // cibles suivies
-  ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   for (const tr of S.tracks) {
     if (!tr.est) continue;
     const isAis = [...assoc.values()].includes(tr.n);
@@ -451,7 +452,7 @@ export function draw(): void {
     if (h) {
       ctx.fillStyle = pal.ebl; ctx.strokeStyle = pal.ppi; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(h[0], h[1], eblUI.drag ? 8 : 6.5, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.font = `600 ${fs * 0.9}px ui-monospace,Menlo,monospace`; ctx.fillStyle = pal.ebl;
+      ctx.font = `600 ${fs * 0.9}px ${MONO}`; ctx.fillStyle = pal.ebl;
       ctx.textAlign = h[0] > cx ? 'right' : 'left'; ctx.textBaseline = h[1] > cy ? 'bottom' : 'top';
       ctx.fillText(`EBL${eblUI.sel + 1} ${eblText(R.ebl[eblUI.sel]!)}`, h[0] + (h[0] > cx ? -12 : 12), h[1] + (h[1] > cy ? -8 : 8));
     }
@@ -482,10 +483,10 @@ export function draw(): void {
   // manœuvre d'essai : grand « T » et décompte
   if (R.trial) {
     ctx.fillStyle = pal.trial; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `800 ${fs * 3}px system-ui,sans-serif`;
+    ctx.font = `800 ${fs * 3}px ${SANS}`;
     const tx = cx - Rr * 0.68, ty = cy - Rr * 0.6;
     ctx.fillText('T', tx, ty);
-    ctx.font = `600 ${fs * 0.9}px ui-monospace,Menlo,monospace`;
+    ctx.font = `600 ${fs * 0.9}px ${MONO}`;
     const rem = trialRemaining();
     ctx.fillText(rem > 0 ? `dans ${Math.floor(rem / 60)}:${String(Math.floor(rem % 60)).padStart(2, '0')}` : 'immédiat', tx, ty + fs * 2);
   }
@@ -493,7 +494,7 @@ export function draw(): void {
 
   // graduation compas
   ctx.strokeStyle = pal.scale; ctx.fillStyle = pal.scale; ctx.lineWidth = 1;
-  ctx.font = `${fs * 0.78}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${fs * 0.78}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let b = 0; b < 360; b += 5) {
     const a = (b - rot) * D2R, l = b % 10 ? 3 : 7, s = Math.sin(a), c = Math.cos(a);
     line(cx + s * Rr, cy - c * Rr, cx + s * (Rr + l), cy - c * (Rr + l));
@@ -506,7 +507,7 @@ export function draw(): void {
   const lh = fs * 1.25, sea = Math.round(seaLevel() * 100);
   hot.length = 0;
   if (radarConsole.on) { drawCursorReadout(pal, fs, lh, w); startMsg(fs, cx, cy, Rr); return; }
-  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`; ctx.textBaseline = 'top';
+  ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top';
   // inscriptions cliquables : chaque ligne est une suite de segments [texte, réglage associé]
   type Seg = [string, HotKey | null];
   const TL: Seg[][] = [
@@ -555,7 +556,7 @@ export function draw(): void {
 
 /** Lecture du curseur (position, relèvement, distance) et condition de visibilité, en bas à droite du scope. */
 function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number): void {
-  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`; ctx.textBaseline = 'bottom';
+  ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'bottom';
   const cr = cursorReadout(), BR: string[] = [];
   if (cr) {
     const G2 = geo(), pc = G2.inv(cursor.x!, cursor.y!), ll = toLL(pc.x, pc.y);
@@ -568,7 +569,7 @@ function drawCursorReadout(pal: Pal, fs: number, lh: number, w: number): void {
 
 function startMsg(fs: number, cx: number, cy: number, Rr: number): void {
   if (!S.started && !S.over) {
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `600 ${fs * 1.2}px system-ui,sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `600 ${fs * 1.2}px ${SANS}`;
     ctx.fillStyle = 'rgba(2,5,9,.78)'; ctx.fillRect(cx - 150, cy + Rr * 0.45 - 16, 300, 32);
     ctx.fillStyle = '#fff'; ctx.fillText('Appuyez sur ▶ (ou Espace) pour démarrer', cx, cy + Rr * 0.45);
   }

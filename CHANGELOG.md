@@ -7,7 +7,7 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
-## V2.6 — 13 décembre 2026
+## V2.6 — 14 décembre 2026
 Southampton sur données ouvertes, du Nab Tower au quai des transbordeurs.
 - **Nouvelle carte « Southampton et le Solent »** : fonds du MNT EMODnet (CC-BY 4.0, LAT), 337 épaves et obstructions du UK Hydrographic Office (Open Government Licence), trait de côte OSM avec le Test, l'Itchen et les bassins des docks, 397 marques et feux d'OpenSeaMap (route du Nab, cardinales de la Bramble, feu flottant de Calshot Spit, paires latérales de Southampton Water), 2 003 bâtiments OSM (tour Spinnaker, raffinerie de Fawley, grues).
 - **Chenal R9 de ≈ 15 NM** recalé sur les paires de bouées, avec le virage d'environ 130° autour de West Bramble et le virage de Calshot, entretenu à 12,6 m (ABP).
@@ -25,10 +25,21 @@ Calais sur données réelles du SHOM (Licence Ouverte 2.0), même procédé qu'a
 ## V2.4 — 13 décembre 2026
 Le Havre sur données réelles du SHOM (Licence Ouverte 2.0).
 - **Fonds réels** : la bathymétrie schématique est remplacée par le MNT HOMONIM du SHOM (maille ≈ 111 m, zéro hydrographique) partout où il est renseigné ; le modèle schématique ne sert plus qu'à combler les bassins et le pied de la côte. Le banc schématique de l'estuaire disparaît au profit des vrais fonds.
+- **Estran au lidar** : sur la côte et dans l'estuaire, les fonds viennent du Litto3D 2016-2018 (MNT 5 m du SHOM et de l'IGN, ramené au zéro hydrographique) ; les bancs de la Seine découvrent à basse mer comme sur la carte, et les petits fonds que HOMONIM laissait vides sont renseignés. Les sondes du levé SHOM S200705600 complètent la grille.
 - **Balisage officiel** : 122 bouées du SHOM (latérales LH 3 … LH 25, cardinales dont LH 2000, eaux saines, spéciales) à leur position, avec leur feu (rythme, couleur, période, portée). Les bouées latérales placées au jugé sont retirées.
 - **Chenal recalé** : l'axe du chenal d'accès passe par les milieux des paires de bouées LH 3/4 … LH 13/14 ; l'accès à Port 2000 laisse LH 2000 à l'est et suit LH 17 … LH 20. Points tournants des trois exercices du Havre mis à jour.
 - **Épaves et obstructions** du SHOM (176 objets de brassiage connu) : le fond est ramené au brassiage à moins de 55 m de l'objet (échouement, alarme de profondeur) ; symbole sur l'ECDIS jusqu'à l'échelle 6 NM, brassiage affiché à 3 NM et moins, en rouge sous le contour de sécurité.
+- **Courants de marée** de l'atlas SHOM n° 561 (Le Havre) : courant variable dans l'espace et le temps pour le porteur et les cibles, selon l'heure par rapport à la BM du Havre et le coefficient fixés par l'exercice (entrée : BM + 1 h, coef. 70 ; appareillage de nuit : BM + 4 h, coef. 95 ; Port 2000 : BM − 1 h, coef. 45). Le courant affiché est celui au porteur.
 - **Chaîne de données** : la GitHub Action « Données des cartes » télécharge et découpe les données ouvertes (SHOM, IGN, OpenStreetMap) dans la branche `donnees/lh` ; `scripts/cartes/compiler.ts` en tire `src/core/charts/lehavre-shom.ts`.
+
+## V2.3 — 13 décembre 2026
+Nouvelle identité graphique : une interface de pupitre de passerelle plutôt qu'un site web générique, sans perte de fluidité.
+- **Pupitre graphite** : fonds neutres (plus de bleu néon), couleur réservée à ce qui a un sens (touche allumée, alerte, bâbord / tribord), **laiton** pour la marque et l'action principale (« Lancer l'exercice »). Palettes jour, crépuscule et nuit reprises dans le même esprit.
+- **Touches rétroéclairées** : une touche active s'éclaire et montre un témoin sous la touche, comme sur une console ; coins presque droits, groupes de touches accolés (accélération du temps, vues, commandes de la vue visuelle).
+- **Polices embarquées** : Barlow Semi Condensed pour les libellés (style signalétique industrielle, plus compact) et IBM Plex Mono pour les valeurs, sur l'interface comme sur le radar, l'ECDIS, la vue extérieure et les cadrans. Fichiers dans le site (licence SIL OFL 1.1) : aucun appel réseau, rendu identique sur tous les ordinateurs.
+- **Pictogrammes dessinés** à la place des émojis (lecture, pause, plein écran, réglages, aide, son coupé, fermer) et **marque** du simulateur (écran radar stylisé) dans l'en-tête.
+- Titres de rubrique, onglets, alertes (liseré de couleur selon la gravité), fenêtre Exercices, volet Réglages et cartouches de la vue visuelle harmonisés.
+- **Vue extérieure** : ciel et mer en dégradés continus avec voile d'horizon (à la place des bandes en paliers), nuages aplatis pré-rendus une fois (plus de nuages « dessin animé »), pont, grues et cartouche d'information aux teintes désaturées. Temps de rendu mesuré inchangé (≈ 2,8 ms par image sur l'exercice du Havre, avant comme après).
 
 ## V2.2 — 9 décembre 2026
 Console radar retouchée d'après les retours de Mathis.

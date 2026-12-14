@@ -10,6 +10,10 @@ on:
         description: 'Zone (lh = Le Havre, cal = Calais, sot = Southampton)'
         default: lh
         required: true
+      etapes:
+        description: 'Étapes (datagouv emprises ign osm sondes litto3d)'
+        default: 'datagouv emprises ign osm sondes litto3d'
+        required: false
   push:
     branches: ['cartes/**']
     paths: ['scripts/cartes/telecharger.sh', 'scripts/cartes/sources-uk.sh']
@@ -24,16 +28,33 @@ concurrency:
 jobs:
   telecharger:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal, cartes/southampton → sot)
       ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || (contains(github.ref_name, 'southampton') && 'sot') || 'lh' }}
+      # sur push : étapes lues dans scripts/cartes/etapes.txt (pour ne relancer que ce qui change)
+      ETAPES_IN: ${{ github.event.inputs.etapes }}
     steps:
       - uses: actions/checkout@v4
       - name: Outils SIG
         run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file osmium-tool >/dev/null
+      - name: Données déjà publiées (conservées, complétées par ce passage)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if git ls-remote --exit-code origin "refs/heads/donnees/$ZONE" >/dev/null; then
+            git fetch -q --depth 1 origin "donnees/$ZONE"
+            git archive FETCH_HEAD "$ZONE" | tar -x -C "$RUNNER_TEMP" && cp -r "$RUNNER_TEMP/$ZONE/." "$RUNNER_TEMP/out/" && rm -rf "$RUNNER_TEMP/$ZONE"
+            mv "$RUNNER_TEMP/out/RAPPORT.md" "$RUNNER_TEMP/out/RAPPORT-precedent.md" 2>/dev/null || true
+          fi
       - name: Téléchargement et découpe
-        run: bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
+        run: |
+          export ETAPES="${ETAPES_IN:-$(cat scripts/cartes/etapes.txt 2>/dev/null)}"
+          bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
+      - name: Courants de marée (atlas netCDF → courants.json)
+        run: |
+          pip install -q netCDF4
+          nc=$(ls "$RUNNER_TEMP"/out/brut/*LE-HAVRE*.nc 2>/dev/null | head -1)
+          if [ -n "$nc" ]; then python3 -I scripts/cartes/courants.py "$nc" "$RUNNER_TEMP/out/decoupe/courants.json" 2 60 | tee -a "$RUNNER_TEMP/out/RAPPORT.md"; fi
       - name: Rapport
         run: cat "$RUNNER_TEMP/out/RAPPORT.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Publication dans la branche donnees/${{ env.ZONE }}
