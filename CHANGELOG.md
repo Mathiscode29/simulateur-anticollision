@@ -7,6 +7,9 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.8 — 14 décembre 2026
+- **Barre supérieure en mode Nuit** : le noir de la console radar ne s'applique plus qu'en vue Radar, à la demande de Mathis ; dans les autres vues (ECDIS, Visuel, Passerelle, Débrief), la barre reprend son gris anthracite d'origine.
+
 ## V3.7 — 14 décembre 2026
 Retouches demandées par Mathis après la V3.6.
 - **Barre supérieure en mode Nuit** : fond du même noir que la console radar ; le reste de la barre est inchangé.

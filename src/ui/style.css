@@ -22,7 +22,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); f
 /* Barre supérieure (V3.0) : bandeau sobre de site institutionnel ; navigation en texte, sans cadre ni témoin coloré ;
    l'élément actif est un aplat plein contrasté. Aucune couleur d'accent (pas de laiton ni de bleu). */
 body.pal-day   { --hbg:#e6eaee; --htx:#0b1726; --hdm:#4a5560; --hln:#cdd4db; --hhv:#d8dee4; --hon:#0b1726; --hont:#ffffff }
-body.pal-night { --hbg:#050706; --htx:#f5ffff; --hdm:#b4c6d6; --hln:#3e4852; --hhv:#2c3238; --hon:#546472; --hont:#faffff }
+body.pal-night { --hbg:#1a1a1a; --htx:#f5ffff; --hdm:#b4c6d6; --hln:#3e4852; --hhv:#2c3238; --hon:#546472; --hont:#faffff }
+/* V3.8 : en mode Nuit, barre du haut au noir de la console radar en vue Radar seulement (demande de Mathis) */
+body.pal-night.view-radar { --hbg:#050706 }
 header { display: flex; align-items: center; gap: 4px; padding: 0 14px 0 0; height: 46px; background: var(--hbg); border-bottom: 1px solid var(--hln); flex: none; color: var(--htx) }
 .brand { display: inline-flex; align-items: center; gap: 10px; height: 100%; padding: 0 20px 0 16px; margin-right: 8px; border-right: 1px solid var(--hln); white-space: nowrap; text-decoration: none }
 .brand svg { width: 22px; height: 22px; flex: none; color: var(--htx) }
