@@ -285,7 +285,9 @@ if etape ouvrages || [ "$PAYS" = ouvrages ]; then
 log "## OpenStreetMap (ouvrages portuaires pour la vue extérieure)"
 B="($S,$W,$N,$E)"
 Q="[out:json][timeout:600];(nwr[\"man_made\"~\"^(crane|storage_tank|silo|chimney|tower|gantry|mast|water_tower|lighthouse|bunker_silo)$\"]$B;nwr[\"seamark:type\"~\"^(crane|building|landmark|silo_tank)$\"]$B;nwr[\"amenity\"=\"ferry_terminal\"]$B;nwr[\"landuse\"=\"port\"]$B;nwr[\"building\"][\"height\"]$B;nwr[\"building\"][\"building:levels\"]$B;"
-[ "$PAYS" = ouvrages ] && Q="$Q way[\"building\"]$B;way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]$B;way[\"natural\"~\"^(cliff|coastline)$\"]$B;nwr[\"historic\"=\"castle\"]$B;"
+# trait de côte, jetées et digues (toutes zones : géométrie fine des ports) ; bâtiments seulement hors de France (pas de BD TOPO)
+Q="$Q way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]$B;way[\"natural\"~\"^(cliff|coastline)$\"]$B;nwr[\"historic\"=\"castle\"]$B;"
+[ "$PAYS" = ouvrages ] && Q="$Q way[\"building\"]$B;"
 Q="$Q);out body geom;"
 ok=""
 for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass-api.de/api/interpreter; do

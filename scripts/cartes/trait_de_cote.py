@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 
 ZONES = {
     # emprise (lon min, lat min, lon max, lat max), tolérance de simplification (degrés), aire minimale (degrés²)
+    'lh': dict(bbox=(-0.22, 49.36, 0.32, 49.74), tol=0.00006, amin=2e-7, out='src/core/charts/lehavre-land.ts', name='LH_LAND', titre='Le Havre et ses abords'),
     'cal': dict(bbox=(1.60, 50.92, 2.05, 51.10), tol=0.00006, amin=2e-7, out='src/core/charts/calais-land.ts', name='CAL_LAND', titre='Calais et ses abords'),
 }
 zone, dossier = sys.argv[1], sys.argv[2]

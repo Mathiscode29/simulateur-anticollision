@@ -106,7 +106,7 @@ describe('Le Havre : carte, chenal et bassins', () => {
       if (Math.hypot(w.x - o.x, w.y - o.y) < 0.12 && i < wps.length - 1) i++;
       o.cmdHdg = brgOf(w.x - o.x, w.y - o.y);
       const end = wps[wps.length - 1], dEnd = Math.hypot(end.x - o.x, end.y - o.y);
-      o.tele = dEnd < 0.6 ? 2 : dEnd < 2.5 ? 3 : 5;
+      o.tele = dEnd < 0.15 ? 0 : dEnd < 0.6 ? 2 : dEnd < 2.5 ? 3 : 5; // erre cassée au point final : l'avant-port réel (limite terre-mer) est étroit pour un VLCC
     });
     expect(S.grounded).toBe(false);
     const e = wps[wps.length - 1];
