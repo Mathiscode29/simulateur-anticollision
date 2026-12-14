@@ -22,7 +22,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); f
 #app { display: flex; flex-direction: column; height: 100vh; height: 100dvh }
 /* Barre supérieure (V3.0) : bandeau sobre de site institutionnel ; navigation en texte, sans cadre ni témoin coloré ;
    l'élément actif est un aplat plein contrasté. Aucune couleur d'accent (pas de laiton ni de bleu). */
-body.pal-day   { --hbg:#ffffff; --htx:#0b1726; --hdm:#5d6873; --hln:#e1e5ea; --hhv:#f1f3f6; --hon:#0b1726; --hont:#ffffff }
+body.pal-day   { --hbg:#e6eaee; --htx:#0b1726; --hdm:#4a5560; --hln:#cdd4db; --hhv:#d8dee4; --hon:#0b1726; --hont:#ffffff }
 body.pal-dusk  { --hbg:#0b0f14; --htx:#e8ecf0; --hdm:#8c96a0; --hln:#1f252c; --hhv:#151a20; --hon:#e8ecf0; --hont:#0b0f14 }
 body.pal-night { --hbg:#000000; --htx:#87919a; --hdm:#4d565e; --hln:#12171c; --hhv:#090c0f; --hon:#1d252c; --hont:#a3adb6 }
 header { display: flex; align-items: center; gap: 4px; padding: 0 14px 0 0; height: 46px; background: var(--hbg); border-bottom: 1px solid var(--hln); flex: none; color: var(--htx) }
@@ -42,10 +42,11 @@ header .seg { flex-wrap: nowrap; gap: 2px; padding: 0 8px; border-left: 1px soli
 header .seg:first-of-type { border-left: 0 }
 header .seg button:first-child, header .seg button:last-child { border-radius: 2px; margin-left: 0 }
 header .seg button.on { position: relative; z-index: 1 }
-header > button:not(#play):not(#exoBtn):not(#bilanBtn):not(#palBtn) { padding: 0 9px; color: var(--hdm) }
-header > button:not(#play):not(#exoBtn):not(#bilanBtn):not(#palBtn):hover { color: var(--htx) }
+header > button:not(#play):not(#exoBtn):not(#bilanBtn):not(#palBtn) { padding: 0 9px; color: var(--htx) }
+header > button .ico { stroke-width: 1.8 }
 header #exoBtn { border-left: 1px solid var(--hln); border-radius: 0; padding: 0 14px; height: 46px }
-header #palBtn { color: var(--hdm); min-width: 96px }
+header #palBtn { color: var(--htx); min-width: 96px; border: 1px solid var(--hln) }
+header #palBtn:hover { border: 1px solid var(--hln) }
 header .stcw { color: var(--hdm); border: 0; border-left: 1px solid var(--hln); border-radius: 0; padding: 0 0 0 14px; margin-left: 6px; font-size: 10.5px }
 #clock { font: 500 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: var(--tx); margin: 0 4px 0 2px; padding: 3px 8px; background: var(--rbg); border: 1px solid var(--ln); border-radius: 2px; letter-spacing: .02em }
 .sp { flex: 1 }
@@ -362,10 +363,12 @@ body.pal-night { --rcb: #000000; --rcg: #1b6a22 }
 .rnav > b, #rcEbl > b, .rrows > .rbtn:nth-child(even), .rnav > small { justify-content: flex-end }
 .rrows .rbtn:nth-child(even) { text-align: right }
 #rcEbl { display: grid; grid-template-columns: 62px 1fr 62px 1fr 58px }
-.rcol .vpm { gap: 3px; padding: 3px; justify-content: center }
-.vpm button { visibility: hidden }
+/* − / + du VRM : deux demi-cases de la même case, séparées par un trait (comme le reste du tableau) */
+#rcEbl > .vpm { padding: 0; gap: 0; align-items: stretch }
+#rcEbl > .vpm.on { gap: 1.5px; background: var(--rcl) }
+.vpm button { visibility: hidden; flex: 1; font: 700 16px/1 "Barlow Semi Condensed", sans-serif; padding: 0; background: var(--rcb); color: var(--rcg); border: 0; border-radius: 0; box-shadow: none }
 .vpm.on button { visibility: visible }
-.vpm button { font: 700 14px/1 "Barlow Semi Condensed", sans-serif; padding: 2px 7px; background: transparent; color: var(--rcg); border: 1.5px solid var(--rcl); border-radius: 0; box-shadow: none }
+.vpm button:hover { background: color-mix(in srgb, var(--rcg) 12%, var(--rcb)) }
 #rcEbl b { font-weight: 600 }
 .ralarm { width: 100%; text-align: center; font: 600 19px/1.2 "Barlow Semi Condensed", sans-serif; letter-spacing: .05em; color: var(--rcg); cursor: pointer; padding: 6px; white-space: normal; max-height: 3.9em; overflow: hidden }
 .ralarm.alarm { color: var(--bd); border-color: var(--bd) } .ralarm.warning { color: var(--wn); border-color: var(--wn) } .ralarm.caution { color: var(--rcg) }

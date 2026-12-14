@@ -7,6 +7,12 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.1 — 14 décembre 2026
+Retouches demandées par Mathis après la V3.0.
+- **Barre supérieure moins lumineuse** de jour (gris clair au lieu du blanc) ; bouton de palette (Jour / Crépuscule / Nuit), plein écran, réglages et aide affichés en pleine couleur, le bouton de palette encadré pour être repéré.
+- **VRM** : les touches − et + sont deux demi-cases de la case, séparées par un trait, comme le reste du tableau EBL / VRM.
+- **Tableau des cibles** : colonnes dans l'ordre ID, CPA, TCPA, vitesse (SOG / STW), relèvement, distance.
+
 ## V3.0 — 14 décembre 2026
 Retouches de la console radar et nouvelle barre supérieure, demandées par Mathis.
 - **Cartouches en tableau fermé** : cap / vitesse (RM, HDG, STW / SOG, N UP, LOG), vecteurs / sillages / limites CPA-TCPA et EBL / VRM ne sont plus des petites touches encadrées dans un cadre : les cases partagent leurs traits avec le cadre, qui va d'un bord à l'autre.
