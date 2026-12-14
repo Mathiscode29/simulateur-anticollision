@@ -74,12 +74,6 @@ body.view-ecdis #radarWrap { display: none }
 #visualWrap { position: relative; width: 100vw; height: 40vh; height: 40dvh; display: none; background: #000 }
 #outside { cursor: ew-resize }
 #radarWrap > canvas, #ecdisWrap > canvas, #visualWrap > canvas { position: absolute; inset: 0 }
-.vbar { position: absolute; right: 8px; top: 44px; display: flex; gap: 0 }
-.vbar button { background: rgba(14,17,20,.82); color: #d9dfe4; border: 1px solid rgba(190,205,215,.22); border-radius: 0; margin-left: -1px; padding: 4px 10px; font-size: 12.5px; letter-spacing: .03em; cursor: pointer; box-shadow: none }
-.vbar button:first-child { border-radius: 3px 0 0 3px } .vbar button:last-child { border-radius: 0 3px 3px 0 }
-.vbar button:hover { background: rgba(32,38,44,.9) }
-.vbar button.on { background: rgba(32,48,58,.92); border-color: rgba(115,180,201,.55); box-shadow: inset 0 -2px 0 #73b4c9; position: relative; z-index: 1 }
-body.view-visual #radarWrap { display: none }
 #debriefWrap { position: relative; width: 100vw; height: 60vh; height: 60dvh; display: none }
 #debriefWrap > canvas { position: absolute; inset: 0; cursor: grab }
 body.view-debrief #radarWrap { display: none }
@@ -97,11 +91,9 @@ body.view-debrief #debriefWrap { display: block }
 #dbSit table { width: 100%; font-size: 12px }
 #dbSit td:first-child { font-weight: 600 }
 #report .card[data-tid] { cursor: pointer }
-body.view-visual #visualWrap, body.view-bridge #visualWrap, body.view-bridge #ecdisWrap { display: block }
+body.view-bridge #visualWrap { display: block }
 body.view-bridge #left { flex-direction: column; align-items: center }
-body.view-ecdis #ecdisWrap, body.view-split #ecdisWrap { display: block }
-body.view-split #left { flex-direction: column; align-items: center }
-body.view-split #radarWrap { width: min(100vw, 40vh) }
+body.view-ecdis #ecdisWrap { display: block }
 canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair }
 #panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--pn) }
 .blk { flex: none; border-bottom: 1px solid var(--ln) }
@@ -197,16 +189,7 @@ details { margin: 8px 0 } summary { cursor: pointer; color: var(--tx); font-weig
   #panel { flex: none; width: 480px; border-left: 1px solid var(--ln) }
   #left { min-width: 0; min-height: 0; gap: 0; overflow: hidden }
   body.view-ecdis #ecdisWrap { width: 100%; height: 100% }
-  body.view-split #left { flex-direction: row; align-items: center }
-  body.view-split #radarWrap { flex: none; width: min(calc(100dvh - 50px), calc((100vw - 480px) * 0.5)) }
-  body.view-split #ecdisWrap { flex: 1; width: auto; height: 100%; border-left: 1px solid var(--ln) }
-  body.view-visual #visualWrap { width: 100%; height: 100% }
   body.view-debrief #debriefWrap { width: 100%; height: 100% }
-  /* triangle du chef de quart : visuel en haut, radar en bas à gauche, ECDIS en bas à droite */
-  body.view-bridge #left { display: grid; align-items: stretch; justify-items: stretch; grid-template-columns: calc((100dvh - 50px) * 0.54) minmax(0, 1fr); grid-template-rows: minmax(0, 46fr) minmax(0, 54fr) }
-  body.view-bridge #visualWrap { grid-column: 1 / 3; width: auto; height: auto; border-bottom: 1px solid var(--ln) }
-  body.view-bridge #radarWrap { width: auto; height: auto; aspect-ratio: auto }
-  body.view-bridge #ecdisWrap { width: auto; height: auto; border-left: 1px solid var(--ln) }
 }
 @media (max-width: 520px) { .bt, .stcw { display: none } }
 
@@ -255,37 +238,10 @@ button.launch { width: 100%; padding: 11px; font-size: 15px; margin: 8px 0 6px }
 #curRun .row { margin: 6px 0 0 }
 @media (max-width: 860px) { .exoBody { grid-template-columns: 1fr; overflow: auto } .exoSide { border-left: 0; padding-left: 0 } .exoList { overflow: visible } }
 
-/* Vue visuelle : commandes de manœuvre et ECDIS incrusté */
-#mano, #miniWrap { display: none }
-body.view-visual.mano-on #mano { display: flex }
-body.view-visual.mini-on #miniWrap { display: block }
-#miniWrap { position: absolute; right: 8px; top: 78px; width: clamp(220px, 24vw, 340px); height: clamp(170px, 30vh, 270px); border: 1px solid rgba(190,205,215,.3); border-radius: 3px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.45); cursor: pointer; background: #000 }
-#miniWrap canvas { position: absolute; inset: 0; cursor: pointer }
-#mano { position: absolute; right: 8px; bottom: calc(var(--insth, 0px) + 8px); gap: 12px; align-items: stretch; background: rgba(14,17,20,.88); color: #d9dfe4; border: 1px solid rgba(190,205,215,.22); border-radius: 3px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.45); user-select: none }
-#mano button { background: rgba(30,35,41,.95); color: #e2e7eb; border-color: rgba(190,205,215,.2); padding: 2px 6px; font-size: 12.5px; border-radius: 2px; box-shadow: none }
-#mano button.on { background: #20303a; border-color: rgba(115,180,201,.6); box-shadow: inset 0 -2px 0 #73b4c9 }
-.mcol { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
-.mh { font-size: 11px; letter-spacing: .14em; color: #8b959e; font-weight: 700 }
-.mtag { color: #e8c35a; font-weight: 600; letter-spacing: .02em }
-.mro { font: 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: #e8c35a; min-height: 14px }
-#mTele { display: flex; flex-direction: column; gap: 2px }
-#mTele button { text-align: left; width: 100px; padding: 1px 6px; font-size: 11px }
-#mTele button.ast { color: #f09a95 }
-#mTele button.fw { color: #9fd9b2 }
-.mrud { width: 250px }
-.mbig { display: flex; align-items: baseline; gap: 8px }
-.mbig b { font: 500 23px "IBM Plex Mono", ui-monospace, Menlo, monospace }
-.mbig span { color: #e8c35a; font: 11px "IBM Plex Mono", ui-monospace, Menlo, monospace }
-.mrow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
+/* barre, propulseur : couleurs de bord */
 button.p { color: var(--bd) } button.s { color: var(--ok) }
-#mano button.p { color: #f09a95 } #mano button.s { color: #8fd6a6 }
-#mRudSl { accent-color: #e8c35a }
-.mthr { width: 170px }
 .thrseg { flex-wrap: nowrap }
 .thrseg button { min-width: 30px }
-.tbar { position: relative; height: 12px; background: #0a0c0e; border: 1px solid rgba(190,205,215,.25); border-radius: 2px; margin-top: 2px }
-.tbar i { position: absolute; top: 1px; bottom: 1px; background: #e8c35a; border-radius: 1px }
-.tbar b { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #dfe9f0 }
 @media (max-width: 1200px) { header [data-seg=view] button { padding: 4px 5px } .bt { display: none } }
 
 /* indicateur d'angle de barre (onglet Barre) */
@@ -312,8 +268,8 @@ body.pal-night .dials canvas { background: #242628 }
   body.view-radar #radarWrap { flex: none; align-self: center; width: min(calc(100dvh - 66px), calc(100vw - 214px - 330px - 50px)) }
   body.view-radar #rcCentre { display: block; position: absolute; right: 2%; bottom: 7%; z-index: 2 }
   body.view-radar #panel { display: none }
-  body.view-radar.drawer-on #panel, body.view-ecdis.drawer-on #panel { display: flex; position: absolute; top: 0; right: 0; bottom: 0; width: 480px; z-index: 25; box-shadow: -8px 0 24px rgba(0,0,0,.45) }
-  body.view-radar.drawer-on #panelClose, body.view-ecdis.drawer-on #panelClose { display: inline-flex }
+  body.view-radar.drawer-on #panel, body.view-ecdis.drawer-on #panel, body.view-bridge.drawer-on #panel { display: flex; position: absolute; top: 0; right: 0; bottom: 0; width: 480px; z-index: 25; box-shadow: -8px 0 24px rgba(0,0,0,.45) }
+  body.view-radar.drawer-on #panelClose, body.view-ecdis.drawer-on #panelClose, body.view-bridge.drawer-on #panelClose { display: inline-flex }
 }
 #panelClose { flex: none; margin: 6px 8px 2px auto; padding: 3px 10px; font-size: 13px }
 /* Style de console radar : inscriptions et cadres vert phosphore, angles droits, capitales, sur pupitre noir ;
@@ -485,3 +441,93 @@ body { --rcb: #050706; --rcg: #41d94b; --rcl: color-mix(in srgb, var(--rcg) 70%,
 .eckv span { color: var(--dm) }
 .eckv b { font: 500 12.5px "IBM Plex Mono", ui-monospace, monospace; text-align: right }
 .ecattr { padding: 6px 12px 7px; font-size: 10.5px; line-height: 1.3; color: var(--dm); border-top: 1px solid var(--ln) }
+
+/* Vue Passerelle (V3.9, demande de Mathis) : vue extérieure en pleine largeur, instruments en haut (canvas),
+   pupitre en bas : écran radar et écran ECDIS inclinés vers le chef de quart, barre, transmetteur d'ordres, alarme.
+   Un clic sur un écran ouvre la vue complète ; un clic sur la barre ou le transmetteur ouvre son volet au-dessus du pupitre.
+   Effet de relief par des transformations CSS fixes (aucun calcul à chaque image). */
+body.pal-day   { --dk1:#2f363c; --dk2:#1f2428; --dk3:#14171a; --dkln:#4c5660; --dktx:#e6ebef; --dkdm:#9ba7b1; --dkon:#e6eaee; --dkont:#0b1726 }
+body.pal-night { --dk1:#26292c; --dk2:#1a1c1e; --dk3:#101112; --dkln:#424a52; --dktx:#eef3f6; --dkdm:#a3b1bc; --dkon:#cfd8de; --dkont:#0b1726 }
+#visualWrap { --dkh: clamp(150px, 26vh, 236px) }
+#desk, .dkpop { display: none }
+body.view-bridge #desk { display: block }
+#desk { position: absolute; left: 0; right: 0; bottom: 0; height: var(--dkh); pointer-events: none; z-index: 3 }
+.dkbody { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 1.8vw, 30px); padding: 0 2vw 8px }
+/* plateau du pupitre en trapèze : bord éloigné plus étroit que le bord proche */
+.dkbody::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 74%; background: linear-gradient(180deg, var(--dk1), var(--dk2) 40%, var(--dk3)); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%) }
+.dkbody::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: 74%; height: 2px; background: var(--dkln) }
+.dkbody > * { position: relative; z-index: 1; pointer-events: auto }
+.dkscr { display: flex; flex-direction: column; height: calc(var(--dkh) - 10px); background: #07090a; border: 5px solid #0d1012; border-radius: 4px; box-shadow: 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px #2b3238 }
+.dkl { transform: perspective(800px) rotateY(16deg); transform-origin: right center }
+.dkr { transform: perspective(800px) rotateY(-16deg); transform-origin: left center; width: calc((var(--dkh) - 26px) * 1.55); position: relative }
+.dkslot { height: calc(100% - 16px); aspect-ratio: 1 / 1; position: relative; overflow: hidden }
+#dkRadarSlot > #radarWrap { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; display: block }
+.dkr > canvas { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; width: 100%; height: calc(100% - 16px) }
+.dkscr { position: relative }
+.dkhit { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; z-index: 2; cursor: pointer }
+.dkhit:hover { background: rgba(255,255,255,.05); border: 0; outline: 1px solid rgba(230,235,240,.35); outline-offset: -1px }
+.dklab { margin-top: auto; height: 16px; line-height: 16px; text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--dkdm) }
+.dkzoom { position: absolute; right: 4px; top: 4px; z-index: 3; padding: 1px 6px; font: 500 10.5px "IBM Plex Mono", ui-monospace, monospace; background: rgba(10,12,14,.85); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 2px; box-shadow: none }
+.dkmid { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 2px }
+.dkkeys { display: flex; gap: 0 }
+.dkkeys button, .dkpop button { background: rgba(10,12,14,.88); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 2px; padding: 3px 10px; font-size: 12.5px; letter-spacing: .03em; box-shadow: none }
+.dkkeys button { border-radius: 0; margin-left: -1px; display: inline-flex; align-items: center; height: 26px }
+.dkkeys button:first-child { border-radius: 3px 0 0 3px } .dkkeys button:last-child { border-radius: 0 3px 3px 0 }
+.dkkeys button:hover, .dkpop button:hover { background: #262c32; border-color: var(--dkdm) }
+.dkkeys button.on, .dkpop button.on { background: var(--dkon); color: var(--dkont); border-color: var(--dkon); position: relative; z-index: 1 }
+.dkunits { display: flex; gap: 10px; align-items: stretch; height: calc(var(--dkh) * .74 - 46px); min-height: 92px }
+.dkunit { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 150px; padding: 6px 8px; background: linear-gradient(180deg, #171b1f, #0b0d0f); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 4px 10px rgba(0,0,0,.45) }
+.dkunit:hover { background: linear-gradient(180deg, #1e2328, #101316); border-color: var(--dkdm) }
+.dkunit.on { border-color: var(--dkon); box-shadow: inset 0 0 0 1px var(--dkon), 0 4px 10px rgba(0,0,0,.45) }
+.dkh { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dkdm) }
+.dkh em { font-style: normal; margin-left: 4px; padding: 0 5px; color: var(--dkont); background: var(--dkon); border-radius: 2px; letter-spacing: .08em }
+.dkunit b { font: 500 21px/1.1 "IBM Plex Mono", ui-monospace, monospace; color: var(--dktx) }
+.dkchad b { font: 600 14px/1.1 "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase }
+.dkunit small { font: 400 10.5px "IBM Plex Mono", ui-monospace, monospace; color: var(--dkdm); white-space: nowrap }
+.dkrud { position: relative; width: 88%; height: 9px; background: #040506; border: 1px solid var(--dkln); border-radius: 1px }
+.dkrud i { position: absolute; top: 1px; bottom: 1px; border-radius: 1px } .dkrud i.p { background: var(--bd) } .dkrud i.s { background: var(--ok) }
+.dkrud u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--dktx) }
+.dkrud s { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--dkdm) }
+.dkdial { width: 104px; height: 58px; overflow: visible }
+.dkdial path { fill: none; stroke-linecap: butt } .dkdial .ast { stroke: var(--bd); stroke-width: 3 } .dkdial .fw { stroke: var(--ok); stroke-width: 3 }
+#dkTicks path { stroke: var(--dkdm); stroke-width: 1.5 }
+.dkdial text { fill: var(--dkdm); font: 700 8.5px "Barlow Semi Condensed", sans-serif; text-anchor: middle; letter-spacing: .1em }
+#dkLever { transform-box: view-box; transform-origin: 50px 52px; transition: transform .25s }
+#dkLever path { stroke: var(--dktx); stroke-width: 3 } #dkLever circle { fill: var(--dktx) } .dkdial .hub { fill: var(--dkln) }
+.dkalarm { width: 230px; align-items: flex-start; justify-content: center; text-align: left; white-space: normal; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--dkdm); padding: 8px 11px }
+.dkalarm.alarm { color: #fff; background: var(--bd); border-color: var(--bd) }
+.dkalarm.warning { color: #1a1200; background: var(--wn); border-color: var(--wn) }
+.dkalarm.caution { color: var(--dktx); border-color: var(--wn); box-shadow: inset 3px 0 0 var(--wn) }
+.dkalarm.unack { animation: ecblink 1s steps(1) infinite }
+/* volets du pupitre (barre, transmetteur) ouverts au-dessus de leur commande */
+.dkpop { position: absolute; bottom: calc(var(--dkh) + 6px); left: 50%; transform: translateX(-50%); z-index: 4; width: 340px; flex-direction: column; gap: 6px; padding: 10px 12px 12px; background: rgba(14,17,20,.95); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 4px; box-shadow: 0 10px 26px rgba(0,0,0,.5) }
+body.view-bridge.pop-helm #dkPop-helm, body.view-bridge.pop-tele #dkPop-tele { display: flex }
+#dkPop-tele { width: 220px }
+.dkph { display: flex; align-items: center; gap: 10px; margin-bottom: 2px }
+.dkph > b { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dkdm) }
+.dkph .seg button { padding: 4px 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+.dkx { padding: 3px 6px !important }
+.dkbig { display: flex; align-items: baseline; gap: 10px }
+.dkbig span { color: var(--dkdm); font-size: 13px }
+.dkbig b { font: 500 26px "IBM Plex Mono", ui-monospace, monospace }
+.dkbig small { font: 400 11.5px "IBM Plex Mono", ui-monospace, monospace; color: var(--dkdm) }
+.dkgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px }
+.dkline { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--dkdm); font-size: 13px }
+.dksec { margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dkdm) }
+.dkro { font: 400 11.5px "IBM Plex Mono", ui-monospace, monospace; color: var(--dkdm); min-height: 14px }
+.mrow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
+.dkpop button.p { color: #f2a19c } .dkpop button.s { color: #93dcaa }
+.dkpop button.p.on, .dkpop button.s.on { color: var(--dkont) }
+#mRudSl { width: 100%; accent-color: #dfe6ea }
+.tbar { position: relative; height: 12px; background: #050607; border: 1px solid var(--dkln); border-radius: 2px }
+.tbar i { position: absolute; top: 1px; bottom: 1px; background: var(--dktx); border-radius: 1px }
+.tbar b { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--dkdm) }
+#mTele { display: flex; flex-direction: column; gap: 2px }
+#mTele button { text-align: left; padding: 3px 10px; font-size: 13px }
+#mTele button.ast { color: #f2a19c } #mTele button.fw { color: #93dcaa }
+#mTele button.on { color: var(--dkont) }
+body.view-bridge #visualWrap { height: 64vh; height: 64dvh }
+@media (min-width: 1000px) {
+  body.view-bridge #visualWrap { width: 100%; height: 100% }
+  body.view-bridge #panel { display: none }
+}

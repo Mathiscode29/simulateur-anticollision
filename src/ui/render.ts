@@ -103,7 +103,8 @@ export function initRender(canvas: HTMLCanvasElement): void {
 }
 
 function resize(): void {
-  const r = cv.getBoundingClientRect();
+  // taille de mise en page (clientWidth) : dans le pupitre de la vue Passerelle, l'écran est incliné en perspective (V3.9)
+  const r = { width: cv.clientWidth };
   DPR = window.devicePixelRatio || 1;
   W = r.width;
   cv.width = Math.round(r.width * DPR);
