@@ -41,7 +41,32 @@ export interface ChartSource {
   /** Ville et ouvrages pour la vue extérieure : quartiers en blocs générés et repères ponctuels. */
   urban?: UrbanZone[];
   landmarks?: Landmark[];
+  /** Grille de profondeur réelle (prioritaire sur le modèle schématique là où elle est renseignée ; les bancs schématiques sont alors ignorés). */
+  depthGrid?: DepthGridSource;
+  /** Épaves et obstructions ponctuelles de brassiage connu : la profondeur est ramenée au brassiage à moins de 0,03 NM. */
+  dangers?: ChartDanger[];
+  /** Atlas de courants de marée (grille régulière, heures par rapport à la BM ou la PM du port de référence). */
+  tide?: TideAtlasSource;
 }
+
+/**
+ * Atlas de courants de marée : mailles (lat0 + j·dlat, lon0 + i·dlon), rangées du sud au nord ; pour chaque coefficient
+ * (coefs, en général 45 et 95) et chaque heure (hours, par rapport à la BM ou la PM de `port`), U puis V en base64,
+ * un octet signé par maille : vitesse = octet × 0,025 m/s, 127 = terre ou sans donnée. Ordre : [coef][heure][j][i].
+ */
+export interface TideAtlasSource {
+  src: string; port: string; ref: 'BM' | 'PM'; coefs: number[]; hours: number[];
+  lat0: number; dlat: number; ny: number; lon0: number; dlon: number; nx: number; u: string; v: string;
+}
+
+/** Épave ou obstruction : brassiage minimal (m, zéro hydrographique ; négatif = découvrant). */
+export interface ChartDanger { lat: number; lon: number; depth: number; kind: 'wreck' | 'obstn'; src: string }
+
+/**
+ * Grille de profondeur relevée, en degrés : maille (lat1, lon0) = centre de la maille nord-ouest, pas `step`, nx × ny mailles,
+ * rangées du nord au sud. `data` : base64, 1 octet par maille, profondeur = octet / 4 − 10 m (négatif = découvrant), 255 = sans donnée.
+ */
+export interface DepthGridSource { lat1: number; lon0: number; step: number; nx: number; ny: number; data: string; src: string }
 
 /** Chenal étroit (R9) : axe orienté vers l'intérieur du port, largeur (NM), profondeur draguée (m). */
 export interface Fairway { id: string; name: string; axis: LL[]; width: number; depth: number; src: string; inner?: LL[] }

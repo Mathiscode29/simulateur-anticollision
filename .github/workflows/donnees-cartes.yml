@@ -1,0 +1,71 @@
+name: Données des cartes (téléchargement et découpe)
+
+# Télécharge les données ouvertes d'une zone (SHOM, IGN, OpenStreetMap), les découpe sur son emprise
+# et les pousse dans la branche « donnees/<zone> ». Ces données brutes ne vont jamais dans main :
+# seul le paquet compilé (léger) y entre. Voir scripts/cartes/telecharger.sh.
+on:
+  workflow_dispatch:
+    inputs:
+      zone:
+        description: 'Zone (lh = Le Havre)'
+        default: lh
+        required: true
+      etapes:
+        description: 'Étapes (datagouv emprises ign osm sondes litto3d)'
+        default: 'datagouv emprises ign osm sondes litto3d'
+        required: false
+  push:
+    branches: ['cartes/**']
+    paths: ['scripts/cartes/telecharger.sh']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donnees-cartes
+  cancel-in-progress: false
+
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ZONE: ${{ github.event.inputs.zone || 'lh' }}
+      # sur push : étapes lues dans scripts/cartes/etapes.txt (pour ne relancer que ce qui change)
+      ETAPES_IN: ${{ github.event.inputs.etapes }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils SIG
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin p7zip-full jq file >/dev/null
+      - name: Données déjà publiées (conservées, complétées par ce passage)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if git ls-remote --exit-code origin "refs/heads/donnees/$ZONE" >/dev/null; then
+            git fetch -q --depth 1 origin "donnees/$ZONE"
+            git archive FETCH_HEAD "$ZONE" | tar -x -C "$RUNNER_TEMP" && cp -r "$RUNNER_TEMP/$ZONE/." "$RUNNER_TEMP/out/" && rm -rf "$RUNNER_TEMP/$ZONE"
+            mv "$RUNNER_TEMP/out/RAPPORT.md" "$RUNNER_TEMP/out/RAPPORT-precedent.md" 2>/dev/null || true
+          fi
+      - name: Téléchargement et découpe
+        run: |
+          export ETAPES="${ETAPES_IN:-$(cat scripts/cartes/etapes.txt 2>/dev/null)}"
+          bash scripts/cartes/telecharger.sh "$ZONE" "$RUNNER_TEMP/out"
+      - name: Courants de marée (atlas netCDF → courants.json)
+        run: |
+          pip install -q netCDF4
+          nc=$(ls "$RUNNER_TEMP"/out/brut/*LE-HAVRE*.nc 2>/dev/null | head -1)
+          if [ -n "$nc" ]; then python3 -I scripts/cartes/courants.py "$nc" "$RUNNER_TEMP/out/decoupe/courants.json" 2 60 | tee -a "$RUNNER_TEMP/out/RAPPORT.md"; fi
+      - name: Rapport
+        run: cat "$RUNNER_TEMP/out/RAPPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publication dans la branche donnees/${{ env.ZONE }}
+        run: |
+          B="donnees/$ZONE"
+          cd "$RUNNER_TEMP" && rm -rf pub && mkdir pub && cd pub
+          git init -q -b "$B"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # fichiers de plus de 95 Mo exclus (limite GitHub), signalés dans le rapport
+          mkdir -p "$ZONE" && cp -r "$RUNNER_TEMP/out/." "$ZONE/"
+          find "$ZONE" -type f -size +95M -printf '- exclu (trop lourd pour git) : %p\n' -delete >> "$ZONE/RAPPORT.md"
+          printf 'Données brutes découpées (SHOM et IGN : Licence Ouverte 2.0 ; épaves SHOM : CC-BY-SA ; OpenStreetMap : ODbL 1.0). Générées par la GitHub Action « Données des cartes » depuis %s.\n' "$GITHUB_SHA" > README.md
+          git add -A && git commit -qm "Données $ZONE ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"

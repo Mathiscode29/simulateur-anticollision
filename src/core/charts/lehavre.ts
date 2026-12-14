@@ -6,34 +6,38 @@
  *  - feux et bouée LHA : NGA Pub. 114 (2016), domaine public ;
  *  - repères de la ville : église Saint-Joseph (107 m, 49°29'27,5"N 0°06'04"E, Wikipedia / Structurae), hôtel de ville (≈ 72 m),
  *    Porte Océane, sémaphore (hauteurs : pss-archi), pont de Normandie (pylônes de 214,77 m, travée de 856 m, Structurae) ;
- *  - Port 2000 : quai du Havre de 4,2 km (HAROPA) ; géométrie des bassins retracée schématiquement.
- * Profondeurs, bouées latérales du chenal, zone d'attente et quartiers sont schématiques (non relevés) : carte non destinée à la navigation.
+ *  - Port 2000 : quai du Havre de 4,2 km (HAROPA) ; géométrie des bassins retracée schématiquement ;
+ *  - fonds (MNT HOMONIM, Litto3D © SHOM / IGN, sondes) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
+ * Profondeurs draguées des bassins, zone d'attente et quartiers sont schématiques (non relevés) : carte non destinée à la navigation.
  */
 import type { ChartSource, Landmark, LL, UrbanZone } from './types';
 import { P, dm } from './types';
 import { LH_LAND } from './lehavre-land';
+import { LH_BUOYS, LH_DEPTH, LH_TIDE } from './lehavre-shom';
+import { LH_DANGERS } from './lehavre-epaves';
 
 const ll = (p: LL) => ({ lat: p[0], lon: p[1] });
 const N114 = 'NGA Pub. 114 (2016)';
 
-/** Axe du chenal d'accès : bouée LHA → passe entre les musoirs des digues Nord et Sud → avant-port. */
-const LH_AXIS: LL[] = [[dm(49, 31.4), -dm(0, 9.9)], [49.4858, 0.0870]];
+/** Milieu d'une paire de bouées latérales du balisage SHOM. */
+const buoy = (name: string): LL => { const b = LH_BUOYS.find((m) => m.name === name)!; return [b.lat, b.lon]; };
+const mid = (a: string, b: string): LL => { const p = buoy(a), q = buoy(b); return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; };
+
+/**
+ * Axe du chenal d'accès, recalé sur le balisage officiel du SHOM : bouée LHA → milieux des paires de bouées LH 3/4 … LH 13/14
+ * → passe entre les musoirs des digues Nord et Sud → avant-port.
+ */
+const LH_AXIS: LL[] = [buoy('LHA'), mid('LH3', 'LH4'), mid('LH5', 'LH6'), mid('LH7', 'LH8'), mid('LH11', 'LH10'), mid('LH13', 'LH14'), [49.4858, 0.0870]];
 const LH_INNER: LL[] = [[49.4832, 0.1000]];
-/** Accès à Port 2000 : se détache du chenal principal, entre par l'ouest et longe le quai du Havre. */
-const P2_AXIS: LL[] = [[49.4985, 0.0200], [49.4638, 0.1030]];
+/** Accès à Port 2000 : se détache du chenal principal après LH 13/14, laisse la cardinale ouest LH 2000 à l'est, suit LH 17 … LH 20. */
+const P2_AXIS: LL[] = [mid('LH13', 'LH14'), mid('LH17', 'LH18'), mid('LH19', 'LH20'), [49.4638, 0.1030]];
 const P2_INNER: LL[] = [[49.4628, 0.1650]];
 
-/** Bouées latérales schématiques du chenal d'accès (tribord vertes au sud, bâbord rouges au nord, en entrant). */
-function channelBuoys(): ChartSource['marks'] {
-  const out: ChartSource['marks'] = [], [a, b] = LH_AXIS, n = 9;
-  for (let i = 1; i <= n; i++) {
-    const t = i / (n + 1), la = a[0] + (b[0] - a[0]) * t, lo = a[1] + (b[1] - a[1]) * t;
-    // normale à l'axe (≈ 104°) : ± 0,09 NM
-    const dLa = (0.09 / 60) * Math.cos((14 * Math.PI) / 180), dLo = (0.09 / 60 / Math.cos((49.5 * Math.PI) / 180)) * Math.sin((14 * Math.PI) / 180);
-    out.push({ id: `LHG${i}`, name: `LH ${2 * i - 1}`, lat: la - dLa, lon: lo - dLo, kind: 'lg', light: 'Fl G 4s', approx: true, src: 'balisage latéral schématique (positions non relevées)' });
-    out.push({ id: `LHR${i}`, name: `LH ${2 * i}`, lat: la + dLa, lon: lo + dLo, kind: 'lr', light: 'Fl R 4s', approx: true, src: 'balisage latéral schématique (positions non relevées)' });
-  }
-  return out;
+/** Bouées du SHOM, sans celles qui doublent un feu déjà décrit à la main (LHA, à moins de 150 m). */
+function shomBuoys(hand: ChartSource['marks']): ChartSource['marks'] {
+  const near = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) =>
+    Math.hypot((a.lat - b.lat) * 60, (a.lon - b.lon) * 60 * Math.cos((a.lat * Math.PI) / 180)) < 0.08;
+  return LH_BUOYS.filter((m) => !hand.some((h) => near(h, m)));
 }
 
 /** Portiques à conteneurs le long du quai du Havre (Port 2000), flèche relevée vers le bassin. */
@@ -70,6 +74,8 @@ const LANDMARKS: Landmark[] = [
   ...cranes(),
 ];
 
+const withShom = (hand: ChartSource['marks']): ChartSource['marks'] => [...hand, ...shomBuoys(hand)];
+
 export const LE_HAVRE: ChartSource = {
   key: 'lh', name: 'Le Havre et ses abords (chenal, avant-port, Port 2000)',
   lat0: 49.5, lon0: 0.05,
@@ -86,7 +92,7 @@ export const LE_HAVRE: ChartSource = {
     { name: 'Bassin Théophile-Ducrocq', pts: [[49.4806, 0.1028], [49.4797, 0.1062], [49.4800, 0.1140], [49.4812, 0.1250], [49.4838, 0.1262], [49.4842, 0.1170], [49.4826, 0.1090], [49.4818, 0.1040]], depth: 14, src: 'schématique' },
     { name: 'Port 2000', pts: [[49.4668, 0.1000], [49.4665, 0.1062], [49.4655, 0.1120], [49.4652, 0.1700], [49.4630, 0.1712], [49.4603, 0.1700], [49.4603, 0.1120], [49.4610, 0.1062], [49.4612, 0.1000]], depth: 17.5, src: 'schématique' },
   ],
-  marks: [
+  marks: withShom([
     { id: 'LHA', name: 'LHA', ...ll(P(49, 31.4, -0, 9.9)), lon: -dm(0, 9.9), kind: 'safe', light: 'Mo(A) 12s', src: `${N114}, n° 8608` },
     { id: 'HEVE', name: 'Cap de la Hève', ...ll(P(49, 30.7, 0, 4.2)), kind: 'lh', light: 'Fl 5s', range: 24, elev: 123, src: `${N114}, n° 8628 ; portée retenue 24 M (à vérifier)` },
     { id: 'LHDN', name: 'Le Havre, digue Nord', ...ll(P(49, 29.2, 0, 5.4)), kind: 'port', light: 'Fl R 5s', elev: 15, src: `${N114}, n° 8648` },
@@ -97,13 +103,15 @@ export const LE_HAVRE: ChartSource = {
     { id: 'LHAR', name: 'Alignement du quai d\'escale, postérieur', ...ll(P(49, 28.7, 0, 7.6)), kind: 'port', light: 'F W', elev: 78, range: 10, src: `${N114}, n° 8636` },
     { id: 'ANTDG', name: 'Antifer, digue principale', ...ll(P(49, 39.7, 0, 7.1)), kind: 'port', light: 'Q R', elev: 20, src: `${N114}, n° 8708` },
     { id: 'ANTIF', name: 'Cap d\'Antifer', ...ll(P(49, 41.0, 0, 9.9)), kind: 'lh', light: 'Fl 20s', range: 22, elev: 128, src: `${N114}, n° 8740 ; portée retenue 22 M (à vérifier)` },
-    ...channelBuoys(),
-  ],
+  ]),
   banks: [
     { name: 'Hauts-fonds de l\'estuaire (schématique)', lat: 49.443, lon: 0.165, len: 7, wid: 1.4, orient: 75, min: 3, src: 'schématique (estuaire de la Seine)' },
   ],
   anch: [{ name: 'Zone d\'attente (indicative)', lat: 49.548, lon: -0.045, r: 1.0, src: 'position indicative, non relevée' }],
   baseDepth: 22, coastScale: 1.0,
+  depthGrid: LH_DEPTH,
+  dangers: LH_DANGERS,
+  tide: LH_TIDE,
   landBase: 5,
   relief: [
     [49.512, 0.071, 95, 0.55, true], // falaises du cap de la Hève
@@ -114,5 +122,5 @@ export const LE_HAVRE: ChartSource = {
   ],
   urban: URBAN,
   landmarks: LANDMARKS,
-  attribution: '© contributeurs OpenStreetMap (ODbL) · feux : NGA Pub. 114 · port, profondeurs et ville schématiques',
+  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
 };

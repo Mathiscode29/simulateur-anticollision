@@ -13,8 +13,8 @@ import { PAS_DE_CALAIS } from '../core/charts/pasdecalais';
 import { GIBRALTAR } from '../core/charts/gibraltar';
 import { LE_HAVRE } from '../core/charts/lehavre';
 import { OUESSANT } from '../core/charts/ouessant';
-import { band, type ChartBank, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
-import { setGeoRef, toXY } from '../core/geo';
+import { band, type ChartBank, type ChartDanger, type DepthGridSource, type TideAtlasSource, type ChartMark, type ChartSource, type Relief, type UrbanKind } from '../core/charts/types';
+import { setGeoRef, toLL, toXY } from '../core/geo';
 import { brgOf, clamp, vec } from '../core/util';
 
 export type ChartKey = 'open' | 'pdc' | 'gib' | 'lh' | 'ush';
@@ -33,6 +33,10 @@ export interface Chart {
   key: ChartKey; name: string; lat0: number; lon0: number;
   land: XY[][]; lanes: LaneG[]; zones: ZoneG[]; lines: XY[][]; itz: ZoneG[]; dw: XY[][]; prec: ZoneG[]; anch: AnchG[];
   marks: (ChartMark & XY)[]; banks: (ChartBank & XY)[];
+  /** Épaves et obstructions (plan local) ; dangerCells : index des mailles de la grille → dangers proches. */
+  dangers: (ChartDanger & XY)[]; dangerCells: Map<number, (ChartDanger & XY)[]>;
+  /** Atlas de courants de marée décodé (null : courant uniforme de l'environnement). */
+  tide: TideAtlas | null;
   fairways: FairwayG[]; fwLanes: LaneG[]; dredged: { poly: XY[]; depth: number }[]; maxDredged: number; blocks: BlockG[]; urban: { name: string; poly: XY[] }[];
   /** Relief de la vue extérieure (plan local) : altitude de base et sommets. */
   landBase: number; relief: { x: number; y: number; h: number; r: number; cliff: boolean }[];
@@ -47,7 +51,7 @@ export interface Chart {
 /** Zone d'entraînement au large : 47°30'N 006°30'W, plus de 2 000 m d'eau (pas de terre). */
 const OPEN: Chart = {
   key: 'open', name: 'Zone d\'entraînement au large (eau profonde)', lat0: 47.5, lon0: -6.5,
-  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], grid: null, landBase: 18, relief: [],
+  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], dangers: [], dangerCells: new Map(), tide: null, grid: null, landBase: 18, relief: [],
   fairways: [], fwLanes: [], dredged: [], maxDredged: 0, blocks: [], urban: [],
   edges: new Float64Array(0), deep: 2000, attribution: 'Zone d\'entraînement fictive en eau profonde',
 };
@@ -84,6 +88,8 @@ function compile(s: ChartSource): Chart {
     dw: s.dw.map((l) => l.map(llxy)),
     marks: s.marks.map((m) => ({ ...m, ...toXY(m.lat, m.lon, ref) })),
     banks: s.banks.map((b) => ({ ...b, ...toXY(b.lat, b.lon, ref) })),
+    dangers: (s.dangers ?? []).map((d) => ({ ...d, ...toXY(d.lat, d.lon, ref) })), dangerCells: new Map(),
+    tide: s.tide ? decodeTide(s.tide) : null,
     grid: null, edges: Float64Array.from(e), deep: s.baseDepth, attribution: s.attribution,
     fairways: (s.fairways ?? []).map((f) => ({ id: f.id, name: f.name, axis: f.axis.map(llxy), poly: band(f.axis, f.width).map(llxy), width: f.width, depth: f.depth })),
     fwLanes: [], dredged: [], maxDredged: 0, blocks: [], urban: (s.urban ?? []).map((u) => ({ name: u.name, poly: u.pts.map(llxy) })),
@@ -105,7 +111,74 @@ function compile(s: ChartSource): Chart {
   c.maxDredged = Math.max(0, ...c.dredged.map((d) => d.depth));
   c.blocks = buildBlocks(c, s);
   c.grid = buildGrid(c, s);
+  // index des dangers par maille (chaque danger dans les mailles voisines couvertes par son rayon)
+  const g = c.grid;
+  for (const d of c.dangers) {
+    const i0 = Math.floor((d.x - DANGER_R - g.x0) / g.dx), i1 = Math.floor((d.x + DANGER_R - g.x0) / g.dx);
+    const j0 = Math.floor((d.y - DANGER_R - g.y0) / g.dx), j1 = Math.floor((d.y + DANGER_R - g.y0) / g.dx);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      if (i < 0 || j < 0 || i >= g.nx || j >= g.ny) continue;
+      const k = j * g.nx + i, l = c.dangerCells.get(k);
+      if (l) l.push(d); else c.dangerCells.set(k, [d]);
+    }
+  }
   return c;
+}
+
+// ---------------------------------------------------------------- courants de marée
+
+export interface TideAtlas { s: TideAtlasSource; u: Int8Array; v: Int8Array; ref: { lat0: number; lon0: number } }
+const b64i8 = (b: string): Int8Array => { const u = Uint8Array.from(atob(b), (ch) => ch.charCodeAt(0)); return new Int8Array(u.buffer); };
+function decodeTide(s: TideAtlasSource): TideAtlas { return { s, u: b64i8(s.u), v: b64i8(s.v), ref: { ...ref } }; }
+
+/** Période de la marée semi-diurne (h) : au-delà de BM + 6 h, l'atlas reprend à BM − 6 h du cycle suivant (palier de 0,42 h). */
+export const TIDE_PERIOD = 12.42;
+/** Marge hors de l'atlas où l'on garde la maille du bord la plus proche (degrés) ; au-delà, courant uniforme de l'environnement. */
+const TIDE_EDGE = 0.12;
+
+/**
+ * Courant de marée (kn, x vers l'est, y vers le nord) au point (plan local), `hour` heures après la BM (ou PM) du port de
+ * référence, pour un coefficient `coef` (interpolation linéaire entre les coefficients de l'atlas, extrapolée au-delà).
+ * Interpolation bilinéaire en espace sur les mailles en eau, linéaire en temps. null hors de l'atlas ou à terre.
+ */
+export function tideAt(x: number, y: number, hour: number, coef: number, c: Chart = CHART): XY | null {
+  const T = c.tide;
+  if (!T) return null;
+  const a = T.s, { lat, lon } = toLL(x, y, T.ref);
+  let fy = (lat - a.lat0) / a.dlat, fx = (lon - a.lon0) / a.dlon;
+  const my = TIDE_EDGE / Math.abs(a.dlat), mx = TIDE_EDGE / Math.abs(a.dlon);
+  if (fy < -my || fx < -mx || fy > a.ny - 1 + my || fx > a.nx - 1 + mx) return null;
+  fy = clamp(fy, 0, a.ny - 1.0001); fx = clamp(fx, 0, a.nx - 1.0001);
+  const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
+  // temps : heure ramenée dans [−6, +6] du cycle
+  const h0 = a.hours[0], h1 = a.hours[a.hours.length - 1];
+  let h = ((((hour - h0) % TIDE_PERIOD) + TIDE_PERIOD) % TIDE_PERIOD) + h0;
+  h = clamp(h, h0, h1);
+  let kh = 0; while (kh < a.hours.length - 2 && a.hours[kh + 1] <= h) kh++;
+  const th = (h - a.hours[kh]) / (a.hours[kh + 1] - a.hours[kh]);
+  // coefficient
+  const c0 = a.coefs[0], c1 = a.coefs[a.coefs.length - 1], tc = a.coefs.length > 1 ? (coef - c0) / (c1 - c0) : 0;
+  const nh = a.hours.length, cell = a.nx * a.ny;
+  const at = (arr: Int8Array, kc: number, k: number): number | null => {
+    let sw = 0, sv = 0;
+    for (const [di, dj, w] of [[0, 0, (1 - tx) * (1 - ty)], [1, 0, tx * (1 - ty)], [0, 1, (1 - tx) * ty], [1, 1, tx * ty]]) {
+      const b = arr[(kc * nh + k) * cell + (j + dj) * a.nx + i + di];
+      if (b !== 127 && w > 0) { sw += w; sv += w * b; }
+    }
+    return sw > 0.25 ? (sv / sw) * 0.025 : null;
+  };
+  const one = (arr: Int8Array): number | null => {
+    const vals: number[] = [];
+    for (const kc of a.coefs.length > 1 ? [0, a.coefs.length - 1] : [0]) {
+      const p = at(arr, kc, kh), q = at(arr, kc, kh + 1);
+      if (p === null || q === null) return null;
+      vals.push(p + (q - p) * th);
+    }
+    return vals.length > 1 ? vals[0] + (vals[1] - vals[0]) * tc : vals[0];
+  };
+  const u = one(T.u), v = one(T.v);
+  if (u === null || v === null) return null;
+  return { x: u / 0.514444, y: v / 0.514444 };
 }
 
 /** Hachage déterministe dans [0, 1[. */
@@ -191,6 +264,8 @@ export function polyLength(pl: XY[]): number {
 // ---------------------------------------------------------------- bathymétrie schématique
 
 const LAND_D = -10;
+/** Rayon d'influence d'une épave ou d'une obstruction ponctuelle (NM, ≈ 55 m). */
+export const DANGER_R = 0.03;
 
 /**
  * Grille de profondeur (pas 0,2 NM) :
@@ -230,18 +305,41 @@ function buildGrid(c: Chart, s: ChartSource): Grid {
     if (j < ny - 1) { v = Math.min(v, dist[k + nx] + 1); if (i < nx - 1) v = Math.min(v, dist[k + nx + 1] + S2); if (i > 0) v = Math.min(v, dist[k + nx - 1] + S2); }
     dist[k] = v;
   }
-  const base = s.baseDepth, sc = s.coastScale ?? 1.2;
+  const base = s.baseDepth, sc = s.coastScale ?? 1.2, real = s.depthGrid ? realDepth(s.depthGrid) : null;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const k = j * nx + i;
     if (dist[k] === 0) { d[k] = LAND_D; continue; }
     const x = a.x + i * dx, y = a.y + j * dx;
     let v = base * (1 - Math.exp(-(dist[k] * dx) / sc));
-    for (const bk of c.banks) v = Math.min(v, bankDepth(bk, x, y, base));
+    // fonds relevés là où la grille réelle est renseignée ; sinon modèle schématique (bassins, abords immédiats de la côte)
+    const r = real ? real(x, y) : null;
+    if (r !== null) v = r;
+    else if (!real) for (const bk of c.banks) v = Math.min(v, bankDepth(bk, x, y, base));
     // chenaux et bassins dragués : profondeur imposée (au moins celle de la souille)
     for (const z of c.dredged) if (inPoly(z.poly, x, y)) v = Math.max(v, z.depth);
     d[k] = v;
   }
   return { x0: a.x, y0: a.y, dx, nx, ny, d };
+}
+
+/**
+ * Lecteur de grille relevée (DepthGridSource) : profondeur interpolée au point (plan local), null hors grille ou sans donnée.
+ * Interpolation bilinéaire sur les mailles renseignées (pondérée par leurs poids), pour ne pas mêler terre et mer.
+ */
+function realDepth(g: DepthGridSource): (x: number, y: number) => number | null {
+  const raw = Uint8Array.from(atob(g.data), (ch) => ch.charCodeAt(0));
+  return (x, y) => {
+    const { lat, lon } = toLL(x, y, ref);
+    const fx = (lon - g.lon0) / g.step, fy = (g.lat1 - lat) / g.step;
+    if (fx < 0 || fy < 0 || fx > g.nx - 1 || fy > g.ny - 1) return null;
+    const i = Math.min(g.nx - 2, Math.floor(fx)), j = Math.min(g.ny - 2, Math.floor(fy)), tx = fx - i, ty = fy - j;
+    let sw = 0, sv = 0;
+    for (const [di, dj, w] of [[0, 0, (1 - tx) * (1 - ty)], [1, 0, tx * (1 - ty)], [0, 1, (1 - tx) * ty], [1, 1, tx * ty]]) {
+      const b = raw[(j + dj) * g.nx + i + di];
+      if (b !== 255 && w > 0) { sw += w; sv += w * (b / 4 - 10); }
+    }
+    return sw > 0.25 ? sv / sw : null;
+  };
 }
 
 function bankDepth(b: ChartBank & XY, x: number, y: number, base: number): number {
@@ -262,7 +360,10 @@ export function depthAt(x: number, y: number, c: Chart = CHART): number {
   if (fx < 0 || fy < 0 || fx >= g.nx - 1 || fy >= g.ny - 1) return c.deep;
   const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, k = j * g.nx + i;
   const a = g.d[k], b = g.d[k + 1], cc = g.d[k + g.nx], dd = g.d[k + g.nx + 1];
-  const v = (a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + dd * tx) * ty;
+  let v = (a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + dd * tx) * ty;
+  // épaves et obstructions : brassiage ponctuel
+  const near = c.dangerCells.get(k);
+  if (near) for (const z of near) if (z.depth < v && Math.hypot(z.x - x, z.y - y) < DANGER_R) v = z.depth;
   // chenaux et bassins dragués : profondeur exacte jusqu'au quai (la grille lisse les bords sur une maille)
   if (c.dredged.length && v < c.maxDredged) {
     for (const z of c.dredged) if (inPoly(z.poly, x, y) && !c.land.some((r) => inPoly(r, x, y))) return Math.max(v, z.depth);

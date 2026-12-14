@@ -39,7 +39,7 @@ Trente-deux exercices sur sept niveaux, chacun avec une route prévue (affichée
 - **Le Havre (port, chenal, règle 9)** : entrée par le chenal jusqu'à l'avant-port, appareillage de nuit de l'avant-port par vent de travers, appareillage de Port 2000 ; navire allégé (tirant d'eau d'exercice), heurt de quai ou de digue détecté à l'étrave et à la poupe.
 - **Ouessant (DST, règle 10)** : remontée dans la voie montante, descente de nuit dans la voie descendante, rejoindre la voie montante par brume.
 
-La carte du Pas-de-Calais est **schématique et non destinée à la navigation** : trait de côte © contributeurs OpenStreetMap (ODbL), dispositif de séparation du trafic d'après les positions officielles de l'OMI, bancs et isobathes modélisés. Sources et limites : [docs/carte-pas-de-calais.md](docs/carte-pas-de-calais.md). Même principe pour le détroit de Gibraltar (DST d'après COLREG.2/Circ.66) : [docs/carte-gibraltar.md](docs/carte-gibraltar.md), pour Le Havre (port et ville schématiques) : [docs/carte-le-havre.md](docs/carte-le-havre.md), et pour Ouessant (DST d'après SN/Circ.232) : [docs/carte-ouessant.md](docs/carte-ouessant.md).
+La carte du Pas-de-Calais est **schématique et non destinée à la navigation** : trait de côte © contributeurs OpenStreetMap (ODbL), dispositif de séparation du trafic d'après les positions officielles de l'OMI, bancs et isobathes modélisés. Sources et limites : [docs/carte-pas-de-calais.md](docs/carte-pas-de-calais.md). Même principe pour le détroit de Gibraltar (DST d'après COLREG.2/Circ.66) : [docs/carte-gibraltar.md](docs/carte-gibraltar.md), pour Le Havre (fonds et bouées réels du SHOM, port et ville schématiques) : [docs/carte-le-havre.md](docs/carte-le-havre.md), et pour Ouessant (DST d'après SN/Circ.232) : [docs/carte-ouessant.md](docs/carte-ouessant.md).
 
 **Signaux sonores** (R34, R35, annexe III) : sifflet du porteur (brefs et prolongés), signal de brume automatique, signaux de brume et de manœuvre des autres navires entendus selon leur distance, cloche et gong des navires au mouillage ; le bilan relève l'absence de signal de brume (R35) et les signaux de manœuvre (R34a).
 
@@ -60,4 +60,4 @@ Architecture, conventions et références : [CLAUDE.md](CLAUDE.md). Suite du pro
 
 ## Droits
 
-© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap).
+© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA.
