@@ -71,7 +71,8 @@ export function brgFromOwn(px: number, py: number): number {
 }
 
 /** Mode console (vue Radar sur ordinateur) : les cartouches sont affichés en HTML autour du scope. */
-export const radarConsole = { on: false };
+/** on : présentation console (scope seul) ; mini : écran du pupitre de la vue Passerelle, sans graduation compas (V4.3). */
+export const radarConsole = { on: false, mini: false };
 /** Inscriptions cliquables du scope : identifiant du réglage et rectangle (pixels CSS), recalculés à chaque image. */
 export type HotKey = 'orient' | 'motion' | 'range' | 'band' | 'sea' | 'vec' | 'vecMin' | 'stab' | 'trail' | 'trailMin' | 'cpa' | 'tcpa' | 'ais' | 'zone';
 const hot: { k: HotKey; x: number; y: number; w: number; h: number }[] = [];
@@ -144,7 +145,7 @@ function displayCentre(): { x: number; y: number } {
 export function geo() {
   const R = S.radar, o = S.own;
   // en mode console, la graduation compas est lue à l'extérieur du scope : marge plus large
-  const w = W, cx = w / 2, cy = w / 2, Rr = w / 2 - (radarConsole.on ? clamp(w / 68, 10, 14) * 2.4 : 16), k = Rr / R.range, rot = dispRot();
+  const w = W, cx = w / 2, cy = w / 2, Rr = w / 2 - (radarConsole.mini ? 3 : radarConsole.on ? clamp(w / 68, 10, 14) * 2.4 : 16), k = Rr / R.range, rot = dispRot();
   const C = displayCentre(), cr = Math.cos(rot * D2R), sr = Math.sin(rot * D2R);
   const Wp = (wx: number, wy: number): [number, number] => {
     const dx = wx - C.x, dy = wy - C.y;
@@ -504,7 +505,8 @@ export function draw(): void {
 
   // graduation compas : en mode console, traits et chiffres verts à l'extérieur du scope (tous les degrés, chiffres tous
   // les 10°) ; sinon, traits fins et chiffres tous les 30° à l'intérieur
-  if (cons) {
+  if (cons && radarConsole.mini) { /* écran du pupitre : pas de couronne des relèvements (demande de Mathis, V4.3) */ }
+  else if (cons) {
     ctx.strokeStyle = cons.g; ctx.fillStyle = cons.g; ctx.lineWidth = 1;
     ctx.font = `600 ${fs * 0.82}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.beginPath();
@@ -532,7 +534,7 @@ export function draw(): void {
   // affichés par les colonnes de commandes autour du scope (vue Radar sur ordinateur)
   const lh = fs * 1.25, sea = Math.round(seaLevel() * 100);
   hot.length = 0;
-  if (cons) { drawCursorReadout(pal, fs, lh, w, cons.g); startMsg(fs, cx, cy, Rr); return; }
+  if (cons) { if (!radarConsole.mini) drawCursorReadout(pal, fs, lh, w, cons.g); startMsg(fs, cx, cy, Rr); return; }
   ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top';
   // inscriptions cliquables : chaque ligne est une suite de segments [texte, réglage associé]
   type Seg = [string, HotKey | null];

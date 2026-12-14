@@ -11,7 +11,7 @@ import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
 import { brgFromOwn, cursor, eblHandle, eblHit, eblText, eblUI, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
-import { centreOnOwn, ecdisConsole, ecur, fromScr, mini, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
+import { centreOnOwn, ecdisConsole, ecur, fromScr, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
 import { CHART, checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
 import { beep, ensureAudio, hornCfg } from './audio';
@@ -36,11 +36,21 @@ function placeRadar(v: View): void {
   if (v === 'bridge') { if (rw.parentElement !== slot) slot.appendChild(rw); }
   else if (rw.parentElement === slot) $('rcon').insertBefore(rw, $('rcR'));
 }
+/** Écran du pupitre agrandi ×3 sur place (V4.3, demande de Mathis : un aperçu sans quitter la passerelle ;
+ *  les vues complètes ne s'ouvrent que par la barre du haut). Un seul à la fois. */
+type DeskBig = 'radar' | 'ecdis' | '';
+let deskBig: DeskBig = '';
+function setBig(b: DeskBig): void {
+  deskBig = b;
+  $('dkRadar').classList.toggle('big', b === 'radar');
+  $('dkEcdis').classList.toggle('big', b === 'ecdis');
+}
 /** Volet du pupitre ouvert d'un clic (barre ou transmetteur d'ordres), un seul à la fois. */
 type DeskPop = 'helm' | 'tele' | '';
 let deskPop: DeskPop = '';
 function setPop(p: DeskPop): void {
   deskPop = p;
+  if (p) setBig('');
   document.body.classList.remove('pop-helm', 'pop-tele');
   if (p) document.body.classList.add('pop-' + p);
 }
@@ -48,7 +58,7 @@ function setView(v: View): void {
   if (v === 'debrief' && !RP.d && !(S.over && openDebrief())) { logE('Débrief : terminez d\'abord l\'exercice.', 'warn'); openOv('ovBilan'); return; }
   const was = currentView;
   currentView = v;
-  if (v !== was) { closeDrawer(); setPop(''); }
+  if (v !== was) { closeDrawer(); setPop(''); setBig(''); }
   placeRadar(v);
   document.body.classList.remove(...VIEWS.map((x) => 'view-' + x));
   document.body.classList.add('view-' + v);
@@ -195,7 +205,6 @@ const SEGS: Record<string, Seg> = {
   routeShow: { g: () => (S.route?.show ? '1' : '0'), s: (v) => { if (S.route) S.route.show = v === '1'; } },
   xteLim: { g: () => String(S.route?.xteLim ?? 1), s: (v) => { if (S.route) S.route.xteLim = +v; } },
   view: { g: () => currentView, s: (v) => setView(VIEWS.includes(v as View) ? (v as View) : 'bridge') },
-  inst: { g: () => (look.inst ? '1' : '0'), s: (v) => (look.inst = v === '1') },
   pred: { g: () => String(S.ecdis.pred), s: (v) => (S.ecdis.pred = +v) },
   thr: { g: () => String(S.own.thr ?? 0), s: (v) => setThr(+v) },
   ecShades: { g: () => String(S.ecdis.shades), s: (v) => { S.ecdis.shades = +v === 2 ? 2 : 4; logE(`ECDIS : ${S.ecdis.shades} teintes de profondeur`); } },
@@ -351,11 +360,10 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   },
   evTool(v) { R().tool = R().tool === v ? 'NONE' : (v as RadarSettings['tool']); },
   trialKey() { setTrial(!R().trial); if (R().trial) openDrawer('radar', 'trialBox'); },
-  goView(v) { closeDrawer(); SEGS.view.s(v); },
+  scrBig(v) { setPop(''); setBig(deskBig === v ? '' : (v as DeskBig)); },
   drawer(v, to) { if (!v || (drawerTab === v && document.body.classList.contains('drawer-on') && !to)) closeDrawer(); else openDrawer(v, to); },
   journal() { ACT.drawer('journal'); },
   pop(v) { setPop(deskPop === v ? '' : (v as DeskPop)); },
-  miniScale() { miniCycle(); },
   tele(v) { S.own.tele = +v; logE(`Machine : ${TELE[+v].n}`); },
   rng(v) { rangeStep(+v); },
   dropSel() { if (S.sel !== null) cancelTrack(S.sel); },
@@ -388,7 +396,6 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   lookFwd() { look.rel = 0; look.aft = false; },
   lookAft() { look.aft = !look.aft; look.rel = 0; },
   binoc() { look.binoc = !look.binoc; },
-  inst() { look.inst = !look.inst; },
   ecZoom(v) { ecZoom(+v); },
   ecMenu(v) { ecMenu = ecMenu === v ? '' : (v as EcMenu); },
   ecStep(v, to) { ecStep(v, Number(to ?? 0)); },
@@ -540,6 +547,7 @@ function updExo(): void {
 function updConsole(): void {
   // l'écran radar du pupitre (vue Passerelle) reprend la présentation de la console : scope seul, sans cartouches
   radarConsole.on = consoleOn() || deskOn();
+  radarConsole.mini = deskOn();
   if (!consoleOn()) return;
   const Rr = R(), o = S.own, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
   const onOff = (id: string, on: boolean) => $(id).classList.toggle('on', on);
@@ -702,13 +710,12 @@ function updDesk(): void {
   tx('dkRpm', engineTxt(o) + (o.revUntil > S.t ? ' · renv.' : ''));
   const lv = $('dkLever'), tr = `rotate(${TELE_A[o.tele]}deg)`;
   if (lv.style.transform !== tr) lv.style.transform = tr;
-  tx('dkEcScale', mini.mode === 'AUTO' ? 'AUTO' : `${mini.mode} NM`);
+  const E = S.ecdis;
+  tx('dkShal', `${E.ukcLim.toFixed(1).replace('.', ',')} m`);
+  tx('dkSafe', `${E.safetyDepth} m`);
   const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('dkAlarm');
   tx('dkAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'Aucune alarme');
   ab.className = `dkunit dkalarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
-  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=binoc]').forEach((b) => b.classList.toggle('on', look.binoc));
-  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=lookAft]').forEach((b) => b.classList.toggle('on', look.aft));
-  document.querySelectorAll<HTMLButtonElement>('.dkkeys [data-act=inst]').forEach((b) => b.classList.toggle('on', look.inst));
   $('dkHelm').classList.toggle('on', deskPop === 'helm');
   $('dkTeleU').classList.toggle('on', deskPop === 'tele');
 }
@@ -1021,7 +1028,7 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     ensureAudio();
     const k = ev.key;
     let done = true;
-    if (k === 'Escape') { if (ovOpen) closeOv(); else if (document.body.classList.contains('set-open')) toggleSettings(false); else if (deskPop) setPop(''); else closeDrawer(); ev.preventDefault(); upd(); return; }
+    if (k === 'Escape') { if (ovOpen) closeOv(); else if (document.body.classList.contains('set-open')) toggleSettings(false); else if (deskPop) setPop(''); else if (deskBig) setBig(''); else closeDrawer(); ev.preventDefault(); upd(); return; }
     if (k === '?') { if (ovOpen === 'ovHelp') closeOv(); else openOv('ovHelp'); ev.preventDefault(); return; }
     if (ovOpen) return; // fenêtre ouverte : pas de raccourcis
     if (currentView === 'debrief' && RP.d && [' ', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(k)) {
@@ -1056,7 +1063,6 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
     else if (k === 'z' || k === 'Z') { look.rel = 0; look.aft = false; }
     else if (k === 'x' || k === 'X') { look.aft = !look.aft; look.rel = 0; }
     else if (k === 'b' || k === 'B') look.binoc = !look.binoc;
-    else if (k === 'i' || k === 'I') look.inst = !look.inst;
     else if (k === 'e' || k === 'E') centreOnOwn();
     else done = false;
     if (done) { ev.preventDefault(); upd(); }

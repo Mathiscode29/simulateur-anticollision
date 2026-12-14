@@ -106,7 +106,7 @@ export function agCheck(o: OwnShip = S.own, E: EcdisSettings = S.ecdis): AgHit |
 // ---------------------------------------------------------------- sondeur
 
 /** Cadence d'enregistrement du sondeur (s) et durée affichée (s). */
-export const SOUNDER_DT = 5, SOUNDER_SPAN = 600;
+export const SOUNDER_DT = 5, SOUNDER_SPAN = 900; // 15 min affichées au moins (MSC.74(69) annexe 4, 5.1.3)
 
 /** Mise à jour du sondeur (appelée par navStep). */
 export function sounderStep(dt: number): void {
