@@ -7,6 +7,11 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.3 — 14 décembre 2026
+Deux palettes au lieu de trois, à la demande de Mathis.
+- **Nouveau mode Nuit** : il garde les couleurs et teintes de l'ancien mode nuit (fonds sombres, inscriptions grises, échos ambre, vert de console), avec une luminosité relevée entre celle du crépuscule et celle du jour, dans toute l'interface : panneaux, barre supérieure, console et scope radar, ECDIS et son bandeau, débrief. Les atténuations propres à l'ancien mode nuit (répétiteurs de barre, transmetteur, console de manœuvre, balisage de l'ECDIS) sont retirées.
+- **Plus de mode Crépuscule** : le bouton de palette alterne entre Jour (inchangé) et Nuit, qui devient la palette par défaut.
+
 ## V3.2 — 14 décembre 2026
 Ergonomie de l'ECDIS, demandée par Mathis : en vue ECDIS, le panneau général (données, alertes, onglets) laisse la place à un bandeau dédié.
 - **Bandeau ECDIS** à droite de la carte, dans le style de la console radar (pupitre noir, cadres et textes vert phosphore, tableaux fermés) : cap, route fond, vitesses fond et surface, ROT, fonds et UKC, position, prochain point tournant et XTE ; alerte la plus importante (clic pour acquitter) ; portée + / − et recentrage sur le navire.

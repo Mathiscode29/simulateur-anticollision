@@ -12,7 +12,7 @@
  *  - manœuvre d'essai signalée par un grand « T » et un décompte ;
  *  - échos de côte (bandes depuis le trait de côte, masquage au-delà), bouées et bateaux-feux ;
  *  - cibles AIS en superposition (triangles), priorité à l'AIS pour une piste associée (MSC.192(79) 5.33) ;
- *  - palettes jour / crépuscule / nuit.
+ *  - palettes jour / nuit.
  */
 import { MONO, SANS } from './theme';
 import { S } from '../core/state';
@@ -84,17 +84,15 @@ export function hotAt(x: number, y: number): HotKey | null {
 export const cursor: { x: number | null; y: number | null } = { x: null, y: null };
 
 interface Pal { frame: string; ppi: string; echo: string; ring: string; scale: string; lbl: string; text: string; dim: string; sym: string; head: string; danger: string; lost: string; ebl: string; eblTxt: string; trial: string; own: string; zone: string; route: string; cog: string; vec: string }
-export const PALETTES: Record<'DAY' | 'DUSK' | 'NIGHT', Pal> = {
+export const PALETTES: Record<'DAY' | 'NIGHT', Pal> = {
   DAY: { frame: '#c8ced3', ppi: '#0b2c4d', echo: '#ffd84a', ring: '#4f86ab', scale: '#25384a', lbl: '#a9c9e0', text: '#0d1b26', dim: '#4d6475', sym: '#33e6ff', head: '#ffffff', danger: '#ff2b2b', lost: '#ffb020', ebl: '#86ffbe', eblTxt: '#0a6b3a', trial: '#ff9f1c', own: '#ffffff', zone: '#c38bff', route: '#ff3b30', cog: '#ffffff', vec: '#5ee82f' },
-  DUSK: { frame: '#06080a', ppi: '#04182a', echo: '#ffd23f', ring: '#1f5d74', scale: '#8fb5cc', lbl: '#8fb5cc', text: '#bfe3f5', dim: '#7f9fb3', sym: '#5ff3ff', head: '#e8f4ff', danger: '#ff3b3b', lost: '#ffb020', ebl: '#7dffb0', eblTxt: '#7dffb0', trial: '#ff9f1c', own: '#e8f4ff', zone: '#b58cff', route: '#ff4646', cog: '#e8f4ff', vec: '#5ee82f' },
-  NIGHT: { frame: '#000000', ppi: '#020406', echo: '#9a7414', ring: '#152a35', scale: '#4b5e6b', lbl: '#4b5e6b', text: '#6d7d88', dim: '#4a5862', sym: '#2c8796', head: '#7b8a95', danger: '#a51616', lost: '#8a5a10', ebl: '#3c7d58', eblTxt: '#3c7d58', trial: '#8a5a10', own: '#7b8a95', zone: '#5c4a80', route: '#8a1c1c', cog: '#7b8a95', vec: '#2f6b22' },
+  NIGHT: { frame: '#0e0e0e', ppi: '#111418', echo: '#ffc82e', ring: '#305163', scale: '#86a4b9', lbl: '#86a4b9', text: '#bcd6e8', dim: '#849bab', sym: '#54e6fe', head: '#d3ebfc', danger: '#ff3131', lost: '#eb9e28', ebl: '#6ed69b', eblTxt: '#6ed69b', trial: '#eb9e28', own: '#d3ebfc', zone: '#a184db', route: '#eb3b3b', cog: '#d3ebfc', vec: '#59b944' },
 };
 
 /** Console radar (vue Radar sur ordinateur) : fond du pupitre et vert des inscriptions, repris par style.css (--rcb, --rcg). */
-export const CONSOLE: Record<'DAY' | 'DUSK' | 'NIGHT', { bg: string; g: string }> = {
+export const CONSOLE: Record<'DAY' | 'NIGHT', { bg: string; g: string }> = {
   DAY: { bg: '#050706', g: '#41d94b' },
-  DUSK: { bg: '#040605', g: '#36c03f' },
-  NIGHT: { bg: '#000000', g: '#1b6a22' },
+  NIGHT: { bg: '#0e0e0e', g: '#39b844' },
 };
 
 export function initRender(canvas: HTMLCanvasElement): void {

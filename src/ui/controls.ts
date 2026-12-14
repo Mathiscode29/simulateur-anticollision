@@ -128,8 +128,8 @@ const R = () => S.radar;
 
 function setPalette(p: RadarSettings['palette']): void {
   R().palette = p;
-  document.body.classList.remove('pal-day', 'pal-dusk', 'pal-night');
-  document.body.classList.add(p === 'DAY' ? 'pal-day' : p === 'NIGHT' ? 'pal-night' : 'pal-dusk');
+  document.body.classList.remove('pal-day', 'pal-night');
+  document.body.classList.add(p === 'DAY' ? 'pal-day' : 'pal-night');
 }
 function setMotion(m: RadarSettings['motion']): void {
   R().motion = m;
@@ -301,7 +301,7 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   play() { if (S.over) newScenario(); S.started = true; S.paused = !S.paused; },
   hdg(v) { stepHdg(+v); },
   rud(v) { setManRud(+v); $in('rudSl').value = v; },
-  pal() { setPalette(R().palette === 'DAY' ? 'DUSK' : R().palette === 'DUSK' ? 'NIGHT' : 'DAY'); },
+  pal() { setPalette(R().palette === 'DAY' ? 'NIGHT' : 'DAY'); },
   settings() { toggleSettings(); },
   ovExo() { openOv('ovExo'); },
   ovBilan() { openOv('ovBilan'); },
@@ -673,7 +673,7 @@ export function upd(): void {
   updConsole();
   updEcConsole();
   document.body.classList.toggle('has-report', !!S.report);
-  $('palBtn').textContent = R().palette === 'DAY' ? 'Jour' : R().palette === 'NIGHT' ? 'Nuit' : 'Crépuscule';
+  $('palBtn').textContent = R().palette === 'DAY' ? 'Jour' : 'Nuit';
   document.querySelector('.vbar [data-act=manoT]')?.classList.toggle('on', ui.mano);
   document.querySelector('.vbar [data-act=miniT]')?.classList.toggle('on', ui.mini);
   document.querySelector('.vbar [data-act=binoc]')?.classList.toggle('on', look.binoc);
