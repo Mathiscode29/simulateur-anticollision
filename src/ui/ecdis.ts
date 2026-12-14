@@ -53,6 +53,8 @@ interface View { cx: number; cy: number; range: number; follow: boolean; lead: n
 export let view: View = { cx: 0, cy: 0, range: 6, follow: true, lead: 0.35 };
 /** Dessin en cours dans l'ECDIS incrusté (vue visuelle). */
 let isMini = false;
+/** Vue ECDIS sur ordinateur : bandeau dédié à droite (controls.ts) ; la carte ne dessine plus les cartouches qu'il reprend. */
+export const ecdisConsole = { on: false };
 export const ecur: { x: number | null; y: number | null } = { x: null, y: null };
 /** Objet sélectionné à la souris (outil Info). */
 export let picked: { kind: 'ais' | 'arpa' | 'mark' | 'own'; id: string | number } | null = null;
@@ -699,22 +701,27 @@ function drawHud(pal: EPal, fs: number): void {
   ctx.font = `600 ${fs}px ${MONO}`;
   const ll = toLL(o.x, o.y), sog = Math.hypot(o.vx, o.vy), cog = sog > 0.2 ? brgOf(o.vx, o.vy) : o.hdg;
   const dep = depthAt(o.x, o.y), z = tssAt(o.x, o.y);
-  box(6, 6, [
-    'ECDIS — NORD EN HAUT, MOUV. VRAI',
-    CHART.name,
-    `Échelle ${view.range} NM · ${E.shades} teintes · contour de sécurité ${E.safety} m`,
-    `Profondeur de sécurité ${E.safetyDepth} m · contours ${E.shades === 4 ? `${Math.min(E.shallow, E.safety)} / ${E.safety} / ${Math.max(E.deep, E.safety)} m` : `${E.safety} m`}`,
-    `Anti-échouement ${E.look} min ±${E.agAngle}° · prédicteur ${E.pred > 0 ? (E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s') : 'arrêté'}${view.follow ? '' : ' · CARTE DÉPLACÉE'}`,
-  ], pal, fs * 0.92, 'left', pal.text);
-  box(W - 6, 6, [
-    `${fmtLat(ll.lat)}  ${fmtLon(ll.lon)}`,
-    `CAP ${o.hdg.toFixed(1)}°  RF ${cog.toFixed(1)}°  VF ${sog.toFixed(1)} kn`,
-    `FONDS ${dep > 200 ? '> 200' : dep.toFixed(0)} m  ${z.name}`,
-  ], pal, fs * 0.92, 'right');
-  const r = S.route;
-  if (r && r.wps.length > 1) {
-    const d = legData(r, o.x, o.y);
-    box(W - 6, 6 + fs * 5.2, [`WP${r.leg + 1} ${d.dtw.toFixed(1)} NM au ${p3(d.btw)}°`, `XTE ${Math.abs(d.xte).toFixed(2)} NM ${d.xte >= 0 ? 'Td' : 'Bd'}`], pal, fs * 0.92, 'right');
+  if (ecdisConsole.on) {
+    // le bandeau reprend cap, route, position, fonds et paramètres : seul l'essentiel de la présentation reste sur la carte
+    box(6, 6, [`NORTH UP · TRUE MOTION · ${CHART.name}`, `${E.shades} SHADES · SAFETY CONTOUR ${E.safety} M${view.follow ? '' : ' · CARTE DÉPLACÉE'}`], pal, fs * 0.92, 'left', pal.text);
+  } else {
+    box(6, 6, [
+      'ECDIS — NORD EN HAUT, MOUV. VRAI',
+      CHART.name,
+      `Échelle ${view.range} NM · ${E.shades} teintes · contour de sécurité ${E.safety} m`,
+      `Profondeur de sécurité ${E.safetyDepth} m · contours ${E.shades === 4 ? `${Math.min(E.shallow, E.safety)} / ${E.safety} / ${Math.max(E.deep, E.safety)} m` : `${E.safety} m`}`,
+      `Anti-échouement ${E.look} min ±${E.agAngle}° · prédicteur ${E.pred > 0 ? (E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s') : 'arrêté'}${view.follow ? '' : ' · CARTE DÉPLACÉE'}`,
+    ], pal, fs * 0.92, 'left', pal.text);
+    box(W - 6, 6, [
+      `${fmtLat(ll.lat)}  ${fmtLon(ll.lon)}`,
+      `CAP ${o.hdg.toFixed(1)}°  RF ${cog.toFixed(1)}°  VF ${sog.toFixed(1)} kn`,
+      `FONDS ${dep > 200 ? '> 200' : dep.toFixed(0)} m  ${z.name}`,
+    ], pal, fs * 0.92, 'right');
+    const r = S.route;
+    if (r && r.wps.length > 1) {
+      const d = legData(r, o.x, o.y);
+      box(W - 6, 6 + fs * 5.2, [`WP${r.leg + 1} ${d.dtw.toFixed(1)} NM au ${p3(d.btw)}°`, `XTE ${Math.abs(d.xte).toFixed(2)} NM ${d.xte >= 0 ? 'Td' : 'Bd'}`], pal, fs * 0.92, 'right');
+    }
   }
   // bas : avertissement et attribution, lecture curseur
   ctx.font = `${fs * 0.78}px ${SANS}`;
