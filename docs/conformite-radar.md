@@ -37,7 +37,7 @@ Le simulateur reste un **outil d'entraînement complémentaire, non agréé STCW
 | 5.33 | Association radar / AIS, priorité par défaut à l'AIS | 🟡 | Association sur écarts de position, route et vitesse ; symbole AIS affiché pour la piste associée, source « R+A » dans la table. Critères non réglables. |
 | 5.4 / 5.32 | Échos de côte, zones d'ombre | 🟡 | Côte par lancer de rayons tous les 0,5° (trait de côte OSM) ; bande d'écho depuis la côte, masquage de tout ce qui est derrière la première terre. Relief non modélisé (pas d'altitude), pas de radar de cartes (5.32 : superposition de la carte au radar non proposée). |
 | 5.34.1-2 | Alerte de gel de l'image, défaillance de capteur | ❌ | Sans objet en simulation pour l'instant. |
-| 6 | Couleurs jour / nuit | ✅ | Palettes jour, crépuscule et nuit. |
+| 6 | Couleurs jour / nuit | ✅ | Palettes jour et nuit (V3.3). |
 
 ## Symboles (SN.1/Circ.243/Rev.2, tableau 2)
 
@@ -71,4 +71,4 @@ Le simulateur reste un **outil d'entraînement complémentaire, non agréé STCW
 | Planification et vérification de route | 🟡 | Tracé à la souris, contrôle des segments par rapport au contour de sécurité ; pas de couloir de route paramétrable par segment. |
 | Prédicteur de position (aide à la manœuvre, hors exigences MSC.232(82)) | ✅ | Trajectoire à 30 s … 6 min calculée avec le modèle du porteur et les ordres en cours (barre ou pilote, machine, propulseur d'étrave), silhouettes à l'échelle ; ECDIS incrusté dans la vue visuelle avec zoom automatique en manœuvre (0,25 NM sous 2,5 kn). |
 | Échelles de port | ✅ | 0,25 et 0,5 NM ; navires AIS dessinés à l'échelle (contour) dès qu'ils dépassent 16 px. |
-| Présentation S-52 | 🟡 | Couleurs et symboles inspirés de S-52 (jour, crépuscule, nuit), carte schématique : pas de cellule S-57/S-101. |
+| Présentation S-52 | 🟡 | Couleurs et symboles inspirés de S-52 (jour, nuit), carte schématique : pas de cellule S-57/S-101. |

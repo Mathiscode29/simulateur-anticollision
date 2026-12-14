@@ -25,23 +25,20 @@ import { isUnackedDanger } from '../sim/alerts';
 import { predicted } from '../sim/predict';
 import { SOUNDER_SPAN, agSector, shadeOf } from '../sim/securite';
 
-type PalKey = 'DAY' | 'DUSK' | 'NIGHT';
+type PalKey = 'DAY' | 'NIGHT';
 interface EPal {
   deep: string; md: string; ms: string; vs: string; it: string; land: string; coast: string; contour: string; safety: string;
   mag: string; text: string; dim: string; own: string; ais: string; arpa: string; route: string; danger: string;
   hud: string; hudTxt: string; grid: string; ebl: string;
 }
-/** Couleurs inspirées des tables S-52 (jour), adaptées pour le crépuscule et la nuit. */
+/** Couleurs inspirées des tables S-52 (jour), adaptées pour la nuit. */
 export const EPAL: Record<PalKey, EPal> = {
   DAY: { deep: '#d4eaee', md: '#bad5e1', ms: '#98c5f2', vs: '#73b6ef', it: '#83b295', land: '#c9b97a', coast: '#525a5c', contour: '#7d8b93', safety: '#1d2326',
     mag: '#c545c3', text: '#0b1a24', dim: '#3b4a55', own: '#000000', ais: '#1e1e1e', arpa: '#c76b00', route: '#e0521f', danger: '#e01f1f',
     hud: 'rgba(255,255,255,.86)', hudTxt: '#0b1a24', grid: 'rgba(60,80,95,.35)', ebl: '#0a6b3a' },
-  DUSK: { deep: '#0b1118', md: '#111b26', ms: '#1a2a3c', vs: '#26435e', it: '#263a2a', land: '#4b4129', coast: '#9aa1a3', contour: '#56636d', safety: '#c3ccd2',
-    mag: '#c056be', text: '#cfe2ef', dim: '#7f9fb3', own: '#e8f4ff', ais: '#dfe7ec', arpa: '#ffb020', route: '#ff6a3d', danger: '#ff3b3b',
-    hud: 'rgba(3,8,13,.84)', hudTxt: '#cfe2ef', grid: 'rgba(130,160,180,.18)', ebl: '#7dffb0' },
-  NIGHT: { deep: '#000000', md: '#04080c', ms: '#091018', vs: '#0f1b27', it: '#0d160f', land: '#1f1a0d', coast: '#3f4446', contour: '#283037', safety: '#525c63',
-    mag: '#5c2a5b', text: '#64737d', dim: '#45525b', own: '#7b8a95', ais: '#66727a', arpa: '#8a5a10', route: '#8a3a1c', danger: '#a51616',
-    hud: 'rgba(0,0,0,.86)', hudTxt: '#6d7d88', grid: 'rgba(80,95,105,.16)', ebl: '#3c7d58' },
+  NIGHT: { deep: '#0e0e0e', md: '#141b21', ms: '#1c2834', vs: '#26394c', it: '#233126', land: '#403823', coast: '#737b7e', contour: '#4e5b66', safety: '#91a1ac',
+    mag: '#a151a0', text: '#aec6d6', dim: '#7c91a0', own: '#d3ebfc', ais: '#b1c4d1', arpa: '#eb9e28', route: '#eb6b3b', danger: '#ff3131',
+    hud: 'rgba(0,0,0,.86)', hudTxt: '#bcd6e8', grid: 'rgba(80,95,105,.16)', ebl: '#6ed69b' },
 };
 
 export const E_RANGES = [0.25, 0.5, 0.75, 1.5, 3, 6, 12, 24];
@@ -473,7 +470,7 @@ function drawDangers(pal: EPal, fs: number): void {
 const CARD: Record<string, [string, string, string]> = { N: ['#111', '#111', '#f4d000'], S: ['#f4d000', '#111', '#111'], E: ['#111', '#f4d000', '#111'], W: ['#f4d000', '#111', '#f4d000'] };
 
 function drawMarks(pal: EPal, fs: number): void {
-  const night = S.radar.palette === 'NIGHT', dim = night ? 0.5 : 1;
+  const dim = 1;
   ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   for (const m of CHART.marks) {
     const q = toScr(m.x, m.y);

@@ -60,7 +60,7 @@ export function drawTelegraph(): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, H);
   const o = S.own;
-  ctx.globalAlpha = document.body.classList.contains('pal-night') ? 0.55 : 1;
+  ctx.globalAlpha = 1;
   const sx = 46, sw = 34, y10 = yOfV(10), ym10 = yOfV(-10);
   // tambour gradué : fond sombre, bandes verte (avant) et rouge (arrière)
   ctx.fillStyle = '#1d2329'; ctx.beginPath(); ctx.roundRect(sx - 6, y10 - 10, sw + 12, ym10 - y10 + 20, 8); ctx.fill();

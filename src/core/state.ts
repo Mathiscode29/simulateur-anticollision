@@ -211,7 +211,7 @@ export interface RadarSettings {
   /** Zone d'acquisition automatique : rayon (NM), 0 = désactivée. */
   zone: number;
   trial: boolean; trialHdg: number; trialSpd: number; trialDelay: number; trialT0: number;
-  palette: 'DAY' | 'DUSK' | 'NIGHT';
+  palette: 'DAY' | 'NIGHT';
 }
 
 export type AlertCat = 'alarm' | 'warning' | 'caution';
@@ -315,7 +315,7 @@ export const S: State = {
     vec: 'TRUE', vecMin: 6, stab: 'SEA', trail: 'REL', trailMin: 6, pastMin: 1,
     gain: 60, sea: 35, seaAuto: true, rain: 0, rainAuto: true, tune: 50, tuneAuto: true, band: 'X',
     ebl: [null, null], vrm: [null, null], eblRef: 'T', pi: [null, null, null, null], tool: 'EV1',
-    cpaLim: 1, tcpaLim: 12, zone: 0, trial: false, trialHdg: 0, trialSpd: 0, trialDelay: 0, trialT0: 0, palette: 'DUSK',
+    cpaLim: 1, tcpaLim: 12, zone: 0, trial: false, trialHdg: 0, trialSpd: 0, trialDelay: 0, trialT0: 0, palette: 'NIGHT',
   },
   alerts: [], rainCells: [], silencedUntil: 0, route: null,
   chart: 'open', coast: null, markEcho: {}, ownTrack: [], tss: newTssWatch(), grounded: false, navAlerts: [], rec: null, snd: newSoundState(), sondeur: newSounder(),

@@ -7,7 +7,7 @@
 <title>Simulateur anticollision — Radar ARPA et ECDIS</title>
 <link rel="icon" href="data:,">
 </head>
-<body class="pal-dusk view-radar">
+<body class="pal-night view-radar">
 <div id="app">
 <header>
   <span class="brand" title="Simulateur anticollision · radar ARPA, ECDIS et vue passerelle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10.25" stroke-width="1.5"/><circle cx="12" cy="12" r="5.5" stroke-width="1" opacity=".55"/><path d="M12 12V1.75" stroke-width="1.5"/><path d="M12 12 19.25 4.75A10.25 10.25 0 0 0 12 1.75Z" fill="currentColor" stroke="none" opacity=".28"/><path d="M12 9.2 14 13.6h-4z" fill="currentColor" stroke="none"/><path d="M2.75 12h1.8M19.45 12h1.8M12 20.45v1.8" stroke-width="1.2"/></svg><span class="bl"><span class="bt">ANTICOLLISION</span><span class="author">Mathis Thomas · <span id="ver"></span></span></span></span>
@@ -18,7 +18,7 @@
   <button id="bilanBtn" data-act="ovBilan" title="Bilan de l'exercice terminé">Bilan</button>
   <span class="sp"></span>
   <div class="seg" data-seg="view" title="Vue (touche V) : la simulation continue pendant le changement"><button data-v="radar">Radar</button><button data-v="ecdis">ECDIS</button><button data-v="visual">Visuel</button><button data-v="bridge" title="Passerelle : visuel, radar et ECDIS (cliquer à nouveau : radar + ECDIS côte à côte)">Passerelle</button><button data-v="debrief" id="dbViewBtn" title="Rejeu de l'exercice terminé">Débrief</button></div>
-  <button id="palBtn" data-act="pal" title="Palette d'affichage : cliquer pour passer de jour à crépuscule puis nuit">Crépuscule</button>
+  <button id="palBtn" data-act="pal" title="Palette d'affichage : cliquer pour passer de jour à nuit">Nuit</button>
   <button id="fsBtn" data-act="fullscreen" title="Plein écran (F11)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   <button id="setBtn" data-act="settings" title="Réglages (présentation radar, alertes, ECDIS, affichage, son)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><path d="M15 4.5v5M9 14.5v5"/></svg></button>
   <button data-act="ovHelp" title="Commandes au clavier et à la souris (?)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11"/><path d="M6.5 10h1.5M10 10h1.5M13.5 10h1.5M17 10h.5M8 14h8"/></svg></button>
@@ -340,7 +340,7 @@
     <div class="row"><span class="lbl">Couches</span><div class="seg" id="ecLayers"><button data-act="layer" data-v="tss">DST</button><button data-act="layer" data-v="depth">Fonds</button><button data-act="layer" data-v="names">Noms</button><button data-act="layer" data-v="ais">AIS</button><button data-act="layer" data-v="arpa">ARPA</button></div></div>
   </details>
   <details open><summary>Affichage</summary>
-    <div class="row"><span class="lbl">Palette</span><div class="seg" data-seg="palette"><button data-v="DAY">Jour</button><button data-v="DUSK">Crépuscule</button><button data-v="NIGHT">Nuit</button></div></div>
+    <div class="row"><span class="lbl">Palette</span><div class="seg" data-seg="palette"><button data-v="DAY">Jour</button><button data-v="NIGHT">Nuit</button></div></div>
     <div class="row"><span class="lbl">Vue Passerelle</span><div class="seg" data-seg="layout"><button data-v="bridge" title="Visuel en haut, radar et ECDIS en bas">Visuel + radar + ECDIS</button><button data-v="split">Radar + ECDIS</button></div></div>
     <div class="row"><span class="lbl">Vue visuelle</span><div class="seg" data-seg="inst"><button data-v="1">Instruments</button><button data-v="0">Sans</button></div><div class="seg" data-seg="mano"><button data-v="1">Commandes</button><button data-v="0">Sans</button></div><div class="seg" data-seg="mini"><button data-v="1">ECDIS incrusté</button><button data-v="0">Sans</button></div></div>
   </details>

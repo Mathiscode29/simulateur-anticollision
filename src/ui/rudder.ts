@@ -36,7 +36,7 @@ function dial(d: Dial, o: DialOpt): void {
     const a = (clamp(v, -o.max, o.max) / o.max) * o.span * D2R;
     return [cx + Math.sin(a) * r, cy + sg * Math.cos(a) * r];
   };
-  ctx.globalAlpha = document.body.classList.contains('pal-night') ? 0.55 : 1;
+  ctx.globalAlpha = 1;
   // titre en haut, ou en bas quand le zéro est en haut
   ctx.font = `600 ${Math.round(R * 0.2)}px ${SANS}`; ctx.fillStyle = '#f2f2f2'; ctx.textAlign = 'center';
   ctx.textBaseline = sg > 0 ? 'top' : 'bottom'; ctx.fillText(o.title, cx, sg > 0 ? 5 : h - 5);
