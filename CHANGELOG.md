@@ -7,6 +7,23 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V4.0 — 14 décembre 2026
+Tâche confiée par Mathis : plus de détails dans la vue extérieure (navires, mer, ciel, côtes et villes) en gardant le style léger et simple, accent sur nos propres navires, et travail de la météo (vagues, brume, grains), avec à terme des navires pris dans un gros grain détectables seulement en bande S.
+- **Pont de nos navires refait** (nouveau module `owndeck.ts`) :
+  - pétrolier VLCC : coque à avant plein et tonture, gaillard d'avant avec pavois, guindeaux, chaînes et mât avant (feu de tête de mât visible la nuit), passavants verts, rambardes, faisceau de tuyautages de cargaison sur supports, collecteur de gaz inerte, ligne incendie, passerelle de pont (catwalk) avec garde-corps, manifold avec bacs d'égouttures et vannes, grues à flexibles (flèches au repos), trous d'homme, soupapes P/V, canons à mousse, treuils d'amarrage, grues de vivres et mât de dégazage ;
+  - porte-conteneurs : piles par baie et par rangée, couleurs variées, joints d'étages et portes, passerelle de saisissage, brise-lames, gaillard et mât avant ;
+  - ferry : plage avant à haut pavois blanc, guindeaux, treuils, bittes, mât d'étrave ; passerelle replacée à 0,22 L sur l'avant du milieu pour voir l'étrave ;
+  - caboteur : hiloires et panneaux de cale à nervures, pavois plein, gaillard, mât ;
+  - embruns sur l'étrave par gros temps ; horizon un peu plus haut dans la vue pour mieux voir le pont.
+- **Autres navires** : couleur de pont distincte de la coque, embarcations de sauvetage orange, bande de cheminée, catwalk et grues à flexibles des pétroliers, flèches des grues de vraquiers.
+- **Mer et ciel** : houle (longues crêtes qui avancent à la célérité des vagues), soleil bas et lune avec chemin de reflets qui scintille, ciel couvert et nuages gris quand il y a des grains.
+- **Côtes et villes** : bosquets et maisons (murs clairs, toits, fenêtres) sur les côtes basses proches ; immeubles avec bandeaux de fenêtres par étage et toits de couleurs variées.
+- **Grains** : intensité de chaque grain (averse à gros grain). Vue extérieure : base de cumulonimbus et rideau de pluie jusqu'à la mer ; sous un grain, voile gris et pluie qui ruisselle sur les vitres ; ce qui est dans un grain ou derrière est voilé selon la pluie traversée (les feux percent un peu mieux). Radar : atténuation et écho de pluie selon la bande et l'intensité ; en bande X, un navire au cœur d'un gros grain est noyé dans l'écho de pluie, même avec l'anti-clutter pluie ; en bande S, il reste détecté.
+- **Nouvel exercice** (niveau 3) : « Navire caché dans un gros grain » ; l'exercice « Grains et bande X » mêle désormais averses et gros grain.
+- **Brume** : nappes plus denses au ras de l'eau qui dérivent avec le vent.
+- Tests : trois tests de plus (`radar.test.ts`) sur le gros grain en bandes X et S et l'atténuation.
+- Performance (Chrome sans GPU, 1 600 × 900) : ≈ 2 ms par image au large (≈ 1 ms en V3.9), ≈ 6 ms au Havre (≈ 5 ms).
+
 ## V3.9 — 14 décembre 2026
 Refonte demandée par Mathis : les vues Visuel et Passerelle fusionnent en une seule vue **Passerelle**.
 - **Vue extérieure en pleine largeur**, sans le panneau de droite (il s'ouvre en volet par Menu ou Journal).

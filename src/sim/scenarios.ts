@@ -112,7 +112,19 @@ export const SCEN: Record<string, Scenario> = {
     build() { add('nuc', rnd(14, 17), pm(0, 0.2)); add('gw', rnd(17, 21), pm(0, 0.25)); } },
   a_grains: { n: 'Grains et bande X', d: 'Des grains masquent une partie des échos. Comparez bandes X et S, réglez l’anti-clutter pluie.', lvl: 3, vis: 'good',
     env: { rain: true, windKn: 20 },
-    build() { add('gw', rnd(15, 18), pm(0, 0.2)); add('headon', rnd(22, 26), pm(0, 0.2)); add('any', rnd(15, 30), pm(2, 4)); } },
+    build() {
+      add('gw', rnd(15, 18), pm(0, 0.2)); add('headon', rnd(22, 26), pm(0, 0.2)); add('any', rnd(15, 30), pm(2, 4));
+      // averses et un gros grain, à distance du porteur
+      for (const k of [0.35, 0.55, 0.9]) { const v = vec(rnd(0, 360), rnd(3, 8)); S.rainCells.push({ x: S.own.x + v.x, y: S.own.y + v.y, r: rnd(0.9, 1.8), k }); }
+    } },
+  a_grain_s: { n: 'Navire caché dans un gros grain', d: 'Un navire qui vous croise est pris dans un gros grain : noyé dans l’écho de pluie en bande X, même avec l’anti-clutter. Passez en bande S pour le retrouver.', lvl: 3, vis: 'good',
+    env: { rain: true, windKn: 24, night: false },
+    build() {
+      const t = add('gw', rnd(16, 20), pm(0, 0.2));
+      if (t) S.rainCells.push({ x: t.x + rnd(-0.3, 0.3), y: t.y + rnd(-0.3, 0.3), r: rnd(1.6, 2), k: 0.95, follow: t.id });
+      add('any', rnd(18, 28), pm(2, 3.5));
+      const v = vec(rnd(0, 360), rnd(4, 7)); S.rainCells.push({ x: S.own.x + v.x, y: S.own.y + v.y, r: 1.2, k: 0.4 });
+    } },
   dense: { n: 'Trafic dense', d: 'Onze navires, cinq situations à risque. Rythme soutenu.', lvl: 3, vis: null,
     build() {
       const k = shuffle<Kind>(['headon', 'gw', 'so', 'fish', 'overtake', 'gw', 'sail']);

@@ -16,7 +16,7 @@
  * - Bouées (≈ 0,4 m² équivalents avec réflecteur) et bateaux-feux : échos fixes, soumis au clutter et au masquage.
  */
 import { trialPathCached } from './predict';
-import { S, logE, type Target, type Track, type TrialResult } from '../core/state';
+import { S, logE, type RainCell, type Target, type Track, type TrialResult } from '../core/state';
 import { K2N, R2D, brgOf, clamp, cpaOf, gauss, vec, type Vec } from '../core/util';
 import { ownWater } from './physics';
 import { CHART, NRAYS, coastRays, rayIndex } from './chart';
@@ -46,32 +46,77 @@ export const beamWidth = (): number => (S.radar.band === 'X' ? 1.0 : 1.8) * (Mat
 
 const inSweep = (b: number, a0: number, d: number): boolean => ((b - a0) % 360 + 360) % 360 < d;
 
-/** Atténuation par les grains sur le trajet porteur → point (facteur ≤ 1). */
-function rainAttenuation(px: number, py: number): number {
-  if (!S.env.rain) return 1;
-  const o = S.own;
-  let f = 1;
-  for (const c of S.rainCells) {
-    // distance du centre du grain au segment porteur → point
-    const dx = px - o.x, dy = py - o.y, L2 = dx * dx + dy * dy || 1e-9;
-    const t = clamp(((c.x - o.x) * dx + (c.y - o.y) * dy) / L2, 0, 1);
-    const d = Math.hypot(o.x + dx * t - c.x, o.y + dy * t - c.y);
-    if (d < c.r) f *= S.radar.band === 'X' ? 0.5 : 0.85;
-  }
-  return f;
+/** Intensité d'un grain (0-1), 0,5 par défaut. */
+export const rainK = (c: RainCell): number => c.k ?? 0.5;
+
+/**
+ * Pluie et fréquence radar (ordres de grandeur) : l'écho de pluie croît comme f⁴, soit ≈ 20 dB de plus en bande X (9,4 GHz)
+ * qu'en bande S (3 GHz) ; l'atténuation par la pluie y est d'un à deux ordres de grandeur plus forte (≈ 1 dB/km aller-retour
+ * en bande X par forte pluie, quelques centièmes en bande S). D'où la règle enseignée : un navire pris dans un gros grain
+ * disparaît en bande X (noyé dans l'écho de pluie, même avec le FTC) et reste détectable en bande S.
+ */
+/** Coefficient d'atténuation aller-retour (par NM de pluie, pour k = 1). */
+const RAIN_ATT = { X: 0.75, S: 0.012 };
+/** Niveau de l'écho de pluie dans la cellule de résolution (même échelle que la puissance d'écho des cibles), pour k = 1. */
+const RAIN_ECHO = { X: 9, S: 0.09 };
+
+/** Longueur (NM) du segment porteur → point à l'intérieur d'un grain. */
+function chord(c: RainCell, px: number, py: number): number {
+  const o = S.own, dx = px - o.x, dy = py - o.y, L = Math.hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L;
+  const t = (c.x - o.x) * ux + (c.y - o.y) * uy, h2 = (c.x - o.x - ux * t) ** 2 + (c.y - o.y - uy * t) ** 2;
+  if (h2 >= c.r * c.r) return 0;
+  const w = Math.sqrt(c.r * c.r - h2);
+  return Math.max(0, Math.min(L, t + w) - Math.max(0, t - w));
 }
 
-/** Grains : création et dérive avec le vent. */
+/** Pluie traversée sur le trajet porteur → point : somme des longueurs dans les grains pondérées par l'intensité (NM). Sert aussi à la vue extérieure. */
+export function rainPath(px: number, py: number): number {
+  if (!S.env.rain) return 0;
+  let p = 0;
+  for (const c of S.rainCells) p += chord(c, px, py) * rainK(c);
+  return p;
+}
+
+/** Atténuation par les grains sur le trajet porteur → point (facteur ≤ 1), selon la bande et l'intensité. */
+export function rainAttenuation(px: number, py: number): number {
+  if (!S.env.rain) return 1;
+  let tau = 0;
+  for (const c of S.rainCells) tau += chord(c, px, py) * rainK(c) * RAIN_ATT[S.radar.band];
+  return Math.exp(-tau);
+}
+
+/** Intensité de pluie au point (0 hors des grains ; plus forte au cœur du grain). */
+export function rainAt(x: number, y: number): number {
+  if (!S.env.rain) return 0;
+  let k = 0;
+  for (const c of S.rainCells) {
+    const q = Math.hypot(x - c.x, y - c.y) / c.r;
+    if (q < 1) k = Math.max(k, rainK(c) * (1 - 0.45 * q * q));
+  }
+  return k;
+}
+
+/** Niveau d'écho de pluie au point, après FTC (qui retire environ 70 % de l'écho de pluie au maximum). */
+export function rainEchoAt(x: number, y: number): number {
+  const k = rainAt(x, y);
+  return k ? RAIN_ECHO[S.radar.band] * k * k * (1 - 0.7 * rainLevel()) : 0;
+}
+
+/** Grains : création et dérive avec le vent (ou avec la cible qu'ils accompagnent). */
 export function rainStep(dt: number): void {
   if (!S.env.rain) return;
   if (!S.rainCells.length) {
     for (let i = 0; i < 3; i++) {
       const v = vec(Math.random() * 360, 3 + Math.random() * 7);
-      S.rainCells.push({ x: S.own.x + v.x, y: S.own.y + v.y, r: 0.8 + Math.random() * 1.6 });
+      S.rainCells.push({ x: S.own.x + v.x, y: S.own.y + v.y, r: 0.8 + Math.random() * 1.6, k: 0.3 + Math.random() * 0.6 });
     }
   }
   const w = vec(S.env.windFrom + 180, S.env.windKn * 0.7);
-  for (const c of S.rainCells) { c.x += w.x * K2N * dt; c.y += w.y * K2N * dt; }
+  for (const c of S.rainCells) {
+    const t = c.follow !== undefined ? S.targets.find((u) => u.id === c.follow) : undefined;
+    if (t) { c.x += (t.vx * K2N * dt) + (t.x - c.x) * 0.002 * dt; c.y += (t.vy * K2N * dt) + (t.y - c.y) * 0.002 * dt; }
+    else { c.x += w.x * K2N * dt; c.y += w.y * K2N * dt; }
+  }
 }
 
 /** Bande d'écho de côte (NM) propre à chaque rayon : pseudo-aléatoire stable, plus large aux caps et falaises. */
@@ -150,29 +195,26 @@ export function radarStep(dt: number): void {
     const nn = Math.floor(((S.radar.gain - 75) / 25) * 1.2 * d + Math.random());
     for (let i = 0; i < nn; i++) { const b = (a0 + Math.random() * d) % 360; S.clutter.push({ b, r: Math.random() * S.radar.range * 1.1, s: 0.3 + Math.random() * 0.3, t: tc(b) }); }
   }
-  // pluie
+  // pluie : densité et force des points selon l'intensité du grain et la bande (écho de pluie ≈ 20 dB plus faible en bande S)
   if (S.env.rain) {
-    const ftc = rainLevel();
+    const ftc = rainLevel(), X = S.radar.band === 'X';
     for (const c of S.rainCells) {
-      const dx = c.x - o.x, dy = c.y - o.y, rc = Math.hypot(dx, dy), bc = brgOf(dx, dy);
+      const dx = c.x - o.x, dy = c.y - o.y, rc = Math.hypot(dx, dy), bc = brgOf(dx, dy), kc = rainK(c);
       const half = rc > c.r ? Math.asin(c.r / rc) * R2D : 180;
       const rel = ((bc - a0 - d / 2 + 540) % 360) - 180;
       if (Math.abs(rel) > half + d) continue;
-      const k = Math.floor(260 * c.r * c.r * (d / 360) * (rc > c.r ? 360 / (2 * half) : 1) * band + Math.random());
+      const k = Math.floor(260 * c.r * c.r * (d / 360) * (rc > c.r ? 360 / (2 * half) : 1) * (X ? 0.5 + kc : 0.12 + 0.2 * kc) + Math.random());
       for (let i = 0; i < k; i++) {
         const v = vec(Math.random() * 360, c.r * Math.sqrt(Math.random()));
         const px = c.x + v.x - o.x, py = c.y + v.y - o.y, b = brgOf(px, py);
         if (!inSweep(b, a0, d)) continue;
-        const s = Math.random() * (S.radar.band === 'X' ? 0.9 : 0.4);
-        if (s < ftc * 0.9 || s < thr) continue;
+        const q = Math.hypot(v.x, v.y) / c.r, ki = kc * (1 - 0.45 * q * q);
+        const s = Math.random() * (X ? 0.5 + 0.7 * ki : 0.15 + 0.3 * ki) * rainAttenuation(c.x + v.x, c.y + v.y);
+        if (s < ftc * (X ? 0.9 : 0.5) * (1.1 - 0.6 * ki) || s < thr) continue;
         S.clutter.push({ b, r: Math.hypot(px, py), s, t: tc(b) });
       }
     }
   }
-}
-
-function inRain(x: number, y: number): boolean {
-  return S.env.rain && S.rainCells.some((c) => Math.hypot(x - c.x, y - c.y) < c.r);
 }
 
 function paint(t: Target, dx: number, dy: number, b: number, tb: number): void {
@@ -183,8 +225,10 @@ function paint(t: Target, dx: number, dy: number, b: number, tb: number): void {
   const fl = small ? 0.55 + 0.9 * Math.random() : 0.8 + 0.4 * Math.random();
   let s = (rcs * fl) / (1 + Math.pow(r / rmax, 4));
   s *= rainAttenuation(t.x, t.y);
-  if (inRain(t.x, t.y)) s *= 1 - rainLevel() * 0.5; // le FTC affaiblit aussi les échos dans le grain
-  const supp = Math.max(gainThreshold(), seaLevel() * 1.4 * Math.exp(-r / clutR()));
+  const rain = rainEchoAt(t.x, t.y);
+  if (rain) s *= 1 - rainLevel() * 0.5; // le FTC affaiblit aussi les échos dans le grain
+  // dans un grain, l'écho doit dépasser l'écho de pluie de sa cellule de résolution (noyé sinon)
+  const supp = Math.max(gainThreshold(), seaLevel() * 1.4 * Math.exp(-r / clutR()), rain);
   if (s < supp) return;
   t.echoPrev = t.echo;
   t.echo = { x: t.x, y: t.y, b, r, t: tb };

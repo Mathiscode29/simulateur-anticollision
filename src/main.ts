@@ -2,11 +2,11 @@ import './ui/style.css';
 import { VERSION } from './core/version';
 (document.getElementById('ver') as HTMLElement).textContent = `V${VERSION}`;
 import { S } from './core/state';
-import { newScenario } from './sim/scenarios';
+import { applyScenarioEnv, newScenario } from './sim/scenarios';
 import { simStep, DT } from './sim/loop';
 import { initRender, draw, setSimFrac } from './ui/render';
 import { initEcdis, drawEcdis, initMini, drawMini } from './ui/ecdis';
-import { initOutside, drawOutside } from './ui/outside';
+import { initOutside, drawOutside, drawStats } from './ui/outside';
 import { initDebrief, drawDebrief } from './ui/debrief';
 import { currentView, initControls, upd } from './ui/controls';
 import { initRudder, drawRudder } from './ui/rudder';
@@ -51,3 +51,6 @@ function frame(now: number): void {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Accès de mise au point (serveur de développement uniquement) : captures d'écran scriptées de la vue Passerelle.
+if (import.meta.env.DEV) (window as unknown as { __sim: unknown }).__sim = { S, newScenario, applyScenarioEnv, drawStats };

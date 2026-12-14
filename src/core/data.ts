@@ -21,7 +21,7 @@ export const SHIPS: Record<string, ShipModel> = {
   ferry: { n: 'Ferry roulier 180 m (type Piana / Salamanca)', short: 'Ferry', L: 180, B: 30.5, d: 6.7, max: 22, nomoto: FERRY,
     src: 'modèle de Nomoto, valeurs d\'entraînement estimées (dimensions et puissance du Piana)',
     engine: { cpp: true, ramp: 25, rev: 0 }, rudRate: 4.5, apGain: 1,
-    bridge: { x: 0.36, eye: 28 }, deck: 'ferry',
+    bridge: { x: 0.22, eye: 28 }, deck: 'ferry',
     thruster: { kW: 2 * 2583, kN: 620, x: 0.42, note: 'deux propulseurs d\'étrave de 2 583 kW, poussée estimée' } },
   pc: { n: 'Porte-conteneurs 400 m, 24 000 EVP (type CMA CGM Notre Dame)', short: 'Porte-conteneurs', L: 400, B: 61.3, d: 16, max: 21, nomoto: ULCS,
     src: 'modèle de Nomoto, valeurs d\'entraînement estimées (dimensions publiées du CMA CGM Notre Dame)',

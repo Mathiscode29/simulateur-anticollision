@@ -30,6 +30,8 @@ import { simFrac } from './render';
 import { dayShapes, lightColour, lightOn, mastH, navLights3D, shipKind } from '../sim/visual';
 import { OWN, audibleRange, patText, sideOf } from '../sim/sound';
 import { engineTxt } from '../sim/physics';
+import { drawOwnDeck } from './owndeck';
+import { rainAt, rainK, rainPath } from '../sim/radar';
 
 export const NM = 1852, RE = (6371000 * 7) / 6;
 /** Hauteur de l'œil au-dessus de l'eau (m) : celle de la passerelle du porteur, mise à jour à chaque image. */
@@ -85,12 +87,19 @@ function sky(): Sky {
   if (fog) return night
     ? { top: hex('#0d1013'), hor: hex('#1a1f23'), seaH: hex('#1a1f23'), seaN: hex('#07090b'), land: hex('#0b0d0e'), cliff: hex('#121416'), vis: 0.4 * NM, night }
     : { top: hex('#aeb6ba'), hor: hex('#c9cfd1'), seaH: hex('#c9cfd1'), seaN: hex('#6d7a80'), land: hex('#7d877c'), cliff: hex('#b9b8ad'), vis: 0.4 * NM, night };
+  const k = wx.dim, ov = (a: string, b: string): RGB => mixC(hex(a), hex(b), k);
+  // ciel couvert dès qu'il y a des grains, plus sombre sous la pluie ; visibilité réduite autour du porteur s'il est dans un grain
   return night
-    ? { top: hex('#02040a'), hor: hex('#0d1724'), seaH: hex('#09111a'), seaN: hex('#020406'), land: hex('#020304'), cliff: hex('#05070a'), vis: 14 * NM, night }
-    : { top: hex('#5f8fbf'), hor: hex('#d9e3ea'), seaH: hex('#8aa3b2'), seaN: hex('#1e4157'), land: hex('#5b6a4b'), cliff: hex('#d7d4c7'), vis: 16 * NM, night };
+    ? { top: ov('#02040a', '#050608'), hor: ov('#0d1724', '#0b0f13'), seaH: ov('#09111a', '#080b0e'), seaN: hex('#020406'), land: hex('#020304'), cliff: hex('#05070a'), vis: 14 * NM, night }
+    : { top: ov('#5f8fbf', '#6e7a84'), hor: ov('#d9e3ea', '#aab3b8'), seaH: ov('#8aa3b2', '#7f8d93'), seaN: ov('#1e4157', '#2a3a40'), land: ov('#5b6a4b', '#4d5844'), cliff: ov('#d7d4c7', '#a9a89f'), vis: 16 * NM, night };
 }
 /** Part de voile atmosphérique à la distance d (m) : contraste résiduel 5 % à la visibilité (Koschmieder). */
 const veil = (d: number, V: number): number => 1 - Math.exp((-3 * d) / V);
+/** Voile à la distance d d'un objet situé en (x, y) (NM) : visibilité générale, plus la pluie des grains traversés (épaisseur optique 2,4 par NM de gros grain). */
+const veilAt = (d: number, V: number, x: number, y: number): number => 1 - Math.exp((-3 * d) / V - 2.4 * rainPath(x, y));
+
+/** Météo vue de la passerelle, mise à jour à chaque image : pluie au porteur (0-1) et couverture nuageuse (0-1). */
+const wx = { rain: 0, dim: 0 };
 
 // ---------------------------------------------------------------- état de la mer
 
@@ -154,6 +163,8 @@ const box = (a0: number, a1: number, hb: number, z0: number, z1: number): [numbe
 
 /** Dernier rendu et durée moyenne d'un rendu (ms) : la cadence baisse à 30 i/s si l'ordinateur peine. */
 let lastDraw = 0, drawMs = 0;
+/** Durée moyenne d'un rendu (ms), pour la mise au point. */
+export const drawStats = (): number => +drawMs.toFixed(2);
 /** Instant affiché : simulation extrapolée de la fraction de pas écoulée (mouvement fluide entre deux pas de 0,25 s). */
 let TV = 0;
 const vecM = (b: number, v: number) => ({ x: v * Math.sin(b * D2R), y: v * Math.cos(b * D2R) });
@@ -166,6 +177,8 @@ export function drawOutside(): void {
   lastDraw = now;
   const fr = S.paused || S.over ? 0 : simFrac();
   TV = S.t + fr;
+  wx.rain = rainAt(S.own.x, S.own.y);
+  wx.dim = S.env.rain ? clamp(0.45 + 0.55 * wx.rain, 0, 1) : 0;
   const O = S.own, o = { ...O, x: O.x + O.vx * K2N * fr, y: O.y + O.vy * K2N * fr, hdg: n360(O.hdg + O.rot * fr) }, sk = sky(), hf = fov();
   const rel = look.rel + (look.aft ? 180 : 0), yaw = n360(o.hdg + rel);
   EYE = O.ship.bridge.eye;
@@ -174,7 +187,7 @@ export function drawOutside(): void {
   // mouvements de plate-forme : inclinaison apparente et déplacement vertical de l'horizon selon la direction du regard
   const m = motion(), damp = look.binoc ? 0.6 : 1, cr = Math.cos(rel * D2R), sr = Math.sin(rel * D2R);
   const tilt = (m.roll * cr - m.pitch * sr) * damp * D2R, lift = (m.pitch * cr + m.roll * sr) * damp * D2R;
-  const cy0 = H * (look.binoc ? 0.5 : 0.42), cy = cy0 + Math.tan(lift) * F, yH = cy + Math.sqrt((2 * EYE) / RE) * F;
+  const cy0 = H * (look.binoc ? 0.5 : 0.34), cy = cy0 + Math.tan(lift) * F, yH = cy + Math.sqrt((2 * EYE) / RE) * F;
   cam = { ex: o.x * NM + eyeA * Math.sin(o.hdg * D2R), ey: o.y * NM + eyeA * Math.cos(o.hdg * D2R), yaw, F, cy, cy0, yH, sy: Math.sin(yaw * D2R), cyw: Math.cos(yaw * D2R), tilt };
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
@@ -193,17 +206,23 @@ export function drawOutside(): void {
   gw.addColorStop(0, mix(sH, sk.hor, 0.55)); gw.addColorStop(0.035, mix(sH, sk.hor, 0.15)); gw.addColorStop(0.25, mix(sH, sN, 0.45)); gw.addColorStop(1, mix(sN, [0, 0, 0], sk.night ? 0 : 0.12));
   ctx.fillStyle = gw; ctx.fillRect(-W, yH, 3 * W, 1.1 * H + 1);
   ctx.fillStyle = mix(sN, [0, 0, 0], sk.night ? 0 : 0.12); ctx.fillRect(-W, yH + 1.1 * H, 3 * W, 2 * H);
-  if (sk.night && S.env.vis !== 'poor') stars(yH);
-  else if (S.env.vis !== 'poor') clouds(sk, yH);
+  const fog = S.env.vis === 'poor';
+  if (sk.night && !fog) { if (wx.dim < 0.6) stars(yH); }
+  else if (!fog) clouds(sk, yH);
+  if (!fog) sunMoon(sk, yH, bf);
   drawCoast(sk, hf);
   drawBlocks(sk);
+  squalls(sk);
+  swell(sk, bf);
   waves(sk, bf);
+  if (fog) fogBanks(sk, yH);
   drawMarks(sk, bf);
   // cibles, de la plus lointaine à la plus proche
   const ts = S.targets.map((t0) => { const t = { ...t0, x: t0.x + t0.vx * K2N * fr, y: t0.y + t0.vy * K2N * fr, hdg: n360(t0.hdg + t0.rot * fr) }; return { t, d: Math.hypot(t.x * NM - cam.ex, t.y * NM - cam.ey) }; }).sort((u, v) => v.d - u.d);
   for (const { t, d } of ts) drawTarget(t, d, sk);
   ctx.restore();
-  if (!look.aft) ownDeck(sk);
+  if (!look.aft && !look.binoc) ownDeck(sk);
+  if (wx.rain > 0.02) rainOnGlass(sk);
   instTop = 0;
   if (look.binoc) binocMask(); else { bridgeFrame(sk); if (look.inst) instruments(bf); }
   hud(hf, bf);
@@ -224,8 +243,9 @@ function stars(yH: number): void {
  * Nuages : stratocumulus et cumulus aplatis, pré-rendus une fois en sprites (bords doux, base ombrée) puis simplement
  * posés à chaque image (drawImage) : l'aspect d'un ciel réel sans coût de calcul. Dérive lente avec le vent.
  */
-let cloudSprites: HTMLCanvasElement[] = [];
-function makeCloudSprites(): HTMLCanvasElement[] {
+let cloudSprites: HTMLCanvasElement[] = [], stormSprites: HTMLCanvasElement[] = [];
+/** dark : nuages de grain (corps gris, base sombre). */
+function makeCloudSprites(dark = false): HTMLCanvasElement[] {
   const out: HTMLCanvasElement[] = [], CW = 384, CH = 112;
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -240,10 +260,12 @@ function makeCloudSprites(): HTMLCanvasElement[] {
         const y = Math.min(base - r * 0.35, base - hump * CH * (flat ? 0.12 : 0.42) * rnd() - r * 0.2);
         const gr = g.createRadialGradient(x, y - r * 0.25, r * 0.1, x, y, r);
         if (pass === 0) { // ombre de la base, légèrement décalée vers le bas
-          gr.addColorStop(0, 'rgba(150,162,176,0.55)'); gr.addColorStop(1, 'rgba(150,162,176,0)');
+          const sc = dark ? '62,68,74' : '150,162,176';
+          gr.addColorStop(0, `rgba(${sc},${dark ? 0.9 : 0.55})`); gr.addColorStop(1, `rgba(${sc},0)`);
           g.fillStyle = gr; g.beginPath(); g.ellipse(x, y + r * 0.28, r * 1.25, r * 0.8, 0, 0, 2 * Math.PI); g.fill();
         } else {
-          gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(246,248,250,0.7)'); gr.addColorStop(1, 'rgba(240,244,248,0)');
+          if (dark) { gr.addColorStop(0, 'rgba(132,140,148,0.95)'); gr.addColorStop(0.6, 'rgba(112,120,128,0.75)'); gr.addColorStop(1, 'rgba(104,112,120,0)'); }
+          else { gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(246,248,250,0.7)'); gr.addColorStop(1, 'rgba(240,244,248,0)'); }
           g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.2, r * 0.85, 0, 0, 2 * Math.PI); g.fill();
         }
       }
@@ -259,21 +281,195 @@ function makeCloudSprites(): HTMLCanvasElement[] {
   return out;
 }
 function clouds(sk: Sky, yH: number): void {
-  if (!cloudSprites.length) cloudSprites = makeCloudSprites();
-  const hf = fov(), drift = TV * 0.0004 * S.env.windKn;
-  // voile vers l'horizon : les nuages bas et lointains prennent la teinte du ciel
+  if (!cloudSprites.length) { cloudSprites = makeCloudSprites(); stormSprites = makeCloudSprites(true); }
+  const hf = fov(), drift = TV * 0.0004 * S.env.windKn, ov = wx.dim > 0.2;
+  // voile vers l'horizon : les nuages bas et lointains prennent la teinte du ciel ; ciel chargé et gris quand il y a des grains
   ctx.globalAlpha = 1;
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < (ov ? 34 : 22); i++) {
     const az = n360(i * 163.7 + drift * (1 + (i % 3) * 0.3)), el = 1.6 + ((i * 7.7) % 14), w = 5 + ((i * 5.3) % 11), rel = adiff(az, cam.yaw);
     if (Math.abs(rel) > hf / 2 + w) continue;
     const x = W / 2 + Math.tan(rel * D2R) * cam.F, y = cam.cy - Math.tan(el * D2R) * cam.F, pw = w * D2R * cam.F;
     if (y > yH - 3) continue;
-    const spr = cloudSprites[i % cloudSprites.length], ph = pw * (spr.height / spr.width) * (0.7 + 0.25 * Math.min(1, el / 10));
+    const spr = (ov && i % 3 !== 1 ? stormSprites : cloudSprites)[i % cloudSprites.length], ph = pw * (spr.height / spr.width) * (0.7 + 0.25 * Math.min(1, el / 10));
     ctx.globalAlpha = clamp(0.35 + el / 14, 0.35, 0.95);
     ctx.drawImage(spr, x - pw / 2, y - ph * 0.8, pw, ph);
   }
   ctx.globalAlpha = 1;
   void sk;
+}
+
+/** Soleil (jour) ou lune (nuit), fixes dans le ciel, et leur chemin de reflets sur la mer, qui scintille avec les vagues. */
+let sunSprite: HTMLCanvasElement | null = null;
+function sunMoon(sk: Sky, yH: number, bf: number): void {
+  const night = sk.night, az = night ? 140 : 215, el = night ? 6 : 5, rel = adiff(az, cam.yaw), hf = fov() / 2;
+  if (Math.abs(rel) > hf + 25) return;
+  const clear = 1 - wx.dim * 0.92;
+  if (clear < 0.08) return;
+  if (!sunSprite) {
+    sunSprite = document.createElement('canvas'); sunSprite.width = sunSprite.height = 128;
+    const g = sunSprite.getContext('2d')!, gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,250,1)'); gr.addColorStop(0.1, 'rgba(255,252,238,1)'); gr.addColorStop(0.16, 'rgba(255,244,214,0.55)');
+    gr.addColorStop(0.45, 'rgba(255,236,200,0.14)'); gr.addColorStop(1, 'rgba(255,236,200,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  }
+  const x = W / 2 + Math.tan(rel * D2R) * cam.F, y = cam.cy - Math.tan(el * D2R) * cam.F, R = (look.binoc ? 6 : 1) * W * 0.09;
+  ctx.globalAlpha = clear * (night ? 0.55 : 0.95);
+  if (night) { ctx.fillStyle = 'rgba(230,234,240,0.9)'; ctx.beginPath(); ctx.arc(x, y, R * 0.07, 0, 7); ctx.fill(); }
+  else ctx.drawImage(sunSprite, x - R, y - R, 2 * R, 2 * R);
+  // reflets : paillettes réparties autour du relèvement de l'astre, d'autant plus larges que la mer est agitée
+  const spread = (2 + 1.2 * bf) * D2R, n = night ? 90 : 160;
+  ctx.fillStyle = night ? 'rgba(210,220,235,1)' : 'rgba(255,250,232,1)';
+  for (let i = 0; i < n; i++) {
+    const h1 = hh(i * 3 + 1), h2 = hh(i * 7 + 2), flick = Math.sin(TV * (2 + h1 * 3) + i * 1.7);
+    if (flick < 0.2) continue;
+    const dist = 250 + Math.pow(h1, 0.8) * 9000, ang = rel * D2R + (h2 - 0.5) * 2 * spread * (0.4 + 0.6 * Math.sqrt(h1));
+    const yy = cam.cy - ((-EYE - (dist * dist) / (2 * RE)) / dist) * cam.F;
+    if (yy < yH) continue;
+    const xx = W / 2 + Math.tan(ang) * cam.F, w = clamp(((3 + bf) * 300) / dist, 1.2, 16), hgt = Math.max(1, w * 0.2);
+    ctx.globalAlpha = clear * (night ? 0.45 : 0.95) * Math.min(1, (flick - 0.2) * 1.6);
+    ctx.fillRect(xx - w / 2, yy, w, hgt);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/**
+ * Houle : longues crêtes perpendiculaires à la direction du vent (décalées de 20°), qui avancent à la célérité des vagues
+ * en eau profonde (c = 1,25 √λ m/s). Une ombre sous chaque crête, plus marquée près du navire.
+ */
+function swell(sk: Sky, bf: number): void {
+  if (bf < 2) return;
+  const lam = 35 + 16 * bf, c = 1.25 * Math.sqrt(lam), dir = (S.env.windFrom + 200) * D2R, ux = Math.sin(dir), uy = Math.cos(dir);
+  const vx = uy, vy = -ux, hs = HS[bf], ph = (TV * c) % lam;
+  const s0 = cam.ex * ux + cam.ey * uy, n0 = Math.floor((s0 - 1600) / lam), n1 = Math.ceil((s0 + 1600) / lam);
+  const P = [new Path2D(), new Path2D(), new Path2D()], Q = [new Path2D(), new Path2D(), new Path2D()];
+  for (let n = n0; n <= n1; n++) {
+    const sl = n * lam + ph - s0; // position de la crête le long de la direction de propagation, relative à l'œil
+    let prev: [number, number, number] | null = null;
+    for (let k = -10; k <= 10; k++) {
+      const t = k * 150, wxp = ux * sl + vx * t, wyp = uy * sl + vy * t, f = wxp * cam.sy + wyp * cam.cyw;
+      const q = f > 60 && f < 1700 ? proj(wxp, wyp, 0) : null;
+      if (q && prev && hh(n * 31 + k) > 0.3) {
+        const cls = q[2] < 300 ? 0 : q[2] < 800 ? 1 : 2, th = clamp((hs * 0.35 * cam.F) / q[2], 0.6, 7);
+        P[cls].moveTo(prev[0], prev[1] + th * 0.6); P[cls].lineTo(q[0], q[1] + th * 0.6); P[cls].lineTo(q[0], q[1] + th * 1.8); P[cls].lineTo(prev[0], prev[1] + th * 1.8); P[cls].closePath();
+        Q[cls].moveTo(prev[0], prev[1] - th * 0.2); Q[cls].lineTo(q[0], q[1] - th * 0.2); Q[cls].lineTo(q[0], q[1] + th * 0.4); Q[cls].lineTo(prev[0], prev[1] + th * 0.4); Q[cls].closePath();
+      }
+      prev = q;
+    }
+  }
+  const lo = mix(sk.seaN, [0, 0, 0], 0.25), hi = mix(sk.seaH, [255, 255, 255], sk.night ? 0.02 : 0.15), A = [0.26, 0.16, 0.08];
+  for (let k = 0; k < 3; k++) {
+    ctx.globalAlpha = A[k] * (sk.night ? 0.5 : 1); ctx.fillStyle = lo; ctx.fill(P[k]);
+    ctx.globalAlpha = A[k] * (sk.night ? 0.3 : 0.7); ctx.fillStyle = hi; ctx.fill(Q[k]);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/**
+ * Grains vus de loin : base de cumulonimbus sombre et rideau de pluie jusqu'à la mer (sprites pré-rendus, posés à chaque
+ * image). Opacité selon l'intensité du grain ; ce qui est dans le grain ou derrière est voilé par veilAt.
+ */
+const curtains: Record<string, HTMLCanvasElement> = {};
+function makeCurtain(rgb: string): HTMLCanvasElement {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d')!;
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  // fond : plus dense au centre et vers le bas, bords et sommet en fondu (la base du nuage recouvre le haut)
+  for (let x = 0; x < 256; x += 2) {
+    const e = Math.sin((Math.PI * x) / 256) ** 1.2, gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(0.25, `rgba(${rgb},${0.55 * e})`); gr.addColorStop(0.7, `rgba(${rgb},${0.8 * e})`); gr.addColorStop(1, `rgba(${rgb},${0.95 * e})`);
+    g.fillStyle = gr; g.fillRect(x, 0, 2, 256);
+  }
+  // traînées verticales légèrement inclinées par le vent
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 90; i++) { const x = rnd() * 256, w = 1 + rnd() * 5; g.fillStyle = `rgba(0,0,0,${0.12 + rnd() * 0.3})`; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + w, 0); g.lineTo(x + w + 18, 256); g.lineTo(x + 18, 256); g.fill(); }
+  return c;
+}
+function squalls(sk: Sky): void {
+  if (!S.env.rain || !S.rainCells.length) return;
+  const key = sk.night ? 'n' : 'j', curtain = curtains[key] ?? (curtains[key] = makeCurtain(sk.night ? '10,12,14' : '104,112,118'));
+  if (!stormSprites.length) { cloudSprites = makeCloudSprites(); stormSprites = makeCloudSprites(true); }
+  const hf = fov() / 2, cells = S.rainCells.map((c) => ({ c, d: Math.hypot(c.x * NM - cam.ex, c.y * NM - cam.ey) })).sort((u, v) => v.d - u.d);
+  for (const { c, d } of cells) {
+    const r = c.r * NM, k = rainK(c);
+    if (d < r * 1.05 || d > 30 * NM) continue; // porteur dans le grain : voir rainOnGlass
+    const b = brgOf(c.x * NM - cam.ex, c.y * NM - cam.ey), rel = adiff(b, cam.yaw), a = Math.asin(Math.min(1, r / d)) / D2R;
+    if (Math.abs(rel) - a > hf) continue;
+    const xl = W / 2 + Math.tan(clamp(rel - a, -hf - 5, hf + 5) * D2R) * cam.F, xr = W / 2 + Math.tan(clamp(rel + a, -hf - 5, hf + 5) * D2R) * cam.F;
+    const dn = Math.max(200, d - r * 0.6), dH = Math.sqrt(2 * EYE * RE);
+    const ys = dn > dH ? cam.yH : cam.cy - ((-EYE - (dn * dn) / (2 * RE)) / dn) * cam.F, yc = cam.cy - ((900 - EYE) / d) * cam.F;
+    const v = veil(Math.max(0, d - r), sk.vis), al = clamp(k * 1.1, 0.2, 0.95) * (1 - v) * (sk.night ? 0.6 : 1);
+    if (al < 0.03 || ys <= yc) continue;
+    // rideau de pluie
+    ctx.globalAlpha = al;
+    ctx.drawImage(curtain, xl - (xr - xl) * 0.15, yc - (ys - yc) * 0.15, (xr - xl) * 1.3, (ys - yc) * 1.15);
+    // base du cumulonimbus
+    if (!sk.night) {
+      const spr = stormSprites[(c.r * 10) % stormSprites.length | 0], w = (xr - xl) * 1.7, h = w * (spr.height / spr.width) * 1.1;
+      ctx.globalAlpha = clamp(0.4 + k * 0.6, 0, 1) * (1 - v * 0.8);
+      ctx.drawImage(spr, (xl + xr) / 2 - w / 2, yc - h * 0.78, w, h);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** Porteur sous un grain : voile gris et pluie qui ruisselle sur les vitres (motif pré-rendu qui défile). */
+let rainTile: HTMLCanvasElement | null = null, rainPat: CanvasPattern | null = null;
+function rainOnGlass(sk: Sky): void {
+  if (!rainTile) {
+    rainTile = document.createElement('canvas'); rainTile.width = rainTile.height = 256;
+    const g = rainTile.getContext('2d')!;
+    let seed = 5;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    g.lineCap = 'round';
+    for (let i = 0; i < 170; i++) {
+      const x = rnd() * 256, y = rnd() * 256, l = 10 + rnd() * 26;
+      g.strokeStyle = `rgba(220,228,234,${0.18 + rnd() * 0.3})`; g.lineWidth = 0.8 + rnd() * 0.8;
+      for (const ox of [0, -256, 256]) for (const oy of [0, -256]) { g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x + ox - l * 0.18, y + oy + l); g.stroke(); }
+    }
+    rainPat = ctx.createPattern(rainTile, 'repeat');
+  }
+  const k = wx.rain;
+  ctx.fillStyle = sk.night ? `rgba(8,10,12,${0.25 * k})` : `rgba(150,158,164,${0.35 * k})`;
+  ctx.fillRect(0, 0, W, H);
+  if (rainPat) {
+    const sp = 900 + 500 * k, off = (TV * sp) % 256;
+    rainPat.setTransform(new DOMMatrix().translate((TV * 120) % 256, off));
+    ctx.globalAlpha = clamp(0.25 + 0.7 * k, 0, 1) * (sk.night ? 0.35 : 1);
+    ctx.fillStyle = rainPat; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/** Brume : nappes plus denses au ras de l'eau qui dérivent lentement avec le vent (sprites pré-rendus). */
+let fogSprite: HTMLCanvasElement | null = null;
+function fogBanks(sk: Sky, yH: number): void {
+  if (!fogSprite) {
+    fogSprite = document.createElement('canvas'); fogSprite.width = 512; fogSprite.height = 96;
+    const g = fogSprite.getContext('2d')!;
+    let seed = 3;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 40; i++) {
+      const x = 40 + rnd() * 432, y = 48 + (rnd() - 0.5) * 30, rx = 40 + rnd() * 90, ry = 10 + rnd() * 14;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rx);
+      gr.addColorStop(0, 'rgba(255,255,255,0.32)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
+    }
+  }
+  const col = sk.night ? 'rgba(40,46,52,1)' : 'rgba(214,220,222,1)', drift = TV * (0.6 + S.env.windKn * 0.05);
+  // voile continu, plus épais vers l'horizon
+  const g = ctx.createLinearGradient(0, yH - H * 0.25, 0, yH + H * 0.35);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.42, sk.night ? 'rgba(26,31,35,0.7)' : 'rgba(201,207,209,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-W, yH - H * 0.25, 3 * W, H * 0.6);
+  ctx.globalAlpha = sk.night ? 0.35 : 0.75;
+  for (let i = 0; i < 9; i++) {
+    const az = n360(i * 47 + (drift * (0.6 + (i % 3) * 0.25)) / 20), rel = adiff(az, cam.yaw), dist = 120 + i * 70;
+    const x = W / 2 + Math.tan(clamp(rel, -80, 80) * D2R) * cam.F, y = cam.cy - ((6 - EYE) / dist) * cam.F, w = (500 / dist) * cam.F * 0.9;
+    if (x + w / 2 < 0 || x - w / 2 > W) continue;
+    ctx.drawImage(fogSprite, x - w / 2, y - w * 0.09, w, w * 0.19);
+  }
+  ctx.globalAlpha = 1;
+  void col;
 }
 
 /**
@@ -317,11 +513,11 @@ function drawCoast(sk: Sky, hf: number): void {
     if (yT >= yB) continue;
     const px1 = (yB - yT) / hq, jit = 0.92 + 0.12 * (Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1);
     const x0 = W / 2 + Math.tan((rel - step / 2) * D2R) * cam.F, x1 = W / 2 + Math.tan((rel + step / 2) * D2R) * cam.F;
-    const v = veil(d, sk.vis);
+    const v = veilAt(d, sk.vis, hx, hy);
     if (v > 0.985) continue;
     const cliff = lh.cliff > 0.35, base3 = cliff && !sk.night ? sk.cliff : sk.land, wx = x1 - x0 + 0.6;
     // relief en retrait (plus de 0,6 NM derrière la côte) : teinte voilée selon sa propre distance, la côte au premier plan
-    const far = dR - d > 0.6 * NM, vR = far ? veil(dR, sk.vis) : v;
+    const far = dR - d > 0.6 * NM, vR = far ? Math.max(v, veil(dR, sk.vis)) : v;
     const yT0 = far ? Math.max(yT, cam.cy - ((q15(el0 * d - base) + base) / d / cr) * cam.F) : yT;
     ctx.fillStyle = mix(dark(base3, jit), sk.hor, vR);
     ctx.fillRect(x0, yT, wx, yB - yT);
@@ -331,6 +527,21 @@ function drawCoast(sk: Sky, hf: number): void {
       ctx.fillStyle = mix(dark(GRASS, jit), sk.hor, vR); ctx.fillRect(x0, yT, wx, Math.max(1, (cliff ? 3 : 6) * px1));
       if (far && yT0 > yT) { ctx.fillStyle = mix(dark(GRASS, jit * 0.9), sk.hor, v); ctx.fillRect(x0, yT0, wx, Math.max(1, 2 * px1)); }
       ctx.fillStyle = mix(lh0.cliff > 0.35 ? dark(sk.cliff, 0.8) : SAND, sk.hor, v); ctx.fillRect(x0, yB - Math.max(1, 3 * px1), wx, Math.max(1, 3 * px1));
+      // végétation et habitat dispersé sur les côtes basses proches : bosquets sur la crête, maisons au-dessus de la grève
+      if (!cliff && px1 > 0.12 && vR < 0.85) {
+        const h1 = hh(i * 3.7 + 11), h2 = hh(i * 5.3 + 29), tw = 9 * px1;
+        if (h1 < 0.6) {
+          ctx.fillStyle = mix(dark(TREE, 0.8 + 0.3 * h2), sk.hor, vR);
+          for (let k = 0; k < 3; k++) { const tx = x0 + wx * ((k + h2) / 3); ctx.beginPath(); ctx.ellipse(tx, yT + tw * 0.15, tw * (0.5 + 0.3 * hh(i + k)), tw * 0.45, 0, Math.PI, 0); ctx.fill(); }
+        }
+        if (h2 < 0.3 && yB - yT > 14 * px1) {
+          const hw = 11 * px1, hhgt = 6 * px1, hx0 = x0 + (wx - hw) * h1, hy = yB - (4 + 10 * h1) * px1;
+          ctx.fillStyle = mix(HOUSE[Math.floor(h1 * 7) % HOUSE.length], sk.hor, v); ctx.fillRect(hx0, hy - hhgt, hw, hhgt);
+          ctx.fillStyle = mix(ROOFS[Math.floor(h2 * 13) % ROOFS.length], sk.hor, v);
+          ctx.beginPath(); ctx.moveTo(hx0 - 0.08 * hw, hy - hhgt); ctx.lineTo(hx0 + hw * 0.2, hy - hhgt - 3.5 * px1); ctx.lineTo(hx0 + hw * 0.8, hy - hhgt - 3.5 * px1); ctx.lineTo(hx0 + hw * 1.08, hy - hhgt); ctx.fill();
+          if (hw > 6) { ctx.fillStyle = mix(C_GLASS, sk.hor, v); ctx.fillRect(hx0 + hw * 0.2, hy - hhgt * 0.65, hw * 0.15, hhgt * 0.3); ctx.fillRect(hx0 + hw * 0.62, hy - hhgt * 0.65, hw * 0.15, hhgt * 0.3); }
+        }
+      }
     }
     // lumières à terre la nuit
     if (sk.night && S.env.vis !== 'poor' && r0 < 22) {
@@ -427,15 +638,17 @@ function reflect(water: [number, number, number] | null, top: [number, number, n
  * Visibilité d'un feu : la portée de R22 est une portée minimale par temps clair ; on l'affiche jusqu'à 1,5 fois
  * cette portée en s'atténuant. En brume, un feu perce un peu mieux qu'une silhouette (1,4 fois la visibilité).
  */
-function lightAlpha(d: number, rangeNM: number, sk: Sky): number {
+function lightAlpha(d: number, rangeNM: number, sk: Sky, tau = 0): number {
   const rng = Math.min(rangeNM * NM * 1.5, S.env.vis === 'poor' ? sk.vis * 1.4 : Infinity);
   if (d > rng) return 0;
   // de jour, un feu n'est guère perceptible qu'à courte distance
   // un feu de nuit reste un point net jusqu'à sa portée : intensité de 0,4 à 1 selon la distance
-  return clamp(0.4 + 0.9 * (1 - d / rng), 0, 1) * (sk.night ? 1 : d < NM ? 0.3 : 0);
+  // un feu perce un peu mieux la pluie qu'une silhouette
+  return clamp(0.4 + 0.9 * (1 - d / rng), 0, 1) * (sk.night ? 1 : d < NM ? 0.3 : 0) * Math.exp(-1.3 * tau);
 }
 
-const GRASS = hex('#5c8a3a'), SAND = hex('#cdbb8a');
+const GRASS = hex('#5c8a3a'), SAND = hex('#cdbb8a'), TREE = hex('#3d5a2c');
+const HOUSE = ['#e8e2d4', '#d9d2c0', '#f0ece2', '#c9c2b2'].map(hex);
 const HULL = ['#2c3137', '#5b2424', '#1f3a57', '#2b4630', '#43403c', '#6b3a1f'];
 
 // ---------------------------------------------------------------- silhouettes en blocs (style « arcade »)
@@ -443,7 +656,9 @@ const HULL = ['#2c3137', '#5b2424', '#1f3a57', '#2b4630', '#43403c', '#6b3a1f'];
 /** Empreinte d'un bloc dans le repère du navire : a vers l'avant, b vers tribord (m), polygone convexe. */
 type Foot = [number, number][];
 /** Bloc prismatique ; hull = coque (dessinée en premier), nt = dessus masqué par le bloc posé dessus. */
-interface Part { f: Foot; z0: number; z1: number; c: RGB; hull?: boolean; nt?: boolean; ca: number; cb: number }
+interface Part { f: Foot; z0: number; z1: number; c: RGB; hull?: boolean; nt?: boolean; ca: number; cb: number;
+  /** Couleur du dessus (pont, toit) si elle diffère des faces ; fl : hauteur d'étage (m) pour les bandeaux de fenêtres des immeubles. */
+  top?: RGB; fl?: number }
 /** Bandeau de fenêtres : face verticale unique de (a0, b0) à (a1, b1), normale sortante (na, nb). */
 interface Dec { a0: number; b0: number; a1: number; b1: number; z0: number; z1: number; na: number; nb: number }
 interface Model { parts: Part[]; decs: Dec[]; mastBase: number; key: string }
@@ -452,7 +667,9 @@ const BOXC = ['#b03a2e', '#2e5e8c', '#3f7a3a', '#c9772b', '#8a8a82', '#e0ded6', 
 const HULLC = HULL.map(hex);
 const FUNC = ['#c23b2a', '#1f3a57', '#e2b22c', '#2a2a2a', '#3f7a3a'].map(hex);
 const C_WHITE = hex('#e8e6de'), C_RED = hex('#8e2b22'), C_GREY = hex('#8d9088'), C_DARK = hex('#262626'), C_BLUE = hex('#1f3a57');
-const C_GLASS = hex('#22303a'), C_LIT = hex('#ffcf8a');
+const C_GLASS = hex('#22303a'), C_LIT = hex('#ffcf8a'), C_BOAT = hex('#e0662a');
+/** Couleurs de pont des cibles : rouge oxyde, vert, gris. */
+const DECKC = ['#6c3a2d', '#4c6a4c', '#6b6f6c'].map(hex);
 /** Direction horizontale du soleil (vers le sud-ouest, figée) pour l'ombrage des faces. */
 const SUN_X = -0.6, SUN_Y = -0.8;
 const hh = (i: number): number => Math.abs(Math.sin(i * 12.9898 + 4.1414) * 43758.5453) % 1;
@@ -473,7 +690,7 @@ function buildModel(t: Target, key: string): Model {
   const fb = clamp(0.045 * L, 1.2, 12);
   const parts: Part[] = [], decs: Dec[] = [];
   let mastBase = fb;
-  const add = (f: Foot, z0: number, z1: number, c: RGB, o: { hull?: boolean; nt?: boolean } = {}) => {
+  const add = (f: Foot, z0: number, z1: number, c: RGB, o: { hull?: boolean; nt?: boolean; top?: RGB } = {}) => {
     const ca = f.reduce((s, p) => s + p[0], 0) / f.length, cb = f.reduce((s, p) => s + p[1], 0) / f.length;
     parts.push({ f, z0, z1, c, ca, cb, ...o });
   };
@@ -495,8 +712,12 @@ function buildModel(t: Target, key: string): Model {
     for (let z = fb + 1.2; z < zTop - 3.6; z += 2.8) win(a0 + 0.12 * da, a1 - 0.1 * da, hb, z, z + 1, 's');
     for (let z = fb + 1.2; z < zTop - 3.6; z += 2.8) win(a0, a1, hb * 0.6, z, z + 1, 'f');
     const fh = 0.035 * L + 3, fa0 = a0 + 0.02 * da, fa1 = a0 + 0.02 * da + Math.max(1.5, 0.3 * da), fc = FUNC[id % FUNC.length];
-    box(fa0, fa1, Math.max(0.8, B / 8), zTop - 1, zTop + fh * 0.82, fc, true);
+    box(fa0, fa1, Math.max(0.8, B / 8), zTop - 1, zTop + fh * 0.5, fc, true);
+    box(fa0, fa1, Math.max(0.8, B / 8), zTop + fh * 0.5, zTop + fh * 0.66, id % 2 ? C_WHITE : FUNC[(id + 2) % FUNC.length], true); // bande de cheminée
+    box(fa0, fa1, Math.max(0.8, B / 8), zTop + fh * 0.66, zTop + fh * 0.82, fc, true);
     box(fa0, fa1, Math.max(0.8, B / 8), zTop + fh * 0.82, zTop + fh, C_DARK);
+    // embarcations de sauvetage orange sur les flancs du château (navires de plus de 60 m)
+    if (L > 60) for (const s of [-1, 1]) box(a0 + 0.1 * da, a0 + 0.1 * da + Math.min(9, 0.5 * da), 0.9, fb + 0.45 * (zTop - fb), fb + 0.45 * (zTop - fb) + 2.4, C_BOAT, false, s * (hb + 0.9));
   };
 
   if (k === 'sail') {
@@ -508,7 +729,7 @@ function buildModel(t: Target, key: string): Model {
     : k === 'fish' ? [C_BLUE, hex('#7a2a24'), hex('#2b4630'), hex('#b8a23a')][id % 4] : HULLC[id % HULLC.length];
   const hullF: Foot = [[L / 2, 0], [0.34 * L, B / 2], [-0.42 * L, B / 2], [-L / 2, 0.38 * B], [-L / 2, -0.38 * B], [-0.42 * L, -B / 2], [0.34 * L, -B / 2]];
   add(hullF, 0, 0.25 * fb, k === 'ferry' ? C_BLUE : C_RED, { hull: true, nt: true });
-  add(hullF, 0.25 * fb, fb, hc, { hull: true });
+  add(hullF, 0.25 * fb, fb, hc, { hull: true, top: k === 'ferry' || k === 'roro' ? hex('#6b6f6c') : k === 'pc' ? hex('#5b5f60') : DECKC[id % DECKC.length] });
   if (k !== 'fish') add([[L / 2, 0], [0.34 * L, B / 2], [0.3 * L, B / 2], [0.3 * L, -B / 2], [0.34 * L, -B / 2]], fb, fb + Math.max(1.2, 0.012 * L), hc);
   const hs = clamp(0.09 * L, 4, 28);
 
@@ -526,8 +747,11 @@ function buildModel(t: Target, key: string): Model {
     }
     case 'tank':
       house(-0.4 * L, -0.29 * L, 0.42 * B, fb + hs);
-      box(-0.27 * L, 0.42 * L, Math.max(0.5, 0.04 * B), fb, fb + 1.4, C_GREY); // tuyautage de pont
+      box(-0.27 * L, 0.42 * L, Math.max(0.5, 0.05 * B), fb, fb + 1.4, C_GREY); // tuyautage de pont
+      box(-0.27 * L, 0.42 * L, Math.max(0.3, 0.012 * B), fb + 2.2, fb + 2.6, hex('#b9bcb6')); // passerelle (catwalk)
       box(-0.03 * L, 0.03 * L, 0.38 * B, fb, fb + 2.2, C_GREY); // manifold
+      for (const s of [-1, 1]) box(-0.01 * L, 0.01 * L, 0.5, fb, fb + 0.04 * L + 2, hex('#d8c24a'), false, s * 0.3 * B); // grues à flexibles
+      box(0.42 * L, 0.46 * L, 0.36 * B, fb, fb + 2.2, hc); // gaillard
       break;
     case 'lng':
       house(-0.4 * L, -0.29 * L, 0.42 * B, fb + hs);
@@ -565,7 +789,7 @@ function buildModel(t: Target, key: string): Model {
       house(-0.4 * L, -0.29 * L, 0.42 * B, fb + hs);
       const n = 7, a0 = -0.26 * L, len = (0.66 * L) / n, hcol = [hex('#7d2f26'), hex('#3f5a32'), C_GREY][id % 3];
       for (let i = 0; i < n; i++) box(a0 + i * len + 0.1 * len, a0 + (i + 0.9) * len, 0.36 * B, fb, fb + 0.012 * L + 1.5, hcol);
-      for (const i of [1, 3, 5]) { const c = a0 + i * len; box(c - 1.2, c + 1.2, 1.2, fb, fb + 0.07 * L, hex('#d8c24a')); }
+      for (const i of [1, 3, 5]) { const c = a0 + i * len; box(c - 1.2, c + 1.2, 1.2, fb, fb + 0.07 * L, hex('#d8c24a')); box(c - 0.4, c + 0.12 * L, 0.5, fb + 0.07 * L - 1.5, fb + 0.07 * L - 0.6, hex('#d8c24a')); } // grues et flèches
       break;
     }
     case 'ram':
@@ -612,9 +836,23 @@ function drawPart(t: Pose, p: Part, sh: (c: RGB, k: number) => string): void {
     const ln = Math.hypot(nx, ny) || 1;
     ctx.fillStyle = sh(p.c, 0.7 + 0.25 * Math.max(0, (nx * SUN_X + ny * SUN_Y) / ln));
     ctx.beginPath(); ctx.moveTo(P0[0], P0[1]); ctx.lineTo(P1[0], P1[1]); ctx.lineTo(P2[0], P2[1]); ctx.lineTo(P3[0], P3[1]); ctx.closePath(); ctx.fill();
+    // immeubles proches, de jour : un bandeau de fenêtres par étage
+    if (p.fl && !S.env.night && P0[1] - P3[1] > 14) {
+      const n = Math.floor((p.z1 - p.z0) / p.fl);
+      ctx.fillStyle = sh(C_GLASS, 0.9);
+      ctx.beginPath();
+      for (let k = 0; k < n; k++) {
+        const u0 = (k + 0.35) / n, u1 = (k + 0.7) / n, i0 = 0.06, i1 = 0.94;
+        const L0 = (P: number[], Q: number[], u: number) => [P[0] + (Q[0] - P[0]) * u, P[1] + (Q[1] - P[1]) * u];
+        const a = L0(P0, P3, u0), b = L0(P1, P2, u0), c2 = L0(P1, P2, u1), d = L0(P0, P3, u1);
+        const A = L0(a, b, i0), B = L0(a, b, i1), C = L0(d, c2, i1), D = L0(d, c2, i0);
+        ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath();
+      }
+      ctx.fill();
+    }
   }
   if (!p.nt && p.z1 < EYE) {
-    ctx.fillStyle = sh(p.c, 1);
+    ctx.fillStyle = sh(p.top ?? p.c, 1);
     ctx.beginPath();
     for (let i = 0; i < n; i++) { const q = hi[i]; if (!q) return; if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
     ctx.closePath(); ctx.fill();
@@ -671,7 +909,7 @@ function wake(t: Target, d: number, sk: Sky, v: number): void {
 function drawTarget(t: Target, d: number, sk: Sky): void {
   if (d > 26 * NM) return;
   const ob = n360(brgOf(cam.ex / NM - t.x, cam.ey / NM - t.y) - t.hdg);
-  const v = veil(d, sk.vis), dH = Math.sqrt(2 * EYE * RE);
+  const v = veilAt(d, sk.vis, t.x, t.y), dH = Math.sqrt(2 * EYE * RE), tau = rainPath(t.x, t.y);
   const L = t.L, B = Math.max(3, L / 7), fb = clamp(0.045 * L, 1.2, 12), hM = clamp(0.1 * L + 4, 6, 30);
   const shade = (c: RGB): string => mix(sk.night ? dark(c, d < 600 ? 0.18 : 0.06) : c, sk.hor, v);
   ctx.save();
@@ -754,7 +992,7 @@ function drawTarget(t: Target, d: number, sk: Sky): void {
   }
   // feux de navigation (non coupés par l'horizon tant que le feu est au-dessus), avec reflet sur l'eau
   for (const l of navLights3D(t, ob)) {
-    const a = lightAlpha(d, l.range, sk);
+    const a = lightAlpha(d, l.range, sk, tau);
     if (a <= 0) continue;
     const p = shipPt(t, l.a, l.b, l.z), q = proj(...p);
     if (!q || (d >= dH && q[1] >= cam.yH)) continue;
@@ -785,7 +1023,7 @@ function drawMarks(sk: Sky, bf: number): void {
     const dx = m.x * NM - cam.ex, dy = m.y * NM - cam.ey, d = Math.hypot(dx, dy);
     if (m.kind === 'lh' || m.kind === 'port') { lighthouse(m, dx, dy, d, sk); continue; }
     if (d > 13 * NM) continue;
-    const v = veil(d, sk.vis), ph = m.id.charCodeAt(0) * 0.37 + m.id.length;
+    const tau = rainPath(m.x, m.y), v = veilAt(d, sk.vis, m.x, m.y), ph = m.id.charCodeAt(0) * 0.37 + m.id.length;
     const bob = m.kind === 'lv' ? hs * 0.08 * Math.sin(TV * 0.5 + ph) : hs * 0.18 * Math.sin(TV * 1.25 + ph);
     const stub = { x: m.x, y: m.y, hdg: (S.env.windFrom + 15 * Math.sin(TV * 0.2 + ph)) % 360 };
     const shade = (c: string) => mix(sk.night ? dark(hex(c), 0.05) : hex(c), sk.hor, v);
@@ -816,7 +1054,7 @@ function drawMarks(sk: Sky, bf: number): void {
       }
     }
     const lit = m.light ? lightColour(m.light) : m.kind === 'special' ? 'Y' : 'W';
-    const a = lightAlpha(d, m.kind === 'lv' ? 12 : 4, sk);
+    const a = lightAlpha(d, m.kind === 'lv' ? 12 : 4, sk, tau);
     if (a > 0 && (m.light ? lightOn(m.light, TV + m.id.length * 1.3) : flashOn(m.kind, m.id))) {
       const q = proj(dx, dy, zl);
       if (q) { reflect(proj(dx, dy, 0), q, LIGHT[lit], a); glow(q[0], q[1], LIGHT[lit], a, m.kind === 'lv' ? 1.5 : 1); }
@@ -832,7 +1070,7 @@ function lighthouse(m: (typeof CHART.marks)[number], dx: number, dy: number, d: 
   const z = m.elev ?? 40, dNM = d / NM, b = brgOf(dx, dy), co = S.coast;
   if (co && co.r0[rayIndex(b)] < dNM - 0.6) return;
   if (dNM > 2.08 * (Math.sqrt(z) + Math.sqrt(EYE))) return;
-  const v = veil(d, sk.vis), stub = { x: m.x, y: m.y, hdg: 0 }, port = m.kind === 'port', col = lightColour(m.light);
+  const tau = rainPath(m.x, m.y), v = veilAt(d, sk.vis, m.x, m.y), stub = { x: m.x, y: m.y, hdg: 0 }, port = m.kind === 'port', col = lightColour(m.light);
   if (!sk.night && v < 0.95) {
     // phare : tour blanche ; feu de port : tourelle rouge (bâbord) ou verte (tribord) selon la couleur du feu (IALA A)
     if (!port && dNM < 8) solid(stub, box(-3, 3, 3, z - 18, z + 2), mix(hex('#eeeeea'), sk.hor, v));
@@ -852,7 +1090,7 @@ function lighthouse(m: (typeof CHART.marks)[number], dx: number, dy: number, d: 
       if (q) ctx.fillRect(q[0] - 1, q[1] - 1, 2, 2);
     }
   }
-  const a = lightAlpha(d, m.range ?? (port ? 5 : 15), sk);
+  const a = lightAlpha(d, m.range ?? (port ? 5 : 15), sk, tau);
   if (a > 0 && lightOn(m.light ?? 'Fl 10s', TV + m.id.length * 1.7)) {
     const q = proj(dx, dy, z);
     if (q) {
@@ -867,6 +1105,7 @@ function lighthouse(m: (typeof CHART.marks)[number], dx: number, dy: number, d: 
 const blockPart = (a0: number, a1: number, b0: number, b1: number, z0: number, z1: number, c: RGB, nt = false): Part =>
   ({ f: [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], z0, z1, c, nt, ca: (a0 + a1) / 2, cb: (b0 + b1) / 2 });
 const blockCache = new Map<BlockG, Part[]>();
+const ROOFS = ['#6d7175', '#8a4f3c', '#4f555b', '#9a9488'].map(hex);
 /** Volumes d'un bloc (repère du bloc : a selon l'orientation rot, b à droite). */
 function blockParts(b: BlockG, base: number): Part[] {
   let ps = blockCache.get(b);
@@ -882,6 +1121,11 @@ function blockParts(b: BlockG, base: number): Part[] {
     case 'pylon': // pylône en Y renversé : jambes écartées puis fût
       ps = [blockPart(-w * 2.2, w * 2.2, -d, d, z, z + b.h * 0.35, c, true), blockPart(-w, w, -d * 0.7, d * 0.7, z + b.h * 0.35, z + b.h, c)];
       break;
+    case 'bld': case 'tower': { // immeubles : bandeaux de fenêtres par étage, toit gris, brun ou ardoise
+      const hs = Math.abs(Math.sin(b.x * 9e3 + b.y * 7e3) * 43758.5453) % 1;
+      ps = [{ ...blockPart(-w, w, -d, d, z, z + b.h, c), fl: b.h > 7 ? 3.2 : undefined, top: ROOFS[Math.floor(hs * ROOFS.length)] }];
+      break;
+    }
     default:
       ps = [blockPart(-w, w, -d, d, z, z + b.h, c)];
   }
@@ -904,7 +1148,7 @@ function drawBlocks(sk: Sky): void {
   list.sort((u, v) => v.d - u.d);
   const night = sk.night;
   for (const { b, d } of list) {
-    const v = veil(d, sk.vis);
+    const v = veilAt(d, sk.vis, b.x, b.y);
     if (v > 0.985) continue;
     const lit = night && b.kind === 'tower' && b.h > 100; // tour Saint-Joseph éclairée la nuit
     const sh = (c: RGB, k: number) => mix(night && !lit ? dark(c, k * 0.07) : dark(c, k), sk.hor, v);
@@ -933,125 +1177,15 @@ function drawBlocks(sk: Sky): void {
   }
 }
 
-type Poly = (pts: [number, number, number][], fill: string | CanvasGradient) => void;
-type Pipe = (a: number, b: number, z: number, a2: number, b2: number, z2: number, wm: number, c: string) => void;
-
-/** Pont des porteurs autres que le pétrolier (coordonnées navire : a sur l'avant du milieu, b sur tribord, z au-dessus de l'eau). */
-function otherDeck(kind: 'pc' | 'ferry' | 'coaster', poly: Poly, pipe: Pipe, col: (c: string) => string, a0: number, fb: number, L: number, B: number): void {
-  const box = (a1: number, a2: number, b1: number, b2: number, z1: number, z2: number, top: string, face: string) => {
-    poly([[a1, b1, z1], [a1, b2, z1], [a1, b2, z2], [a1, b1, z2]], col(face)); // face tournée vers la passerelle
-    poly([[a1, b1, z2], [a2, b1, z2], [a2, b2, z2], [a1, b2, z2]], col(top));
-  };
-  ctx.lineCap = 'butt';
-  if (kind === 'pc') {
-    // pontée : baies de 40 pieds (≈ 13 m), 7 étages, du château jusqu'au brise-lames avant ; de la plus lointaine à la plus proche
-    const COLS = ['#8a2f28', '#2f4f6e', '#c9c3b5', '#3f5a32', '#a26a2a', '#5a5f66'], aEnd = L / 2 - 40, h = 7 * 2.6;
-    poly([[aEnd + 1, -B / 2 + 2, fb], [aEnd + 1, B / 2 - 2, fb], [aEnd + 1, B / 2 - 2, fb + 9], [aEnd + 1, -B / 2 + 2, fb + 9]], col('#7c8186')); // brise-lames
-    const bays: number[] = [];
-    for (let a = a0 + 4; a + 13 <= aEnd; a += 14) bays.push(a);
-    for (let k = bays.length - 1; k >= 0; k--) {
-      const a = bays[k], n = 6, w = (B - 4) / n;
-      for (let i = 0; i < n; i++) {
-        const b1 = -B / 2 + 2 + i * w, c = COLS[(i * 7 + k * 3) % COLS.length];
-        box(a, a + 13, b1, b1 + w - 0.3, fb, fb + h - ((i + k) % 3 === 0 ? 2.6 : 0), c, c);
-      }
-    }
-    for (const b of [-6, 6]) poly([[L / 2 - 26, b - 2, fb + 1], [L / 2 - 22, b - 2, fb + 1], [L / 2 - 22, b + 2, fb + 1], [L / 2 - 26, b + 2, fb + 1]], col('#3b3f43')); // guindeaux
-    pipe(L / 2 - 15, 0, fb + 1, L / 2 - 15, 0, fb + 22, 0.8, '#c9c3b5'); // mât avant
-  } else if (kind === 'ferry') {
-    // plage avant : guindeaux, bittes, mât de feu de tête
-    for (const b of [-5, 5]) box(L / 2 - 20, L / 2 - 16, b - 1.8, b + 1.8, fb, fb + 1.2, '#3b3f43', '#2c3034');
-    for (const b of [-9, 9]) pipe(a0 + 6, b, fb, a0 + 6, b, fb + 1, 0.6, '#2c3034');
-    poly([[a0 + 1, -B / 2 + 1, fb + 1.1], [a0 + 1, B / 2 - 1, fb + 1.1], [a0 + 1, B / 2 - 1, fb], [a0 + 1, -B / 2 + 1, fb]], col('#d9dcdc')); // pavois
-    pipe(L / 2 - 10, 0, fb, L / 2 - 10, 0, fb + 12, 0.5, '#c9c3b5');
-  } else {
-    // caboteur : panneaux de cale, gaillard d'avant, mât
-    const aG = L / 2 - 12;
-    box(a0 + 4, aG - 3, -B / 2 + 1.5, B / 2 - 1.5, fb, fb + 1.6, '#4a5a3c', '#3c4a30');
-    for (let a = a0 + 14; a < aG - 3; a += 10) pipe(a, -B / 2 + 1.5, fb + 1.65, a, B / 2 - 1.5, fb + 1.65, 0.15, '#2e3a26'); // joints de panneaux
-    box(aG, L / 2 - 2, -B / 2 + 1, B / 2 - 1, fb, fb + 2.4, '#5e4037', '#d9dcdc');
-    pipe(aG + 2, 0, fb + 2.4, aG + 2, 0, fb + 10, 0.35, '#c9c3b5');
-  }
-}
-
-/**
- * Pont du porteur vu de la passerelle, selon le navire : pétrolier (tuyautage, manifold), porte-conteneurs (pontée),
- * ferry (plage avant courte, apparaux de mouillage) ou caboteur (panneaux de cale, gaillard).
- */
+/** Pont du porteur (module owndeck.ts) : éclairement du jour, de la nuit ou de la brume appliqué aux teintes. */
 function ownDeck(sk: Sky): void {
-  const o = S.own, L = o.L, B = o.ship.B, eyeA = o.ship.bridge.x * L, rel = look.rel * D2R, cr = Math.cos(rel), sr = Math.sin(rel);
-  const P = (a: number, b: number, z: number): [number, number] | null => {
-    const da = a - eyeA, f = da * cr + b * sr;
-    if (f < 3) return null;
-    const r = -da * sr + b * cr;
-    return [W / 2 + (r / f) * cam.F, cam.cy0 - ((z - EYE) / f) * cam.F];
-  };
-  const poly = (pts: [number, number, number][], fill: string | CanvasGradient) => {
-    // découpe au plan proche (f ≥ 3 m)
-    const fz = (p: number[]) => (p[0] - eyeA) * cr + p[1] * sr - 3, out: [number, number, number][] = [];
-    for (let i = 0; i < pts.length; i++) {
-      const A = pts[i], Bp = pts[(i + 1) % pts.length], fa = fz(A), fb = fz(Bp);
-      if (fa >= 0) out.push(A);
-      if (fa >= 0 !== fb >= 0) { const k = fa / (fa - fb); out.push([A[0] + (Bp[0] - A[0]) * k, A[1] + (Bp[1] - A[1]) * k, A[2] + (Bp[2] - A[2]) * k]); }
-    }
-    const sp = out.map((p) => P(p[0], p[1], p[2] + 0)).filter((p): p is [number, number] => !!p);
-    if (sp.length < 3) return;
-    ctx.fillStyle = fill; ctx.beginPath(); sp.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill();
-  };
-  const lightK = sk.night ? 0.07 : S.env.vis === 'poor' ? 0.8 : 1;
-  const fogV = veil(150, sk.vis); // le pont s'estompe dans la brume
-  const deck = mix(dark(hex('#5e4037'), lightK), sk.hor, fogV), side = mix(dark(hex('#262a2e'), lightK), sk.hor, fogV);
-  const kind = o.ship.deck, fb = kind === 'pc' ? 17 : kind === 'ferry' ? 12 : kind === 'coaster' ? 4 : 8, a0 = eyeA + (kind === 'ferry' ? 4 : 8);
-  poly([[a0, -B / 2, 0], [L / 2 - 30, -B / 2, 0], [L / 2, 0, 0], [L / 2 - 30, B / 2, 0], [a0, B / 2, 0], [a0, B / 2, fb], [L / 2 - 30, B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, -B / 2, fb], [a0, -B / 2, fb]], side);
-  poly([[a0, -B / 2, fb], [L / 2 - 30, -B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, B / 2, fb], [a0, B / 2, fb]], deck);
-  // lumière rasante sur le pont : plus clair vers l'étrave (voile et reflet du ciel), plus sombre au pied de la passerelle
-  if (!sk.night) {
-    const pf = P(L / 2 - 30, 0, fb), pn = P(a0 + 20, 0, fb);
-    if (pf && pn && pn[1] > pf[1]) {
-      const gd = ctx.createLinearGradient(0, pf[1], 0, pn[1]);
-      gd.addColorStop(0, 'rgba(200,214,224,0.16)'); gd.addColorStop(0.5, 'rgba(200,214,224,0)'); gd.addColorStop(1, 'rgba(0,0,0,0.22)');
-      poly([[a0, -B / 2, fb], [L / 2 - 30, -B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, B / 2, fb], [a0, B / 2, fb]], gd);
-    }
-  }
-  // équipement de pont : tuyautage de cargaison, passerelle (catwalk), manifold et ses grues, panneaux de citerne, soupapes
-  const col = (c: string) => mix(dark(hex(c), lightK), sk.hor, fogV);
-  const F3 = (a: number, b: number, z: number): [number, number, number] | null => {
-    const da = a - eyeA, f = da * cr + b * sr;
-    return f < 3 ? null : [W / 2 + ((-da * sr + b * cr) / f) * cam.F, cam.cy0 - ((z - EYE) / f) * cam.F, f];
-  };
-  /** Tube de diamètre wm (m), découpé en tronçons pour que son épaisseur suive la perspective. */
-  const pipe = (a: number, b: number, z: number, a2: number, b2: number, z2: number, wm: number, c: string) => {
-    const n = Math.max(1, Math.ceil(Math.hypot(a2 - a, b2 - b, z2 - z) / 15));
-    ctx.strokeStyle = col(c);
-    for (let k = 0; k < n; k++) {
-      const t0 = k / n, t1 = (k + 1) / n;
-      const p = F3(a + (a2 - a) * t0, b + (b2 - b) * t0, z + (z2 - z) * t0), q = F3(a + (a2 - a) * t1, b + (b2 - b) * t1, z + (z2 - z) * t1);
-      if (!p || !q) continue;
-      ctx.lineWidth = clamp((wm * cam.F) / ((p[2] + q[2]) / 2), 0.6, 16);
-      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
-    }
-  };
-  const aF = L / 2 - 32;
-  if (kind !== 'tanker') { otherDeck(kind, poly, pipe, col, a0, fb, L, B); ctx.lineWidth = 1; return; }
-  // panneaux de citerne (plaques sur le pont, de part et d'autre de l'axe)
-  for (const a of [-80, -45, 25, 60, 95]) for (const b of [-12, 12]) poly([[a - 2, b - 2, fb + 0.4], [a + 2, b - 2, fb + 0.4], [a + 2, b + 2, fb + 0.4], [a - 2, b + 2, fb + 0.4]], col('#4f352e'));
-  ctx.lineCap = 'butt';
-  for (const b of [-3.2, -1.6, 1.6, 3.2]) pipe(a0, b, fb + 0.8, aF, b, fb + 0.8, 0.7, '#b9b4a6'); // collecteurs de cargaison
-  for (let a = a0 + 12; a < aF; a += 16) pipe(a, 0, fb, a, 0, fb + 2, 0.25, '#a8a396'); // supports de la passerelle
-  pipe(a0, 0, fb + 2, aF + 8, 0, fb + 2, 1.1, '#d6d1c4'); // passerelle de pont (catwalk)
-  for (const a of [-9, -6, -3, 0]) { // manifold : traverses et colonnes montantes
-    pipe(a, -23, fb + 1.6, a, 23, fb + 1.6, 0.6, '#c9c3b5');
-    for (const b of [-23, 23]) pipe(a, b, fb + 1.6, a, b, fb + 3.2, 0.5, '#c9c3b5');
-  }
-  for (const s2 of [-1, 1]) { // grues de manutention des flexibles
-    pipe(-14, s2 * 20, fb, -14, s2 * 20, fb + 14, 0.9, '#b39a4a');
-    pipe(-14, s2 * 20, fb + 13, -3, s2 * 9, fb + 19, 0.5, '#b39a4a');
-  }
-  for (const a of [-80, -45, 25, 60, 95]) for (const b of [-18, 18]) pipe(a, b, fb, a, b, fb + 3.5, 0.35, '#c9c3b5'); // soupapes P/V
-  pipe(-60, 7, fb, -60, 7, fb + 12, 0.6, '#c9c3b5'); // mât de dégazage
-  for (const b of [-6, 6]) poly([[L / 2 - 26, b - 2, fb + 3.5], [L / 2 - 22, b - 2, fb + 3.5], [L / 2 - 22, b + 2, fb + 3.5], [L / 2 - 26, b + 2, fb + 3.5]], col('#3b3f43')); // guindeaux
-  pipe(L / 2 - 15, 0, fb + 3, L / 2 - 15, 0, fb + 26, 0.8, '#c9c3b5'); // mât avant
-  ctx.lineWidth = 1;
+  const o = S.own, lightK = sk.night ? 0.07 : S.env.vis === 'poor' ? 0.8 : 1 - 0.25 * wx.dim;
+  const fogV = veil(120, sk.vis) * (sk.night ? 0.3 : 1); // le pont s'estompe dans la brume ou sous la pluie
+  const ph = Math.sin((2 * Math.PI * TV) / (9 * Math.min(1, 1 / Math.sqrt(Math.sqrt(320 / o.L)))) + 0.7);
+  drawOwnDeck({
+    ctx, W, F: cam.F, cy0: cam.cy0, eye: EYE, eyeA: o.ship.bridge.x * o.L, rel: look.rel * D2R, kind: o.ship.deck, L: o.L, B: o.ship.B,
+    col: (c: string, k = 1) => mix(dark(hex(c), lightK * k), sk.hor, fogV), night: sk.night, t: TV, bf: beaufort(S.env.windKn), stw: o.stw, glow, pitch: ph,
+  });
 }
 
 function bridgeFrame(sk: Sky): void {
@@ -1095,7 +1229,7 @@ function hud(hf: number, bf: number): void {
   const relB = n360(look.rel + (look.aft ? 180 : 0)), side = relB === 0 ? "dans l'axe" : relB === 180 ? 'sur l\'arrière' : `${relB < 180 ? Math.round(relB) + '° Td' : Math.round(360 - relB) + '° Bd'}`;
   ctx.textAlign = 'left';
   const info = [`REGARD ${p3(cam.yaw)}°T (${side})${look.binoc ? ' · JUMELLES 7×' : ''}`,
-    `${S.env.night ? 'Nuit' : 'Jour'} · ${S.env.vis === 'poor' ? 'brume' : 'bonne visibilité'} · mer force ${bf} (≈ ${HS[bf].toString().replace('.', ',')} m) · œil à ${EYE} m`];
+    `${S.env.night ? 'Nuit' : 'Jour'} · ${S.env.vis === 'poor' ? 'brume' : 'bonne visibilité'}${wx.rain > 0.6 ? ' · gros grain' : wx.rain > 0.05 ? ' · averse' : ''} · mer force ${bf} (≈ ${HS[bf].toString().replace('.', ',')} m) · œil à ${EYE} m`];
   // dernier signal sonore entendu (8 s)
   for (let k = S.snd.list.length - 1; k >= 0; k--) {
     const s = S.snd.list[k];
