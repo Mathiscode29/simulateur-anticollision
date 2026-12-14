@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.7 — 14 décembre 2026
+Retouches demandées par Mathis après la V3.6.
+- **Barre supérieure en mode Nuit** : fond du même noir que la console radar ; le reste de la barre est inchangé.
+- **Bandeau ECDIS** : petit en-tête retiré (ECDIS, exercice, chrono). Nouveaux pictogrammes : compas à pointes sèches (Tools), route à deux tronçons et trois WP (Route), horizon avec un navire qui sombre (Safety).
+- **Carte ECDIS épurée** : le cartouche « North up · true motion… » quitte la carte pour le sous-menu Tools › Avancées (orientation, mouvement, carte, teintes, contours, anti-grounding, prédicteur, zone) ; le sondeur passe dans l'onglet Safety du bandeau ; en bas à gauche ne reste que l'avertissement en rouge, l'attribution des sources étant en bas du bandeau.
+- **Lecture du curseur** sur le fond gris du bandeau au lieu du fond noir.
+- Vues Passerelle : inchangées.
+
 ## V3.6 — 14 décembre 2026
 Bandeau ECDIS restylé, à la demande de Mathis : le style console radar de la V3.2 ne convenait pas, il voulait un bandeau « beaucoup plus moderne, comme les ECDIS actuels », proche de l'ancien panneau mais dédié à l'ECDIS.
 - Couleurs de la palette Jour / Nuit (comme l'ancien panneau), plus de vert phosphore ni de pupitre noir en vue ECDIS.

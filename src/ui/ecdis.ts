@@ -210,7 +210,16 @@ export function drawEcdis(): void {
   if (E.layers.ag && CHART.grid) drawAgSector(pal);
   drawOwn(pal, k);
   if (!isMini) drawEbl(pal, k);
-  if (isMini) drawMiniHud(pal, fs); else { drawHud(pal, fs); if (E.layers.sounder) drawSounder(pal, fs); }
+  if (isMini) drawMiniHud(pal, fs);
+  else {
+    drawHud(pal, fs);
+    // avec le bandeau, le sondeur quitte la carte pour l'onglet Safety du bandeau
+    if (ecdisConsole.on) drawSounderPanel(pal, fs);
+    else if (E.layers.sounder) {
+      const w = clamp(W * 0.26, 210, 300), h = clamp(H * 0.2, 104, 150);
+      drawSounder(pal, fs, 6, H - fs * 2.6 - 16 - h, w, h, pal.hud);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- paramètres de sécurité
@@ -259,17 +268,17 @@ function drawAgSector(pal: EPal): void {
  * Sondeur (cartouche en bas à gauche) : hauteur d'eau sous la quille sur 10 min (quille en haut), squat estimé
  * en trait plein, limite UKC (squat + limite) en tireté, valeurs numériques.
  */
-function drawSounder(pal: EPal, fs: number): void {
-  const sd = S.sondeur, E = S.ecdis, draft = ownDraft(), w = clamp(W * 0.26, 210, 300), h = clamp(H * 0.2, 104, 150);
-  const x0 = 6, y0 = H - fs * 2.6 - 16 - h, top = fs * 2.7, ph = h - top - 6;
+function drawSounder(pal: EPal, fs: number, x0: number, y0: number, w: number, h: number, bg: string, fg = pal.hudTxt): void {
+  const sd = S.sondeur, E = S.ecdis, draft = ownDraft();
+  const top = fs * 2.7, ph = h - top - 6;
   const alarm = sd.depth < 200 && sd.ukc < E.ukcLim;
-  ctx.fillStyle = pal.hud; ctx.fillRect(x0, y0, w, h);
+  ctx.fillStyle = bg; ctx.fillRect(x0, y0, w, h);
   ctx.strokeStyle = alarm ? pal.danger : pal.grid; ctx.lineWidth = alarm ? 2 : 1; ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.fillStyle = alarm ? pal.danger : pal.hudTxt;
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.fillStyle = alarm ? pal.danger : fg;
   const deep = sd.depth >= 200;
   ctx.fillText(deep ? 'SONDEUR  fonds > 200 m' : `SONDEUR  UKC ${sd.ukc.toFixed(1)} m`, x0 + 6, y0 + 4);
-  ctx.font = `${fs * 0.78}px ${MONO}`; ctx.fillStyle = pal.hudTxt;
+  ctx.font = `${fs * 0.78}px ${MONO}`; ctx.fillStyle = fg;
   ctx.fillText(deep ? `TE ${draft.toFixed(1)} m · limite UKC ${E.ukcLim} m` : `fonds ${sd.depth.toFixed(1)} · TE ${draft.toFixed(1)} · squat ≈ ${sd.squat.toFixed(1)} m`, x0 + 6, y0 + 4 + fs * 1.15);
   if (deep || sd.hist.length < 1) return;
   // échelle verticale sous la quille (comme un sondeur dont le transducteur est à la quille) : 0 en haut
@@ -293,6 +302,32 @@ function drawSounder(pal: EPal, fs: number): void {
   ctx.fillText('quille', px0 + 2, py0 + 1);
   ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
   ctx.fillText(`${maxU.toFixed(0)} m sous quille · 10 min`, px0 + pw - 2, py0 + ph - 1);
+}
+
+/** Couleur d'une variable CSS de la palette (bandeau ECDIS), relue au changement de palette. */
+const cssCache: Record<string, string> = {};
+function cssVar(name: string): string {
+  const k = S.radar.palette + name;
+  return (cssCache[k] ??= getComputedStyle(document.body).getPropertyValue(name).trim() || '#808080');
+}
+
+/** Sondeur dans l'onglet Safety du bandeau ECDIS (canvas #ecSounder), aux couleurs du bandeau. */
+const snd = { cv: null as HTMLCanvasElement | null, ctx: null as CanvasRenderingContext2D | null };
+function drawSounderPanel(pal: EPal, fs: number): void {
+  snd.cv ??= document.getElementById('ecSounder') as HTMLCanvasElement | null;
+  const c = snd.cv;
+  if (!c || c.offsetParent === null) return;
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (!r.width || !r.height) return;
+  const pw = Math.round(r.width * dpr), ph = Math.round(r.height * dpr);
+  if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+  snd.ctx ??= c.getContext('2d');
+  const save = { ctx, W, H };
+  ctx = snd.ctx!; W = r.width; H = r.height;
+  try {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawSounder(pal, Math.max(fs, 12), 0, 0, W, H, cssVar('--pn2'), cssVar('--tx'));
+  } finally { ({ ctx, W, H } = save); }
 }
 
 // ---------------------------------------------------------------- ECDIS incrusté (vue visuelle)
@@ -685,12 +720,13 @@ function drawEbl(pal: EPal, k: number): void {
   ctx.setLineDash([]);
 }
 
-function box(x: number, y: number, lines: string[], pal: EPal, fs: number, align: 'left' | 'right', first?: string): void {
+function box(x: number, y: number, lines: string[], pal: EPal, fs: number, align: 'left' | 'right', first?: string, bg = pal.hud, fg = pal.hudTxt, edge?: string): void {
   const lh = fs * 1.3, w = Math.max(...lines.map((s) => ctx.measureText(s).width)) + 12, h = lines.length * lh + 8;
   const x0 = align === 'left' ? x : x - w;
-  ctx.fillStyle = pal.hud; ctx.fillRect(x0, y, w, h);
+  ctx.fillStyle = bg; ctx.fillRect(x0, y, w, h);
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.strokeRect(x0 + 0.5, y + 0.5, w - 1, h - 1); }
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  lines.forEach((s, i) => { ctx.fillStyle = i === 0 && first ? first : pal.hudTxt; ctx.fillText(s, x0 + 6, y + 4 + i * lh); });
+  lines.forEach((s, i) => { ctx.fillStyle = i === 0 && first ? first : fg; ctx.fillText(s, x0 + 6, y + 4 + i * lh); });
 }
 
 function drawHud(pal: EPal, fs: number): void {
@@ -698,10 +734,8 @@ function drawHud(pal: EPal, fs: number): void {
   ctx.font = `600 ${fs}px ${MONO}`;
   const ll = toLL(o.x, o.y), sog = Math.hypot(o.vx, o.vy), cog = sog > 0.2 ? brgOf(o.vx, o.vy) : o.hdg;
   const dep = depthAt(o.x, o.y), z = tssAt(o.x, o.y);
-  if (ecdisConsole.on) {
-    // le bandeau reprend cap, route, position, fonds et paramètres : seul l'essentiel de la présentation reste sur la carte
-    box(6, 6, [`NORTH UP · TRUE MOTION · ${CHART.name}`, `${E.shades} SHADES · SAFETY CONTOUR ${E.safety} M${view.follow ? '' : ' · CARTE DÉPLACÉE'}`], pal, fs * 0.92, 'left', pal.text);
-  } else {
+  if (!ecdisConsole.on) {
+    // avec le bandeau, ces cartouches sont dans le bandeau (présentation : Tools › Avancées)
     box(6, 6, [
       'ECDIS — NORD EN HAUT, MOUV. VRAI',
       CHART.name,
@@ -722,7 +756,9 @@ function drawHud(pal: EPal, fs: number): void {
   }
   // bas : avertissement et attribution, lecture curseur
   ctx.font = `${fs * 0.78}px ${SANS}`;
-  box(6, H - fs * 2.6 - 10, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION', CHART.attribution], pal, fs * 0.78, 'left', pal.danger);
+  // avec le bandeau : l'avertissement seul (l'attribution des sources est en bas du bandeau)
+  if (ecdisConsole.on) box(6, H - fs * 1.3 - 14, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION'], pal, fs * 0.78, 'left', pal.danger);
+  else box(6, H - fs * 2.6 - 10, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION', CHART.attribution], pal, fs * 0.78, 'left', pal.danger);
   if (ecur.x !== null && ecur.y !== null) {
     const p = fromScr(ecur.x, ecur.y), pl = toLL(p.x, p.y), dx = p.x - o.x, dy = p.y - o.y, dc = depthAt(p.x, p.y);
     ctx.font = `600 ${fs * 0.9}px ${MONO}`;
@@ -730,7 +766,7 @@ function drawHud(pal: EPal, fs: number): void {
       `CURSEUR ${fmtLat(pl.lat)} ${fmtLon(pl.lon)}`,
       `${n360(brgOf(dx, dy)).toFixed(1)}°T  ${Math.hypot(dx, dy).toFixed(2)} NM  fonds ${dc > 200 ? '> 200' : Math.max(0, dc).toFixed(0)} m`,
       E.ebl !== null || E.vrm !== null ? `EBL ${E.ebl !== null ? E.ebl.toFixed(1) + '°T' : '---'}  VRM ${E.vrm !== null ? E.vrm.toFixed(2) + ' NM' : '---'}` : `Outil : ${E.tool === 'INFO' ? 'info' : E.tool === 'EBL' ? 'EBL/VRM' : 'tracé de route'}`,
-    ], pal, fs * 0.9, 'right');
+    ], pal, fs * 0.9, 'right', undefined, ...(ecdisConsole.on ? [cssVar('--pn'), cssVar('--tx'), cssVar('--ln')] as const : []));
     ctx.strokeStyle = pal.text; ctx.lineWidth = 1;
     line([ecur.x - 10, ecur.y], [ecur.x - 3, ecur.y]); line([ecur.x + 3, ecur.y], [ecur.x + 10, ecur.y]);
     line([ecur.x, ecur.y - 10], [ecur.x, ecur.y - 3]); line([ecur.x, ecur.y + 3], [ecur.x, ecur.y + 10]);

@@ -103,7 +103,6 @@
   <div id="econ">
   <div id="ecdisWrap"><canvas id="ecdis"></canvas></div>
   <div id="ecR" class="ecside">
-    <div class="echead"><b>ECDIS</b><span id="ecChart" class="ecchart"></span><span class="sp"></span><span id="ecClock" class="ecclock">T+00:00:00</span></div>
     <div class="ecnav">
       <div><small>HDG</small><b id="ecHdg">—</b></div><div><small>COG</small><b id="ecCog">—</b></div><div><small>SOG</small><b id="ecSog">—</b></div><div><small>STW</small><b id="ecStw">—</b></div>
       <div><small>DEPTH</small><b id="ecDep">—</b></div><div><small>UKC</small><b id="ecUkc">—</b></div><div><small>ROT °/MIN</small><b id="ecRot">—</b></div><div><small>XTE NM</small><b id="ecXte">—</b></div>
@@ -117,9 +116,9 @@
       <button id="ecCtr" class="ecbtn" data-act="ecCenter" title="La carte suit le navire">Centrer</button>
     </div>
     <div class="ectabs">
-      <button data-act="ecMenu" data-v="tools" title="Prédicteur, outil du clic, EBL / VRM, objet sélectionné"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20 14 10M14 10l2-6 4 4-6 2"/><circle cx="6.5" cy="6.5" r="2.5"/></svg>Tools</button>
-      <button data-act="ecMenu" data-v="safety" title="Teintes, contours, profondeur de sécurité, anti-échouement, sondeur"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/></svg>Safety</button>
-      <button data-act="ecMenu" data-v="route" title="Tracé et vérification de la route"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 17 11 9l3 6 4-7"/></svg>Route</button>
+      <button data-act="ecMenu" data-v="tools" title="Prédicteur, outil du clic, EBL / VRM, objet sélectionné"><svg class="ico" viewBox="0 0 24 24"><path d="M12 1.5v2"/><circle cx="12" cy="5.2" r="1.7"/><path d="M11 6.6 6.3 20.6M13 6.6l4.7 14"/><path d="M8.5 14.2q3.5 1.8 7 0"/><path d="M6.3 20.6 6 22.5M17.7 20.6l.3 1.9"/></svg>Tools</button>
+      <button data-act="ecMenu" data-v="safety" title="Teintes, contours, profondeur de sécurité, anti-échouement, sondeur"><svg class="ico" viewBox="0 0 24 24"><defs><clipPath id="icoSink"><rect x="0" y="0" width="24" height="14.5"/></clipPath></defs><g clip-path="url(#icoSink)"><g transform="translate(1 -2.5) rotate(-35 12 14)"><path d="M3 12.5h18l-3 5H6z"/><path d="M8 12.5V9h5v3.5M14.5 12.5V7.5h2v5"/></g></g><path d="M1.5 14.5H22.5"/><path d="M3 18.5q2.25-1.4 4.5 0t4.5 0 4.5 0 4.5 0M7.5 21.8q2.25-1.4 4.5 0t4.5 0"/></svg>Safety</button>
+      <button data-act="ecMenu" data-v="route" title="Tracé et vérification de la route"><svg class="ico" viewBox="0 0 24 24"><circle cx="4.5" cy="18" r="2.2"/><circle cx="11" cy="7" r="2.2"/><circle cx="19.5" cy="13" r="2.2"/><path d="M5.7 16.1 9.8 8.9M12.9 8.3l4.8 3.4"/></svg>Route</button>
       <button data-act="ecMenu" data-v="chart" title="Couches de la carte"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 12.5 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Chart</button>
     </div>
     <div class="ecpane" id="ecP-tools">
@@ -130,6 +129,7 @@
       <div class="ecline"><span id="ecEv">EBL — · VRM —</span><button class="ecbtn" data-act="ecClr" title="Effacer l'EBL et le VRM">Effacer</button></div>
       <div class="ecsec">Objet sélectionné</div>
       <div class="ecinfo" id="ecPick2"></div>
+      <details class="ecadv"><summary>Avancées</summary><div class="eckv" id="ecAdv"></div></details>
     </div>
     <div class="ecpane" id="ecP-safety">
       <div class="ecsec">Safety parameters</div>
@@ -148,6 +148,7 @@
       <div class="ecseg" data-seg="ecAg" title="Demi-ouverture du secteur de veille"><button data-v="0">±0°</button><button data-v="5">±5°</button><button data-v="10">±10°</button></div></div>
       <div class="ecsec">Affichage</div>
       <div class="ecseg ecLay"><button data-act="layer" data-v="soundings" title="Sondes">Soundings</button><button data-act="layer" data-v="ag" title="Secteur anti-échouement">Sector</button><button data-act="layer" data-v="sounder" title="Sondeur">Sounder</button></div>
+      <canvas id="ecSounder" title="Sondeur : hauteur d'eau sous la quille sur 10 min, squat estimé (trait plein), limite UKC (tireté)"></canvas>
     </div>
     <div class="ecpane" id="ecP-route">
       <div class="ecsec">Route</div>
@@ -164,6 +165,7 @@
       <div class="ecnote">Carte schématique, non destinée à la navigation. Squat (Barrass) et sondes : valeurs d'entraînement.</div>
     </div>
     <span class="sp"></span>
+    <div class="ecattr" id="ecAttr"></div>
     <div class="eckeys">
       <button data-act="drawer" data-v="ecdis" title="Tous les réglages ECDIS (saisie au clavier des contours)">Menu</button>
       <button data-act="drawer" data-v="conduite" title="Barre, propulseur d'étrave, transmetteur, sifflet">Barre</button>

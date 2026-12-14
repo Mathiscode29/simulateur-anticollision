@@ -637,6 +637,16 @@ function updEcConsole(): void {
     const info = pickedInfo().filter(Boolean);
     const h = info.length ? info.map((s, i) => (i ? `<div>${esc(s)}</div>` : `<b>${esc(s)}</b>`)).join('') : '<span>Outil Info : cliquer sur une cible AIS, une piste radar, une bouée ou le navire.</span>';
     if ($('ecPick2').innerHTML !== h) $('ecPick2').innerHTML = h;
+    // présentation de la carte (rarement modifiée) : sous-menu Avancées
+    const pred = E.pred > 0 ? (E.pred >= 60 ? `${E.pred / 60} min` : `${E.pred} s`) : 'arrêté';
+    const adv: [string, string][] = [
+      ['Orientation', 'North up'], ['Mouvement', 'True motion'], ['Carte', CHART.name],
+      ['Position de la carte', ecView.follow ? 'suit le navire' : 'déplacée'],
+      ['Teintes', `${E.shades} shades`], ['Contours', E.shades === 4 ? `${Math.min(E.shallow, E.safety)} / ${E.safety} / ${Math.max(E.deep, E.safety)} m` : `${E.safety} m`],
+      ['Anti-grounding', `${E.look} min ±${E.agAngle}°`], ['Prédicteur', pred], ['Zone', tssAt(o.x, o.y).name],
+    ];
+    const ah = adv.map(([k, v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join('');
+    if ($('ecAdv').innerHTML !== ah) $('ecAdv').innerHTML = ah;
   } else if (ecMenu === 'safety') {
     const sc = E.shades === 4;
     tx('ecvShallow', sc ? `${Math.min(E.shallow, E.safety)} m` : '—'); tx('ecvSafety', `${E.safety} m`); tx('ecvDeep', sc ? `${Math.max(E.deep, E.safety)} m` : '—');
@@ -646,8 +656,8 @@ function updEcConsole(): void {
   } else if (ecMenu === 'route') {
     tx('ecRouteTxt2', r ? `${r.wps.length} point(s) tournant(s), segment actif ${r.leg + 1}${E.routeIssues.length ? ` · ${E.routeIssues.length} danger(s) relevé(s)` : ' · aucun danger relevé'}${E.tool === 'ROUTE' ? ' · outil tracé actif' : ''}` : 'Aucune route');
   }
-  tx('ecClock', `T+${fT(S.t)}`);
-  tx('ecChart', CHART.name);
+  tx('ecAttr', CHART.attribution);
+  $('ecSounder').classList.toggle('off', !E.layers.sounder);
 }
 
 /** Console de manœuvre de la vue visuelle et propulseur d'étrave. */
