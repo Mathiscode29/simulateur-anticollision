@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.0 — 14 décembre 2026
+Retouches de la console radar et nouvelle barre supérieure, demandées par Mathis.
+- **Cartouches en tableau fermé** : cap / vitesse (RM, HDG, STW / SOG, N UP, LOG), vecteurs / sillages / limites CPA-TCPA et EBL / VRM ne sont plus des petites touches encadrées dans un cadre : les cases partagent leurs traits avec le cadre, qui va d'un bord à l'autre.
+- **RANGE** : le trait entre « RANGE » et l'échelle est retiré.
+- **Réglages vidéo** : le hachuré jaune des fonctions en AUTO est retiré ; la touche AUTO allumée et la réglette atténuée suffisent.
+- **Tableau des cibles** : relèvement (BRG), distance (RNG), vitesse (SOG ou STW selon la stabilisation du porteur), CPA et TCPA ; tri par CPA, TCPA ou numéro d'acquisition en cliquant sur l'en-tête de colonne (titre TARGET (CPA / TCPA / ID)). Les cibles qui s'éloignent passent en fin de liste dans le tri par TCPA.
+- **Barre supérieure** : bandeau sobre de site institutionnel (blanc de jour, noir au crépuscule et la nuit), navigation en texte sans cadres, élément actif en aplat plein contrasté, plus de témoin bleu sous les touches ni de laiton dans la barre (logo et numéro de version).
+
 ## V2.9 — 14 décembre 2026
 Console radar au style des consoles de passerelle, accord et anti-clutter automatiques, balayage allégé.
 - **Style de console radar** (vue Radar sur ordinateur, demande de Mathis d'après une console de référence) : pupitre noir, inscriptions et cadres vert phosphore à angles droits, libellés en capitales, cartouche RANGE à touches + / − intégrées, tableau TARGET (CPA) centré. Le **fond du scope garde la palette** jour / crépuscule / nuit. Le vert de la console baisse avec la palette nuit.

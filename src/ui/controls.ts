@@ -1,6 +1,6 @@
 /** Interface : commandes passerelle, réglages radar et ECDIS, vues, alertes, table des cibles, bilan, clavier et souris. */
 import { setIcon } from './theme';
-import { S, logE, ownDraft, type Compliance, type Faults, type RadarSettings, type Visibility } from '../core/state';
+import { S, logE, ownDraft, type Compliance, type Faults, type RadarSettings, type Track, type Visibility } from '../core/state';
 import { RANGES, RINGS, SHIPS, TELE } from '../core/data';
 import { adiff, brgOf, clamp, fMin, fT, n360, p3, vec } from '../core/util';
 import { LEVELS, SCEN, applyScenarioEnv, newScenario } from '../sim/scenarios';
@@ -386,6 +386,9 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
 
 /** Mouvement vrai : navire sur l'arrière (MAX VIEW) ou au centre. */
 let tmMode: 'CENTRE' | 'MAX' | 'OFF' = 'MAX';
+/** Tri du tableau des cibles de la console radar. */
+type TgtSort = 'CPA' | 'TCPA' | 'ID';
+let tgtSort: TgtSort = 'CPA';
 /** Anti-clutter mer / pluie et accord : passage en manuel à partir de la valeur automatique en cours (pas de saut). */
 function setVidAuto(k: 'sea' | 'rain' | 'tune', auto: boolean): void {
   const Rr = R();
@@ -553,14 +556,19 @@ function updConsole(): void {
   const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('rcAlarm');
   tx('rcAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'NO ALARMS');
   ab.className = `rbox ralarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
-  // cibles suivies, par CPA croissant
-  const trk = S.tracks.filter((t) => t.est).sort((a, b) => (a.state === 'TRK' ? a.cpa : 99) - (b.state === 'TRK' ? b.cpa : 99));
-  let h = '<table><tr><th>ID</th><th>TCPA<br>MIN</th><th>CPA<br>NM</th></tr>';
+  // cibles suivies : tri au choix (CPA, TCPA ou numéro d'acquisition) par clic sur l'en-tête de colonne
+  const cpaK = (t: Track) => (t.state === 'TRK' ? t.cpa : 1e6 + t.n);
+  const tcpaK = (t: Track) => (t.state === 'TRK' && isFinite(t.tcpa) && t.tcpa >= 0 ? t.tcpa : 1e9 + cpaK(t));
+  const key = tgtSort === 'ID' ? (t: Track) => t.n : tgtSort === 'TCPA' ? tcpaK : cpaK;
+  const trk = S.tracks.filter((t) => t.est).sort((a, b) => key(a) - key(b));
+  tx('rcTgtH', `TARGET (${tgtSort})`);
+  const th = (k: TgtSort | null, l: string) => `<th${k ? ` data-sort="${k}" class="srt${tgtSort === k ? ' on' : ''}" title="Trier par ${k === 'ID' ? "numéro d'acquisition" : k}"` : ''}>${l}</th>`;
+  let h = `<table><tr>${th('ID', 'ID')}${th(null, 'BRG<br>°')}${th(null, 'RNG<br>NM')}${th(null, `${Rr.stab === 'GND' ? 'SOG' : 'STW'}<br>KT`)}${th('CPA', 'CPA<br>NM')}${th('TCPA', 'TCPA<br>MIN')}</tr>`;
   for (let i = 0; i < 6; i++) {
     const t = trk[i];
-    if (!t) { h += '<tr class="e"><td>--</td><td>--.-</td><td>--.-</td></tr>'; continue; }
+    if (!t) { h += '<tr class="e"><td>--</td><td>---</td><td>-.--</td><td>-.-</td><td>-.--</td><td>--.-</td></tr>'; continue; }
     const ok = t.state === 'TRK';
-    h += `<tr data-n="${t.n}" class="${S.sel === t.n ? 'sel' : ''}${t.danger ? ' dg' : ''}"><td>${t.n}${t.state === 'LOST' ? '⚠' : t.state === 'ACQ' ? '…' : ''}</td><td>${ok && isFinite(t.tcpa) ? (t.tcpa / 60).toFixed(1) : '--.-'}</td><td>${ok ? t.cpa.toFixed(2) : '--.-'}</td></tr>`;
+    h += `<tr data-n="${t.n}" class="${S.sel === t.n ? 'sel' : ''}${t.danger ? ' dg' : ''}"><td>${t.n}${t.state === 'LOST' ? '⚠' : t.state === 'ACQ' ? '…' : ''}</td><td>${p3(t.brg)}</td><td>${t.range.toFixed(2)}</td><td>${ok ? t.spd.toFixed(1) : '-.-'}</td><td>${ok ? t.cpa.toFixed(2) : '-.--'}</td><td>${ok && isFinite(t.tcpa) ? (t.tcpa / 60).toFixed(1) : '--.-'}</td></tr>`;
   }
   h += '</table>';
   if ($('rcTgt').innerHTML !== h) $('rcTgt').innerHTML = h;
@@ -769,6 +777,8 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   });
   // listes rafraîchies en continu : action dès l'appui
   $('arpaTable').addEventListener('pointerdown', (ev) => {
+    const hd = (ev.target as HTMLElement).closest('th[data-sort]') as HTMLElement | null;
+    if (hd) { tgtSort = hd.dataset.sort as TgtSort; upd(); return; }
     const tr = (ev.target as HTMLElement).closest('tr[data-n]') as HTMLElement | null;
     if (tr) { S.sel = +tr.dataset.n!; upd(); }
   });
@@ -815,6 +825,8 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   hl.addEventListener('pointerdown', () => { R().hlOff = true; });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) hl.addEventListener(ev, () => { R().hlOff = false; });
   $('rcTgt').addEventListener('pointerdown', (ev) => {
+    const hd = (ev.target as HTMLElement).closest('th[data-sort]') as HTMLElement | null;
+    if (hd) { tgtSort = hd.dataset.sort as TgtSort; upd(); return; }
     const tr = (ev.target as HTMLElement).closest('tr[data-n]') as HTMLElement | null;
     if (tr) { S.sel = +tr.dataset.n!; upd(); }
   });
