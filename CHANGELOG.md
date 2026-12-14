@@ -7,6 +7,9 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.5 — 14 décembre 2026
+- **Console radar identique de jour et de nuit**, à la demande de Mathis : en mode Nuit, le pupitre et ses inscriptions reprennent exactement le noir et le vert phosphore du mode Jour (colonnes de commandes, graduation compas, cadre du scope). Le fond du scope garde sa couleur propre à chaque palette ; en vue Radar, la différence entre Jour et Nuit tient désormais surtout à la barre supérieure.
+
 ## V3.4 — 14 décembre 2026
 - **Mode Nuit aussi lumineux que le Jour**, à la demande de Mathis, en gardant ses teintes : chaque couleur de l'ancien mode nuit est éclaircie sans changer de teinte (rapport des composantes conservé, jusqu'à ×2), et les fonds passent du noir à un gris anthracite. Interface, barre supérieure, console et scope radar, ECDIS, débrief.
 

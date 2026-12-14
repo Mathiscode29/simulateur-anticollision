@@ -315,9 +315,9 @@ body.pal-night .dials canvas { background: #242628 }
 }
 #panelClose { flex: none; margin: 6px 8px 2px auto; padding: 3px 10px; font-size: 13px }
 /* Style de console radar : inscriptions et cadres vert phosphore, angles droits, capitales, sur pupitre noir ;
-   seul le fond du scope garde la palette (jour / nuit). --rcg / --rcb : mêmes valeurs que CONSOLE (render.ts). */
+   seul le fond du scope garde la palette (jour / nuit). Console identique de jour et de nuit (V3.5, choix de Mathis).
+   --rcg / --rcb : mêmes valeurs que CONSOLE (render.ts). */
 body { --rcb: #050706; --rcg: #41d94b; --rcl: color-mix(in srgb, var(--rcg) 70%, var(--rcb)) }
-body.pal-night { --rcb: #1a1a1a; --rcg: #50ee5e }
 @media (min-width: 1000px) { body.view-radar #rcon, body.view-radar #left, body.view-ecdis #econ, body.view-ecdis #left { background: var(--rcb) } }
 .rcol { font: 600 14px/1.2 "Barlow Semi Condensed", "Arial Narrow", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--rcg) }
 .rcol .sp { flex: 1 }

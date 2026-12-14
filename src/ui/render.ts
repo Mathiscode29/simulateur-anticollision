@@ -92,7 +92,7 @@ export const PALETTES: Record<'DAY' | 'NIGHT', Pal> = {
 /** Console radar (vue Radar sur ordinateur) : fond du pupitre et vert des inscriptions, repris par style.css (--rcb, --rcg). */
 export const CONSOLE: Record<'DAY' | 'NIGHT', { bg: string; g: string }> = {
   DAY: { bg: '#050706', g: '#41d94b' },
-  NIGHT: { bg: '#1a1a1a', g: '#50ee5e' },
+  NIGHT: { bg: '#050706', g: '#41d94b' }, // V3.5 : même noir et même vert que le jour (choix de Mathis)
 };
 
 export function initRender(canvas: HTMLCanvasElement): void {
