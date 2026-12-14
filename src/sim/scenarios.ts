@@ -249,7 +249,7 @@ export const SCEN: Record<string, Scenario> = {
     } },
   lh_p2000: { n: 'Appareillage de Port 2000', lvl: 6, vis: 'good', chart: 'lh', draft: 14.5, startKn: 0, tele: 2, xte: 0.1,
     d: 'Porte-conteneurs à quai au fond de Port 2000 (évolution du navire stoppé), sortie par l\'accès de Port 2000, croisement d\'un porte-conteneurs entrant, puis le chenal d\'accès jusqu\'à LHA.',
-    start: [49.4628, 0.1480], wpts: [[49.4636, 0.1060], [49.4719, 0.0977], [49.4772, 0.0890], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165]],
+    start: [49.4590, 0.1480], wpts: [[49.4636, 0.1060], [49.4719, 0.0977], [49.4772, 0.0890], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165]],
     env: { windFrom: 270, windKn: 22, night: false, tide: { hour: -1, coef: 45 } },
     build() {
       const a = laneShip('P2in', 2.2, 0, 11); if (a) { retype(a, 'Porte-conteneurs', 366); }

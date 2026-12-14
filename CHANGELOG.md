@@ -7,6 +7,20 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V4.1 — 14 décembre 2026
+Demande de Mathis : représenter fidèlement les ports et leurs infrastructures, en commençant par Le Havre, Calais et Douvres (méthode de Southampton : bâtiments, grues, quais et terminaux tirés des données ouvertes).
+- **Bâti réel** à la place des quartiers schématiques :
+  - Le Havre et Calais : BD TOPO de l'IGN (Licence Ouverte 2.0). Bâtiments hauts (≥ 18 m) et grandes emprises (hangars, entrepôts, terminaux) en volumes à leur emprise, orientation et hauteur réelles ; le reste du bâti regroupé en îlots de 80 m (surface bâtie, hauteur moyenne et orientation réelles). ≈ 3 950 volumes au Havre, ≈ 1 550 à Calais ;
+  - Douvres (carte du Pas-de-Calais) : bâtiments d'OpenStreetMap, hauteurs estimées selon le type (OSM ne les donne presque jamais au Royaume-Uni), donjon du château ; le bâti de Calais apparaît aussi sur la carte du détroit.
+  - Amers décrits à la main conservés là où la BD TOPO sous-estime les tours (Saint-Joseph, hôtel de ville, Porte Océane).
+- **Port 2000** : la darse était placée ≈ 400 m trop au nord. Darse, quai du Havre et digue François-le-Chevalier relevés sur la limite terre-mer IGN / SHOM ; portiques à conteneurs alignés sur le vrai quai (leurs positions exactes ne sont pas publiées : espacement régulier, signalé comme approché) ; axe d'accès et départ de l'exercice « Appareillage de Port 2000 » recalés.
+- **Calais** : passerelles des postes ferries 5 à 11 et tours d'embarquement des piétons aux positions OpenStreetMap ; réservoirs, silos et grues du port.
+- **Le Havre** : réservoirs du dépôt pétrolier et de la zone industrielle, tours et cheminées aux positions OSM (à la place des réservoirs schématiques).
+- **Douvres** : Admiralty Pier, digue sud, Eastern Arm et jetées des Eastern Docks ajoutés au trait de côte de la carte du détroit (visibles au radar et dans la vue extérieure) ; relief revu (colline du château, Western Heights, vallée de la Dour où se trouve la ville).
+- Chaîne de données : étape « ouvrages » de la GitHub Action « Données des cartes » (grues, réservoirs, gares maritimes, terre-pleins OSM ; zone `dov` pour Douvres), compilateurs `scripts/cartes/compiler-bati.ts` (BD TOPO) et `compiler-ouvrages.ts` (OSM).
+- Vue extérieure : le bâti lointain est regroupé par teinte et tracé en une fois (de même les fenêtres éclairées la nuit). Mesure (Chrome sans GPU, 1 600 × 900) : ≈ 6 ms par image au Havre de jour comme de nuit (≈ 5 ms en V4.0 avec les quartiers schématiques), ≈ 3 ms à Calais et Douvres.
+- Tests : `tests/ports-reels.test.ts` (bâti, portiques sur le quai, darse de Port 2000, postes ferries de Calais, jetées de Douvres).
+
 ## V4.0 — 14 décembre 2026
 Tâche confiée par Mathis : plus de détails dans la vue extérieure (navires, mer, ciel, côtes et villes) en gardant le style léger et simple, accent sur nos propres navires, et travail de la météo (vagues, brume, grains), avec à terme des navires pris dans un gros grain détectables seulement en bande S.
 - **Pont de nos navires refait** (nouveau module `owndeck.ts`) :

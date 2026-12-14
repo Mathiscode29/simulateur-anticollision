@@ -35,6 +35,15 @@ obstructions répertoriées par le Shom », © SHOM, sous licence CC-BY-SA ; il 
 Le fichier src/core/charts/southampton-osm.ts (trait de côte, balisage, chenaux balisés et bâtiments de Southampton) est
 extrait d'OpenStreetMap et d'OpenSeaMap. © contributeurs OpenStreetMap, ODbL 1.0 ; il reste soumis à cette licence.
 
+Les fichiers src/core/charts/lehavre-ouvrages.ts et calais-ouvrages.ts (grues, réservoirs, tours, postes ferries) et
+src/core/charts/douvres-osm.ts (bâti, ouvrages et jetées du port de Douvres) sont extraits d'OpenStreetMap.
+© contributeurs OpenStreetMap, ODbL 1.0 ; ils restent soumis à cette licence.
+
+Les fichiers src/core/charts/lehavre-bati.ts et calais-bati.ts (bâtiments du Havre et de Calais) sont compilés à partir de
+la BD TOPO® de l'IGN diffusée sous Licence Ouverte 2.0 (Etalab). Source : IGN. Ces fichiers restent soumis à cette licence ;
+la réserve de droits ci-dessus ne s'y applique pas. Le fichier lehavre-land.ts reprend en outre, pour la darse de Port 2000,
+des points de la « Limite terre-mer » IGN / SHOM (Licence Ouverte 2.0).
+
 Le fichier src/core/charts/southampton-fonds.ts (fonds et épaves de Southampton) est compilé à partir du MNT EMODnet
 Bathymetry (© EMODnet Bathymetry Consortium, licence CC-BY 4.0 : https://creativecommons.org/licenses/by/4.0/) et de la
 base « Wrecks and Obstructions » du UK Hydrographic Office (contains public sector information licensed under the Open

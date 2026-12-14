@@ -17,6 +17,9 @@
  *    10, 20 et 30 m qui en découlent sont des illustrations pédagogiques, pas des données hydrographiques.
  */
 import { PDC_LAND } from './pasdecalais-land';
+import { CAL_BATI } from './calais-bati';
+import { CAL_OUVRAGES } from './calais-ouvrages';
+import { DOV_BATI, DOV_LAND, DOV_OUVRAGES } from './douvres-osm';
 
 import { P, dm, type ChartSource, type LL } from './types';
 export type { ChartBank, ChartMark, ChartSource, MarkKind } from './types';
@@ -40,7 +43,7 @@ export const PAS_DE_CALAIS: ChartSource = {
   key: 'pdc', name: 'Pas-de-Calais — DST du détroit de Douvres',
   lat0: 51.0, lon0: 1.5,
   bbox: [50.56, 51.44, 0.71, 2.44],
-  land: PDC_LAND,
+  land: [...PDC_LAND, ...DOV_LAND], // port de Douvres : jetées et digues d'OSM ajoutées au trait de côte au 100 m
   lanes: [
     // Voie descendante (sud-ouest) : limite extérieure (23)-(24)-(25)-(26), limite intérieure (9)/(10)-(11) puis bord NW de la zone (f).
     { id: 'SW', name: 'Voie descendante (SW)', polys: [[T.p9, T.p23, T.p24, T.p25, T.p26, P(50, 47.23, 1, 8.23) /* pied de la perpendiculaire de (26) sur (15)-(16), fermeture */, T.p15, T.p14, T.p13, T.p11]],
@@ -112,10 +115,13 @@ export const PAS_DE_CALAIS: ChartSource = {
     { name: 'Ridens de Calais', lat: dm(51, 0.75), lon: dm(1, 50.25), len: 4, wid: 0.5, orient: 52, min: 4, src: 'emprise schématique jusqu\'à la bouée RCE' },
   ],
   baseDepth: 45, coastScale: 1.2,
-  // relief schématique : falaises de Douvres, South Foreland, Folkestone, caps Blanc-Nez et Gris-Nez
+  // relief schématique : falaises de Douvres (colline du château à l'est, Western Heights à l'ouest, la ville dans la vallée
+  // de la Dour entre les deux), South Foreland, Folkestone, caps Blanc-Nez et Gris-Nez
   landBase: 18,
-  relief: [[51.128, 1.335, 100, 1.05, true], [51.142, 1.375, 90, 1.05, true], [51.096, 1.235, 70, 1.05, true], [50.925, 1.712, 130, 1.05, true], [50.871, 1.585, 45, 1.05, true]],
-  attribution: '© contributeurs OpenStreetMap (ODbL) · DST : OMI COLREG.2/Circ.59 · bathymétrie schématique',
+  relief: [[51.131, 1.336, 95, 0.45, true], [51.136, 1.355, 100, 0.6, true], [51.117, 1.297, 75, 0.35, true], [51.126, 1.313, -30, 0.35, false], [51.142, 1.375, 90, 1.05, true], [51.096, 1.235, 70, 1.05, true], [50.925, 1.712, 130, 1.05, true], [50.871, 1.585, 45, 1.05, true]],
+  // vue extérieure : bâti réel de Douvres (OSM) et de Calais (BD TOPO), ouvrages portuaires et postes ferries
+  landmarks: [...DOV_BATI, ...DOV_OUVRAGES, ...CAL_BATI, ...CAL_OUVRAGES],
+  attribution: '© contributeurs OpenStreetMap (ODbL) · DST : OMI COLREG.2/Circ.59 · bâti de Calais : IGN BD TOPO (Licence Ouverte 2.0) · bathymétrie schématique',
 };
 
 function ll(p: LL): { lat: number; lon: number } { return { lat: p[0], lon: p[1] }; }

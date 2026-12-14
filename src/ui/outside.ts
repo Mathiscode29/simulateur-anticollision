@@ -76,7 +76,8 @@ export const fov = (): number => (look.binoc ? FOV_BINO : FOV);
 // ---------------------------------------------------------------- couleurs
 
 type RGB = [number, number, number];
-const hex = (s: string): RGB => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+const HEXC = new Map<string, RGB>();
+const hex = (s: string): RGB => { let c = HEXC.get(s); if (!c) HEXC.set(s, (c = [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)])); return c; };
 const mix = (a: RGB, b: RGB, t: number): string => `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
 const dark = (a: RGB, k: number): RGB => [a[0] * k, a[1] * k, a[2] * k];
 const mixC = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -483,7 +484,7 @@ export function landHeight(x: number, y: number): { h: number; cliff: number } {
     h += c.h * k;
     if (c.cliff) cl = Math.max(cl, k);
   }
-  return { h, cliff: cl };
+  return { h: Math.max(3, h), cliff: cl }; // une vallée (relief négatif, ex. la Dour à Douvres) reste au-dessus de l'eau
 }
 
 function drawCoast(sk: Sky, hf: number): void {
@@ -1134,6 +1135,9 @@ function blockParts(b: BlockG, base: number): Part[] {
 }
 
 /** Ville, grues, réservoirs et ponts : blocs triés du plus lointain au plus proche, simplifiés au loin. */
+/** Altitude du pied de chaque volume (relief), calculée une fois par carte. */
+const blockBase = new WeakMap<BlockG, number>();
+
 function drawBlocks(sk: Sky): void {
   const bl = CHART.blocks;
   if (!bl.length) return;
@@ -1143,37 +1147,68 @@ function drawBlocks(sk: Sky): void {
     if (f < 30) continue;
     const d = Math.hypot(dx, dy);
     if (d > 14 * NM || ((b.h + 10) / d) * cam.F < 1.2 || Math.abs(dx * cam.cyw - dy * cam.sy) > f * 1.3 + 300) continue;
+    // bâti réel sans nom (îlots, BD TOPO, OSM) : écarté sous 2 px de haut, il ne ferait que charger l'image
+    if (!b.name && (b.h / d) * cam.F < 2) continue;
     list.push({ b, d });
   }
   list.sort((u, v) => v.d - u.d);
-  const night = sk.night;
+  const night = sk.night, wins = night && S.env.vis !== 'poor';
+  // le bâti lointain (quelques pixels) est regroupé par teinte et tracé en une fois, avant les volumes proches ;
+  // de même les fenêtres éclairées, par niveau d'intensité, après eux : quelques remplissages par image au lieu de milliers
+  const flats = new Map<string, number[]>(), lights: number[][] = Array.from({ length: 6 }, () => []);
+  const near: { b: BlockG; d: number; v: number; base: number }[] = [];
   for (const { b, d } of list) {
     const v = veilAt(d, sk.vis, b.x, b.y);
     if (v > 0.985) continue;
-    const lit = night && b.kind === 'tower' && b.h > 100; // tour Saint-Joseph éclairée la nuit
-    const sh = (c: RGB, k: number) => mix(night && !lit ? dark(c, k * 0.07) : dark(c, k), sk.hor, v);
-    const pose = { x: b.x, y: b.y, hdg: b.kind === 'crane' ? 180 : b.rot };
-    const base = b.kind === 'deck' ? 0 : landHeight(b.x, b.y).h * 0.6;
-    const px = (b.h / d) * cam.F;
-    if (px < 4 || b.kind === 'bld' && px < 7) {
-      // au loin : simple aplat vertical
-      const q0 = proj(b.x * NM - cam.ex, b.y * NM - cam.ey, base + b.z0), q1 = proj(b.x * NM - cam.ex, b.y * NM - cam.ey, base + b.z0 + b.h);
-      if (!q0 || !q1) continue;
-      const wpx = Math.max(1, (Math.max(b.w, b.d) / q0[2]) * cam.F);
-      ctx.fillStyle = sh(hex(b.col), 0.85); ctx.fillRect(q0[0] - wpx / 2, q1[1], wpx, q0[1] - q1[1]);
-    } else for (const p of blockParts(b, base)) drawPart(pose, p, sh);
+    let base = blockBase.get(b);
+    if (base === undefined) blockBase.set(b, (base = b.kind === 'deck' ? 0 : landHeight(b.x, b.y).h * 0.6));
+    const px = (b.h / d) * cam.F, far = px < 4 || (b.kind === 'bld' && px < 7);
+    if (!far) near.push({ b, d, v, base });
+    else if (!(night && !b.name)) { // de nuit, le bâti lointain sans nom se confond avec la terre : seules ses fenêtres comptent
+      // simple aplat vertical (une seule projection : la hauteur à l'écran vaut h / f × F)
+      const q0 = proj(b.x * NM - cam.ex, b.y * NM - cam.ey, base + b.z0);
+      if (q0) {
+        const lit = night && b.kind === 'tower' && b.h > 100, c = hex(b.col);
+        const key = mix(night && !lit ? dark(c, 0.85 * 0.07) : dark(c, 0.85), sk.hor, Math.round(v * 24) / 24);
+        const wpx = Math.max(1, (Math.max(b.w, b.d) / q0[2]) * cam.F), hp = (b.h / q0[2]) * cam.F;
+        let r = flats.get(key); if (!r) flats.set(key, (r = []));
+        r.push(q0[0] - wpx / 2, q0[1] - hp, wpx, hp);
+      }
+    }
     // fenêtres éclairées la nuit, feux d'obstacle rouges sur les grands ouvrages
-    if (night && S.env.vis !== 'poor' && d < 7 * NM) {
-      const k = clamp(1 - d / (7 * NM), 0, 1), n = b.kind === 'bld' || b.kind === 'tower' ? 1 + Math.floor(b.h / 12) : 0;
-      ctx.fillStyle = `rgba(${LIGHT.A},${0.3 + 0.5 * k})`;
+    if (wins && d < 7 * NM) {
+      const k = clamp(1 - d / (7 * NM), 0, 1), n = b.kind === 'bld' || b.kind === 'tower' ? (far ? 1 : 1 + Math.floor(b.h / 12)) : 0;
+      const L = lights[Math.min(5, Math.floor(k * 6))];
       for (let i = 0; i < n; i++) {
         const hsh = Math.abs(Math.sin((b.x * 1e4 + b.y * 3e3 + i * 7.1) * 12.9898) * 43758.5453) % 1;
         if (hsh < 0.45) continue;
         const q = proj(b.x * NM - cam.ex + (hsh - 0.5) * b.w * 0.8, b.y * NM - cam.ey, base + b.z0 + b.h * (0.15 + 0.7 * ((hsh * 13) % 1)));
-        if (q) ctx.fillRect(q[0] - 1, q[1] - 1, 2, 2);
+        if (q) L.push(q[0] - 1, q[1] - 1);
       }
-      if (b.h > 60 && Math.floor(TV) % 2 === 0) { const q = proj(b.x * NM - cam.ex, b.y * NM - cam.ey, base + b.z0 + b.h + 1); if (q) glow(q[0], q[1], LIGHT.R, 0.7, 0.8); }
     }
+  }
+  for (const [style, r] of flats) {
+    ctx.fillStyle = style; ctx.beginPath();
+    for (let i = 0; i < r.length; i += 4) ctx.rect(r[i], r[i + 1], r[i + 2], r[i + 3]);
+    ctx.fill();
+  }
+  for (const { b, v, base } of near) {
+    const lit = night && b.kind === 'tower' && b.h > 100; // tour Saint-Joseph éclairée la nuit
+    const sh = (c: RGB, k: number) => mix(night && !lit ? dark(c, k * 0.07) : dark(c, k), sk.hor, v);
+    const pose = { x: b.x, y: b.y, hdg: b.kind === 'crane' ? 180 : b.rot };
+    for (const p of blockParts(b, base)) drawPart(pose, p, sh);
+  }
+  if (!wins) return;
+  lights.forEach((L, j) => {
+    if (!L.length) return;
+    ctx.fillStyle = `rgba(${LIGHT.A},${0.3 + 0.5 * ((j + 0.5) / 6)})`; ctx.beginPath();
+    for (let i = 0; i < L.length; i += 2) ctx.rect(L[i], L[i + 1], 2, 2);
+    ctx.fill();
+  });
+  for (const { b, d } of list) {
+    if (b.h <= 60 || d >= 7 * NM || Math.floor(TV) % 2) continue;
+    const base = blockBase.get(b) ?? 0, q = proj(b.x * NM - cam.ex, b.y * NM - cam.ey, base + b.z0 + b.h + 1);
+    if (q) glow(q[0], q[1], LIGHT.R, 0.7, 0.8);
   }
 }
 

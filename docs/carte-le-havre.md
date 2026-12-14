@@ -13,7 +13,11 @@
 | Épaves et obstructions (brassiage connu) | © SHOM, « Épaves et obstructions répertoriées par le Shom » ; CC-BY-SA | `src/core/charts/lehavre-epaves.ts` (généré, reste sous CC-BY-SA) |
 | Courants de marée | © SHOM, atlas de courants de marée 2D n° 561 (Le Havre, maille 250 m réduite à 500 m, pas horaire de BM − 6 h à BM + 6 h, coefficients 45 et 95) ; Licence Ouverte 2.0 | `lehavre-shom.ts` (via `scripts/cartes/courants.py`) |
 | Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 : polygones terrestres « land-polygons-split » d'OpenStreetMap, tuiles PMTiles du dépôt Yucareux/Tellus-Land-Polygons (zoom 10, ≈ 100 m), vectorisés puis simplifiés | `src/core/charts/lehavre-land.ts` (reste sous ODbL) |
-| Bassins (avant-port, bassin Théophile-Ducrocq, Port 2000) et digue sud de Port 2000 | **Retracés schématiquement** sur le trait de côte, calés sur les positions des feux de la NGA ; quai du Havre de 4,2 km (HAROPA) | idem |
+| Avant-port et bassin Théophile-Ducrocq | **Retracés schématiquement** sur le trait de côte, calés sur les positions des feux de la NGA | idem |
+| Darse de Port 2000, quai du Havre, digue François-le-Chevalier (V4.1) | IGN / SHOM, « Limite terre-mer » (Licence Ouverte 2.0) ; face extérieure de la digue : trait de côte OSM | idem |
+| Bâti (V4.1) | IGN, BD TOPO® (emprise, hauteur, nature des bâtiments), Licence Ouverte 2.0 ; bâtiments ≥ 18 m et emprises ≥ 2 500 m² en volumes individuels, reste en îlots de 80 m | `lehavre-bati.ts` (généré par `scripts/cartes/compiler-bati.ts`) |
+| Ouvrages (V4.1) : réservoirs, tours, cheminées, grues | © contributeurs OpenStreetMap, ODbL 1.0 (étape « ouvrages » de l'Action) | `lehavre-ouvrages.ts` (généré par `scripts/cartes/compiler-ouvrages.ts`) |
+| Portiques de Port 2000 | Alignés sur le quai du Havre (limite terre-mer) ; **positions approchées** (espacement ≈ 115 m, non publiées en données ouvertes) | `lehavre.ts` |
 | Feux : bouée LHA, digues Nord et Sud, môles du bassin Théophile-Ducrocq, alignement du quai d'escale, cap de la Hève, Antifer | NGA List of Lights, Pub. 114 (2016), domaine public | `src/core/charts/lehavre.ts` |
 | Repères de la ville | Église Saint-Joseph : 107 m, 49°29'27,5"N 0°06'04"E (Wikipedia, Structurae) ; hôtel de ville ≈ 72 m, Porte Océane 47,5 m, sémaphore 53 m (pss-archi, positions approchées) ; pont de Normandie : pylônes de 214,77 m, travée de 856 m (Structurae) | idem |
 
@@ -30,7 +34,9 @@
 ## Limites connues
 
 - Le porteur reste le VLCC KVLCC2 : un tirant d'eau d'exercice réduit (navire allégé) est imposé par chaque exercice, mais le modèle de manœuvrabilité est celui du navire en charge. Le porte-conteneurs et le transbordeur des pilot cards de l'ENSM conviendront mieux à ce port.
-- La géométrie des bassins est approchée : à corriger avec une source libre détaillée (trait de côte OSM à pleine résolution ou données S-100 libres du SHOM si elles couvrent un jour Le Havre).
+- La géométrie de l'avant-port et du bassin Théophile-Ducrocq reste approchée (Port 2000 est relevé depuis la V4.1) : à reprendre de la même façon sur la limite terre-mer IGN / SHOM (`limite-terre-mer-1__…ligne.geojson` de la branche `donnees/lh`).
+- Bâti : la hauteur BD TOPO sous-estime les tours (hôtel de ville 42 m au lieu de 72 m, Porte Océane 22 m au lieu de 47,5 m) ; les amers décrits à la main sont donc conservés. Les îlots de 80 m donnent la densité et le gabarit, pas chaque maison. Antifer n'a pas d'ouvrage particulier (pas de terminal dans les données OSM téléchargées).
+- Portiques de Port 2000 : nombre et positions approchés, à recaler sur une source publique (HAROPA, photos aériennes) si elle existe.
 - Courants de marée : chaque exercice du Havre fixe l'heure par rapport à la BM du Havre et le coefficient ; le courant varie avec la position et le temps (cycle de 12 h 25), interpolé entre les coefficients 45 et 95. Hors de l'atlas (à l'ouest de 0°03'W, au nord de 49°32'N), on garde la maille du bord jusqu'à 0,12° puis le courant uniforme de l'exercice. La hauteur d'eau, elle, ne varie pas.
 - Pas de remorqueurs, pas de pilote.
 - Maille de 111 m : le lidar Litto3D (5 m) est moyenné par maille, les petits fonds près des digues et le profil exact du chenal dragué restent lissés. Le Litto3D date de 2016-2018 : les bancs mobiles de l'estuaire ont pu bouger depuis.

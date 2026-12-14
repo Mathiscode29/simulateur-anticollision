@@ -12,6 +12,8 @@
 | Épaves et obstructions (123 objets de brassiage connu) | © SHOM, « Épaves et obstructions répertoriées par le Shom » ; CC-BY-SA | `src/core/charts/calais-epaves.ts` (généré, reste sous CC-BY-SA) |
 | Feux de port (jetées Ouest et Est, digue des Ridens, feux directionnels 071° et 094°, Sangatte, phare de Calais), balises B 1 à B 6, cardinale P10 | © SHOM, base « Balisage maritime » (LIGHTS, BCNLAT, BCNCAR) ; Licence Ouverte 2.0 | `src/core/charts/calais.ts` |
 | Cotes d'exploitation | Port Boulogne Calais, demande d'autorisation environnementale de dragage (2025), résumé non technique, tableau 1 : chenal et bassin Calais Port 2015 **10 m**, postes 10 à 12 **11 m**, avant-port **9 m** (cote marine) | idem |
+| Bâti (V4.1) | IGN, BD TOPO® (Licence Ouverte 2.0), comme au Havre | `calais-bati.ts` (généré par `scripts/cartes/compiler-bati.ts`) |
+| Postes ferries, tours d'embarquement, ouvrages (V4.1) | © contributeurs OpenStreetMap, ODbL 1.0 : postes 5 à 11 (seamark:type=berth), tours d'embarquement des piétons, réservoirs, silos, grues ; orientation des passerelles selon le quai, hauteurs estimées | `calais-ouvrages.ts` (généré par `scripts/cartes/compiler-ouvrages.ts`) |
 | Amers | Positions : SHOM (LNDMRK, SILTNK) ; hauteurs : pss-archi (beffroi 75 m, Saint-Pierre 65 m, Notre-Dame ≈ 58 m, phare 55 m, Sacré-Cœur ≈ 44 m, tour du Guet 39 m) | idem |
 
 ## Ce qui est modélisé

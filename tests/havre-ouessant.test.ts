@@ -25,7 +25,8 @@ describe('Le Havre : carte, chenal et bassins', () => {
     expect(p(49.5086, -0.0277)).toBeGreaterThanOrEqual(17); // chenal, mi-parcours (entre LH 5/6 et LH 7/8)
     expect(p(49.4858, 0.0885)).toBeGreaterThanOrEqual(15); // passe entre les musoirs
     expect(p(49.4830, 0.1000)).toBeGreaterThanOrEqual(15); // avant-port
-    expect(p(49.4628, 0.1400)).toBeGreaterThanOrEqual(17); // Port 2000
+    expect(p(49.4585, 0.1400)).toBeGreaterThanOrEqual(17); // Port 2000 (darse)
+    expect(p(49.4640, 0.1400)).toBeLessThan(0); // terminaux de Port 2000 : à terre (ancienne darse schématique)
     expect(p(49.4910, 0.1011)).toBeLessThan(0); // église Saint-Joseph : à terre
     const f = fairwayAt(xy(49.5086, -0.0277).x, xy(49.5086, -0.0277).y);
     expect(f?.id).toBe('LH');

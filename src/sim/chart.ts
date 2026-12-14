@@ -113,8 +113,8 @@ function compile(s: ChartSource): Chart {
   }
   c.dredged = [...c.fairways.map((f) => ({ poly: f.poly, depth: f.depth })), ...(s.dredged ?? []).map((d) => ({ poly: d.pts.map(llxy), depth: d.depth }))];
   c.maxDredged = Math.max(0, ...c.dredged.map((d) => d.depth));
-  c.blocks = buildBlocks(c, s);
   c.grid = buildGrid(c, s);
+  c.blocks = buildBlocks(c, s); // après la grille : le bâti sans nom tombé dans l'eau (trait de côte simplifié) est écarté
   // index des dangers par maille (chaque danger dans les mailles voisines couvertes par son rayon)
   const g = c.grid;
   for (const d of c.dangers) {
@@ -202,7 +202,13 @@ function buildBlocks(c: Chart, s: ChartSource): BlockG[] {
       out.push({ x: px, y: py, w: z.step * (0.45 + 0.3 * hsh(seed++)), d: z.step * (0.45 + 0.3 * hsh(seed++)), h, z0: 0, rot: 0, kind: 'bld', col: z.col ?? '#cfc8b8' });
     }
   }
-  for (const m of s.landmarks ?? []) out.push({ ...toXY(m.lat, m.lon, ref), w: m.w, d: m.d, h: m.h, z0: m.z0 ?? 0, rot: m.rot ?? 0, kind: m.kind, col: m.col ?? '#d8d4c8', name: m.name });
+  for (const m of s.landmarks ?? []) {
+    const p = toXY(m.lat, m.lon, ref);
+    // bâti réel (BD TOPO, OSM) : un volume au bord d'un quai peut tomber dans l'eau du trait de côte simplifié de la carte
+    // (hors des terres, ou sur une maille de fonds réels encore immergée ; la grille schématique ne compte pas)
+    if (!m.name && (!c.land.some((r) => inPoly(r, p.x, p.y)) || (s.depthGrid && depthAt(p.x, p.y, c) >= 0))) continue;
+    out.push({ ...p, w: m.w, d: m.d, h: m.h, z0: m.z0 ?? 0, rot: m.rot ?? 0, kind: m.kind, col: m.col ?? '#d8d4c8', name: m.name });
+  }
   return out;
 }
 
