@@ -10,18 +10,18 @@
 <body class="pal-dusk view-radar">
 <div id="app">
 <header>
-  <span class="brand"><span class="bl">⚓<span class="bt"> ANTICOLLISION</span></span><span class="author">Mathis Thomas · <span id="ver"></span></span></span>
+  <span class="brand" title="Simulateur anticollision · radar ARPA, ECDIS et vue passerelle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10.25" stroke-width="1.5"/><circle cx="12" cy="12" r="5.5" stroke-width="1" opacity=".55"/><path d="M12 12V1.75" stroke-width="1.5"/><path d="M12 12 19.25 4.75A10.25 10.25 0 0 0 12 1.75Z" fill="currentColor" stroke="none" opacity=".28"/><path d="M12 9.2 14 13.6h-4z" fill="currentColor" stroke="none"/><path d="M2.75 12h1.8M19.45 12h1.8M12 20.45v1.8" stroke-width="1.2"/></svg><span class="bl"><span class="bt">ANTICOLLISION</span><span class="author">Mathis Thomas · <span id="ver"></span></span></span></span>
   <span id="clock">T+00:00</span>
-  <button id="play" data-act="play" title="Lecture / pause (Espace)">▶</button>
+  <button id="play" data-act="play" title="Lecture / pause (Espace)"></button>
   <div class="seg" data-seg="ts" title="Accélération du temps"><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="4">×4</button><button data-v="8">×8</button><button data-v="16">×16</button></div>
-  <button id="exoBtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice">☰ <span id="exoName">Exercices</span></button>
+  <button id="exoBtn" data-act="ovExo" title="Choisir, lancer ou terminer un exercice"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg><span id="exoName">Exercices</span></button>
   <button id="bilanBtn" data-act="ovBilan" title="Bilan de l'exercice terminé">Bilan</button>
   <span class="sp"></span>
   <div class="seg" data-seg="view" title="Vue (touche V) : la simulation continue pendant le changement"><button data-v="radar">Radar</button><button data-v="ecdis">ECDIS</button><button data-v="visual">Visuel</button><button data-v="bridge" title="Passerelle : visuel, radar et ECDIS (cliquer à nouveau : radar + ECDIS côte à côte)">Passerelle</button><button data-v="debrief" id="dbViewBtn" title="Rejeu de l'exercice terminé">Débrief</button></div>
   <button id="palBtn" data-act="pal" title="Palette d'affichage : cliquer pour passer de jour à crépuscule puis nuit">Crépuscule</button>
-  <button id="fsBtn" data-act="fullscreen" title="Plein écran (F11)">⛶</button>
-  <button id="setBtn" data-act="settings" title="Réglages (présentation radar, alertes, ECDIS, affichage, son)">⚙</button>
-  <button data-act="ovHelp" title="Commandes au clavier et à la souris (?)">?</button>
+  <button id="fsBtn" data-act="fullscreen" title="Plein écran (F11)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button id="setBtn" data-act="settings" title="Réglages (présentation radar, alertes, ECDIS, affichage, son)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><path d="M15 4.5v5M9 14.5v5"/></svg></button>
+  <button data-act="ovHelp" title="Commandes au clavier et à la souris (?)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11"/><path d="M6.5 10h1.5M10 10h1.5M13.5 10h1.5M17 10h.5M8 14h8"/></svg></button>
   <span class="stcw" title="Outil d'entraînement complémentaire, non agréé au titre de la convention STCW">Non agréé STCW</span>
 </header>
 <main>
@@ -103,7 +103,7 @@
   <div id="debriefWrap"><canvas id="debrief"></canvas></div>
 </div>
 <div id="panel">
-  <button id="panelClose" data-act="drawer" data-v="" title="Fermer le panneau (Échap)">✕ Fermer</button>
+  <button id="panelClose" data-act="drawer" data-v="" title="Fermer le panneau (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Fermer</button>
   <section class="blk" id="own">
     <div id="nav">
       <div><small>CAP GYRO</small><b id="nHdg">—</b></div>
@@ -126,7 +126,7 @@
   </section>
   <section class="blk" id="alertBox">
     <div class="ahead"><b>Alertes</b><span id="alertCount" class="dim"></span><span class="sp"></span>
-      <button data-act="silence" title="Couper le signal sonore 30 s">🔇 30 s</button>
+      <button data-act="silence" title="Couper le signal sonore 30 s"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>30 s</button>
       <button data-act="ackAll" title="Acquitter toutes les alertes (Entrée)">Acquitter tout</button></div>
     <div id="alerts"></div>
   </section>
@@ -169,7 +169,7 @@
 
   <section class="tab" id="t-radar">
     <div class="row"><span class="lbl">Échelle</span><button data-act="rng" data-v="-1" title="Touche −">−</button><b id="rngTxt" class="mono" style="min-width:70px;text-align:center">6 NM</b><button data-act="rng" data-v="1" title="Touche +">+</button></div>
-    <p class="hint small">Les inscriptions du scope se règlent d'un clic : orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande. Le reste est dans ⚙ Réglages.</p>
+    <p class="hint small">Les inscriptions du scope se règlent d'un clic : orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande. Le reste est dans Réglages.</p>
     <h4>Vidéo</h4>
     <div class="row"><span class="lbl">Gain</span><input type="range" id="gainSl" min="0" max="100" style="flex:1"><b id="gainTxt" class="mono num"></b></div>
     <div class="row"><span class="lbl">Anti-clutter mer</span><input type="range" id="seaSl" min="0" max="100" style="flex:1"><b id="seaTxt" class="mono num"></b><div class="seg" data-seg="seaAuto"><button data-v="1">Auto</button><button data-v="0">Man.</button></div></div>
@@ -199,7 +199,7 @@
     <p class="dim small" id="ecRouteTxt"></p>
     <h4>Objet sélectionné</h4>
     <div id="ecPick" class="card small"><span class="dim">Outil Info : cliquez sur une cible AIS, une piste radar, une bouée ou le navire.</span></div>
-    <p class="dim small">Contour de sécurité, anticipation et couches : ⚙ Réglages. Carte d'entraînement schématique, non destinée à la navigation. Trait de côte © contributeurs OpenStreetMap (ODbL) ; DST : positions officielles OMI ; bancs et isobathes schématiques ; positions de bouées marquées ≈ approchées.</p>
+    <p class="dim small">Contour de sécurité, anticipation et couches : Réglages. Carte d'entraînement schématique, non destinée à la navigation. Trait de côte © contributeurs OpenStreetMap (ODbL) ; DST : positions officielles OMI ; bancs et isobathes schématiques ; positions de bouées marquées ≈ approchées.</p>
   </section>
 
   <section class="tab" id="t-journal">
@@ -224,7 +224,7 @@
   <section class="tab" id="t-debrief">
     <div class="row"><button data-act="ovBilan">Bilan</button><button data-act="newRun">Rejouer</button><button data-act="ovExo">Autre exercice</button></div>
     <div id="dbCtl" hidden>
-        <div class="row"><button data-act="dbPrev" title="Moment clé précédent (←)">⏮</button><button data-act="dbPlay" id="dbPlayBtn" title="Lecture / pause (Espace)">▶</button><button data-act="dbNext" title="Moment clé suivant (→)">⏭</button>
+        <div class="row"><button data-act="dbPrev" title="Moment clé précédent (←)"><svg class="ico f" viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button><button data-act="dbPlay" id="dbPlayBtn" title="Lecture / pause (Espace)"></button><button data-act="dbNext" title="Moment clé suivant (→)"><svg class="ico f" viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10.5-7z"/></svg></button>
           <input type="range" id="dbSlider" min="0" max="1000" value="0"><b id="dbTime" class="mono">T+00:00</b></div>
         <div class="row"><span class="lbl">Vitesse</span><div class="seg" data-seg="dbSpeed"><button data-v="10">×10</button><button data-v="30">×30</button><button data-v="60">×60</button><button data-v="120">×120</button></div></div>
         <div class="row"><span class="lbl">Tracé</span><div class="seg" data-seg="dbMode"><button data-v="TRUE" title="Routes fond sur la carte">Mouvement vrai</button><button data-v="REL" title="Centré sur le porteur : une route relative qui passe par le centre = relèvement constant">Mouvement relatif</button></div></div>
@@ -239,7 +239,7 @@
   </section>
 </div>
 <aside id="settings">
-  <div class="ovHead"><b>⚙ Réglages</b><span class="sp"></span><button data-act="settings" title="Fermer (Échap)">✕</button></div>
+  <div class="ovHead"><b>Réglages</b><span class="sp"></span><button data-act="settings" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <details open><summary>Présentation radar</summary>
     <div class="row"><span class="lbl">Mouvement</span><div class="seg" data-seg="motion"><button data-v="RM">Relatif (RM)</button><button data-v="TM">Vrai (TM)</button></div></div>
     <div class="row"><span class="lbl">Orientation</span><div class="seg" data-seg="orient"><button data-v="NU">North up</button><button data-v="CU">Course up</button><button data-v="HU">Head up</button></div></div>
@@ -273,7 +273,7 @@
 </aside>
 </main>
 <div class="ov" id="ovExo"><div class="ovBox wide">
-  <div class="ovHead"><b>Exercices</b><span class="dim small">&nbsp;· choisissez un exercice, puis lancez-le</span><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)">✕</button></div>
+  <div class="ovHead"><b>Exercices</b><span class="dim small">&nbsp;· choisissez un exercice, puis lancez-le</span><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="exoBody">
     <div class="exoList"><div class="lvgrid" data-seg="scen"></div></div>
     <div class="exoSide">
@@ -301,14 +301,14 @@
   </div>
 </div></div>
 <div class="ov" id="ovBilan"><div class="ovBox">
-  <div class="ovHead"><b>Bilan de l'exercice</b><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)">✕</button></div>
+  <div class="ovHead"><b>Bilan de l'exercice</b><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="ovScroll">
     <div class="row"><button class="go" data-act="debrief" id="dbOpen" disabled>▶ Revoir l'exercice (débrief)</button><button data-act="newRun">Rejouer</button><button data-act="ovExo">Autre exercice</button></div>
     <div id="report"><p class="dim">Le bilan s'affiche à la fin de l'exercice (ou en cas d'abordage). Les situations sont évaluées une fois dégagées.</p></div>
   </div>
 </div></div>
 <div class="ov" id="ovHelp"><div class="ovBox">
-  <div class="ovHead"><b>Commandes à la souris et au clavier</b><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)">✕</button></div>
+  <div class="ovHead"><b>Commandes à la souris et au clavier</b><span class="sp"></span><button data-act="ovClose" title="Fermer (Échap)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="ovScroll"><table class="keys">
         <tr><td>Clic sur un écho</td><td>acquérir / sélectionner la cible</td></tr>
         <tr><td>Clic ailleurs</td><td>placer l'outil choisi (EBL/VRM 1, 2 ou ligne PI)</td></tr>

@@ -9,6 +9,7 @@
  *   un clic ou un glissé déplace le curseur de temps.
  * - Commentaire : le moment clé courant s'affiche sur le tracé ; le rejeu peut s'arrêter seul aux moments importants.
  */
+import { MONO, SANS } from './theme';
 import { S } from '../core/state';
 import { D2R, brgOf, clamp, cpaOf, K2N, n360, p3 } from '../core/util';
 import { CHART } from '../sim/chart';
@@ -146,7 +147,7 @@ export function drawDebrief(): void {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = pal.deep; ctx.fillRect(0, 0, W, H);
   if (!d) {
-    ctx.fillStyle = pal.text; ctx.font = '14px system-ui,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = pal.text; ctx.font = `14px ${SANS}`; ctx.textAlign = 'center';
     ctx.fillText('Terminez un exercice (onglet Bilan) pour le revoir ici.', W / 2, H / 2);
     return;
   }
@@ -196,12 +197,12 @@ function scaleBar(pal: typeof EPAL.DAY): void {
   const nm = [0.5, 1, 2, 5, 10].find((v) => v * RP.view.k > 60) ?? 10, x = 14, y = plotH() - 16;
   ctx.strokeStyle = pal.text; ctx.fillStyle = pal.text; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + nm * RP.view.k, y); ctx.stroke();
-  ctx.font = '11px ui-monospace,Menlo,monospace'; ctx.textAlign = 'left'; ctx.fillText(`${nm} NM`, x, y - 5);
+  ctx.font = `11px ${MONO}`; ctx.textAlign = 'left'; ctx.fillText(`${nm} NM`, x, y - 5);
 }
 
 function relGrid(pal: typeof EPAL.DAY, fs: number): void {
   const c = toS(0, 0);
-  ctx.strokeStyle = pal.contour; ctx.fillStyle = pal.dim; ctx.lineWidth = 1; ctx.font = `${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left';
+  ctx.strokeStyle = pal.contour; ctx.fillStyle = pal.dim; ctx.lineWidth = 1; ctx.font = `${fs * 0.8}px ${MONO}`; ctx.textAlign = 'left';
   for (let r = 1; r <= 12; r++) {
     const R = r * RP.view.k;
     if (R > Math.hypot(W, plotH())) break;
@@ -222,7 +223,7 @@ function tracks(d: Debrief, f: RecFrame, pal: typeof EPAL.DAY, fs: number): void
     ctx.strokeStyle = pal.own; ctx.globalAlpha = 0.25; ctx.lineWidth = 1.5; path(all);
     ctx.globalAlpha = 1; ctx.lineWidth = 2.5; path([...all.slice(0, cut), toS(f.o.x, f.o.y)]);
     // repères horaires toutes les 6 min
-    ctx.fillStyle = pal.own; ctx.font = `${fs * 0.78}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left';
+    ctx.fillStyle = pal.own; ctx.font = `${fs * 0.78}px ${MONO}`; ctx.textAlign = 'left';
     for (const x of F) if (Math.round(x.t) % 360 === 0 && x.t > 0) { const q = toS(x.o.x, x.o.y); ctx.fillRect(q[0] - 2, q[1] - 2, 4, 4); ctx.fillText(`${Math.round(x.t / 60)}'`, q[0] + 5, q[1] + 4); }
     // ordres à la barre et à la machine
     for (const ev of d.ev) {
@@ -253,7 +254,7 @@ function shipSym(q: [number, number], hdg: number, col: string, len: number): vo
 
 function ships(f: RecFrame, pal: typeof EPAL.DAY, fs: number): void {
   const vm = 6 / 60;
-  ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left';
+  ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.textAlign = 'left';
   for (const id of ids) {
     const s = f.s.find((z) => z.id === id);
     if (!s) continue;
@@ -288,10 +289,10 @@ function focusLine(f: RecFrame, pal: typeof EPAL.DAY, fs: number): void {
     ctx.strokeStyle = pal.danger; ctx.lineWidth = 1.2;
     for (const c of [oc, tc]) { ctx.beginPath(); ctx.arc(c[0], c[1], 4, 0, 7); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(oc[0], oc[1]); ctx.lineTo(tc[0], tc[1]); ctx.stroke();
-    ctx.fillStyle = pal.danger; ctx.font = `600 ${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'left';
+    ctx.fillStyle = pal.danger; ctx.font = `600 ${fs * 0.8}px ${MONO}`; ctx.textAlign = 'left';
     ctx.fillText(`CPA ${p.cpa.toFixed(2)} NM dans ${(T / 60).toFixed(1)} min`, Math.max(oc[0], tc[0]) + 8, (oc[1] + tc[1]) / 2 + 16);
   }
-  ctx.fillStyle = col; ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center';
+  ctx.fillStyle = col; ctx.font = `600 ${fs * 0.85}px ${MONO}`; ctx.textAlign = 'center';
   ctx.fillText(`${p3(p.brg)}° · ${p.r.toFixed(2)} NM`, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 6);
 }
 
@@ -303,7 +304,7 @@ function wrap(text: string, maxW: number): string[] {
 }
 
 function commentary(d: Debrief, pal: typeof EPAL.DAY, fs: number): void {
-  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`;
+  ctx.font = `600 ${fs}px ${MONO}`;
   const f = frameAt(d, RP.t);
   const head = `${fmtT(RP.t)} · ${RP.mode === 'TRUE' ? 'MOUVEMENT VRAI' : 'MOUVEMENT RELATIF'} · cap ${f.o.hdg.toFixed(0)}° · ${f.o.stw.toFixed(1)} kn${RP.playing ? ` · ×${RP.speed}` : ' · pause'}`;
   ctx.fillStyle = pal.hud; ctx.fillRect(8, 8, ctx.measureText(head).width + 16, fs + 10);
@@ -311,7 +312,7 @@ function commentary(d: Debrief, pal: typeof EPAL.DAY, fs: number): void {
   const i = currentKey();
   if (i >= 0) {
     const k = d.keys[i];
-    ctx.font = `${fs}px system-ui,sans-serif`;
+    ctx.font = `${fs}px ${SANS}`;
     const lines = wrap(`${fmtT(k.t)} — ${k.text}`, Math.min(W - 40, 720));
     const h = lines.length * (fs + 5) + 12, y = fs + 26;
     ctx.fillStyle = pal.hud; ctx.fillRect(W / 2 - Math.min(W - 40, 720) / 2 - 8, y, Math.min(W - 40, 720) + 16, h);
@@ -330,7 +331,7 @@ function graph(d: Debrief, pal: typeof EPAL.DAY, fs: number): void {
   ctx.fillStyle = pal.hud; ctx.fillRect(0, y0, W, gh);
   ctx.strokeStyle = pal.contour; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(W, y0); ctx.stroke();
   const maxR = 6, X = (t: number) => L + ((t - d.t0) / Math.max(1, d.t1 - d.t0)) * (R - L), Y = (r: number) => B - (Math.min(r, maxR) / maxR) * (B - T);
-  ctx.font = `${fs * 0.8}px ui-monospace,Menlo,monospace`; ctx.fillStyle = pal.dim; ctx.textAlign = 'right';
+  ctx.font = `${fs * 0.8}px ${MONO}`; ctx.fillStyle = pal.dim; ctx.textAlign = 'right';
   ctx.fillText('NM', L - 6, T - 8);
   for (let r = 0; r <= maxR; r += 1) { const y = Y(r); ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke(); ctx.fillText(String(r), L - 6, y + 4); }
   ctx.textAlign = 'center';
@@ -363,9 +364,9 @@ function graph(d: Debrief, pal: typeof EPAL.DAY, fs: number): void {
   // curseur
   const x = X(RP.t);
   ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, T - 12); ctx.lineTo(x, B + 26); ctx.stroke();
-  ctx.fillStyle = pal.text; ctx.textAlign = x > W - 80 ? 'right' : 'left'; ctx.font = `600 ${fs * 0.85}px ui-monospace,Menlo,monospace`;
+  ctx.fillStyle = pal.text; ctx.textAlign = x > W - 80 ? 'right' : 'left'; ctx.font = `600 ${fs * 0.85}px ${MONO}`;
   ctx.fillText(fmtT(RP.t), x + (x > W - 80 ? -4 : 4), T - 14);
-  ctx.fillStyle = pal.dim; ctx.textAlign = 'left'; ctx.font = `${fs * 0.78}px system-ui,sans-serif`;
+  ctx.fillStyle = pal.dim; ctx.textAlign = 'left'; ctx.font = `${fs * 0.78}px ${SANS}`;
   ctx.fillText('Distance des navires en rencontre (trait) · CPA prévu de la situation suivie (pointillé) · ordres barre (jaune) et machine (orange) en haut · moments clés en bas', L, y0 + 14);
   geom = { L, R, t0: d.t0, t1: d.t1 };
 }

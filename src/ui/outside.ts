@@ -1,6 +1,8 @@
 /**
  * Vue extérieure depuis la passerelle (canvas 2D, perspective simple, sans bibliothèque 3D).
- * Style volontairement « en blocs » (arcade) : la fluidité prime sur le photoréalisme.
+ * Volumes simples (navires et ville en blocs), mais lumière soignée (V2.3) : ciel et mer en dégradés continus avec voile
+ * d'horizon, nuages en couches pré-rendues une fois pour toutes, teintes de pont et d'équipement désaturées.
+ * La fluidité prime sur le photoréalisme : aucun flou ni ombre calculés à chaque image.
  *
  * - Œil à 32 m au-dessus de l'eau, à l'arrière (passerelle du VLCC), regard orientable sur 180° (± 90° autour de
  *   l'avant, ou autour de l'arrière en vue « aileron »), jumelles 7× (champ ≈ 7,5°).
@@ -18,6 +20,7 @@
  * - Console d'instruments (répétiteur gyro, axiomètre, indicateur de taux de giration ROT, loch, machine, anémomètre, sondeur).
  * Niveau de détail volontairement limité pour rester fluide.
  */
+import { MONO, SANS } from './theme';
 import { S, ownDraft, type Target } from '../core/state';
 import { TELE } from '../core/data';
 import { D2R, K2N, adiff, brgOf, clamp, n360, p3 } from '../core/util';
@@ -80,7 +83,7 @@ function sky(): Sky {
     : { top: hex('#aeb6ba'), hor: hex('#c9cfd1'), seaH: hex('#c9cfd1'), seaN: hex('#6d7a80'), land: hex('#7d877c'), cliff: hex('#b9b8ad'), vis: 0.4 * NM, night };
   return night
     ? { top: hex('#02040a'), hor: hex('#0d1724'), seaH: hex('#09111a'), seaN: hex('#020406'), land: hex('#020304'), cliff: hex('#05070a'), vis: 14 * NM, night }
-    : { top: hex('#5d93c8'), hor: hex('#d3e2ec'), seaH: hex('#7f9db0'), seaN: hex('#1d4660'), land: hex('#5b6a4b'), cliff: hex('#d7d4c7'), vis: 16 * NM, night };
+    : { top: hex('#5f8fbf'), hor: hex('#d9e3ea'), seaH: hex('#8aa3b2'), seaN: hex('#1e4157'), land: hex('#5b6a4b'), cliff: hex('#d7d4c7'), vis: 16 * NM, night };
 }
 /** Part de voile atmosphérique à la distance d (m) : contraste résiduel 5 % à la visibilité (Koschmieder). */
 const veil = (d: number, V: number): number => 1 - Math.exp((-3 * d) / V);
@@ -178,18 +181,15 @@ export function drawOutside(): void {
   ctx.translate(W / 2, cy); ctx.rotate(-tilt); ctx.translate(-W / 2, -cy);
   const bf = beaufort(S.env.windKn), rough = Math.min(1, bf / 8);
   const sH = mixC(sk.seaH, [150, 160, 160], sk.night ? 0 : rough * 0.25), sN = mixC(sk.seaN, [40, 60, 64], sk.night ? 0 : rough * 0.35);
-  // ciel et mer en aplats dégradés par paliers (style arcade, sans dégradé continu)
-  const NB = 7;
+  // ciel et mer en dégradés continus (deux remplissages par image) : zénith → horizon voilé, mer claire au large → sombre sous l'étrave
+  const gs = ctx.createLinearGradient(0, yH - H, 0, yH);
+  gs.addColorStop(0, mix(sk.top, sk.top, 0)); gs.addColorStop(0.55, mix(sk.top, sk.hor, 0.45)); gs.addColorStop(0.9, mix(sk.top, sk.hor, 0.88)); gs.addColorStop(1, mix(sk.hor, [255, 255, 255], sk.night ? 0 : 0.08));
   ctx.fillStyle = mix(sk.top, sk.top, 0); ctx.fillRect(-W, yH - 3 * H, 3 * W, 2 * H);
-  for (let k = 0; k < NB; k++) {
-    const y0 = yH - H * (1 - k / NB) ** 1.4, y1 = yH - H * (1 - (k + 1) / NB) ** 1.4;
-    ctx.fillStyle = mix(sk.top, sk.hor, (k + 0.5) / NB); ctx.fillRect(-W, y0, 3 * W, y1 - y0 + 1);
-  }
-  for (let k = 0; k < NB; k++) {
-    const y0 = yH + 1.3 * H * (k / NB) ** 1.8, y1 = yH + 1.3 * H * ((k + 1) / NB) ** 1.8;
-    ctx.fillStyle = mix(sH, sN, k / (NB - 1)); ctx.fillRect(-W, y0, 3 * W, y1 - y0 + 1);
-  }
-  ctx.fillRect(-W, yH + 1.3 * H, 3 * W, 2 * H);
+  ctx.fillStyle = gs; ctx.fillRect(-W, yH - H, 3 * W, H + 1);
+  const gw = ctx.createLinearGradient(0, yH, 0, yH + 1.1 * H);
+  gw.addColorStop(0, mix(sH, sk.hor, 0.55)); gw.addColorStop(0.035, mix(sH, sk.hor, 0.15)); gw.addColorStop(0.25, mix(sH, sN, 0.45)); gw.addColorStop(1, mix(sN, [0, 0, 0], sk.night ? 0 : 0.12));
+  ctx.fillStyle = gw; ctx.fillRect(-W, yH, 3 * W, 1.1 * H + 1);
+  ctx.fillStyle = mix(sN, [0, 0, 0], sk.night ? 0 : 0.12); ctx.fillRect(-W, yH + 1.1 * H, 3 * W, 2 * H);
   if (sk.night && S.env.vis !== 'poor') stars(yH);
   else if (S.env.vis !== 'poor') clouds(sk, yH);
   drawCoast(sk, hf);
@@ -216,24 +216,60 @@ function stars(yH: number): void {
   }
 }
 
-/** Cumulus de beau temps : quelques bulles arrondies sur une base plate, ombre sous la base ; dérive lente avec le vent. */
-function clouds(sk: Sky, yH: number): void {
-  const hf = fov(), body = new Path2D(), shade = new Path2D(), drift = TV * 0.0004 * S.env.windKn;
-  const blob = (p: Path2D, x: number, y: number, rx: number, ry: number) => { p.moveTo(x + rx, y); p.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI); };
-  for (let i = 0; i < 24; i++) {
-    const az = n360(i * 163.7 + drift * (1 + (i % 3) * 0.3)), el = 2.5 + ((i * 7.7) % 13), w = 3 + ((i * 5.3) % 8), rel = adiff(az, cam.yaw);
-    if (Math.abs(rel) > hf / 2 + w) continue;
-    const x = W / 2 + Math.tan(rel * D2R) * cam.F, y = cam.cy - Math.tan(el * D2R) * cam.F, pw = w * D2R * cam.F, u = Math.max(2, pw * 0.16);
-    if (y > yH - 4) continue;
-    const h1 = (i * 0.618) % 1, h2 = (i * 0.414) % 1;
-    const puffs: [number, number, number][] = [
-      [-0.3, 0.75, 0.85 + 0.3 * h1], [-0.08, 1.15, 1.2 + 0.4 * h2], [0.16, 1.0, 1.0 + 0.3 * h1], [0.34, 0.7, 0.7 + 0.2 * h2],
-    ];
-    for (const [k, yy, r] of puffs) { blob(shade, x + k * pw, y - yy * u + u * 0.35, r * u, r * u * 0.9); blob(body, x + k * pw, y - yy * u, r * u, r * u * 0.9); }
-    blob(shade, x, y - u * 0.05, pw * 0.48, u * 0.55); blob(body, x, y - u * 0.4, pw * 0.48, u * 0.55);
+/**
+ * Nuages : stratocumulus et cumulus aplatis, pré-rendus une fois en sprites (bords doux, base ombrée) puis simplement
+ * posés à chaque image (drawImage) : l'aspect d'un ciel réel sans coût de calcul. Dérive lente avec le vent.
+ */
+let cloudSprites: HTMLCanvasElement[] = [];
+function makeCloudSprites(): HTMLCanvasElement[] {
+  const out: HTMLCanvasElement[] = [], CW = 384, CH = 112;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let v = 0; v < 6; v++) {
+    const c = document.createElement('canvas'); c.width = CW; c.height = CH;
+    const g = c.getContext('2d')!;
+    const base = CH * 0.78, n = 26 + v * 3, flat = v % 3 === 2; // un sprite sur trois : couche de stratocumulus étalée
+    for (let pass = 0; pass < 2; pass++) {
+      for (let k = 0; k < n; k++) {
+        const t = rnd(), x = CW * (0.1 + 0.8 * t), hump = Math.sin(Math.PI * t) ** (flat ? 2.5 : 1.2);
+        const r = CH * (flat ? 0.13 + 0.1 * rnd() : 0.16 + 0.22 * hump * (0.6 + 0.6 * rnd()));
+        const y = Math.min(base - r * 0.35, base - hump * CH * (flat ? 0.12 : 0.42) * rnd() - r * 0.2);
+        const gr = g.createRadialGradient(x, y - r * 0.25, r * 0.1, x, y, r);
+        if (pass === 0) { // ombre de la base, légèrement décalée vers le bas
+          gr.addColorStop(0, 'rgba(150,162,176,0.55)'); gr.addColorStop(1, 'rgba(150,162,176,0)');
+          g.fillStyle = gr; g.beginPath(); g.ellipse(x, y + r * 0.28, r * 1.25, r * 0.8, 0, 0, 2 * Math.PI); g.fill();
+        } else {
+          gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(246,248,250,0.7)'); gr.addColorStop(1, 'rgba(240,244,248,0)');
+          g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.2, r * 0.85, 0, 0, 2 * Math.PI); g.fill();
+        }
+      }
+      if (pass === 0) seed -= n; // mêmes positions pour la base et le corps
+    }
+    // base plate : on efface sous le plancher du nuage en fondu
+    g.globalCompositeOperation = 'destination-out';
+    const fl = g.createLinearGradient(0, base - 2, 0, base + CH * 0.12);
+    fl.addColorStop(0, 'rgba(0,0,0,0)'); fl.addColorStop(1, 'rgba(0,0,0,1)');
+    g.fillStyle = fl; g.fillRect(0, base - 2, CW, CH - base + 2);
+    out.push(c);
   }
-  ctx.fillStyle = mix([188, 199, 211], sk.hor, 0.25); ctx.fill(shade);
-  ctx.fillStyle = mix([250, 251, 252], sk.hor, 0.15); ctx.fill(body);
+  return out;
+}
+function clouds(sk: Sky, yH: number): void {
+  if (!cloudSprites.length) cloudSprites = makeCloudSprites();
+  const hf = fov(), drift = TV * 0.0004 * S.env.windKn;
+  // voile vers l'horizon : les nuages bas et lointains prennent la teinte du ciel
+  ctx.globalAlpha = 1;
+  for (let i = 0; i < 22; i++) {
+    const az = n360(i * 163.7 + drift * (1 + (i % 3) * 0.3)), el = 1.6 + ((i * 7.7) % 14), w = 5 + ((i * 5.3) % 11), rel = adiff(az, cam.yaw);
+    if (Math.abs(rel) > hf / 2 + w) continue;
+    const x = W / 2 + Math.tan(rel * D2R) * cam.F, y = cam.cy - Math.tan(el * D2R) * cam.F, pw = w * D2R * cam.F;
+    if (y > yH - 3) continue;
+    const spr = cloudSprites[i % cloudSprites.length], ph = pw * (spr.height / spr.width) * (0.7 + 0.25 * Math.min(1, el / 10));
+    ctx.globalAlpha = clamp(0.35 + el / 14, 0.35, 0.95);
+    ctx.drawImage(spr, x - pw / 2, y - ph * 0.8, pw, ph);
+  }
+  ctx.globalAlpha = 1;
+  void sk;
 }
 
 /**
@@ -902,7 +938,7 @@ function ownDeck(sk: Sky): void {
     const r = -da * sr + b * cr;
     return [W / 2 + (r / f) * cam.F, cam.cy0 - ((z - EYE) / f) * cam.F];
   };
-  const poly = (pts: [number, number, number][], fill: string) => {
+  const poly = (pts: [number, number, number][], fill: string | CanvasGradient) => {
     // découpe au plan proche (f ≥ 3 m)
     const fz = (p: number[]) => (p[0] - eyeA) * cr + p[1] * sr - 3, out: [number, number, number][] = [];
     for (let i = 0; i < pts.length; i++) {
@@ -916,10 +952,19 @@ function ownDeck(sk: Sky): void {
   };
   const lightK = sk.night ? 0.07 : S.env.vis === 'poor' ? 0.8 : 1;
   const fogV = veil(150, sk.vis); // le pont s'estompe dans la brume
-  const deck = mix(dark(hex('#6a3e30'), lightK), sk.hor, fogV), side = mix(dark(hex('#2a2d31'), lightK), sk.hor, fogV);
+  const deck = mix(dark(hex('#5e4037'), lightK), sk.hor, fogV), side = mix(dark(hex('#262a2e'), lightK), sk.hor, fogV);
   const fb = 8, a0 = eyeA + 8;
   poly([[a0, -B / 2, 0], [L / 2 - 30, -B / 2, 0], [L / 2, 0, 0], [L / 2 - 30, B / 2, 0], [a0, B / 2, 0], [a0, B / 2, fb], [L / 2 - 30, B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, -B / 2, fb], [a0, -B / 2, fb]], side);
   poly([[a0, -B / 2, fb], [L / 2 - 30, -B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, B / 2, fb], [a0, B / 2, fb]], deck);
+  // lumière rasante sur le pont : plus clair vers l'étrave (voile et reflet du ciel), plus sombre au pied de la passerelle
+  if (!sk.night) {
+    const pf = P(L / 2 - 30, 0, fb), pn = P(a0 + 20, 0, fb);
+    if (pf && pn && pn[1] > pf[1]) {
+      const gd = ctx.createLinearGradient(0, pf[1], 0, pn[1]);
+      gd.addColorStop(0, 'rgba(200,214,224,0.16)'); gd.addColorStop(0.5, 'rgba(200,214,224,0)'); gd.addColorStop(1, 'rgba(0,0,0,0.22)');
+      poly([[a0, -B / 2, fb], [L / 2 - 30, -B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, B / 2, fb], [a0, B / 2, fb]], gd);
+    }
+  }
   // équipement de pont : tuyautage de cargaison, passerelle (catwalk), manifold et ses grues, panneaux de citerne, soupapes
   const col = (c: string) => mix(dark(hex(c), lightK), sk.hor, fogV);
   const F3 = (a: number, b: number, z: number): [number, number, number] | null => {
@@ -940,7 +985,7 @@ function ownDeck(sk: Sky): void {
   };
   const aF = L / 2 - 32;
   // panneaux de citerne (plaques sur le pont, de part et d'autre de l'axe)
-  for (const a of [-80, -45, 25, 60, 95]) for (const b of [-12, 12]) poly([[a - 2, b - 2, fb + 0.4], [a + 2, b - 2, fb + 0.4], [a + 2, b + 2, fb + 0.4], [a - 2, b + 2, fb + 0.4]], col('#8f5a48'));
+  for (const a of [-80, -45, 25, 60, 95]) for (const b of [-12, 12]) poly([[a - 2, b - 2, fb + 0.4], [a + 2, b - 2, fb + 0.4], [a + 2, b + 2, fb + 0.4], [a - 2, b + 2, fb + 0.4]], col('#4f352e'));
   ctx.lineCap = 'butt';
   for (const b of [-3.2, -1.6, 1.6, 3.2]) pipe(a0, b, fb + 0.8, aF, b, fb + 0.8, 0.7, '#b9b4a6'); // collecteurs de cargaison
   for (let a = a0 + 12; a < aF; a += 16) pipe(a, 0, fb, a, 0, fb + 2, 0.25, '#a8a396'); // supports de la passerelle
@@ -950,8 +995,8 @@ function ownDeck(sk: Sky): void {
     for (const b of [-23, 23]) pipe(a, b, fb + 1.6, a, b, fb + 3.2, 0.5, '#c9c3b5');
   }
   for (const s2 of [-1, 1]) { // grues de manutention des flexibles
-    pipe(-14, s2 * 20, fb, -14, s2 * 20, fb + 14, 0.9, '#d1b13a');
-    pipe(-14, s2 * 20, fb + 13, -3, s2 * 9, fb + 19, 0.5, '#d1b13a');
+    pipe(-14, s2 * 20, fb, -14, s2 * 20, fb + 14, 0.9, '#b39a4a');
+    pipe(-14, s2 * 20, fb + 13, -3, s2 * 9, fb + 19, 0.5, '#b39a4a');
   }
   for (const a of [-80, -45, 25, 60, 95]) for (const b of [-18, 18]) pipe(a, b, fb, a, b, fb + 3.5, 0.35, '#c9c3b5'); // soupapes P/V
   pipe(-60, 7, fb, -60, 7, fb + 12, 0.6, '#c9c3b5'); // mât de dégazage
@@ -961,7 +1006,7 @@ function ownDeck(sk: Sky): void {
 }
 
 function bridgeFrame(sk: Sky): void {
-  const c = sk.night ? '#020203' : '#1b1f23';
+  const c = sk.night ? '#020203' : '#16191c';
   ctx.fillStyle = c;
   ctx.fillRect(0, 0, W, Math.max(6, H * 0.035));
   if (!look.inst) ctx.fillRect(0, H - Math.max(10, H * 0.06), W, H);
@@ -985,7 +1030,7 @@ function binocMask(): void {
 
 function hud(hf: number, bf: number): void {
   const o = S.own, fs = clamp(W / 90, 10, 13), top = look.binoc ? 6 : Math.max(6, H * 0.035) + 4;
-  ctx.font = `600 ${fs}px ui-monospace,Menlo,monospace`; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+  ctx.font = `600 ${fs}px ${MONO}`; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
   // bandeau de relèvements vrais
   ctx.strokeStyle = 'rgba(230,240,245,.75)'; ctx.fillStyle = 'rgba(230,240,245,.9)'; ctx.lineWidth = 1;
   const stepT = hf > 20 ? 5 : 1, lab = hf > 20 ? 10 : 2;
@@ -994,7 +1039,7 @@ function hud(hf: number, bf: number): void {
     ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + (big ? 9 : 5)); ctx.stroke();
     if (big) ctx.fillText(p3(n360(b)), x, top + 10);
   }
-  ctx.fillStyle = '#ffcf33';
+  ctx.fillStyle = '#d8b26a';
   ctx.beginPath(); ctx.moveTo(W / 2, top + 26); ctx.lineTo(W / 2 - 5, top + 33); ctx.lineTo(W / 2 + 5, top + 33); ctx.fill();
   const relB = n360(look.rel + (look.aft ? 180 : 0)), side = relB === 0 ? "dans l'axe" : relB === 180 ? 'sur l\'arrière' : `${relB < 180 ? Math.round(relB) + '° Td' : Math.round(360 - relB) + '° Bd'}`;
   ctx.textAlign = 'left';
@@ -1010,11 +1055,13 @@ function hud(hf: number, bf: number): void {
   if (hover !== null) {
     const rel = Math.atan((hover - W / 2) / cam.F) / D2R;
     info.push(`Relèvement curseur ${n360(cam.yaw + rel).toFixed(1)}°T`);
-    ctx.strokeStyle = 'rgba(255,207,51,.6)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke();
+    ctx.strokeStyle = 'rgba(216,178,106,.7)'; ctx.beginPath(); ctx.moveTo(hover, top + 24); ctx.lineTo(hover, top + 40); ctx.stroke();
   }
-  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(8, top + 36, Math.max(...info.map((s) => ctx.measureText(s).width)) + 12, info.length * (fs + 4) + 6);
-  ctx.fillStyle = 'rgba(230,240,245,.95)';
-  info.forEach((s, i) => ctx.fillText(s, 14, top + 40 + i * (fs + 4)));
+  // cartouche : fond graphite et filet laiton, première ligne en valeur, suivantes atténuées
+  const bw = Math.max(...info.map((s) => ctx.measureText(s).width)) + 16, bh = info.length * (fs + 5) + 8;
+  ctx.fillStyle = 'rgba(14,17,20,.72)'; ctx.fillRect(8, top + 36, bw, bh);
+  ctx.fillStyle = '#c9a66b'; ctx.fillRect(8, top + 36, 2, bh);
+  info.forEach((s, i) => { ctx.fillStyle = i ? 'rgba(200,210,218,.85)' : 'rgba(236,240,243,.98)'; ctx.fillText(s, 18, top + 41 + i * (fs + 5)); });
 }
 
 // ---------------------------------------------------------------- console d'instruments
@@ -1031,8 +1078,8 @@ function instruments(bf: number): void {
   const n = 7, gap = Math.min(W / n, r * 2.7), x0 = W / 2 - (gap * (n - 1)) / 2;
   const fs = Math.max(8, r * 0.22);
   const dialFace = (x: number) => { ctx.fillStyle = C.face; ctx.beginPath(); ctx.arc(x, cy, r, 0, 7); ctx.fill(); ctx.strokeStyle = C.dim; ctx.lineWidth = 1.5; ctx.stroke(); };
-  const title = (x: number, t: string) => { ctx.fillStyle = C.dim; ctx.font = `600 ${fs * 0.8}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y0 + fs * 0.95); };
-  const digit = (x: number, y: number, t: string, big = 1) => { ctx.fillStyle = C.ink; ctx.font = `600 ${fs * big}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
+  const title = (x: number, t: string) => { ctx.fillStyle = C.dim; ctx.font = `600 ${fs * 0.8}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y0 + fs * 0.95); };
+  const digit = (x: number, y: number, t: string, big = 1) => { ctx.fillStyle = C.ink; ctx.font = `600 ${fs * big}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
   const needle = (x: number, ang: number, len: number, col: string) => {
     ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, cy + r * 0.25); ctx.lineTo(x + Math.sin(ang) * len, cy + r * 0.25 - Math.cos(ang) * len); ctx.stroke();
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, cy + r * 0.25, 3, 0, 7); ctx.fill();
@@ -1044,7 +1091,7 @@ function instruments(bf: number): void {
     ctx.lineWidth = 3;
     ctx.strokeStyle = C.red; ctx.beginPath(); ctx.arc(x, cyy, R0, -Math.PI / 2 - A, -Math.PI / 2); ctx.stroke();
     ctx.strokeStyle = C.grn; ctx.beginPath(); ctx.arc(x, cyy, R0, -Math.PI / 2, -Math.PI / 2 + A); ctx.stroke();
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.font = `${fs * 0.7}px ui-monospace,Menlo,monospace`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.font = `${fs * 0.7}px ${MONO}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let u = -max; u <= max + 1e-6; u += step) {
       const a = map(u), s = Math.sin(a), c = Math.cos(a);
       ctx.beginPath(); ctx.moveTo(x + s * R0 * 0.88, cyy - c * R0 * 0.88); ctx.lineTo(x + s * R0, cyy - c * R0); ctx.stroke();
@@ -1064,7 +1111,7 @@ function instruments(bf: number): void {
   let x = x0;
   dialFace(x);
   ctx.save(); ctx.beginPath(); ctx.arc(x, cy, r - 1, 0, 7); ctx.clip();
-  ctx.strokeStyle = C.ink; ctx.fillStyle = C.ink; ctx.font = `600 ${fs * 0.72}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = C.ink; ctx.fillStyle = C.ink; ctx.font = `600 ${fs * 0.72}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let dg = 0; dg < 360; dg += 5) {
     const a = (dg - o.hdg) * D2R, s = Math.sin(a), c = Math.cos(a), l = dg % 10 ? 0.08 : 0.15;
     ctx.lineWidth = dg % 30 ? 0.8 : 1.4;
