@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "Beacon",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "gml_id": "BALISAGE_FR000051383000003", "description": "POSACC: 5.00 ; OBJNAM: Cardinale P10 ; numald: 6200091; aisatn:  ; DAYMAR:  ; TOPMAR: FR000051380300003 ; FOGSIG:  ; RADSTA:  ; RTPBCN:  ; RDOSTA:  ; SISTAT:  ; SISTAW:  ; LIGHTS: FR000051381900003 ; BCNSHP: 5 ; CATCAM: 1 ; COLOUR: 2,6 ; COLPAT: 1   ", "beginLifespanVersion": null, "localId": "http://www.shom.fr/BDML/BALISAGEFR000051383000003", "namespace": "http://www.shom.fr", "inNetwork": null, "validFrom": null, "validTo": null }, "geometry": { "type": "Point", "coordinates": [ 1.86568, 50.976265 ] } },
+{ "type": "Feature", "properties": { "gml_id": "BALISAGE_FR000052010300003", "description": "POSACC: 0.40 ; OBJNAM:  ; numald: 6200025; aisatn:  ; DAYMAR:  ; TOPMAR:  ; FOGSIG:  ; RADSTA:  ; RTPBCN:  ; RDOSTA:  ; SISTAT:  ; SISTAW:  ; LIGHTS: FR000003708200001,FR000009315600001 ; BCNSHP: 3 ; CATCAM: 4 ; COLOUR: 1,7 ; COLPAT: 1  ; VERLEN: 2 ", "beginLifespanVersion": null, "localId": "http://www.shom.fr/BDML/BALISAGEFR000052010300003", "namespace": "http://www.shom.fr", "inNetwork": null, "validFrom": null, "validTo": null }, "geometry": { "type": "Point", "coordinates": [ 1.8409852, 50.9732429 ] } }
+]
+}

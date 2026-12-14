@@ -1,0 +1,22 @@
+{
+"type": "FeatureCollection",
+"name": "HRBFAC_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000026797100003", "CATHAF": "8", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": "High speed craft berth", "NINFOM": "Poste pour Navires à Grande Vitesse (NGV)" }, "geometry": { "type": "Point", "coordinates": [ 1.868759343796719, 50.970504852524265 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010101200003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.862194310971555, 50.957509787548936 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100700003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.849974249871249, 50.966824834124168 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010101100003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.855299276496382, 50.964379821899108 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010101000003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.854124270621353, 50.965069825349126 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100900003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.852179260896305, 50.965549827749136 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100800003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.850729253646268, 50.967509837549187 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100600003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.857889289446447, 50.967339836699182 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000031276800003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.861789308946545, 50.9680298401492 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100500003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.854494272471362, 50.96715983579918 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100400003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.852624263121316, 50.970159850799256 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100300003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.870254351271756, 50.970534852674263 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100200003", "CATHAF": "5", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.843939219696098, 50.96149480747404 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100100003", "CATHAF": "4", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.849134245671228, 50.961359806799031 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010100000003", "CATHAF": "1", "STATUS": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.869649348246741, 50.971694858474294 ] } }
+]
+}

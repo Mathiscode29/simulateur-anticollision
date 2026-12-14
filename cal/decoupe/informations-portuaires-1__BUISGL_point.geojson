@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "BUISGL_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000010099200003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.847834239171196, 50.967084835424174 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010099300003", "FUNCTN": "3", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.8559992799964, 50.961629808149041 ] } }
+]
+}

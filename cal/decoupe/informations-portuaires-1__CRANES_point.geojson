@@ -1,0 +1,19 @@
+{
+"type": "FeatureCollection",
+"name": "CRANES_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000026796800003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.866879334396672, 50.971459857299287 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796700003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.858649293246466, 50.969739848699241 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026797000003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.859079295396477, 50.969829849149242 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796900003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.865734328671643, 50.971219856099282 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796300003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.852849264246321, 50.963659818299092 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796200003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.852604263021315, 50.963724818624094 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796000003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.860519302596513, 50.963064815324074 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026795900003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.858839294196471, 50.961569807849038 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796600003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.845159225796129, 50.96090480452402 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796500003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.844539222696113, 50.960759803799021 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796400003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.859949299746499, 50.95916479582398 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000026796100003", "CATCRN": null, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.862069310346552, 50.959404797023986 ] } }
+]
+}

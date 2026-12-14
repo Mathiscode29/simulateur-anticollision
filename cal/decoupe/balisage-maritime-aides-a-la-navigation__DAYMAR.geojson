@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "DAYMAR",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000011497700001", "POSACC": 1.2, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null, "numald": null, "PERSTA": null, "PEREND": null, "TOPSHP": 21, "CATSPM": "41", "COLOUR": "1,3", "COLPAT": null, "NATCON": null, "HEIGHT": null, "VERLEN": null, "STATUS": null, "aisatn": null, "daymar": null, "topmar": null, "fogsig": null, "radsta": null, "rtpbcn": null, "rdosta": null, "sistat": null, "sistaw": null, "lights": null }, "geometry": { "type": "Point", "coordinates": [ 1.8487943, 50.9719963 ] } }
+]
+}

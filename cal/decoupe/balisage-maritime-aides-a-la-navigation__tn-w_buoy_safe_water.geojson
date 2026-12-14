@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "Buoy",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "gml_id": "BALISAGE_FR000003658500001", "description": "POSACC:  ; OBJNAM: DKA ; numald: 5900098; aisatn:  ; DAYMAR:  ; TOPMAR: FR000003658900001 ; FOGSIG:  ; RADSTA:  ; RTPBCN:  ; RDOSTA:  ; SISTAT:  ; SISTAW:  ; LIGHTS: FR000003658800001 ; BOYSHP: 4 ; COLOUR: 3,1 ; COLPAT: 2 ", "beginLifespanVersion": null, "localId": "http://www.shom.fr/BDML/BALISAGEFR000003658500001", "namespace": "http://www.shom.fr", "inNetwork": null, "validFrom": null, "validTo": null }, "geometry": { "type": "Point", "coordinates": [ 1.95, 51.0428333 ] } }
+]
+}

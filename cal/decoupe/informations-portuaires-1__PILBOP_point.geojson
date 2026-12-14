@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "PILBOP_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000010102900003", "CATPIL": 1, "PILDST": "Calais", "COMCHA": null, "OBJNAM": "Calais", "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.753788768943845, 50.994099970499853 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010103100003", "CATPIL": 1, "PILDST": null, "COMCHA": null, "OBJNAM": "Dunkerque", "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 1.844214221071105, 51.034335171675856 ] } }
+]
+}

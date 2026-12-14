@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "GRIDRN_polygon",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000707322405106", "WATLEV": null, "NATCON": null }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 1.848584242921215, 50.96156480782404 ], [ 1.848604243021215, 50.961514807574041 ], [ 1.848164240821204, 50.961449807249039 ], [ 1.848144240721204, 50.961499807499038 ], [ 1.848584242921215, 50.96156480782404 ] ] ] } }
+]
+}

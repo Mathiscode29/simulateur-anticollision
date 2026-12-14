@@ -1,0 +1,3241 @@
+# Données de la zone cal
+
+Emprise : 50.92–51.10 N, 1.60–2.05 E · généré le 2026-12-13T19:39Z
+
+## leves-bathymetriques
+- licence : lov2 · mis à jour : 2025-10-27T00:00:00+00:00
+- ressource « Service de téléchargement - Levés bathymétriques avant 1970 » (xyz ascii, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_AVANT_1970_PACK_DL → 200 application/json 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_AVANT_1970_PACK_DL
+  - téléchargée : 44K, application/json
+  - liste de prépaquets conservée : brut/leves-bathymetriques-1.json
+- ressource « Service de téléchargement - Levés bathymétriques entre 1970 et 1990 » (xyz ascii, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_1970-1990_PACK_DL → 200 application/json 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_1970-1990_PACK_DL
+  - téléchargée : 32K, application/json
+  - liste de prépaquets conservée : brut/leves-bathymetriques-2.json
+- ressource « Service de téléchargement - Levés bathymétriques entre 1990 et 2005 » (xyz ascii, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_1990-2005_PACK_DL → 200 application/json 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_1990-2005_PACK_DL
+  - téléchargée : 36K, application/json
+  - liste de prépaquets conservée : brut/leves-bathymetriques-3.json
+- ressource « Service de téléchargement - Levés bathymétriques après 2005 » (xyz ascii, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_APRES_2005_PACK_DL → 200 application/json 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LEVES_BATHY_APRES_2005_PACK_DL
+  - téléchargée : 40K, application/json
+  - liste de prépaquets conservée : brut/leves-bathymetriques-4.json
+- ressource « LEVES_BATHY_APRES_2005_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « LEVES_BATHY_APRES_2005_WFS:leves_bathy_apres_2005 » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « LEVES_BATHY_AVANT_1970_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « LEVES_BATHY_1970-1990_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « LEVES_BATHY_1990-2005_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « LEVES_BATHY_AVANT_1970_WFS:leves_bathy_avant_1970 » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « LEVES_BATHY_1970-1990_WFS:leves_bathy_1970_1990 » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « LEVES_BATHY_1990-2005_WFS:leves_bathy_1990_2005 » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## litto3d-partie-maritime-normandie-et-hauts-de-france-2016-2018
+- licence : lov2 · mis à jour : 2026-11-24T11:11:54.237000+00:00
+- ressource « L3D_LIDAR_NHDF_2016_2018_PYR_3857_WMSR » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 304K, text/xml
+    - lien : http://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=MNT_MAY100m_HOMONIM_WGS84.xml
+    - lien : http://shom.fr
+    - lien : http://wxs-shom-fr.shom3.svc.meshcore.net
+    - lien : https://services.data.shom.fr/INSPIRE/wms/r?
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYELLI_2_1.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_ETAT_PNH.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_BOR_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_MOO_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHARUU_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHITI_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_CORSE_2017_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2011.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2014_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_MORBIHAN_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_NHDF_2016_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_PNMI_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_RANCE_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_ROCHES_DOUVRES_BARNOUIC_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_BZH_2018_2021.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_EPARSES_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_FINISTR_2014.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_GUAD_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_LR_2009.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MART_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MAYOT_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_NAQ_2020_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_PACA_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_REUNION_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_SPM_2023.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STBARTH_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STMARTIN_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_CABLES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_CLASS_ZONES_MAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_LIMITE_CAT_NAVIGATION.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DELMAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DST.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_EPAVES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_ESPACES_MARITIMES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LIM.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LSE.xml
+
+## mnt-bathymetrique-de-facade-atlantique-projet-homonim-1
+- licence : lov2 · mis à jour : 2026-12-13T13:48:49.943000+00:00
+- ressource « MNT_ATL100m_HOMONIM_PBMA_3857_WMSR » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 304K, text/xml
+    - lien : http://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=MNT_MAY100m_HOMONIM_WGS84.xml
+    - lien : http://shom.fr
+    - lien : http://wxs-shom-fr.shom3.svc.meshcore.net
+    - lien : https://services.data.shom.fr/INSPIRE/wms/r?
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYELLI_2_1.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_ETAT_PNH.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_BOR_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_MOO_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHARUU_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHITI_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_CORSE_2017_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2011.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2014_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_MORBIHAN_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_NHDF_2016_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_PNMI_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_RANCE_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_ROCHES_DOUVRES_BARNOUIC_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_BZH_2018_2021.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_EPARSES_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_FINISTR_2014.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_GUAD_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_LR_2009.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MART_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MAYOT_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_NAQ_2020_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_PACA_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_REUNION_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_SPM_2023.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STBARTH_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STMARTIN_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_CABLES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_CLASS_ZONES_MAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_LIMITE_CAT_NAVIGATION.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DELMAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DST.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_EPAVES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_ESPACES_MARITIMES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LIM.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LSE.xml
+- ressource « Service de téléchargement du MNT référencé NM » (arcgis grid, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_NM/file/MNT_FACADE_ATLANTIQUE_HOMONIM_NM.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_NM/file/MNT_FACADE_ATLANTIQUE_HOMONIM_NM.7z
+  - téléchargée : 406M, application/x-7z-compressed
+  - raster `MNT_ATL100m_HOMONIM_WGS84_NM_ZNEG` : Size is 450, 180 · 78.03 % de mailles valides
+  - raster `MNT_ATL100m_HOMONIM_WGS84_NM_ZNEG` : Size is 450, 180 · 78.03 % de mailles valides
+- ressource « Service de téléchargement du MNT référencé PBMA » (arcgis grid, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA/file/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA/file/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA.7z
+  - téléchargée : 443M, application/x-7z-compressed
+  - raster `MNT_ATL100m_HOMONIM_WGS84_PBMA_ZNEG` : Size is 450, 180 · 78.03 % de mailles valides
+  - raster `MNT_ATL100m_HOMONIM_WGS84_PBMA_ZNEG` : Size is 450, 180 · 78.03 % de mailles valides
+- ressource « Portail d'information géographique du Shom » (www:link-1.0-http--link, 0 Kio) : https://data.shom.fr/ → 200 text/html 0 https://data.shom.fr/
+  - téléchargée : 4.0K, text/html
+- ressource « Portail de diffusion du Shom » (www:link-1.0-http--link, 0 Kio) : https://diffusion.shom.fr/ → 200 text/html; charset=UTF-8 0 https://diffusion.shom.fr/
+  - téléchargée : 144K, text/html
+    - lien : https://data.shom.fr/
+    - lien : https://diffusion.shom.fr/
+    - lien : https://diffusion.shom.fr/Licences
+    - lien : https://diffusion.shom.fr/accessibilite/
+    - lien : https://diffusion.shom.fr/captcha/refresh/
+    - lien : https://diffusion.shom.fr/carte_revendeurs
+    - lien : https://diffusion.shom.fr/cartes/assemblages-cartographiques.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-marines.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-speciales-aem.html
+    - lien : https://diffusion.shom.fr/catalogsearch/result/
+    - lien : https://diffusion.shom.fr/catalogues
+    - lien : https://diffusion.shom.fr/cgv
+    - lien : https://diffusion.shom.fr/connector/launch/Sirenevalidation
+    - lien : https://diffusion.shom.fr/connector/launch/Vatnumbervalidation
+    - lien : https://diffusion.shom.fr/contact/
+    - lien : https://diffusion.shom.fr/cookie-settings/
+    - lien : https://diffusion.shom.fr/customer/account/confirmation/
+    - lien : https://diffusion.shom.fr/customer/account/createpost/
+    - lien : https://diffusion.shom.fr/customer/account/forgotpasswordpost/
+    - lien : https://diffusion.shom.fr/customer/account/loginPost/
+    - lien : https://diffusion.shom.fr/donnees-personnelles
+    - lien : https://diffusion.shom.fr/donnees-personnelles/
+    - lien : https://diffusion.shom.fr/donnees/altimetrie-littorale.html
+    - lien : https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales.html
+    - lien : https://diffusion.shom.fr/donnees/bathymerie.html
+    - lien : https://diffusion.shom.fr/donnees/donnees-historiques.html
+    - lien : https://diffusion.shom.fr/donnees/geophysique.html
+    - lien : https://diffusion.shom.fr/donnees/limites-maritimes.html
+    - lien : https://diffusion.shom.fr/donnees/references-verticales.html
+    - lien : https://diffusion.shom.fr/donnees/sedimentologie.html
+    - lien : https://diffusion.shom.fr/expertises-formation.html
+    - lien : https://diffusion.shom.fr/expertises-formation/jeux-de-donnees-test-s-100.html
+    - lien : https://diffusion.shom.fr/gan-et-avertissements-de-navigation.html
+    - lien : https://diffusion.shom.fr/gdprcookie/cookie/allow/
+    - lien : https://diffusion.shom.fr/help/help
+    - lien : https://diffusion.shom.fr/mageworx_searchsuiteautocomplete/ajax/index/
+    - lien : https://diffusion.shom.fr/marees/calcul-avance.html
+    - lien : https://diffusion.shom.fr/marees/courants-de-maree.html
+    - lien : https://diffusion.shom.fr/marees/horaires-des-marees.html
+    - lien : https://diffusion.shom.fr/marees/observations.html
+
+## balisage-maritime-aides-a-la-navigation
+- licence : lov2 · mis à jour : 2026-06-17T00:00:00+00:00
+- ressource « Portail d'information géographique du Shom » (www:link-1.0-http--link, 0 Kio) : https://data.shom.fr/ → 200 text/html 0 https://data.shom.fr/
+  - téléchargée : 4.0K, text/html
+- ressource « Espace de diffusion du Shom » (www:link-1.0-http--link, 0 Kio) : https://diffusion.shom.fr → 200 text/html; charset=UTF-8 0 https://diffusion.shom.fr/
+  - téléchargée : 144K, text/html
+    - lien : https://data.shom.fr/
+    - lien : https://diffusion.shom.fr/
+    - lien : https://diffusion.shom.fr/Licences
+    - lien : https://diffusion.shom.fr/accessibilite/
+    - lien : https://diffusion.shom.fr/captcha/refresh/
+    - lien : https://diffusion.shom.fr/carte_revendeurs
+    - lien : https://diffusion.shom.fr/cartes/assemblages-cartographiques.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-marines.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-speciales-aem.html
+    - lien : https://diffusion.shom.fr/catalogsearch/result/
+    - lien : https://diffusion.shom.fr/catalogues
+    - lien : https://diffusion.shom.fr/cgv
+    - lien : https://diffusion.shom.fr/connector/launch/Sirenevalidation
+    - lien : https://diffusion.shom.fr/connector/launch/Vatnumbervalidation
+    - lien : https://diffusion.shom.fr/contact/
+    - lien : https://diffusion.shom.fr/cookie-settings/
+    - lien : https://diffusion.shom.fr/customer/account/confirmation/
+    - lien : https://diffusion.shom.fr/customer/account/createpost/
+    - lien : https://diffusion.shom.fr/customer/account/forgotpasswordpost/
+    - lien : https://diffusion.shom.fr/customer/account/loginPost/
+    - lien : https://diffusion.shom.fr/donnees-personnelles
+    - lien : https://diffusion.shom.fr/donnees-personnelles/
+    - lien : https://diffusion.shom.fr/donnees/altimetrie-littorale.html
+    - lien : https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales.html
+    - lien : https://diffusion.shom.fr/donnees/bathymerie.html
+    - lien : https://diffusion.shom.fr/donnees/donnees-historiques.html
+    - lien : https://diffusion.shom.fr/donnees/geophysique.html
+    - lien : https://diffusion.shom.fr/donnees/limites-maritimes.html
+    - lien : https://diffusion.shom.fr/donnees/references-verticales.html
+    - lien : https://diffusion.shom.fr/donnees/sedimentologie.html
+    - lien : https://diffusion.shom.fr/expertises-formation.html
+    - lien : https://diffusion.shom.fr/expertises-formation/jeux-de-donnees-test-s-100.html
+    - lien : https://diffusion.shom.fr/gan-et-avertissements-de-navigation.html
+    - lien : https://diffusion.shom.fr/gdprcookie/cookie/allow/
+    - lien : https://diffusion.shom.fr/help/help
+    - lien : https://diffusion.shom.fr/mageworx_searchsuiteautocomplete/ajax/index/
+    - lien : https://diffusion.shom.fr/marees/calcul-avance.html
+    - lien : https://diffusion.shom.fr/marees/courants-de-maree.html
+    - lien : https://diffusion.shom.fr/marees/horaires-des-marees.html
+    - lien : https://diffusion.shom.fr/marees/observations.html
+- ressource « Service de téléchargement - Balisage maritime (aides à la navigation) » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/BALISAGE_PACK_DL/prepackage/BALISAGE/file/BALISAGE.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/BALISAGE_PACK_DL/prepackage/BALISAGE/file/BALISAGE.7z
+  - téléchargée : 3.5M, application/x-7z-compressed
+  - vecteur `aisatn` : 5 objets dans l'emprise
+  - vecteur `MORFAC` : 13 objets dans l'emprise
+  - vecteur `BOYLAT` : 11 objets dans l'emprise
+  - vecteur `BCNLAT` : 13 objets dans l'emprise
+  - vecteur `TOPMAR` : 31 objets dans l'emprise
+  - vecteur `DAYMAR` : 1 objets dans l'emprise
+  - vecteur `BOYCAR` : 5 objets dans l'emprise
+  - vecteur `BOYSAW` : 1 objets dans l'emprise
+  - vecteur `LIGHTS` : 50 objets dans l'emprise
+  - vecteur `SISTAT` : 5 objets dans l'emprise
+  - vecteur `LNDMRK` : 27 objets dans l'emprise
+  - vecteur `FOGSIG` : 2 objets dans l'emprise
+  - vecteur `BOYSPP` : 1 objets dans l'emprise
+  - vecteur `BCNCAR` : 2 objets dans l'emprise
+  - vecteur `SILTNK` : 5 objets dans l'emprise
+  - vecteur `RTPBCN` : 1 objets dans l'emprise
+  - vecteur `BCNSPP` : 9 objets dans l'emprise
+  - vecteur `PILPNT` : 5 objets dans l'emprise
+  - vecteur `tn-w_buoy_mooring` : 13 objets dans l'emprise
+  - vecteur `tn-w_beacon_silo_tank` : 5 objets dans l'emprise
+  - vecteur `tn-w_buoy_safe_water` : 1 objets dans l'emprise
+  - vecteur `tn-w_beacon_cardinal` : 2 objets dans l'emprise
+  - vecteur `tn-w_beacon_pile` : 5 objets dans l'emprise
+  - vecteur `tn-w_buoy_lateral` : 11 objets dans l'emprise
+  - vecteur `tn-w_beacon_special_purpose` : 9 objets dans l'emprise
+  - vecteur `tn-w_buoy_cardinal` : 5 objets dans l'emprise
+  - vecteur `tn-w_beacon_lateral` : 13 objets dans l'emprise
+  - vecteur `tn-w_buoy_special_purpose` : 1 objets dans l'emprise
+  - vecteur `tn-w_beacon_landmark` : 27 objets dans l'emprise
+- ressource « BALISAGE_BDD_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « BALISAGE_BDD_WFS:vegatn » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:aisatn » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:bcncar » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:bcnisd » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:bcnlat » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:bcnspp » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boycar » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boyinb » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boyisd » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boylat » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boysaw » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:boyspp » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:daymar » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:fogsig » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:forstc » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:lights » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:lndmrk » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:morfac » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:newobj » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:ofsplf » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:pilpnt » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:pylons » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:radsta » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:rdosta » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:rtpbcn » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:siltnk » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:sistat » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:sistaw » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « BALISAGE_BDD_WFS:topmar » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais
+- licence : lov2 · mis à jour : 2026-07-29T08:47:35+00:00
+- ressource « Service de téléchargement - Atlas de courants de marée 2D au format netcdf - Pas de Calais » (netcdf4 - cf convention v1.8, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS_PACK_DL/prepackage/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/file/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS_PACK_DL/prepackage/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/file/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS.7z
+  - téléchargée : 83M, application/x-7z-compressed
+  - netCDF conservé : ATLASDYN-SURF_TELEMAC3D-SURF_R1121200_CALAIS-557-250M-5min.nc
+
+## epaves-et-obstructions-repertoriees-par-le-shom
+- licence : cc-by-sa · mis à jour : 2026-02-17T00:00:00+00:00
+- ressource « EPAVES_BDD_WLD_WGS84G_WMS » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « EPAVES_BDD_WFS:obstrn » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « Service de téléchargement Epaves et obstructions répertoriées par le Shom » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/EPAVES-PACK_DL/prepackage/EPAVES_PACK/file/EPAVES_PACK.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/EPAVES-PACK_DL/prepackage/EPAVES_PACK/file/EPAVES_PACK.7z
+  - téléchargée : 2.4M, application/x-7z-compressed
+  - vecteur `WRECKS_DIFF` : 91 objets dans l'emprise
+  - vecteur `OBSTRN_DIFF` : 104 objets dans l'emprise
+- ressource « EPAVES_BDD_WFS:wrecks » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## @Limite terre-mer
+- jeu `limite-terre-mer-1`
+- licence : lov2 · mis à jour : 2026-12-13T15:01:57.467000+00:00
+- ressource « Portail d'information géographique du Shom » (www:link-1.0-http--link, 0 Kio) : https://data.shom.fr/ → 200 text/html 0 https://data.shom.fr/
+  - téléchargée : 4.0K, text/html
+- ressource « Service de téléchargement de la Limite terre-mer - France métropolitaine » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LIMTM_PACK_DL/prepackage/Limite_terre_mer_France_metropolitaine/file/Limite_terre_mer_France_metropolitaine.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/LIMTM_PACK_DL/prepackage/Limite_terre_mer_France_metropolitaine/file/Limite_terre_mer_France_metropolitaine.7z
+  - téléchargée : 244M, application/x-7z-compressed
+  - vecteur `Limite_terre-mer_France_metropolitaine_polygones` : 123 objets dans l'emprise
+  - vecteur `Limite_terre-mer_France_metropolitaine_ligne` : 462 objets dans l'emprise
+  - vecteur `Limite_terre-mer_France_metropolitaine_fermeturesLIMAR` : 7 objets dans l'emprise
+- ressource « LIMTM_3857_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « LIMTM_2154_WFS:limite_terre_mer_france_metropolitaine_polygones » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « LIMTM_2154_WFS:limite_terre_mer_france_metropolitaine_ligne » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « LIMTM_2154_WFS:limite_terre_mer_france_metropolitaine_fermetureslimar » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## @Informations portuaires
+- jeu `informations-portuaires-1`
+- licence : lov2 · mis à jour : 2026-12-13T13:05:50.555000+00:00
+- ressource « Portail d'information géographique du Shom » (www:link-1.0-http--link, 0 Kio) : https://data.shom.fr/ → 200 text/html 0 https://data.shom.fr/
+  - téléchargée : 4.0K, text/html
+- ressource « Service de téléchargement des ports » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/INFORMATIONS_PORTUAIRES_PACK_DL/prepackage/PORTS/file/PORTS.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/INFORMATIONS_PORTUAIRES_PACK_DL/prepackage/PORTS/file/PORTS.7z
+  - téléchargée : 716K, application/x-7z-compressed
+  - vecteur `HRBFAC_point` : 15 objets dans l'emprise
+  - vecteur `SMCFAC_point` : 3 objets dans l'emprise
+  - vecteur `BERTHS_point` : 12 objets dans l'emprise
+  - vecteur `RSCSTA_point` : 1 objets dans l'emprise
+  - vecteur `CRANES_point` : 12 objets dans l'emprise
+  - vecteur `BUISGL_point` : 2 objets dans l'emprise
+  - vecteur `GRIDRN_polygon` : 1 objets dans l'emprise
+  - vecteur `PILBOP_point` : 2 objets dans l'emprise
+- ressource « Espace de diffusion du Shom » (www:link-1.0-http--link, 0 Kio) : https://diffusion.shom.fr → 200 text/html; charset=UTF-8 0 https://diffusion.shom.fr/
+  - téléchargée : 144K, text/html
+    - lien : https://data.shom.fr/
+    - lien : https://diffusion.shom.fr/
+    - lien : https://diffusion.shom.fr/Licences
+    - lien : https://diffusion.shom.fr/accessibilite/
+    - lien : https://diffusion.shom.fr/captcha/refresh/
+    - lien : https://diffusion.shom.fr/carte_revendeurs
+    - lien : https://diffusion.shom.fr/cartes/assemblages-cartographiques.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-marines.html
+    - lien : https://diffusion.shom.fr/cartes/cartes-speciales-aem.html
+    - lien : https://diffusion.shom.fr/catalogsearch/result/
+    - lien : https://diffusion.shom.fr/catalogues
+    - lien : https://diffusion.shom.fr/cgv
+    - lien : https://diffusion.shom.fr/connector/launch/Sirenevalidation
+    - lien : https://diffusion.shom.fr/connector/launch/Vatnumbervalidation
+    - lien : https://diffusion.shom.fr/contact/
+    - lien : https://diffusion.shom.fr/cookie-settings/
+    - lien : https://diffusion.shom.fr/customer/account/confirmation/
+    - lien : https://diffusion.shom.fr/customer/account/createpost/
+    - lien : https://diffusion.shom.fr/customer/account/forgotpasswordpost/
+    - lien : https://diffusion.shom.fr/customer/account/loginPost/
+    - lien : https://diffusion.shom.fr/donnees-personnelles
+    - lien : https://diffusion.shom.fr/donnees-personnelles/
+    - lien : https://diffusion.shom.fr/donnees/altimetrie-littorale.html
+    - lien : https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales.html
+    - lien : https://diffusion.shom.fr/donnees/bathymerie.html
+    - lien : https://diffusion.shom.fr/donnees/donnees-historiques.html
+    - lien : https://diffusion.shom.fr/donnees/geophysique.html
+    - lien : https://diffusion.shom.fr/donnees/limites-maritimes.html
+    - lien : https://diffusion.shom.fr/donnees/references-verticales.html
+    - lien : https://diffusion.shom.fr/donnees/sedimentologie.html
+    - lien : https://diffusion.shom.fr/expertises-formation.html
+    - lien : https://diffusion.shom.fr/expertises-formation/jeux-de-donnees-test-s-100.html
+    - lien : https://diffusion.shom.fr/gan-et-avertissements-de-navigation.html
+    - lien : https://diffusion.shom.fr/gdprcookie/cookie/allow/
+    - lien : https://diffusion.shom.fr/help/help
+    - lien : https://diffusion.shom.fr/mageworx_searchsuiteautocomplete/ajax/index/
+    - lien : https://diffusion.shom.fr/marees/calcul-avance.html
+    - lien : https://diffusion.shom.fr/marees/courants-de-maree.html
+    - lien : https://diffusion.shom.fr/marees/horaires-des-marees.html
+    - lien : https://diffusion.shom.fr/marees/observations.html
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WMSV » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 312K, text/xml
+    - lien : http://services.data.shom.fr/wms/v?
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?SERVICE=WMS&amp;
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_CARTES_MARINES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ARCHIVES_MINUTES_ANCIENNES_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.Baseline
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.AgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContiguousZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.ContinentalShelf
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.EconomicExclusiveZone
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.NonAgreedMaritimeBoundary
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=AU.MaritimeBoundary.TerritorialSea
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BALISAGE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=BATHYELLI_ZH_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=CABLES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=COURANTS2D_WMSV_VMAX
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_CLASS_ZONES_MAR_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DAM_LIMIT_CAT_NAVIGATION_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DELMAR_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DST_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=DUNES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=EPAVES_BDD_WLD_WGS84G_WMS
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=ESPACES_MARITIMES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GE.GeomorphologicFeature.Natural.SubMarineDunes
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GEOPHY_STATIONS_MAG_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=GN.GeographicalName
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=INFORMATIONS_PORTUAIRES_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1970-1990_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_1990-2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_APRES_2005_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LEVES_BATHY_AVANT_1970_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_PECHE_BDD_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_SALURE_EAUX_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITES_TRANSVERSALES_MER_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMITE_INSCRIPTION_MARITIME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=LIMTM_3857_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_INF_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_ME_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_SUP_BDD_4326_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=MARNAGE_VE_WMSV
+    - lien : https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image%2Fpng&amp;width=20&amp;height=20&amp;layer=NDF_BDD_WLD_WGS84G_WMS
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:smcfac_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:berths_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:buisgl_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:chkpnt_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:cranes_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:cranes_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:flodoc_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:gridrn_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:hrbare_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:hrbfac_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:hrbfac_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:hulkes_polygon » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:oilbar_line » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:pilbop_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:rscsta_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+- ressource « INFORMATIONS_PORTUAIRES_BDD_WFS:smcfac_point » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## @Trait de côte Histolitt
+- jeu `trait-de-cote-histolitt`
+- licence : lov2 · mis à jour : 2026-12-08T15:34:25.754000+00:00
+- ressource « Portail d'information géographique du Shom » (www:link-1.0-http--link, 0 Kio) : https://data.shom.fr/ → 200 text/html 0 https://data.shom.fr/
+  - téléchargée : 4.0K, text/html
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Guyane » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_GUY_V1/file/TCH_GUY_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_GUY_V1/file/TCH_GUY_V1.7z
+  - téléchargée : 284K, application/x-7z-compressed
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Guadeloupe » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_GUA_V1/file/TCH_GUA_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_GUA_V1/file/TCH_GUA_V1.7z
+  - téléchargée : 1.4M, application/x-7z-compressed
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Martinique » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_MAR_V1/file/TCH_MAR_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_MAR_V1/file/TCH_MAR_V1.7z
+  - téléchargée : 600K, application/x-7z-compressed
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Mayotte » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_MAY_V1/file/TCH_MAY_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_MAY_V1/file/TCH_MAY_V1.7z
+  - téléchargée : 312K, application/x-7z-compressed
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Métropole » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_FRA_V2/file/TCH_FRA_V2.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_FRA_V2/file/TCH_FRA_V2.7z
+  - téléchargée : 44M, application/x-7z-compressed
+  - vecteur `TCH` : 29 objets dans l'emprise
+  - vecteur `SR.Shoreline_FRA` : 29 objets dans l'emprise
+- ressource « Service de téléchargement du trait de côte HISTOLITT® Saint Pierre et Miquelon » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_SPM_V1/file/TCH_SPM_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_SPM_V1/file/TCH_SPM_V1.7z
+  - téléchargée : 656K, application/x-7z-compressed
+- ressource « Service de téléchargement du trait de côte HISTOLITT® La Réunion » (shp, 0 Kio) : https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_REU_V1/file/TCH_REU_V1.7z → 200 application/x-7z-compressed 0 https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/TCH-PACK_DL/prepackage/TCH_REU_V1/file/TCH_REU_V1.7z
+  - téléchargée : 236K, application/x-7z-compressed
+- ressource « TCH-LINE_PYR-PNG_WLD_3857_WMSR » (wms, 0 Kio) : https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wms/r?service=WMS&request=GetCapabilities&version=1.3.0
+  - téléchargée : 304K, text/xml
+    - lien : http://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=MNT_MAY100m_HOMONIM_WGS84.xml
+    - lien : http://shom.fr
+    - lien : http://wxs-shom-fr.shom3.svc.meshcore.net
+    - lien : https://services.data.shom.fr/INSPIRE/wms/r?
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYELLI_2_1.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_ETAT_PNH.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_BOR_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_MOO_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHARUU_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_LIDAR_POLYNESIE_TAHITI_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_CORSE_2017_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2011.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_LR_2014_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_MORBIHAN_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_NHDF_2016_2018.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_L3D_MAR_PNMI_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_RANCE_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LIDAR_ROCHES_DOUVRES_BARNOUIC_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_BZH_2018_2021.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_EPARSES_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_FINISTR_2014.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_GUAD_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_LR_2009.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MART_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_MAYOT_2012.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_NAQ_2020_2022.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_PACA_2015.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_REUNION_2016.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_SPM_2023.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STBARTH_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BATHYMETRIE_LITTO3D_STMARTIN_2019.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_CABLES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_CLASS_ZONES_MAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DAM_LIMITE_CAT_NAVIGATION.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DELMAR.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_DST.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_EPAVES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_ESPACES_MARITIMES.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LIM.xml
+    - lien : https://services.data.shom.fr/geonetwork/INSPIRE?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;Id=BDML_LIMITE_LSE.xml
+- ressource « TCH-LINE_BDD_WLD_WGS84G_WFS:tch_complet_wfs_3857 » (wfs, 0 Kio) : https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0 → 200 text/xml 0 https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0
+  - téléchargée : 240K, text/xml
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUCHE_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_COUVERTURE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS
+    - lien : http://wxs.shom.fr/datastore/ANNUEL_ZONES_CHAPITRES_CONTROLE_WFS1
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_CARTES_MARINES_GRILLES6
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES3
+    - lien : http://wxs.shom.fr/datastore/ARCHIVES_MINUTES_ANCIENNES_GRILLES4
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/BALISAGE_BDD_WFS11
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/CABLES_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE
+    - lien : http://wxs.shom.fr/datastore/CARTES_MARINES_GRILLE344
+    - lien : http://wxs.shom.fr/datastore/COPERNICUS
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX
+    - lien : http://wxs.shom.fr/datastore/COURANTS2D_WFS_VMAX2
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_CLASS_ZONES_MAR_WFS1
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS
+    - lien : http://wxs.shom.fr/datastore/DAM_LIMIT_CAT_NAVIGATION_WFS1
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS17
+    - lien : http://wxs.shom.fr/datastore/DELMAR_BDD_WFS18
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DST_BDD_WFS3
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/DUNES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/EPAVES_BDD_WFS8
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS
+    - lien : http://wxs.shom.fr/datastore/ESPACES_MARITIMES_BDD_WFS1
+    - lien : http://wxs.shom.fr/datastore/ETAT_PNH_WFS1
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS
+    - lien : http://wxs.shom.fr/datastore/GEOPHY_STATIONS_MAG_WFS2
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER
+    - lien : http://wxs.shom.fr/datastore/GRILLES_CARTES_PAPIER534
+
+## SHOM : emprises des levés (WFS) et Litto3D
+- LEVES_BATHY_APRES_2005_WFS:leves_bathy_apres_2005 : 21 levés · champs : ["id_md","image","instrument","name","pgid","sonde","surend","sursta","tecsou","timestamp","zmax","zmin"]
+- LEVES_BATHY_1990-2005_WFS:leves_bathy_1990-2005 : échec
+- LEVES_BATHY_1970-1990_WFS:leves_bathy_1970-1990 : échec
+- LEVES_BATHY_AVANT_1970_WFS:leves_bathy_avant_1970 : 14 levés · champs : ["id_md","image","instrument","name","pgid","sonde","surend","sursta","tecsou","timestamp","zmax","zmin"]
+- prépaquets BATHYMETRIE_L3D_MAR_NHDF_2016_2018_PACK_DL : absent
+- prépaquets L3D_MAR_NHDF_2016_2018_PACK_DL : {"productName":"L3D_MAR_NHDF_2016_2018_PACK_DL","cdaId":null,"entrepotId":2098353,"prepackageResources":[{"prepackageName":"0370_6965","metadataIds":["BATHYMETRIE_L3D_MAR_NHDF_2016_2018_PREPAQUET_0370_6965.xml"]},{"prepackageName":"0375_6850","metadataIds":["BATHYMETRIE_L3D_MAR_NHDF_2016_2018_PREPAQ
+- prépaquets LITTO3D_NHDF_2016_2018_PACK_DL : absent
+- prépaquets L3D_LIDAR_NHDF_2016_2018_PACK_DL : absent
+
+## IGN BD TOPO (bâtiments)
+- 60535 bâtiments · 4.2M compressé
+
+## IGN BD TOPO (bassins, quais, digues, limite terre-mer)
+- surface_hydrographique : 566 objets · natures : {"Canal":6,"Ecoulement naturel":10,"Inconnue":8,"Marais":2,"Mare":41,"Plan d'eau de gravière":2,"Retenue":314,"Retenue-bassin portuaire":5,"Réservoir-bassin":139,"Réservoir-bassin d'orage":39}
+- construction_lineaire : 800 objets · natures : {"Autre ligne descriptive":43,"Barrage":11,"Clôture":82,"Mur":37,"Mur anti-bruit":10,"Mur de soutènement":26,"Pont":481,"Quai":68,"Ruines":29,"Tunnel":13}
+- construction_surfacique : 49 objets · natures : {"Cale":1,"Ecluse":3,"Pont":45}
+- limite_terre_mer : 147 objets · natures : {"?":147}
+
+## OpenStreetMap (marques, feux, ouvrages portuaires)
+- serveur : https://overpass.kumi.systems/api/interpreter
+- 491 éléments · dont 203 marques
+
+- fonds-pbma.asc : grille HOMONIM (zéro hydrographique) pour le compilateur
+## Erreurs
+```
+  -> `AIVector'
+  -> `HTTP'
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Buoy). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Beacon). Skipping newer ones
+ERROR 1: Input file /tmp/tmp.fQQoUJ35yI/x-atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais-1/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/ATLASDYN-SURF_TELEMAC3D-SURF_R1121100_DUNKERQUE-557-250M-5min.nc has no raster bands.
+ERROR 1: Input file /tmp/tmp.fQQoUJ35yI/x-atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais-1/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/ATLASDYN-SURF_TELEMAC3D-SURF_R1121200_CALAIS-557-250M-5min.nc has no raster bands.
+ERROR 1: Input file /tmp/tmp.fQQoUJ35yI/x-atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais-1/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/ATLASDYN-SURF_TELEMAC3D-SURF_R1121000_PAS-DE-CALAIS-557-500M-5min.nc has no raster bands.
+ERROR 1: Input file /tmp/tmp.fQQoUJ35yI/x-atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais-1/ATLASCOURANTS2D_NETCDF_PAS_DE_CALAIS/ATLASDYN-SURF_TELEMAC3D-SURF_R1121300_BOULOGNE-557-250M-5min.nc has no raster bands.
+ERROR 1: Layer 'obstrn' does not already exist in the output dataset, and cannot be created by the output driver.
+ERROR 1: Terminating translation prematurely after failed
+translation of layer obstrn (use -skipfailures to skip errors)
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+Warning 1: Field '#Identifier' already exists. Renaming it as '#Identifier2'
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+Warning 1: Field with same name (description) already exists in (Shoreline). Skipping newer ones
+curl: (22) The requested URL returned error: 401
+curl: (22) The requested URL returned error: 401
+curl: (22) The requested URL returned error: 401
+curl: (22) The requested URL returned error: 401
+curl: (22) The requested URL returned error: 401
+curl: (22) The requested URL returned error: 502
+```
+
+## Fichiers produits
+- brut/ATLASDYN-SURF_TELEMAC3D-SURF_R1121200_CALAIS-557-250M-5min.nc (3880 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-1.xml (2 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-10.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-11.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-12.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-13.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-14.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-15.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-16.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-17.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-18.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-19.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-2.xml (144 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-20.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-21.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-22.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-23.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-24.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-25.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-26.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-27.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-28.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-29.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-30.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-31.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-32.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-33.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-4.xml (312 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-5.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-6.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-7.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-8.xml (239 Kio)
+- brut/balisage-maritime-aides-a-la-navigation-9.xml (239 Kio)
+- brut/epaves-et-obstructions-repertoriees-par-le-shom-1.xml (312 Kio)
+- brut/epaves-et-obstructions-repertoriees-par-le-shom-2.xml (239 Kio)
+- brut/epaves-et-obstructions-repertoriees-par-le-shom-4.xml (239 Kio)
+- brut/informations-portuaires-1-1.xml (2 Kio)
+- brut/informations-portuaires-1-10.xml (239 Kio)
+- brut/informations-portuaires-1-11.xml (239 Kio)
+- brut/informations-portuaires-1-12.xml (239 Kio)
+- brut/informations-portuaires-1-13.xml (239 Kio)
+- brut/informations-portuaires-1-14.xml (239 Kio)
+- brut/informations-portuaires-1-15.xml (239 Kio)
+- brut/informations-portuaires-1-16.xml (239 Kio)
+- brut/informations-portuaires-1-17.xml (239 Kio)
+- brut/informations-portuaires-1-18.xml (239 Kio)
+- brut/informations-portuaires-1-19.xml (239 Kio)
+- brut/informations-portuaires-1-20.xml (239 Kio)
+- brut/informations-portuaires-1-3.xml (144 Kio)
+- brut/informations-portuaires-1-4.xml (312 Kio)
+- brut/informations-portuaires-1-5.xml (239 Kio)
+- brut/informations-portuaires-1-6.xml (239 Kio)
+- brut/informations-portuaires-1-7.xml (239 Kio)
+- brut/informations-portuaires-1-8.xml (239 Kio)
+- brut/informations-portuaires-1-9.xml (239 Kio)
+- brut/leves-bathymetriques-1.json (41 Kio)
+- brut/leves-bathymetriques-10.xml (239 Kio)
+- brut/leves-bathymetriques-11.xml (239 Kio)
+- brut/leves-bathymetriques-12.xml (239 Kio)
+- brut/leves-bathymetriques-2.json (28 Kio)
+- brut/leves-bathymetriques-3.json (33 Kio)
+- brut/leves-bathymetriques-4.json (40 Kio)
+- brut/leves-bathymetriques-5.xml (312 Kio)
+- brut/leves-bathymetriques-6.xml (239 Kio)
+- brut/leves-bathymetriques-7.xml (312 Kio)
+- brut/leves-bathymetriques-8.xml (312 Kio)
+- brut/leves-bathymetriques-9.xml (312 Kio)
+- brut/limite-terre-mer-1-1.xml (2 Kio)
+- brut/limite-terre-mer-1-3.xml (312 Kio)
+- brut/limite-terre-mer-1-4.xml (239 Kio)
+- brut/limite-terre-mer-1-5.xml (239 Kio)
+- brut/limite-terre-mer-1-6.xml (239 Kio)
+- brut/litto3d-partie-maritime-normandie-et-hauts-de-france-2016-2018-1.xml (301 Kio)
+- brut/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1-1.xml (301 Kio)
+- brut/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1-4.xml (2 Kio)
+- brut/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1-5.xml (144 Kio)
+- brut/prepack__L3D_MAR_NHDF_2016_2018_PACK_DL.json (33 Kio)
+- brut/trait-de-cote-histolitt-1.xml (2 Kio)
+- brut/trait-de-cote-histolitt-10.xml (239 Kio)
+- brut/trait-de-cote-histolitt-9.xml (301 Kio)
+- brut/wfs__LEVES_BATHY_APRES_2005_WFS.json (1563 Kio)
+- brut/wfs__LEVES_BATHY_AVANT_1970_WFS.json (110 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BCNCAR.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BCNLAT.geojson (8 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BCNSPP.geojson (6 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BOYCAR.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BOYLAT.geojson (6 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BOYSAW.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__BOYSPP.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__DAYMAR.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__FOGSIG.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__LIGHTS.geojson (23 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__LNDMRK.geojson (15 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__MORFAC.geojson (8 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__PILPNT.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__RTPBCN.geojson (0 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__SILTNK.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__SISTAT.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__TOPMAR.geojson (8 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__aisatn.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__balisage.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_cardinal.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_landmark.geojson (15 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_lateral.geojson (7 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_pile.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_silo_tank.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_beacon_special_purpose.geojson (5 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_buoy_cardinal.geojson (3 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_buoy_lateral.geojson (6 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_buoy_mooring.geojson (7 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_buoy_safe_water.geojson (1 Kio)
+- decoupe/balisage-maritime-aides-a-la-navigation__tn-w_buoy_special_purpose.geojson (1 Kio)
+- decoupe/epaves-et-obstructions-repertoriees-par-le-shom__EpavesObstructions.geojson (50 Kio)
+- decoupe/epaves-et-obstructions-repertoriees-par-le-shom__OBSTRN_DIFF.geojson (42 Kio)
+- decoupe/epaves-et-obstructions-repertoriees-par-le-shom__WRECKS_DIFF.geojson (46 Kio)
+- decoupe/fonds-pbma.asc (1467 Kio)
+- decoupe/fonds-pbma.asc.aux.xml (0 Kio)
+- decoupe/fonds-pbma.prj (0 Kio)
+- decoupe/ign__batiments.geojson.gz (4244 Kio)
+- decoupe/ign__construction_lineaire.geojson (676 Kio)
+- decoupe/ign__construction_surfacique.geojson (49 Kio)
+- decoupe/ign__limite_terre_mer.geojson (494 Kio)
+- decoupe/ign__surface_hydrographique.geojson (1494 Kio)
+- decoupe/informations-portuaires-1__BERTHS_point.geojson (3 Kio)
+- decoupe/informations-portuaires-1__BUISGL_point.geojson (1 Kio)
+- decoupe/informations-portuaires-1__CRANES_point.geojson (3 Kio)
+- decoupe/informations-portuaires-1__GRIDRN_polygon.geojson (1 Kio)
+- decoupe/informations-portuaires-1__HRBFAC_point.geojson (4 Kio)
+- decoupe/informations-portuaires-1__PILBOP_point.geojson (1 Kio)
+- decoupe/informations-portuaires-1__RSCSTA_point.geojson (0 Kio)
+- decoupe/informations-portuaires-1__SMCFAC_point.geojson (1 Kio)
+- decoupe/limite-terre-mer-1__Limite_terre-mer_France_metropolitaine_fermeturesLIMAR.geojson (2 Kio)
+- decoupe/limite-terre-mer-1__Limite_terre-mer_France_metropolitaine_ligne.geojson (1623 Kio)
+- decoupe/limite-terre-mer-1__Limite_terre-mer_France_metropolitaine_polygones.geojson (4172 Kio)
+- decoupe/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1__MNT_ATL100m_HOMONIM_WGS84_NM_ZNEG.tif (221 Kio)
+- decoupe/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1__MNT_ATL100m_HOMONIM_WGS84_NM_ZNEG.tif.aux.xml (0 Kio)
+- decoupe/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1__MNT_ATL100m_HOMONIM_WGS84_PBMA_ZNEG.tif (141 Kio)
+- decoupe/mnt-bathymetrique-de-facade-atlantique-projet-homonim-1__MNT_ATL100m_HOMONIM_WGS84_PBMA_ZNEG.tif.aux.xml (0 Kio)
+- decoupe/osm__marine.json (558 Kio)
+- decoupe/trait-de-cote-histolitt__SR.Shoreline_FRA.geojson (344 Kio)
+- decoupe/trait-de-cote-histolitt__TCH.geojson (340 Kio)

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "BOYSAW",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000003658500001", "POSACC": null, "OBJNAM": "DKA", "NOBJNM": null, "INFORM": null, "NINFOM": null, "numald": "5900098", "PERSTA": null, "PEREND": null, "BOYSHP": 4, "COLOUR": "3,1", "COLPAT": "2", "STATUS": null, "aisatn": null, "daymar": null, "topmar": "FR000003658900001", "fogsig": null, "radsta": null, "rtpbcn": null, "rdosta": null, "sistat": null, "sistaw": null, "lights": "FR000003658800001" }, "geometry": { "type": "Point", "coordinates": [ 1.95, 51.0428333 ] } }
+]
+}

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "RSCSTA_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000000681100003", "CATRSC": "1", "PEREND": null, "PERSTA": null, "STATUS": null, "OBJNAM": "Calais" }, "geometry": { "type": "Point", "coordinates": [ 1.868434342171711, 50.969629848149239 ] } }
+]
+}
