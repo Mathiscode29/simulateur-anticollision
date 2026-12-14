@@ -14,6 +14,9 @@
 
 Les ENC du SHOM et de l'UKHO ne sont pas utilisées (données non libres).
 
+| Douvres (V4.1) : bâti, château, ouvrages, jetées et digues du port | © contributeurs OpenStreetMap, ODbL 1.0 (étape « ouvrages » de l'Action, zone `dov`) ; hauteurs des bâtiments estimées selon le type (maison 7 m, immeuble 14 m…), OSM ne les donnant presque jamais | `douvres-osm.ts` (généré par `scripts/cartes/compiler-ouvrages.ts`) |
+| Calais vu du détroit (V4.1) | Bâti BD TOPO et ouvrages OSM de la carte de Calais | `calais-bati.ts`, `calais-ouvrages.ts` |
+
 ## Ce qui est modélisé
 
 - Géoréférencement : plan local équirectangulaire autour de 51°00'N 001°30'E (erreur d'échelle < 0,5 % sur la zone).

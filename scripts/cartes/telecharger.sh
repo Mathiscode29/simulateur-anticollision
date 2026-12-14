@@ -14,6 +14,9 @@ case "$ZONE" in
   cal) S=50.92; N=51.10; W=1.60; E=2.05; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-pas-de-calais; NC='*CALAIS*'; PAYS=fr ;;
   # Southampton : Solent oriental (Spithead), Cowes, Southampton Water, Test et Itchen (src/core/charts/southampton.ts)
   sot) S=50.62; N=50.93; W=-1.52; E=-0.88; PAYS=uk ;;
+  # Douvres : ville, Eastern et Western Docks, falaises (sur la carte du Pas-de-Calais, src/core/charts/pasdecalais.ts) ;
+  # seuls les ouvrages et bâtiments OSM sont téléchargés (étape ouvrages), les fonds et la côte venant de la carte du détroit
+  dov) S=51.08; N=51.16; W=1.20; E=1.42; PAYS=ouvrages ;;
   *) echo "Zone inconnue : $ZONE" >&2; exit 1 ;;
 esac
 
@@ -21,8 +24,8 @@ mkdir -p "$OUT/brut" "$OUT/decoupe"
 TMP="$(mktemp -d)"; R="$OUT/RAPPORT.md"
 UA="simulateur-anticollision (GitHub Actions)"
 MAXMO=800   # on ne télécharge pas une ressource plus lourde (Mo)
-# étapes à exécuter (variable ETAPES, toutes par défaut) : datagouv emprises ign osm sondes litto3d
-ETAPES="${ETAPES:-datagouv emprises ign osm sondes litto3d}"
+# étapes à exécuter (variable ETAPES, toutes par défaut) : datagouv emprises ign osm ouvrages sondes litto3d
+ETAPES="${ETAPES:-datagouv emprises ign osm ouvrages sondes litto3d}"
 etape() { [[ " $ETAPES " == *" $1 "* ]]; }
 
 log() { echo "$*" | tee -a "$R"; }
@@ -261,6 +264,25 @@ t=$(ls "$OUT"/decoupe/*HOMONIM*PBMA*.tif 2>/dev/null | head -1)
 [ -n "$t" ] && gdal_translate -q -of AAIGrid "$t" "$OUT/decoupe/fonds-pbma.asc" && log "- fonds-pbma.asc : grille HOMONIM (zéro hydrographique) pour le compilateur"
 
 fi # fin Overpass (zones françaises ; au Royaume-Uni, OSM vient des extraits Geofabrik)
+
+# --- ouvrages du port pour la vue extérieure (toutes zones) : grues, réservoirs, silos, cheminées, tours, gares maritimes,
+# terre-pleins portuaires ; à Douvres (pas de BD TOPO), aussi les bâtiments, quais et falaises (Overpass, ODbL 1.0)
+if etape ouvrages || [ "$PAYS" = ouvrages ]; then
+log "## OpenStreetMap (ouvrages portuaires pour la vue extérieure)"
+B="($S,$W,$N,$E)"
+Q="[out:json][timeout:600];(nwr[\"man_made\"~\"^(crane|storage_tank|silo|chimney|tower|gantry|mast|water_tower|lighthouse|bunker_silo)$\"]$B;nwr[\"seamark:type\"~\"^(crane|building|landmark|silo_tank)$\"]$B;nwr[\"amenity\"=\"ferry_terminal\"]$B;nwr[\"landuse\"=\"port\"]$B;nwr[\"building\"][\"height\"]$B;nwr[\"building\"][\"building:levels\"]$B;"
+[ "$PAYS" = ouvrages ] && Q="$Q way[\"building\"]$B;way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]$B;way[\"natural\"~\"^(cliff|coastline)$\"]$B;nwr[\"historic\"=\"castle\"]$B;"
+Q="$Q);out body geom;"
+ok=""
+for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass-api.de/api/interpreter; do
+  if curl -sSL --fail -A "$UA" --max-time 900 --data-urlencode "data=$Q" -o "$OUT/decoupe/osm__ouvrages.json" "$srv" 2>>"$TMP/err.log" && jq -e '.elements' "$OUT/decoupe/osm__ouvrages.json" >/dev/null 2>&1; then ok=1; log "- serveur : $srv"; break; fi
+  sleep 30
+done
+if [ -n "$ok" ]; then
+  log "- osm__ouvrages.json : $(jq '.elements|length' "$OUT/decoupe/osm__ouvrages.json") éléments · man_made : $(jq -c '[.elements[].tags.man_made|select(.)]|group_by(.)|map({(.[0]):length})|add' "$OUT/decoupe/osm__ouvrages.json" | cut -c1-400) · bâtiments : $(jq '[.elements[]|select(.tags.building)]|length' "$OUT/decoupe/osm__ouvrages.json")"
+else log "- échec Overpass"; rm -f "$OUT/decoupe/osm__ouvrages.json"; fi
+log ""
+fi
 
 log "## Erreurs"
 log '```'

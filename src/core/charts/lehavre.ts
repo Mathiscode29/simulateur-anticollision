@@ -6,15 +6,18 @@
  *  - feux et bouée LHA : NGA Pub. 114 (2016), domaine public ;
  *  - repères de la ville : église Saint-Joseph (107 m, 49°29'27,5"N 0°06'04"E, Wikipedia / Structurae), hôtel de ville (≈ 72 m),
  *    Porte Océane, sémaphore (hauteurs : pss-archi), pont de Normandie (pylônes de 214,77 m, travée de 856 m, Structurae) ;
- *  - Port 2000 : quai du Havre de 4,2 km (HAROPA) ; géométrie des bassins retracée schématiquement ;
+ *  - Port 2000 : darse et quai du Havre relevés sur la limite terre-mer IGN / SHOM (V4.1) ; avant-port et bassins schématiques ;
+ *  - bâti : IGN BD TOPO (emprises et hauteurs réelles, îlots de 80 m pour le petit bâti) ; ouvrages (réservoirs, grues) OSM ;
  *  - fonds (MNT HOMONIM, Litto3D © SHOM / IGN, sondes) et bouées : © SHOM, Licence Ouverte 2.0, voir lehavre-shom.ts (généré par scripts/cartes/compiler.ts).
  * Profondeurs draguées des bassins, zone d'attente et quartiers sont schématiques (non relevés) : carte non destinée à la navigation.
  */
-import type { ChartSource, Landmark, LL, UrbanZone } from './types';
+import type { ChartSource, Landmark, LL } from './types';
 import { P, dm } from './types';
 import { LH_LAND } from './lehavre-land';
 import { LH_BUOYS, LH_DEPTH, LH_TIDE } from './lehavre-shom';
 import { LH_DANGERS } from './lehavre-epaves';
+import { LH_BATI } from './lehavre-bati';
+import { LH_OUVRAGES } from './lehavre-ouvrages';
 
 const ll = (p: LL) => ({ lat: p[0], lon: p[1] });
 const N114 = 'NGA Pub. 114 (2016)';
@@ -31,7 +34,7 @@ const LH_AXIS: LL[] = [buoy('LHA'), mid('LH3', 'LH4'), mid('LH5', 'LH6'), mid('L
 const LH_INNER: LL[] = [[49.4832, 0.1000]];
 /** Accès à Port 2000 : se détache du chenal principal après LH 13/14, laisse la cardinale ouest LH 2000 à l'est, suit LH 17 … LH 20. */
 const P2_AXIS: LL[] = [mid('LH13', 'LH14'), mid('LH17', 'LH18'), mid('LH19', 'LH20'), [49.4638, 0.1030]];
-const P2_INNER: LL[] = [[49.4628, 0.1650]];
+const P2_INNER: LL[] = [[49.4600, 0.1300], [49.4560, 0.1650]];
 
 /** Bouées du SHOM, sans celles qui doublent un feu déjà décrit à la main (LHA, à moins de 150 m). */
 function shomBuoys(hand: ChartSource['marks']): ChartSource['marks'] {
@@ -40,27 +43,36 @@ function shomBuoys(hand: ChartSource['marks']): ChartSource['marks'] {
   return LH_BUOYS.filter((m) => !hand.some((h) => near(h, m)));
 }
 
-/** Portiques à conteneurs le long du quai du Havre (Port 2000), flèche relevée vers le bassin. */
+/** Quai du Havre (Port 2000), d'ouest en est : limite terre-mer IGN / SHOM (Licence Ouverte 2.0). */
+const P2_QUAY: LL[] = [[49.4628, 0.1290], [49.4617, 0.1363], [49.4587, 0.1579], [49.4559, 0.1785]];
+/**
+ * Portiques à conteneurs le long du quai du Havre, à 25 m en retrait du bord à quai, flèche relevée vers la darse.
+ * Leurs positions ne sont pas publiées en données ouvertes : espacement régulier d'environ 115 m, un poste sur quatre sans
+ * portique (positions approchées).
+ */
 function cranes(): Landmark[] {
   const out: Landmark[] = [];
-  for (let lo = 0.1150, i = 0; lo < 0.1680; lo += 0.0019, i++) {
-    if (i % 4 === 3) continue; // postes sans portique
-    out.push({ name: 'Portique', lat: 49.4660, lon: lo, kind: 'crane', w: 30, d: 30, h: 76, col: i % 2 ? '#2f6fa8' : '#d9d6cc', src: 'schématique' });
+  let i = 0;
+  for (let k = 0; k < P2_QUAY.length - 1; k++) {
+    const [la0, lo0] = P2_QUAY[k], [la1, lo1] = P2_QUAY[k + 1];
+    for (let lo = k ? lo0 : lo0 + 0.0008; lo < lo1 - 0.0006; lo += 0.0016, i++) {
+      if (i % 4 === 3) continue;
+      const lat = la0 + ((lo - lo0) / (lo1 - lo0)) * (la1 - la0) + 0.00022;
+      out.push({ name: 'Portique', lat: +lat.toFixed(5), lon: +lo.toFixed(5), kind: 'crane', w: 30, d: 30, h: 76, col: i % 2 ? '#2f6fa8' : '#d9d6cc', approx: true, src: 'quai : limite terre-mer IGN / SHOM ; portiques : positions approchées' });
+    }
   }
   return out;
 }
 
-const URBAN: UrbanZone[] = [
-  { name: 'Centre reconstruit (Perret)', pts: [[49.4880, 0.0955], [49.4872, 0.1150], [49.4985, 0.1160], [49.4985, 0.0960]], h: [14, 26], step: 100, col: '#d4cdbb' },
-  { name: 'Quartiers est', pts: [[49.4880, 0.1150], [49.4862, 0.1600], [49.5050, 0.1600], [49.4990, 0.1150]], h: [9, 18], step: 140, col: '#cbbfa8' },
-  { name: 'Sainte-Adresse', pts: [[49.4990, 0.0800], [49.4985, 0.0960], [49.5110, 0.1000], [49.5110, 0.0820]], h: [8, 14], step: 120, col: '#ddd4c2' },
-  { name: 'Zone portuaire', pts: [[49.4670, 0.1150], [49.4668, 0.1700], [49.4760, 0.2000], [49.4780, 0.1300]], h: [10, 22], step: 230, col: '#b9b4a8' },
-];
+/** Bâti réel (BD TOPO), sans les volumes doublant l'église Saint-Joseph décrite à la main. La hauteur BD TOPO sous-estime les tours
+ * (hôtel de ville 42 m au lieu de 72 m, Porte Océane 22 m au lieu de 47,5 m) : leurs amers décrits à la main sont conservés. */
+const nearHand = (b: Landmark) => Math.hypot(b.lat - 49.49097, (b.lon - 0.10111) * 0.65) < 0.0005;
+
 
 const LANDMARKS: Landmark[] = [
   { name: 'Église Saint-Joseph (tour-lanterne)', lat: 49.49097, lon: 0.10111, kind: 'tower', w: 20, d: 20, h: 107, col: '#cfc7b4', src: 'Wikipedia / Structurae (107 m)' },
   { name: 'Église Saint-Joseph (nef)', lat: 49.49097, lon: 0.10111, kind: 'bld', w: 48, d: 48, h: 24, col: '#cfc7b4', src: 'Wikipedia' },
-  { name: 'Hôtel de ville (tour)', lat: 49.4935, lon: 0.1073, kind: 'tower', w: 24, d: 16, h: 72, col: '#d6d0c0', approx: true, src: 'pss-archi / Skyscraper Center (72 m) ; position approchée' },
+  { name: 'Hôtel de ville (tour)', lat: 49.4943, lon: 0.1069, kind: 'tower', w: 24, d: 16, h: 72, col: '#d6d0c0', src: 'pss-archi / Skyscraper Center (72 m) ; position : emprise BD TOPO' },
   { name: 'Hôtel de ville (aile)', lat: 49.4932, lon: 0.1073, kind: 'bld', w: 140, d: 22, h: 15, rot: 90, col: '#d6d0c0', approx: true, src: 'position approchée' },
   { name: 'Porte Océane nord', lat: 49.4953, lon: 0.0962, kind: 'tower', w: 30, d: 16, h: 47.5, col: '#d8d2c2', approx: true, src: 'pss-archi (47,5 m) ; position approchée' },
   { name: 'Porte Océane sud', lat: 49.4938, lon: 0.0962, kind: 'tower', w: 30, d: 16, h: 47.5, col: '#d8d2c2', approx: true, src: 'pss-archi (47,5 m) ; position approchée' },
@@ -69,9 +81,9 @@ const LANDMARKS: Landmark[] = [
   { name: 'Pont de Normandie, pylône nord', lat: 49.4397, lon: 0.2740, kind: 'pylon', w: 14, d: 22, h: 214.8, col: '#d9d7d0', src: 'Structurae (214,77 m, travée de 856 m)' },
   { name: 'Pont de Normandie, pylône sud', lat: 49.4320, lon: 0.2749, kind: 'pylon', w: 14, d: 22, h: 214.8, col: '#d9d7d0', src: 'Structurae' },
   { name: 'Pont de Normandie, tablier', lat: 49.4358, lon: 0.2744, kind: 'deck', w: 1400, d: 24, h: 4, z0: 58, rot: 5, col: '#c9c6bd', src: 'Structurae (longueur 2 141 m, tirant d\'air 53 m)' },
-  // dépôt pétrolier (CIM) : réservoirs schématiques
-  ...[0.122, 0.128, 0.134, 0.140, 0.146].flatMap((lo, i) => [0, 1].map((k) => ({ name: 'Réservoir', lat: 49.4705 + k * 0.0012, lon: lo + (k ? 0.002 : 0), kind: 'tank' as const, w: 60, d: 60, h: 18 + (i % 2) * 4, col: '#e1ddd2', src: 'schématique' }))),
   ...cranes(),
+  ...LH_BATI.filter((b) => !nearHand(b)),
+  ...LH_OUVRAGES,
 ];
 
 const withShom = (hand: ChartSource['marks']): ChartSource['marks'] => [...hand, ...shomBuoys(hand)];
@@ -90,7 +102,7 @@ export const LE_HAVRE: ChartSource = {
   dredged: [
     { name: 'Avant-port', pts: [[49.4867, 0.0870], [49.4867, 0.0935], [49.4860, 0.0990], [49.4842, 0.1045], [49.4822, 0.1082], [49.4805, 0.1085], [49.4797, 0.1062], [49.4812, 0.1000], [49.4832, 0.0950], [49.4849, 0.0915], [49.4850, 0.0870]], depth: 16, src: 'schématique' },
     { name: 'Bassin Théophile-Ducrocq', pts: [[49.4806, 0.1028], [49.4797, 0.1062], [49.4800, 0.1140], [49.4812, 0.1250], [49.4838, 0.1262], [49.4842, 0.1170], [49.4826, 0.1090], [49.4818, 0.1040]], depth: 14, src: 'schématique' },
-    { name: 'Port 2000', pts: [[49.4668, 0.1000], [49.4665, 0.1062], [49.4655, 0.1120], [49.4652, 0.1700], [49.4630, 0.1712], [49.4603, 0.1700], [49.4603, 0.1120], [49.4610, 0.1062], [49.4612, 0.1000]], depth: 17.5, src: 'schématique' },
+    { name: 'Port 2000', pts: [[49.4655, 0.1040], [49.4648, 0.1060], [49.4624, 0.1064], [49.4585, 0.1131], [49.4576, 0.1155], [49.4568, 0.1277], [49.4556, 0.1448], [49.4537, 0.1480], [49.4524, 0.1526], [49.4534, 0.1575], [49.4540, 0.1636], [49.4534, 0.1770], [49.4559, 0.1785], [49.4587, 0.1579], [49.4617, 0.1363], [49.4628, 0.1290], [49.4632, 0.1214], [49.4655, 0.1196], [49.4680, 0.1177], [49.4676, 0.1091]], depth: 17.5, src: 'darse : limite terre-mer IGN / SHOM ; profondeur schématique' },
   ],
   marks: withShom([
     { id: 'LHA', name: 'LHA', ...ll(P(49, 31.4, -0, 9.9)), lon: -dm(0, 9.9), kind: 'safe', light: 'Mo(A) 12s', src: `${N114}, n° 8608` },
@@ -120,7 +132,6 @@ export const LE_HAVRE: ChartSource = {
     [49.680, 0.160, 90, 3.0, true], // falaises d'Antifer
     [49.408, 0.232, 100, 1.2, false], // côte de Grâce (Honfleur)
   ],
-  urban: URBAN,
   landmarks: LANDMARKS,
-  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bassins et ville schématiques',
+  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bâti : IGN BD TOPO (Licence Ouverte 2.0) · avant-port et bassins schématiques',
 };

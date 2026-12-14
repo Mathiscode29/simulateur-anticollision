@@ -15,10 +15,12 @@
  * Le MNT HOMONIM est antérieur au creusement du bassin Calais Port 2015 (mis en service en 2021) : le bassin y est imposé
  * à sa cote d'exploitation. Contours des zones draguées, quartiers et hauteurs des blocs de ville : schématiques.
  */
-import type { ChartSource, Landmark, LL, UrbanZone } from './types';
+import type { ChartSource, Landmark, LL } from './types';
 import { CAL_LAND } from './calais-land';
 import { CAL_BUOYS, CAL_DEPTH } from './calais-shom';
 import { CAL_DANGERS } from './calais-epaves';
+import { CAL_BATI } from './calais-bati';
+import { CAL_OUVRAGES } from './calais-ouvrages';
 
 const SHOM = 'SHOM, Balisage maritime (Licence Ouverte 2.0)';
 const COTES = 'Port Boulogne Calais, autorisation de dragage 2025 (cote d\'exploitation)';
@@ -50,18 +52,11 @@ function shomBuoys(hand: ChartSource['marks']): ChartSource['marks'] {
 }
 const withShom = (hand: ChartSource['marks']): ChartSource['marks'] => [...hand, ...shomBuoys(hand)];
 
-const URBAN: UrbanZone[] = [
-  { name: 'Calais-Nord (vieille ville)', pts: [[50.9545, 1.8430], [50.9555, 1.8590], [50.9625, 1.8580], [50.9632, 1.8440]], h: [10, 20], step: 90, col: '#d6cdb9' },
-  { name: 'Calais-Sud (Saint-Pierre)', pts: [[50.9360, 1.8380], [50.9380, 1.8800], [50.9530, 1.8800], [50.9535, 1.8380]], h: [8, 16], step: 120, col: '#cdbfa6' },
-  { name: 'Blériot-Plage', pts: [[50.9500, 1.8000], [50.9530, 1.8350], [50.9600, 1.8350], [50.9575, 1.8000]], h: [7, 12], step: 130, col: '#ddd4c2' },
-  { name: 'Zone portuaire est', pts: [[50.9580, 1.8650], [50.9600, 1.8950], [50.9700, 1.8950], [50.9690, 1.8650]], h: [9, 20], step: 200, col: '#b9b4a8' },
-];
 
 /** Amers : positions SHOM (LNDMRK, SILTNK) ; hauteurs des édifices : pss-archi (les élévations SHOM sont au-dessus du zéro). */
 const LANDMARKS: Landmark[] = [
   { name: 'Phare de Calais', lat: 50.961302, lon: 1.853642, kind: 'tower', w: 10, d: 10, h: 55, col: '#efeee8', src: 'SHOM LNDMRK ; pss-archi (55 m)' },
   { name: 'Beffroi de l\'hôtel de ville', lat: 50.952927, lon: 1.854304, kind: 'tower', w: 14, d: 14, h: 75, col: '#c9a982', src: 'SHOM LNDMRK ; pss-archi (75 m)' },
-  { name: 'Hôtel de ville', lat: 50.95265, lon: 1.85430, kind: 'bld', w: 90, d: 40, h: 18, rot: 90, col: '#c9a982', approx: true, src: 'emprise schématique' },
   { name: 'Église Notre-Dame', lat: 50.958208, lon: 1.853188, kind: 'tower', w: 14, d: 14, h: 58, col: '#b8b0a0', src: 'SHOM LNDMRK ; pss-archi (≈ 58 m)' },
   { name: 'Église Saint-Pierre', lat: 50.944355, lon: 1.859271, kind: 'tower', w: 12, d: 12, h: 65, col: '#b8b0a0', src: 'SHOM LNDMRK ; pss-archi (65 m)' },
   { name: 'Église du Sacré-Cœur', lat: 50.948516, lon: 1.848276, kind: 'tower', w: 12, d: 12, h: 44, col: '#c4bcaa', src: 'SHOM LNDMRK ; pss-archi (≈ 44 m)' },
@@ -74,8 +69,9 @@ const LANDMARKS: Landmark[] = [
   { name: 'Château d\'eau de Blériot-Plage', lat: 50.956965, lon: 1.815907, kind: 'tank', w: 18, d: 18, h: 31, col: '#cfcac0', src: 'SHOM SILTNK (31 m)' },
   { name: 'Ancien phare de Walde', lat: 50.993502, lon: 1.914750, kind: 'tower', w: 6, d: 6, h: 17, col: '#3a3a3a', src: 'SHOM LNDMRK (17 m)' },
   { name: 'Mémorial de la Dover Patrol', lat: 50.924851, lon: 1.709893, kind: 'tower', w: 8, d: 8, h: 25, col: '#d0ccc2', approx: true, src: 'SHOM LNDMRK ; hauteur estimée' },
-  // passerelles des postes ferries 10 à 12 (positions d'après le trait de côte SHOM, emprises schématiques)
-  ...[50.9787, 50.97795, 50.9772].map((la, i) => ({ name: `Passerelle ferry P${10 + i}`, lat: la, lon: 1.8695, kind: 'deck' as const, w: 60, d: 12, h: 3, z0: 8, rot: 90, col: '#9aa3ab', approx: true, src: 'schématique' })),
+  // postes ferries : passerelles et tours d'embarquement des piétons aux positions OSM (calais-ouvrages.ts)
+  ...CAL_BATI,
+  ...CAL_OUVRAGES,
 ];
 
 export const CALAIS: ChartSource = {
@@ -120,7 +116,6 @@ export const CALAIS: ChartSource = {
     [50.9221, 1.7220, 140, 0.8, false], // mont d'Hubert (SHOM LNDMRK, 205 m au-dessus du zéro avec l'amer)
     [50.9320, 1.7700, 40, 1.2, false], // coteau de Sangatte – Coquelles
   ],
-  urban: URBAN,
   landmarks: LANDMARKS,
-  attribution: 'Trait de côte, fonds, bouées et feux : © SHOM (Licence Ouverte 2.0) · épaves : © SHOM (CC-BY-SA) · bassins dragués et ville schématiques',
+  attribution: 'Trait de côte, fonds, bouées et feux : © SHOM (Licence Ouverte 2.0) · épaves : © SHOM (CC-BY-SA) · bâti : IGN BD TOPO (Licence Ouverte 2.0) · postes ferries et ouvrages : © contributeurs OpenStreetMap (ODbL) · bassins dragués schématiques',
 };
