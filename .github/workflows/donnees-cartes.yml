@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       zone:
-        description: 'Zone (lh = Le Havre, cal = Calais, sot = Southampton)'
+        description: 'Zone (lh = Le Havre, cal = Calais, sot = Southampton, dov = Douvres)'
         default: lh
         required: true
       etapes:
-        description: 'Étapes (datagouv emprises ign osm sondes litto3d)'
+        description: 'Étapes (datagouv emprises ign osm ouvrages sondes litto3d)'
         default: 'datagouv emprises ign osm sondes litto3d'
         required: false
   push:
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 240
     env:
       # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal, cartes/southampton → sot)
-      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || (contains(github.ref_name, 'southampton') && 'sot') || 'lh' }}
+      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || (contains(github.ref_name, 'southampton') && 'sot') || (contains(github.ref_name, 'douvres') && 'dov') || 'lh' }}
       # sur push : étapes lues dans scripts/cartes/etapes.txt (pour ne relancer que ce qui change)
       ETAPES_IN: ${{ github.event.inputs.etapes }}
     steps:
