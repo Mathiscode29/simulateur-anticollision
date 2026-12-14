@@ -17,10 +17,11 @@
 import { MONO, SANS } from './theme';
 import { S } from '../core/state';
 import { RINGS } from '../core/data';
-import { D2R, adiff, brgOf, clamp, n360, vec } from '../core/util';
+import { D2R, K2N, adiff, brgOf, clamp, n360, vec } from '../core/util';
 import { ownWater } from '../sim/physics';
 import { SWP, seaLevel, trialRemaining, trueV } from '../sim/radar';
 import { DT } from '../sim/loop';
+import { trialPathCached } from '../sim/predict';
 import { isUnackedDanger, isUnackedLost } from '../sim/alerts';
 import { CHART, NRAYS } from '../sim/chart';
 import { fmtLat, fmtLon, toLL } from '../core/geo';
@@ -354,11 +355,18 @@ export function draw(): void {
     }
   }
   if (R.trial && R.vec === 'TRUE') {
+    // trajectoire d'essai simulée (délai, giration, variation de vitesse) sur la durée des vecteurs, puis vitesse finale
     ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.trial; ctx.lineWidth = 1.5;
-    const w0 = ownWater(), tw = vec(R.trialHdg, R.trialSpd);
-    const v = R.stab === 'GND' ? { x: tw.x + o.vx - w0.x, y: tw.y + o.vy - w0.y } : tw, q = P(v.x * vm, v.y * vm);
-    line(ox, oy, q[0], q[1]);
-    ctx.setLineDash([]);
+    const tp = trialPathCached(), w0 = ownWater(), dr = R.stab === 'GND' ? { x: 0, y: 0 } : { x: o.vx - w0.x, y: o.vy - w0.y };
+    const p0 = tp.poses[0], tEnd = R.vecMin * 60, at = (x: number, y: number, t: number) => P(x - p0.x - dr.x * K2N * t, y - p0.y - dr.y * K2N * t);
+    ctx.beginPath(); ctx.moveTo(ox, oy);
+    let last = tp.poses[0];
+    for (const p of tp.poses) { if (p.t > tEnd) break; last = p; const q = at(p.x, p.y, p.t); ctx.lineTo(q[0], q[1]); }
+    if (last.t < tEnd) {
+      const lp = tp.poses[tp.poses.length - 1], dt = tEnd - lp.t;
+      if (lp === last) { const q = at(lp.x + tp.vx * K2N * dt, lp.y + tp.vy * K2N * dt, tEnd); ctx.lineTo(q[0], q[1]); }
+    }
+    ctx.stroke(); ctx.setLineDash([]);
   }
 
   // cibles AIS (triangles) non associées à une piste

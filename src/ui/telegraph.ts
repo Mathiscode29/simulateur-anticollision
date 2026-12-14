@@ -9,7 +9,7 @@ import { MONO, SANS } from './theme';
 import { S, logE } from '../core/state';
 import { TELE } from '../core/data';
 import { clamp } from '../core/util';
-import { nSea } from '../sim/physics';
+import { engineTxt, shipNSea } from '../sim/physics';
 
 /** Cran de chaque allure sur l'échelle −10…+10, indexé comme TELE (avant : ≈ 10 × fraction de régime). */
 export const NOTCH = [-10, -6, 0, 2, 4, 6, 8, 10];
@@ -79,7 +79,7 @@ export function drawTelegraph(): void {
   ctx.fillStyle = '#4fd872'; ctx.fillText('AV', sx + sw / 2 + 4, y10 - 2 - 8 > 4 ? y10 - 2 - 8 : 6);
   ctx.fillStyle = '#ff5a5a'; ctx.fillText('AR', sx + sw / 2 + 4, Math.min(H - 6, ym10 + 10));
   // réponse machine : repère jaune sur le régime réel
-  const ry = yOfV(vOfRegime(clamp(o.n / nSea(o.ship.mmg), -0.6, 1.1)));
+  const ry = yOfV(vOfRegime(clamp(o.n / shipNSea(o.ship), -0.6, 1.1)));
   ctx.fillStyle = '#ffd21f';
   ctx.beginPath(); ctx.moveTo(sx + 2, ry); ctx.lineTo(sx - 7, ry - 5); ctx.lineTo(sx - 7, ry + 5); ctx.closePath(); ctx.fill();
   // manette : index rouge sur le tambour, poignée noire effilée à bague blanche
@@ -98,7 +98,7 @@ export function drawTelegraph(): void {
   ctx.fillStyle = f > 0 ? '#4fd872' : f < 0 ? '#ff5a5a' : '#f2f2f2'; ctx.font = `700 13px ${SANS}`;
   ctx.fillText(`${NOTCH[o.tele] > 0 ? '+' : ''}${NOTCH[o.tele]}`, xr, y - 8);
   ctx.fillStyle = '#ffd21f'; ctx.font = `600 11px ${MONO}`;
-  ctx.fillText(`${Math.round(o.n * 60)} tr/min`, xr, y + 8);
+  ctx.fillText(engineTxt(o), xr, y + 8);
   if (o.revUntil > 0) { ctx.fillStyle = '#f2f2f2'; ctx.fillText(`renv. ${Math.max(0, Math.ceil(o.revUntil - S.t))} s`, xr, y + 22); }
   ctx.globalAlpha = 1;
 }

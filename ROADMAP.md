@@ -19,9 +19,11 @@ Objectif : un simulateur d'anticollision de niveau chef de quart / commandant, s
 - [x] Machine : variation de régime limitée, attente au renversement, arrêt d'urgence
 - [x] Vent appliqué en efforts (fardage) sur le modèle MMG
 - [ ] Comparaison chiffrée avec les essais libres publiés (SIMMAN) et recalage
-- [x] Un seul navire porteur pour l'instant (KVLCC2) ; anciens modèles simplifiés retirés
+- [x] Un seul navire porteur MMG pour l'instant (KVLCC2) ; anciens modèles simplifiés retirés (navires Nomoto ajoutés en V2.8)
 - [ ] Porte-conteneurs KCS (230 m) : en attente d'un jeu de coefficients MMG publié complet (voir CLAUDE.md), puis validation contre les giration en essais libres (avance ≈ 2,9 L, diamètre tactique ≈ 2,9 L Td / 2,6 L Bd)
-- [ ] Ensuite seulement : grand porte-conteneurs (ULCV) avec fardage des piles de conteneurs
+- [x] V2.8 : trois navires porteurs à modèle de Nomoto (valeurs d'entraînement estimées) : ferry 180 m type Piana / Salamanca, porte-conteneurs 400 m type CMA CGM Notre Dame (fardage des piles de conteneurs), caboteur 90 m ; choix du navire à chaque exercice
+- [x] V2.8 : manœuvre d'essai (trial) simulée avec le délai de réponse du navire
+- [ ] Remplacer les modèles de Nomoto par des modèles MMG dès qu'un jeu de coefficients publié existe (ou caler K', T' sur les fiches pilotes fournies par l'ENSM)
 - [ ] Secteur aveugle sur l'avant (SOLAS V/22) pour les porte-conteneurs
 - [ ] Effet des petits fonds (squat, perte de manœuvrabilité)
 - [ ] Courant de marée variable dans l'espace et le temps

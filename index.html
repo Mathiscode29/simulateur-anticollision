@@ -186,6 +186,7 @@
       <div class="row"><span class="lbl">Cap d'essai</span><button data-act="trH" data-v="-10">−10</button><button data-act="trH" data-v="-5">−5</button><b id="trHTxt" class="mono" style="min-width:44px;text-align:center">000°</b><button data-act="trH" data-v="5">+5</button><button data-act="trH" data-v="10">+10</button></div>
       <div class="row"><span class="lbl">Vitesse d'essai</span><button data-act="trS" data-v="-2">−2</button><button data-act="trS" data-v="-1">−1</button><b id="trSTxt" class="mono" style="min-width:44px;text-align:center">0 kn</b><button data-act="trS" data-v="1">+1</button><button data-act="trS" data-v="2">+2</button></div>
       <div class="row"><span class="lbl">Délai</span><div class="seg" data-seg="trialDelay"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5 min</button></div><span id="trCount" class="mono small"></span></div>
+      <div class="row"><span id="trResp" class="dim small"></span></div>
     </details>
   </section>
 
@@ -303,6 +304,7 @@
         <div class="row"><button data-act="randWx">Météo aléatoire</button></div>
       </details>
       <h4>Navire</h4>
+      <div class="row"><div class="seg" data-seg="ship" title="Navire porteur, appliqué au lancement de l'exercice"><button data-v="vlcc">Pétrolier VLCC</button><button data-v="pc">Porte-conteneurs</button><button data-v="ferry">Ferry</button><button data-v="coaster">Caboteur</button></div></div>
       <p class="small" id="shipInfo"></p>
       <p class="dim small">Outil d'entraînement complémentaire, non agréé STCW. Cartes schématiques (bathymétrie modélisée, pas de marée), non destinées à la navigation.</p>
     </div>

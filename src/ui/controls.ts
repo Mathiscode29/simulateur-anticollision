@@ -1,11 +1,12 @@
 /** Interface : commandes passerelle, réglages radar et ECDIS, vues, alertes, table des cibles, bilan, clavier et souris. */
 import { setIcon } from './theme';
 import { S, logE, ownDraft, type Compliance, type Faults, type RadarSettings, type Visibility } from '../core/state';
-import { RANGES, RINGS, TELE } from '../core/data';
+import { RANGES, RINGS, SHIPS, TELE } from '../core/data';
 import { adiff, brgOf, clamp, fMin, fT, n360, p3, vec } from '../core/util';
 import { LEVELS, SCEN, applyScenarioEnv, newScenario } from '../sim/scenarios';
 import { legData } from '../sim/route';
 import { ACQ_TIME, STABLE_TIME, SWP, acquire, cancelTrack, seaLevel, trialRemaining } from '../sim/radar';
+import { trialPathCached } from '../sim/predict';
 import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
@@ -20,6 +21,7 @@ import { fmtT } from '../sim/debrief';
 import { fmtLat, fmtLon, toLL } from '../core/geo';
 import { aisAssociated } from '../sim/ais';
 import { CONTOURS, blockCoef, nextContour, squatOf, suggestedSafetyDepth } from '../sim/securite';
+import { engineTxt } from '../sim/physics';
 
 /** Vue affichée : la simulation tourne quelle que soit la vue. */
 export type View = 'radar' | 'ecdis' | 'split' | 'visual' | 'bridge' | 'debrief';
@@ -158,6 +160,8 @@ const SEGS: Record<string, Seg> = {
   comp: { g: () => S.env.comp, s: (v) => (S.env.comp = v as Compliance) },
   faults: { g: () => S.env.faults, s: (v) => (S.env.faults = v as Faults) },
   // exercice en cours : la sélection (et son environnement imposé) ne s'applique qu'au lancement
+  // navire porteur : appliqué au lancement de l'exercice
+  ship: { g: () => S.shipKey, s: (v) => { if (SHIPS[v]) S.shipKey = v; } },
   scen: { g: () => selScen || S.scen, s: (v) => { selScen = v; if (!S.started || S.over) { S.scen = v; applyScenarioEnv(v); syncEnv(); } } },
   routeShow: { g: () => (S.route?.show ? '1' : '0'), s: (v) => { if (S.route) S.route.show = v === '1'; } },
   xteLim: { g: () => String(S.route?.xteLim ?? 1), s: (v) => { if (S.route) S.route.xteLim = +v; } },
@@ -562,7 +566,7 @@ function updMano(): void {
   const sl = $in('mRudSl');
   if (document.activeElement !== sl) sl.value = String(Math.round(o.ap ? o.rud : o.manRud));
   $('mRotTxt').textContent = `ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}°/min · cap ${o.hdg.toFixed(1)}°`;
-  $('mTeleTxt').textContent = `${Math.round(o.n * 60)} tr/min${o.revUntil > 0 ? ` · renv. ${Math.max(0, Math.ceil(o.revUntil - S.t))} s` : ''}`;
+  $('mTeleTxt').textContent = `${engineTxt(o)}${o.revUntil > 0 ? ` · renv. ${Math.max(0, Math.ceil(o.revUntil - S.t))} s` : ''}`;
   document.querySelectorAll<HTMLButtonElement>('#mTele button').forEach((b) => b.classList.toggle('on', +b.dataset.v! === o.tele));
   const f = $('mThrFill');
   f.style.left = `${50 + Math.min(0, act) * 50}%`; f.style.width = `${Math.abs(act) * 50}%`;
@@ -599,7 +603,7 @@ export function upd(): void {
   $('nRud').textContent = fmtR(o.rud) + '°';
   $('nRot').textContent = (o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60) + '°/min';
   $('nCmd').textContent = o.ap ? p3(o.cmdHdg) + '°' : 'manuel';
-  $('nTel').textContent = `${TELE[o.tele].n} · ${Math.round(o.n * 60)} tr/min`;
+  $('nTel').textContent = `${TELE[o.tele].n} · ${engineTxt(o)}`;
   if (S.route && S.route.wps.length > 1) {
     const d = legData(S.route, o.x, o.y), xb = $('nXte');
     xb.textContent = `${Math.abs(d.xte).toFixed(2)} NM ${Math.abs(d.xte) < 0.005 ? '' : d.xte > 0 ? 'Td' : 'Bd'}`;
@@ -640,12 +644,18 @@ export function upd(): void {
   $('manBox').style.display = o.ap ? 'none' : '';
   $('cmdTxt').textContent = p3(o.cmdHdg);
   $('rudTxt').textContent = fmtR(o.manRud) + '°';
-  $('shipInfo').textContent = `${o.ship.n} · vitesse de service ${String(o.ship.max).replace(".", ",")} kn · modèle hydrodynamique MMG 3 DDL (${o.ship.src}). Renversement de marche : 20 s d'attente moteur.${o.ship.thruster ? ` ${o.ship.thruster.kW} kW au propulseur d'étrave (${o.ship.thruster.note}).` : ''}`;
+  const sh = SHIPS[S.shipKey] ?? o.ship, eng = sh.engine;
+  $('shipInfo').textContent = `${sh.n} · vitesse de service ${String(sh.max).replace('.', ',')} kn · `
+    + (sh.mmg ? `modèle hydrodynamique MMG 3 DDL (${sh.src})` : `modèle de manœuvre de Nomoto (${sh.src})`)
+    + (eng?.cpp ? '. Hélice à pas variable : passage en arrière sans arrêt de la machine.' : `. Renversement de marche : ${eng?.rev ?? 20} s d'attente moteur.`)
+    + (sh.thruster ? ` ${sh.thruster.kW} kW au propulseur d'étrave (${sh.thruster.note}).` : '')
+    + (sh !== o.ship ? ' Appliqué au lancement de l\'exercice.' : '');
   $('rngTxt').textContent = Rs.range + ' NM';
   $('trHTxt').textContent = p3(Rs.trialHdg) + '°';
   $('trSTxt').textContent = Rs.trialSpd + ' kn';
   const rem = trialRemaining();
   $('trCount').textContent = Rs.trial ? (rem > 0 ? `manœuvre dans ${fT(rem)}` : 'manœuvre immédiate') : '';
+  $('trResp').textContent = Rs.trial ? `réponse du navire : ${fT(trialPathCached().resp)} pour prendre le cap et la vitesse d'essai` : '';
   const sliders: [string, number][] = [['gainSl', Rs.gain], ['seaSl', Math.round(seaLevel() * 100)], ['rainSl', Rs.rain]];
   for (const [id, val] of sliders) {
     const el = $in(id);

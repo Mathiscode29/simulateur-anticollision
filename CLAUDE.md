@@ -14,13 +14,14 @@ Simulateur radar/ARPA et ECDIS web pour s'entraîner à l'anticollision (RIPAM /
 
 ```
 src/core/   util.ts (maths, conventions), data.ts (navires, transmetteur, types de cibles), state.ts (types + état global S),
-            geo.ts (WGS 84 ↔ plan local, format marin), ships/ (jeux de paramètres MMG sourcés, un fichier par navire),
+            geo.ts (WGS 84 ↔ plan local, format marin), ships/ (paramètres de manœuvre, un fichier par navire : kvlcc2.ts MMG sourcé ;
+            ferry.ts, ulcs.ts, caboteur.ts Nomoto estimés),
             charts/ (données de carte sourcées : types.ts, pasdecalais.ts, gibraltar.ts, lehavre.ts, ouessant.ts ; fichiers *-land.ts sous ODbL ;
             lehavre-shom.ts généré : fonds HOMONIM et bouées du SHOM, Licence Ouverte ; lehavre-epaves.ts généré : épaves SHOM, CC-BY-SA ;
             calais.ts + calais-shom.ts / calais-land.ts (générés, Licence Ouverte) et calais-epaves.ts (CC-BY-SA) ;
             southampton.ts + southampton-fonds.ts (généré : EMODnet CC-BY 4.0, épaves UKHO OGL v3.0) / southampton-osm.ts (généré, ODbL))
-src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arrêt, critères OMI MSC.137(76)),
-            physics.ts (porteur MMG, machine, vent/courant, cinématique des cibles), radar.ts (balayage, gain/mer/pluie, bandes X/S,
+src/sim/    mmg.ts (modèle MMG 3 DDL, SI), nomoto.ts (modèle de Nomoto avec avance et embardée simplifiées, SI), manoeuvres.ts (giration, zigzag, arrêt, critères OMI MSC.137(76)),
+            physics.ts (porteur MMG ou Nomoto via stepShip, machine à pas fixe ou variable, vent/courant, cinématique des cibles), radar.ts (balayage, gain/mer/pluie, bandes X/S,
             grains, échos de côte et de bouées, masquage, poursuite TT, zone d'acquisition, trial), alerts.ts (alertes et acquittement, sans DOM),
             chart.ts (carte compilée en plan local, bathymétrie schématique, isobathes, zones du DST, suivi de voie, lancer de rayons,
             vérification de route, chenaux et bassins dragués, voies de chenal, blocs de ville), ais.ts (AIS classes A/B, cadences, association radar/AIS),
@@ -31,7 +32,7 @@ src/sim/    mmg.ts (modèle MMG 3 DDL, SI), manoeuvres.ts (giration, zigzag, arr
             faults.ts (avaries machine/barre, abordage entre cibles, réparation, messages VHF/AIS nominatifs), assessment.ts (suivi des situations, évaluation, rapport),
             scenarios.ts (36 exercices sur 9 niveaux, exercices de port, navires au mouillage, rencontres après point tournant, trafic des voies du DST), visual.ts (feux, marques,
             signaux de brume, feux et marques en 3D pour la vue extérieure), debrief.ts (enregistrement de l'exercice, analyse et moments clés
-            du débrief), predict.ts (prédicteur : intégration du modèle du porteur avec les ordres en cours),
+            du débrief), predict.ts (prédicteur : intégration du modèle du porteur avec les ordres en cours ; trajectoire de la manœuvre d'essai avec délai de réponse),
             securite.ts (paramètres de sécurité ECDIS : contours disponibles, quatre teintes, secteur anti-échouement, squat de Barrass, sondeur UKC), sound.ts (signaux sonores R34 / R35, annexe III : émission, portée d'audibilité, suivi R35), loop.ts (pas de simulation)
 src/ui/     render.ts (scope PPI : modes RM/TM, décentrage, symboles SN.1/Circ.243, EBL/VRM/PI, curseur, côte, AIS, palettes),
             ecdis.ts (vue ECDIS : couches précalculées, DST, bouées, AIS/ARPA, route, EBL/VRM, HUD, prédicteur, échelles de port,
@@ -52,7 +53,7 @@ tests/      rules.test.ts (moteur de règles), simulation.test.ts (scénarios sa
             debrief.test.ts (enregistrement, interpolation, moments clés), mouillage-sons.test.ts (R30, R34, R35),
             havre-ouessant.test.ts (chenal, bassins, entrée au port, R9, ville ; DST d'Ouessant), calais.test.ts (carte SHOM, chenal, entrée aux postes ferries),
             southampton.test.ts (carte EMODnet / OSM, axe du chenal, appareillage minuté, arrivée complète au quai des transbordeurs),
-            manoeuvre.test.ts (propulseur d'étrave, prédicteur), ecdis-securite.test.ts (contours, teintes, anti-échouement, sondeur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
+            manoeuvre.test.ts (propulseur d'étrave, prédicteur), navires.test.ts (navires Nomoto : critères OMI, ordres de grandeur, trial avec délai de réponse, cibles), ecdis-securite.test.ts (contours, teintes, anti-échouement, sondeur), radar.test.ts (datation des échos, balayage continu, vecteurs surface et fond)
 docs/       manoeuvrabilite.md (généré), conformite-radar.md (grille MSC.192(79) / SN.1/Circ.243 / repères ECDIS, à tenir à jour),
             carte-pas-de-calais.md, carte-gibraltar.md, carte-le-havre.md, carte-ouessant.md, carte-calais.md, carte-southampton.md (sources et limites des cartes)
 scripts/    manoeuvrabilite.ts (rapport de manœuvrabilité), cartes/ (telecharger.sh : données ouvertes d'une zone, lancé par la GitHub Action ;
@@ -87,8 +88,8 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 
 - RIPAM (règlement international pour prévenir les abordages en mer, COLREG 1972 amendé), règles 5 à 19, 30, 32 à 35, annexes I et III.
 - Radar/ARPA : résolution OMI MSC.192(79) et symboles SN.1/Circ.243/Rev.2 (grille de suivi : `docs/conformite-radar.md`, à mettre à jour à chaque évolution du radar). Norme d'essai IEC 62388 non consultée (payante).
-- Manœuvrabilité : méthode MMG standard (Yasukawa & Yoshimura, J. Mar. Sci. Technol. 20:37-52, 2015). **Un seul navire porteur** pour l'instant (KVLCC2) ; pas de sélecteur de navire tant qu'il n'y en a qu'un.
-- Prochain navire : porte-conteneurs KCS (230 m). Bloquant : obtenir un jeu complet de coefficients MMG publiés (piste : Yasukawa et al., J. Mar. Sci. Technol. 28:98-116, 2023, DOI 10.1007/s00773-022-00908-3, accès payant). Cibles de validation en essais libres (moyenne multi-bassins, Fr 0,26, barre 35°) : avance ≈ 2,9 L ; diamètre tactique ≈ 2,9 L sur tribord et 2,6 L sur bâbord ; vitesse en giration ≈ 0,46 U.
+- Manœuvrabilité : méthode MMG standard (Yasukawa & Yoshimura, J. Mar. Sci. Technol. 20:37-52, 2015) pour le KVLCC2 ; modèle de Nomoto (Nomoto et al., 1957 ; Norrbin, 1963 ; Fossen, 2011) pour le ferry, le porte-conteneurs 400 m et le caboteur (V2.8, demande de Mathis). Navire choisi à chaque exercice (`S.shipKey`, rubrique Navire de la fenêtre Exercices).
+- Prochain navire MMG : porte-conteneurs KCS (230 m). Bloquant : obtenir un jeu complet de coefficients MMG publiés (piste : Yasukawa et al., J. Mar. Sci. Technol. 28:98-116, 2023, DOI 10.1007/s00773-022-00908-3, accès payant). Cibles de validation en essais libres (moyenne multi-bassins, Fr 0,26, barre 35°) : avance ≈ 2,9 L ; diamètre tactique ≈ 2,9 L sur tribord et 2,6 L sur bâbord ; vitesse en giration ≈ 0,46 U.
 - Critères OMI de manœuvrabilité : résolution MSC.137(76).
 - DST du Pas-de-Calais : OMI COLREG.2/Circ.59, annexe 8 (positions WGS 84) ; MGN 364 Amendment 2 (navigation dans le détroit, bouées MPC et CS4).
 - DST du détroit de Gibraltar : OMI COLREG.2/Circ.66, annexe 1 (positions WGS 84, en vigueur le 1er juin 2015).
@@ -100,6 +101,8 @@ Règle d'architecture : **`src/core` et `src/sim` n'accèdent jamais au DOM**. T
 
 ## Règles pour les modèles de navire
 
+- Navire porteur = une entrée de `SHIPS` (`core/data.ts`) avec `mmg` ou `nomoto`, dimensions, machine (`engine`), passerelle (`bridge`, hauteur d'œil) et type de pont (`deck`) pour la vue extérieure. Tout le code passe par `stepShip` (`sim/physics.ts`), jamais directement par un modèle.
+- Navire Nomoto : paramètres **estimés**, signalés comme tels dans le fichier et dans l'interface (« valeurs d'entraînement estimées ») ; calage sur des ordres de grandeur de fiches pilotes, critères OMI vérifiés par `tests/navires.test.ts`. Une fiche pilote réelle (giration, arrêt) peut servir à recaler K', T', α' et la poussée en arrière d'un navire Nomoto.
 - Un navire MMG = un fichier dans `src/core/ships/` avec la **source publiée** de chaque coefficient ; toute valeur estimée est signalée comme telle en commentaire.
 - Tout nouveau navire MMG doit passer `tests/manoeuvrabilite.test.ts` (critères OMI) et figurer dans `docs/manoeuvrabilite.md` (relancer `npm run manoeuvrabilite`).
 - Aucune valeur inventée présentée comme mesurée.
