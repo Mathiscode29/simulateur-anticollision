@@ -7,6 +7,14 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V2.9 — 14 décembre 2026
+Console radar au style des consoles de passerelle, accord et anti-clutter automatiques, balayage allégé.
+- **Style de console radar** (vue Radar sur ordinateur, demande de Mathis d'après une console de référence) : pupitre noir, inscriptions et cadres vert phosphore à angles droits, libellés en capitales, cartouche RANGE à touches + / − intégrées, tableau TARGET (CPA) centré. Le **fond du scope garde la palette** jour / crépuscule / nuit. Le vert de la console baisse avec la palette nuit.
+- **Graduation compas extérieure** : traits tous les degrés (marqués tous les 5° et 10°) et chiffres tous les 10°, en vert, à l'extérieur du scope.
+- **TUNE (accord du récepteur), AUTO / MAN**, en bas à gauche : l'optimum d'accord dérive lentement (échauffement du magnétron, ±12 sur 30 min) ; en automatique, le radar le suit ; en manuel, un désaccord relève le seuil de détection et affaiblit tous les échos (côte, bouées, cibles, clutter).
+- **Anti-clutter pluie (RAIN) AUTO / MAN**, à côté de l'anti-clutter mer (SEA) AUTO / MAN : en automatique, le FTC s'engage quand il y a des grains. Faire glisser une réglette passe la fonction en manuel à partir de la valeur en cours ; en automatique, le libellé est hachuré et la réglette montre la valeur choisie par le radar. Mêmes réglages dans l'onglet Radar.
+- **Balayage allégé** : la traînée lumineuse en éventail (« faisceau de phare ») est supprimée ; il ne reste qu'un trait fin et discret, comme sur un radar réel, la rémanence étant portée par les échos.
+
 ## V2.8 — 14 décembre 2026
 Trois nouveaux navires porteurs, chacun avec sa manœuvrabilité, et une manœuvre d'essai qui tient compte du temps de réponse du navire.
 - **Choix du navire à chaque exercice** (fenêtre Exercices, rubrique Navire) : pétrolier VLCC 320 m (KVLCC2, modèle MMG), **ferry roulier 180 m** type Piana / Salamanca (deux hélices à pas variable, deux propulseurs d'étrave, 22 kn), **porte-conteneurs 400 m de 24 000 EVP** type CMA CGM Notre Dame (moteur lent à hélice à pas fixe, 21 kn) et **caboteur 90 m** (hélice à pas variable, 12 kn). Le navire s'applique au lancement de l'exercice.

@@ -53,10 +53,11 @@
       <button class="rbtn" data-act="hot" data-v="ais" id="rcAis" title="Symboles AIS superposés au radar">AIS ON</button>
       <span class="sp"></span>
       <button class="rbtn rhl" id="rcHL" title="Maintenir enfoncé pour masquer la ligne de foi (HL OFF)">HL</button>
-      <div class="rbox rvid">
-        <div class="rvl"><button class="rbtn rlab" title="Gain">GAIN</button><input type="range" id="rcGain" min="0" max="100"><b id="rcGainTxt"></b></div>
-        <div class="rvl"><button class="rbtn rlab" title="Anti-clutter pluie">RAIN</button><input type="range" id="rcRain" min="0" max="100"><b id="rcRainTxt"></b></div>
-        <div class="rvl"><button class="rbtn rlab" data-act="hot" data-v="sea" id="rcSeaAM" title="Anti-clutter mer : automatique / manuel">SEA AUTO</button><input type="range" id="rcSea" min="0" max="100"><b id="rcSeaTxt"></b></div>
+      <div class="rbox rvid" title="Réglages vidéo : faire glisser une réglette passe la fonction en manuel ; AUTO / MAN bascule le mode">
+        <div class="rvl"><span class="rlab">GAIN</span><input type="range" id="rcGain" min="0" max="100" title="Gain du récepteur"><b id="rcGainTxt"></b><span></span></div>
+        <div class="rvl" id="rcRainRow"><span class="rlab">RAIN</span><input type="range" id="rcRain" min="0" max="100" title="Anti-clutter pluie (FTC)"><b id="rcRainTxt"></b><button class="rbtn ram" data-act="vidAM" data-v="rain" id="rcRainAM" title="Anti-clutter pluie : automatique / manuel">AUTO</button></div>
+        <div class="rvl" id="rcSeaRow"><span class="rlab">SEA</span><input type="range" id="rcSea" min="0" max="100" title="Anti-clutter mer (STC)"><b id="rcSeaTxt"></b><button class="rbtn ram" data-act="vidAM" data-v="sea" id="rcSeaAM" title="Anti-clutter mer : automatique / manuel">AUTO</button></div>
+        <div class="rvl" id="rcTuneRow"><span class="rlab">TUNE</span><input type="range" id="rcTune" min="0" max="100" title="Accord du récepteur : en manuel, chercher le réglage où les échos sont les plus forts"><b id="rcTuneTxt"></b><button class="rbtn ram" data-act="vidAM" data-v="tune" id="rcTuneAM" title="Accord : automatique / manuel">AUTO</button></div>
       </div>
     </div>
     <div id="radarWrap"><canvas id="radar"></canvas><button class="rbtn" id="rcCentre" data-act="centre" title="Clic : vue maximale sur l'avant (MAX VIEW) / navire au centre (CENTRE). Clic droit sur le scope : navire à l'endroit du clic">CENTRE</button></div>
@@ -173,7 +174,8 @@
     <h4>Vidéo</h4>
     <div class="row"><span class="lbl">Gain</span><input type="range" id="gainSl" min="0" max="100" style="flex:1"><b id="gainTxt" class="mono num"></b></div>
     <div class="row"><span class="lbl">Anti-clutter mer</span><input type="range" id="seaSl" min="0" max="100" style="flex:1"><b id="seaTxt" class="mono num"></b><div class="seg" data-seg="seaAuto"><button data-v="1">Auto</button><button data-v="0">Man.</button></div></div>
-    <div class="row"><span class="lbl">Anti-clutter pluie</span><input type="range" id="rainSl" min="0" max="100" style="flex:1"><b id="rainTxt" class="mono num"></b></div>
+    <div class="row"><span class="lbl">Anti-clutter pluie</span><input type="range" id="rainSl" min="0" max="100" style="flex:1"><b id="rainTxt" class="mono num"></b><div class="seg" data-seg="rainAuto"><button data-v="1">Auto</button><button data-v="0">Man.</button></div></div>
+    <div class="row"><span class="lbl">Accord (tune)</span><input type="range" id="tuneSl" min="0" max="100" style="flex:1"><b id="tuneTxt" class="mono num"></b><div class="seg" data-seg="tuneAuto"><button data-v="1">Auto</button><button data-v="0">Man.</button></div></div>
     <h4>Outils</h4>
     <div class="row"><span class="lbl">Clic sur le scope</span><div class="seg" data-seg="tool"><button data-v="EV1">EBL/VRM 1</button><button data-v="EV2">EBL/VRM 2</button><button data-v="PI">Ligne PI</button><button data-v="NONE">Aucun</button></div></div>
     <div class="row"><span class="lbl">Relèvements EBL</span><div class="seg" data-seg="eblRef"><button data-v="T">Vrais (T)</button><button data-v="R">Relatifs (R)</button></div><button data-act="clrEbl">Effacer EBL/VRM</button><button data-act="clrPi">Effacer PI</button></div>

@@ -195,8 +195,8 @@ export interface RadarSettings {
   trail: 'OFF' | 'REL' | 'TRUE'; trailMin: number;
   /** Positions passées des cibles suivies : intervalle (min), 0 = masquées. */
   pastMin: number;
-  /** Réglages vidéo (0-100), anti-clutter mer automatique, bande. */
-  gain: number; sea: number; seaAuto: boolean; rain: number; band: 'X' | 'S';
+  /** Réglages vidéo (0-100), anti-clutter mer et pluie automatiques, accord (TUNE) automatique ou manuel, bande. */
+  gain: number; sea: number; seaAuto: boolean; rain: number; rainAuto: boolean; tune: number; tuneAuto: boolean; band: 'X' | 'S';
   /** Deux EBL et deux VRM (MSC.192(79) 5.12, 5.15), relèvements vrais. */
   ebl: [number | null, number | null]; vrm: [number | null, number | null]; eblRef: 'T' | 'R';
   /** Quatre lignes parallèles indexées : relèvement de la ligne (°) et distance latérale signée (NM). */
@@ -313,7 +313,7 @@ export const S: State = {
   radar: {
     range: 6, orient: 'NU', cuRef: 0, motion: 'RM', tmC: { x: 0, y: 0 }, offMode: 'OFF', off: { x: 0, y: 0 },
     vec: 'TRUE', vecMin: 6, stab: 'SEA', trail: 'REL', trailMin: 6, pastMin: 1,
-    gain: 60, sea: 35, seaAuto: true, rain: 0, band: 'X',
+    gain: 60, sea: 35, seaAuto: true, rain: 0, rainAuto: true, tune: 50, tuneAuto: true, band: 'X',
     ebl: [null, null], vrm: [null, null], eblRef: 'T', pi: [null, null, null, null], tool: 'EV1',
     cpaLim: 1, tcpaLim: 12, zone: 0, trial: false, trialHdg: 0, trialSpd: 0, trialDelay: 0, trialT0: 0, palette: 'DUSK',
   },

@@ -3,7 +3,7 @@ import { S } from '../src/core/state';
 import { adiff, brgOf, n360 } from '../src/core/util';
 import { applyScenarioEnv, newScenario } from '../src/sim/scenarios';
 import { DT, simStep } from '../src/sim/loop';
-import { SWP } from '../src/sim/radar';
+import { SWP, gainThreshold, rainLevel, tuneFactor, tuneOptimum } from '../src/sim/radar';
 
 function start(key: string): void {
   S.scen = key; applyScenarioEnv(key); S.env.faults = 'off'; S.env.rain = false;
@@ -69,5 +69,29 @@ describe('vecteurs du porteur', () => {
     // vent de tribord : dérive sur bâbord (route surface à gauche du cap) ; courant portant à tribord : route fond à droite
     expect(adiff(ctw, S.own.hdg)).toBeLessThan(-0.2);
     expect(adiff(cog, ctw)).toBeGreaterThan(2);
+  });
+});
+
+describe('accord (TUNE) et anti-clutter pluie automatiques', () => {
+  it("en automatique, l'accord suit l'optimum ; un désaccord manuel relève le seuil de détection", () => {
+    start('dense');
+    const R = S.radar, thr0 = gainThreshold();
+    R.tuneAuto = true;
+    expect(tuneFactor()).toBe(1);
+    R.tuneAuto = false; R.tune = Math.round(tuneOptimum());
+    expect(tuneFactor()).toBeGreaterThan(0.99);
+    R.tune = Math.round(tuneOptimum()) + 30;
+    expect(tuneFactor()).toBeLessThan(0.5);
+    expect(gainThreshold()).toBeGreaterThan(thr0 * 2);
+    R.tuneAuto = true;
+  });
+  it("le FTC automatique s'engage dans les grains et reste à zéro sans pluie ; le manuel reprend la réglette", () => {
+    start('dense');
+    const R = S.radar;
+    R.rainAuto = true;
+    S.env.rain = false; expect(rainLevel()).toBe(0);
+    S.env.rain = true; expect(rainLevel()).toBeGreaterThan(0.3);
+    R.rainAuto = false; R.rain = 20; expect(rainLevel()).toBeCloseTo(0.2);
+    R.rainAuto = true; S.env.rain = false;
   });
 });

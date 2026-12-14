@@ -5,7 +5,7 @@ import { RANGES, RINGS, SHIPS, TELE } from '../core/data';
 import { adiff, brgOf, clamp, fMin, fT, n360, p3, vec } from '../core/util';
 import { LEVELS, SCEN, applyScenarioEnv, newScenario } from '../sim/scenarios';
 import { legData } from '../sim/route';
-import { ACQ_TIME, STABLE_TIME, SWP, acquire, cancelTrack, seaLevel, trialRemaining } from '../sim/radar';
+import { ACQ_TIME, STABLE_TIME, SWP, acquire, cancelTrack, rainLevel, seaLevel, trialRemaining, tuneLevel } from '../sim/radar';
 import { trialPathCached } from '../sim/predict';
 import { ackAlert, ackAll, sortedAlerts, TRACK_CAPACITY } from '../sim/alerts';
 import { finish } from '../sim/assessment';
@@ -146,7 +146,9 @@ const SEGS: Record<string, Seg> = {
   trailMin: { g: () => String(R().trailMin), s: (v) => (R().trailMin = +v) },
   pastMin: { g: () => String(R().pastMin), s: (v) => (R().pastMin = +v) },
   band: { g: () => R().band, s: (v) => { R().band = v as RadarSettings['band']; logE(`Radar bande ${v}`); } },
-  seaAuto: { g: () => (R().seaAuto ? '1' : '0'), s: (v) => (R().seaAuto = v === '1') },
+  seaAuto: { g: () => (R().seaAuto ? '1' : '0'), s: (v) => setVidAuto('sea', v === '1') },
+  rainAuto: { g: () => (R().rainAuto ? '1' : '0'), s: (v) => setVidAuto('rain', v === '1') },
+  tuneAuto: { g: () => (R().tuneAuto ? '1' : '0'), s: (v) => setVidAuto('tune', v === '1') },
   tool: { g: () => R().tool, s: (v) => (R().tool = v as RadarSettings['tool']) },
   eblRef: { g: () => R().eblRef, s: (v) => (R().eblRef = v as RadarSettings['eblRef']) },
   cpaLim: { g: () => String(R().cpaLim), s: (v) => (R().cpaLim = +v) },
@@ -290,6 +292,7 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
   fullscreen() { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.(); },
   // console radar (vue Radar sur ordinateur)
   hot(v) { HOT[v as HotKey]?.(); },
+  vidAM(v) { const k = v as 'sea' | 'rain' | 'tune'; setVidAuto(k, !R()[`${k}Auto`]); },
   rings() { R().rings = R().rings === false; },
   past() { R().pastMin = cyc([0, 0.5, 1, 2], R().pastMin); },
   // CENTRE ↔ MAX VIEW (navire sur l'arrière du scope, vue maximale sur l'avant)
@@ -383,6 +386,13 @@ const ACT: Record<string, (v: string, to?: string) => void> = {
 
 /** Mouvement vrai : navire sur l'arrière (MAX VIEW) ou au centre. */
 let tmMode: 'CENTRE' | 'MAX' | 'OFF' = 'MAX';
+/** Anti-clutter mer / pluie et accord : passage en manuel à partir de la valeur automatique en cours (pas de saut). */
+function setVidAuto(k: 'sea' | 'rain' | 'tune', auto: boolean): void {
+  const Rr = R();
+  if (!auto && Rr[`${k}Auto`]) Rr[k] = Math.round((k === 'sea' ? seaLevel() * 100 : k === 'rain' ? rainLevel() * 100 : tuneLevel()));
+  Rr[`${k}Auto`] = auto;
+  logE(`Radar ${k === 'sea' ? 'anti-clutter mer' : k === 'rain' ? 'anti-clutter pluie' : 'accord'} ${auto ? 'AUTO' : 'MAN'}`);
+}
 /** RM(R) / RM(T) : type de sillages, appliqué aussi s'ils sont affichés. */
 function setTrailKind(k: 'REL' | 'TRUE'): void { const Rr = R(); Rr.trailKind = k; if (Rr.trail !== 'OFF') Rr.trail = k; }
 
@@ -393,7 +403,7 @@ const HOT: Record<HotKey, () => void> = {
   motion() { setMotion(R().motion === 'RM' ? 'TM' : 'RM'); },
   range() { rangeStep(1); },
   band() { R().band = R().band === 'X' ? 'S' : 'X'; logE(`Radar bande ${R().band}`); },
-  sea() { R().seaAuto = !R().seaAuto; },
+  sea() { setVidAuto('sea', !R().seaAuto); },
   vec() { R().vec = R().vec === 'REL' ? 'TRUE' : 'REL'; },
   vecMin() { R().vecMin = cyc([3, 6, 12, 20], R().vecMin); },
   stab() { R().stab = R().stab === 'GND' ? 'SEA' : 'GND'; },
@@ -509,8 +519,11 @@ function updConsole(): void {
   tx('rcBand', `TX ${Rr.band} (${Rr.band === 'X' ? '3' : '10'} cm)`);
   tx('rcPast', Rr.pastMin ? `PAST POSN ${Rr.pastMin < 1 ? '30 S' : Rr.pastMin + ' MIN'}` : 'PAST POSN OFF');
   tx('rcAis', S.ecdis.aisRadar ? 'AIS ON' : 'AIS OFF');
-  tx('rcSeaAM', Rr.seaAuto ? 'SEA AUTO' : 'SEA MAN');
-  const vid: [string, number][] = [['rcGain', Rr.gain], ['rcRain', Rr.rain], ['rcSea', Math.round(seaLevel() * 100)]];
+  for (const k of ['sea', 'rain', 'tune'] as const) {
+    const id = k[0].toUpperCase() + k.slice(1), a = Rr[`${k}Auto`];
+    tx(`rc${id}AM`, a ? 'AUTO' : 'MAN'); $(`rc${id}Row`).classList.toggle('auto', a);
+  }
+  const vid: [string, number][] = [['rcGain', Rr.gain], ['rcRain', Math.round(rainLevel() * 100)], ['rcSea', Math.round(seaLevel() * 100)], ['rcTune', Math.round(tuneLevel())]];
   for (const [id, v] of vid) { const el = $in(id); if (document.activeElement !== el) el.value = String(v); tx(id + 'Txt', String(v)); }
   if (Rr.trail !== 'OFF') Rr.trailKind = Rr.trail;
   tx('rcMot', Rr.motion === 'RM' ? `RM(${(Rr.trailKind ?? 'TRUE') === 'REL' ? 'R' : 'T'})` : 'TM');
@@ -542,7 +555,7 @@ function updConsole(): void {
   ab.className = `rbox ralarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
   // cibles suivies, par CPA croissant
   const trk = S.tracks.filter((t) => t.est).sort((a, b) => (a.state === 'TRK' ? a.cpa : 99) - (b.state === 'TRK' ? b.cpa : 99));
-  let h = '<table><tr><th>ID</th><th>TCPA MIN</th><th>CPA NM</th></tr>';
+  let h = '<table><tr><th>ID</th><th>TCPA<br>MIN</th><th>CPA<br>NM</th></tr>';
   for (let i = 0; i < 6; i++) {
     const t = trk[i];
     if (!t) { h += '<tr class="e"><td>--</td><td>--.-</td><td>--.-</td></tr>'; continue; }
@@ -656,7 +669,7 @@ export function upd(): void {
   const rem = trialRemaining();
   $('trCount').textContent = Rs.trial ? (rem > 0 ? `manœuvre dans ${fT(rem)}` : 'manœuvre immédiate') : '';
   $('trResp').textContent = Rs.trial ? `réponse du navire : ${fT(trialPathCached().resp)} pour prendre le cap et la vitesse d'essai` : '';
-  const sliders: [string, number][] = [['gainSl', Rs.gain], ['seaSl', Math.round(seaLevel() * 100)], ['rainSl', Rs.rain]];
+  const sliders: [string, number][] = [['gainSl', Rs.gain], ['seaSl', Math.round(seaLevel() * 100)], ['rainSl', Math.round(rainLevel() * 100)], ['tuneSl', Math.round(tuneLevel())]];
   for (const [id, val] of sliders) {
     const el = $in(id);
     if (document.activeElement !== el) el.value = String(val);
@@ -794,7 +807,8 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   $in('rudSl').addEventListener('input', (e) => { setManRud(+(e.target as HTMLInputElement).value); upd(); });
   $in('gainSl').addEventListener('input', (e) => { R().gain = +(e.target as HTMLInputElement).value; });
   $in('rcGain').addEventListener('input', (e) => { R().gain = +(e.target as HTMLInputElement).value; upd(); });
-  $in('rcRain').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; upd(); });
+  $in('rcRain').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; R().rainAuto = false; upd(); });
+  $in('rcTune').addEventListener('input', (e) => { R().tune = +(e.target as HTMLInputElement).value; R().tuneAuto = false; upd(); });
   $in('rcSea').addEventListener('input', (e) => { R().sea = +(e.target as HTMLInputElement).value; R().seaAuto = false; upd(); });
   // HL : ligne de foi masquée tant que la touche est maintenue
   const hl = $('rcHL');
@@ -806,7 +820,8 @@ export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): 
   });
   window.addEventListener('resize', () => upd());
   $in('seaSl').addEventListener('input', (e) => { R().sea = +(e.target as HTMLInputElement).value; R().seaAuto = false; });
-  $in('rainSl').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; });
+  $in('rainSl').addEventListener('input', (e) => { R().rain = +(e.target as HTMLInputElement).value; R().rainAuto = false; });
+  $in('tuneSl').addEventListener('input', (e) => { R().tune = +(e.target as HTMLInputElement).value; R().tuneAuto = false; });
   document.querySelectorAll<HTMLInputElement>('input[data-num]').forEach((el) => el.addEventListener('change', () => {
     const k = NUMS[el.dataset.num!], v = parseFloat(el.value.replace(',', '.'));
     if (k && Number.isFinite(v)) k.s(v);
