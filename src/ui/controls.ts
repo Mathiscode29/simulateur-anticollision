@@ -1,4 +1,5 @@
 /** Interface : commandes passerelle, réglages radar et ECDIS, vues, alertes, table des cibles, bilan, clavier et souris. */
+import { setIcon } from './theme';
 import { S, logE, ownDraft, type Compliance, type Faults, type RadarSettings, type Visibility } from '../core/state';
 import { RANGES, RINGS, TELE } from '../core/data';
 import { adiff, brgOf, clamp, fMin, fT, n360, p3, vec } from '../core/util';
@@ -437,7 +438,7 @@ function updDebrief(): void {
   const d = RP.d;
   $('dbCtl').hidden = !d;
   if (!d) return;
-  $('dbPlayBtn').textContent = RP.playing ? '⏸' : '▶';
+  setIcon($('dbPlayBtn'), RP.playing ? 'pause' : 'play');
   $('dbTime').textContent = `${fmtT(RP.t)} / ${fmtT(d.t1)}`;
   const sl = $in('dbSlider');
   if (document.activeElement !== sl) sl.value = String(Math.round(((RP.t - d.t0) / Math.max(1, d.t1 - d.t0)) * 1000));
@@ -559,7 +560,7 @@ export function upd(): void {
   document.querySelector('.vbar [data-act=inst]')?.classList.toggle('on', look.inst);
   const o = S.own, Rs = S.radar, e = S.env;
   $('clock').textContent = 'T+' + fT(S.t);
-  $('play').textContent = S.paused ? '▶' : '⏸';
+  setIcon($('play'), S.paused ? 'play' : 'pause');
   const sog = Math.hypot(o.vx, o.vy);
   $('nHdg').textContent = o.hdg.toFixed(1) + '°';
   {

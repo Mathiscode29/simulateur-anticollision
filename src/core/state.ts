@@ -189,7 +189,8 @@ export interface Alert { id: string; cat: AlertCat; text: string; t0: number; ac
 
 /** Fréquence des avaries aléatoires des cibles. */
 export type Faults = 'off' | 'rare' | 'freq';
-export interface Env { windFrom: number; windKn: number; curSet: number; curKn: number; vis: Visibility; night: boolean; comp: Compliance; rain: boolean; faults: Faults }
+/** tide : courant de marée de l'atlas de la carte, heure par rapport à la BM (ou PM) du port de référence au début de l'exercice et coefficient. */
+export interface Env { windFrom: number; windKn: number; curSet: number; curKn: number; vis: Visibility; night: boolean; comp: Compliance; rain: boolean; faults: Faults; tide?: { hour: number; coef: number } | null }
 export interface RainCell { x: number; y: number; r: number }
 /** Route prévue : points tournants (NM), segment actif, demi-largeur du couloir (NM) et statistiques d'écart. */
 export interface Route { wps: { x: number; y: number }[]; leg: number; xteLim: number; show: boolean; maxXte: number; tOver: number }

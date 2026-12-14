@@ -5,6 +5,7 @@
  *  - ROT (taux de giration) : 0 à 60 °/min de part et d'autre, zéro en haut.
  * Ne lisent que S : redessinés à chaque image tant que l'onglet est affiché.
  */
+import { MONO, SANS } from './theme';
 import { S } from '../core/state';
 import { clamp } from '../core/util';
 
@@ -37,7 +38,7 @@ function dial(d: Dial, o: DialOpt): void {
   };
   ctx.globalAlpha = document.body.classList.contains('pal-night') ? 0.55 : 1;
   // titre en haut, ou en bas quand le zéro est en haut
-  ctx.font = `600 ${Math.round(R * 0.2)}px system-ui,sans-serif`; ctx.fillStyle = '#f2f2f2'; ctx.textAlign = 'center';
+  ctx.font = `600 ${Math.round(R * 0.2)}px ${SANS}`; ctx.fillStyle = '#f2f2f2'; ctx.textAlign = 'center';
   ctx.textBaseline = sg > 0 ? 'top' : 'bottom'; ctx.fillText(o.title, cx, sg > 0 ? 5 : h - 5);
   // arcs bâbord (rouge) et tribord (vert)
   ctx.lineWidth = R * 0.16; ctx.lineCap = 'butt';
@@ -46,10 +47,10 @@ function dial(d: Dial, o: DialOpt): void {
     for (let k = 0; k <= 30; k++) { const p = pt(from + ((to - from) * k) / 30, R); if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
     ctx.stroke();
   };
-  arc(-o.max * 0.007, -o.max, '#e02424'); arc(o.max * 0.007, o.max, '#25b54a');
+  arc(-o.max * 0.007, -o.max, '#cf3b33'); arc(o.max * 0.007, o.max, '#2e9e55');
   // graduations et chiffres
   ctx.strokeStyle = '#f2f2f2'; ctx.fillStyle = '#f2f2f2'; ctx.textBaseline = 'middle';
-  ctx.font = `600 ${Math.round(R * 0.2)}px system-ui,sans-serif`;
+  ctx.font = `600 ${Math.round(R * 0.2)}px ${SANS}`;
   for (let v = -o.max; v <= o.max + 1e-9; v += o.minor) {
     const big = Math.abs(v % o.major) < 1e-9, a = pt(v, R * 1.09), b = pt(v, R * (big ? 1.22 : 1.16));
     ctx.lineWidth = big ? 1.4 : 0.9; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
@@ -67,7 +68,7 @@ function dial(d: Dial, o: DialOpt): void {
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n[0], n[1]); ctx.stroke();
   ctx.fillStyle = '#d8d8d8'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.1, 0, 7); ctx.fill();
   // lecture numérique, du côté opposé au zéro
-  ctx.font = `700 ${Math.round(R * 0.24)}px ui-monospace,Menlo,monospace`;
+  ctx.font = `700 ${Math.round(R * 0.24)}px ${MONO}`;
   ctx.fillStyle = o.value < 0 ? '#ff5a5a' : o.value > 0 ? '#4fd872' : '#f2f2f2';
   ctx.fillText(o.text, cx, cy - sg * R * 0.42);
   ctx.globalAlpha = 1;
