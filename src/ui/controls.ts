@@ -12,7 +12,7 @@ import { finish } from '../sim/assessment';
 import { visual } from '../sim/visual';
 import { brgFromOwn, cursor, eblHandle, eblHit, eblText, eblUI, geo, hotAt, radarConsole, resetTM, type HotKey } from './render';
 import { centreOnOwn, ecdisConsole, ecur, fromScr, miniCycle, pan, pickAt as ecPickAt, pickedInfo, scrOnLand, setPicked, view as ecView, zoom as ecZoom } from './ecdis';
-import { checkRoute, depthAt, tssAt } from '../sim/chart';
+import { CHART, checkRoute, depthAt, tssAt } from '../sim/chart';
 import { look, lookBy } from './outside';
 import { beep, ensureAudio, hornCfg } from './audio';
 import { ownSignal } from '../sim/sound';
@@ -605,46 +605,49 @@ function updEcConsole(): void {
   const o = S.own, E = S.ecdis, tx = (id: string, v: string) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
   const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.3 ? brgOf(o.vx, o.vy) : o.hdg, deg = (v: number) => `${v.toFixed(1).padStart(5, '0')}°`;
   tx('ecHdg', deg(o.hdg)); tx('ecCog', sog > 0.3 ? deg(cog) : '---.-°');
-  tx('ecSog', `${sog.toFixed(1)} KT`); tx('ecStw', `${o.stw.toFixed(1)} KT`);
+  tx('ecSog', `${sog.toFixed(1)} kn`); tx('ecStw', `${o.stw.toFixed(1)} kn`);
   const rot = Math.round(o.rot * 60);
-  tx('ecRot', `${rot > 0 ? '+' : ''}${rot}°/MIN`);
-  const sd = S.sondeur, dep = depthAt(o.x, o.y), deb = $('ecDep');
-  tx('ecDep', dep > 200 ? '> 200 M' : `${dep.toFixed(0)} M · UKC ${sd.ukc.toFixed(1)}`);
-  deb.classList.toggle('over', dep < E.safety || (dep <= 200 && sd.ukc < E.ukcLim));
+  tx('ecRot', `${rot > 0 ? '+' : ''}${rot}`);
+  const sd = S.sondeur, dep = depthAt(o.x, o.y);
+  tx('ecDep', dep > 200 ? '> 200 m' : `${dep.toFixed(1)} m`);
+  tx('ecUkc', dep > 200 ? '—' : `${sd.ukc.toFixed(1)} m`);
+  $('ecDep').classList.toggle('over', dep < E.safety);
+  $('ecUkc').classList.toggle('over', dep <= 200 && sd.ukc < E.ukcLim);
   const ll = toLL(o.x, o.y);
-  tx('ecPos', `${fmtLat(ll.lat)}  ${fmtLon(ll.lon)}`);
+  tx('ecPos', `${fmtLat(ll.lat)} ${fmtLon(ll.lon)}`);
   const r = S.route, xb = $('ecXte');
   if (r && r.wps.length > 1) {
     const d = legData(r, o.x, o.y);
-    tx('ecXte', `${Math.abs(d.xte).toFixed(2)} NM${Math.abs(d.xte) < 0.005 ? '' : d.xte > 0 ? ' STBD' : ' PORT'}`);
+    tx('ecXte', `${Math.abs(d.xte).toFixed(2)}${Math.abs(d.xte) < 0.005 ? '' : d.xte > 0 ? ' Td' : ' Bd'}`);
     xb.classList.toggle('over', Math.abs(d.xte) > r.xteLim);
-    tx('ecWpL', `WP${r.leg + 1}`);
-    tx('ecWp', `BRG ${p3(d.btw)}° · DIST ${d.dtw.toFixed(1)} NM`);
-  } else { tx('ecXte', '---'); xb.classList.remove('over'); tx('ecWpL', 'WPT'); tx('ecWp', '---'); }
+    tx('ecWpL', `NEXT WP · WP${r.leg + 1}`);
+    tx('ecWp', `${p3(d.btw)}° · ${d.dtw.toFixed(1)} NM`);
+  } else { tx('ecXte', '—'); xb.classList.remove('over'); tx('ecWpL', 'NEXT WP'); tx('ecWp', '—'); }
   const al = sortedAlerts(), top = al.find((a) => !a.acked) ?? al[0], ab = $('ecAlarm');
-  tx('ecAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'NO ALARMS');
-  ab.className = `rbox ralarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
+  tx('ecAlarm', top ? `${top.acked ? '' : '▲ '}${top.text}${al.length > 1 ? `  (+${al.length - 1})` : ''}` : 'Aucune alarme');
+  ab.className = `ecalarm${top ? ' ' + top.cat : ''}${top && !top.acked ? ' unack' : ''}`;
   tx('ecScale', `${ecView.range} NM`);
   $('ecCtr').classList.toggle('on', ecView.follow);
-  tx('ecCtr', ecView.follow ? 'CENTRE' : 'RECENTRER');
+  tx('ecCtr', ecView.follow ? 'Suit le navire' : 'Recentrer');
   document.querySelectorAll<HTMLButtonElement>('#ecR [data-act=ecMenu]').forEach((b) => b.classList.toggle('on', b.dataset.v === ecMenu));
   document.querySelectorAll<HTMLElement>('#ecR .ecpane').forEach((p) => p.classList.toggle('on', p.id === 'ecP-' + ecMenu));
   document.querySelectorAll<HTMLButtonElement>('#ecR .ecLay button').forEach((b) => b.classList.toggle('on', (E.layers as Record<string, boolean>)[b.dataset.v!]));
   if (ecMenu === 'tools') {
-    tx('ecEv', `EBL ${E.ebl !== null ? E.ebl.toFixed(1) + '°' : '---'} · VRM ${E.vrm !== null ? E.vrm.toFixed(2) + ' NM' : '---'}`);
+    tx('ecEv', `EBL ${E.ebl !== null ? E.ebl.toFixed(1) + '°' : '—'} · VRM ${E.vrm !== null ? E.vrm.toFixed(2) + ' NM' : '—'}`);
     const info = pickedInfo().filter(Boolean);
-    const h = info.length ? info.map((s, i) => (i ? `<div>${esc(s)}</div>` : `<b>${esc(s)}</b>`)).join('') : '<span>Outil INFO : cliquer sur une cible AIS, une piste radar, une bouée ou le navire.</span>';
+    const h = info.length ? info.map((s, i) => (i ? `<div>${esc(s)}</div>` : `<b>${esc(s)}</b>`)).join('') : '<span>Outil Info : cliquer sur une cible AIS, une piste radar, une bouée ou le navire.</span>';
     if ($('ecPick2').innerHTML !== h) $('ecPick2').innerHTML = h;
   } else if (ecMenu === 'safety') {
     const sc = E.shades === 4;
-    tx('ecvShallow', sc ? `${Math.min(E.shallow, E.safety)} M` : '---'); tx('ecvSafety', `${E.safety} M`); tx('ecvDeep', sc ? `${Math.max(E.deep, E.safety)} M` : '---');
-    tx('ecvSafetyDepth', `${E.safetyDepth} M`); tx('ecvUkc', `${E.ukcLim.toFixed(1)} M`);
+    tx('ecvShallow', sc ? `${Math.min(E.shallow, E.safety)} m` : '—'); tx('ecvSafety', `${E.safety} m`); tx('ecvDeep', sc ? `${Math.max(E.deep, E.safety)} m` : '—');
+    tx('ecvSafetyDepth', `${E.safetyDepth} m`); tx('ecvUkc', `${E.ukcLim.toFixed(1)} m`);
     $('ecSteps').classList.toggle('two', !sc);
     tx('ecDraft2', `TE ${ownDraft(o).toFixed(1)} m${o.draft ? ' (exercice)' : ''} · Cb ${blockCoef(o).toFixed(2)} · squat ≈ ${sd.squat.toFixed(1)} m`);
   } else if (ecMenu === 'route') {
     tx('ecRouteTxt2', r ? `${r.wps.length} point(s) tournant(s), segment actif ${r.leg + 1}${E.routeIssues.length ? ` · ${E.routeIssues.length} danger(s) relevé(s)` : ' · aucun danger relevé'}${E.tool === 'ROUTE' ? ' · outil tracé actif' : ''}` : 'Aucune route');
   }
-  tx('ecClock', `T+${fT(S.t)} · ${SCEN[S.scen].n}`);
+  tx('ecClock', `T+${fT(S.t)}`);
+  tx('ecChart', CHART.name);
 }
 
 /** Console de manœuvre de la vue visuelle et propulseur d'étrave. */
