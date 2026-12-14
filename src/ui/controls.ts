@@ -563,12 +563,12 @@ function updConsole(): void {
   const trk = S.tracks.filter((t) => t.est).sort((a, b) => key(a) - key(b));
   tx('rcTgtH', `TARGET (${tgtSort})`);
   const th = (k: TgtSort | null, l: string) => `<th${k ? ` data-sort="${k}" class="srt${tgtSort === k ? ' on' : ''}" title="Trier par ${k === 'ID' ? "numéro d'acquisition" : k}"` : ''}>${l}</th>`;
-  let h = `<table><tr>${th('ID', 'ID')}${th(null, 'BRG<br>°')}${th(null, 'RNG<br>NM')}${th(null, `${Rr.stab === 'GND' ? 'SOG' : 'STW'}<br>KT`)}${th('CPA', 'CPA<br>NM')}${th('TCPA', 'TCPA<br>MIN')}</tr>`;
+  let h = `<table><tr>${th('ID', 'ID')}${th('CPA', 'CPA<br>NM')}${th('TCPA', 'TCPA<br>MIN')}${th(null, `${Rr.stab === 'GND' ? 'SOG' : 'STW'}<br>KT`)}${th(null, 'BRG<br>°')}${th(null, 'RNG<br>NM')}</tr>`;
   for (let i = 0; i < 6; i++) {
     const t = trk[i];
-    if (!t) { h += '<tr class="e"><td>--</td><td>---</td><td>-.--</td><td>-.-</td><td>-.--</td><td>--.-</td></tr>'; continue; }
+    if (!t) { h += '<tr class="e"><td>--</td><td>-.--</td><td>--.-</td><td>-.-</td><td>---</td><td>-.--</td></tr>'; continue; }
     const ok = t.state === 'TRK';
-    h += `<tr data-n="${t.n}" class="${S.sel === t.n ? 'sel' : ''}${t.danger ? ' dg' : ''}"><td>${t.n}${t.state === 'LOST' ? '⚠' : t.state === 'ACQ' ? '…' : ''}</td><td>${p3(t.brg)}</td><td>${t.range.toFixed(2)}</td><td>${ok ? t.spd.toFixed(1) : '-.-'}</td><td>${ok ? t.cpa.toFixed(2) : '-.--'}</td><td>${ok && isFinite(t.tcpa) ? (t.tcpa / 60).toFixed(1) : '--.-'}</td></tr>`;
+    h += `<tr data-n="${t.n}" class="${S.sel === t.n ? 'sel' : ''}${t.danger ? ' dg' : ''}"><td>${t.n}${t.state === 'LOST' ? '⚠' : t.state === 'ACQ' ? '…' : ''}</td><td>${ok ? t.cpa.toFixed(2) : '-.--'}</td><td>${ok && isFinite(t.tcpa) ? (t.tcpa / 60).toFixed(1) : '--.-'}</td><td>${ok ? t.spd.toFixed(1) : '-.-'}</td><td>${p3(t.brg)}</td><td>${t.range.toFixed(2)}</td></tr>`;
   }
   h += '</table>';
   if ($('rcTgt').innerHTML !== h) $('rcTgt').innerHTML = h;
