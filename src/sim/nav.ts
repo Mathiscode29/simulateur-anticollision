@@ -1,7 +1,8 @@
 /**
  * Surveillance de navigation, sans DOM (appelée toutes les secondes) :
- *  - alarmes ECDIS (inspirées de MSC.232(82)) : franchissement anticipé du contour de sécurité sur le vecteur
- *    route fond (durée d'anticipation réglable), profondeur sous le porteur inférieure au contour de sécurité ;
+ *  - alarmes ECDIS (inspirées de MSC.232(82)) : secteur anti-échouement sur la route fond (anticipation et ouverture
+ *    réglables, sim/securite.ts), profondeur sous le porteur inférieure au contour de sécurité ;
+ *  - sondeur : hauteur d'eau sous quille dynamique (squat estimé) inférieure à la limite choisie ;
  *  - échouement quand la profondeur devient inférieure au tirant d'eau (fin de l'exercice) ;
  *  - suivi de la règle 10 (DST) : voie et sens de circulation, traversées, zone de séparation, zone côtière ;
  *  - suivi de la règle 9 (chenal étroit) : côté tribord du chenal ;
@@ -11,6 +12,7 @@ import { S, logE, ownDraft, type AlertCat } from '../core/state';
 import { adiff, brgOf, fMin } from '../core/util';
 import { CHART, depthAt, fairwayAt, isLane, laneOf, projOnPolyline, tssAt } from './chart';
 import { raiseEvent } from './alerts';
+import { agCheck, sounderStep } from './securite';
 
 const KIND_TXT: Record<string, string> = {
   sep: 'zone de séparation', itz: 'zone de navigation côtière', prec: 'zone de prudence', none: 'hors DST',
@@ -35,6 +37,8 @@ export const perpDev = (hdg: number, laneDir: number): number => Math.abs(90 - M
 export function navStep(dt: number): void {
   const o = S.own, cond: { id: string; cat: AlertCat; text: string }[] = [];
   S.navAlerts = cond;
+  sounderStep(dt);
+  S.sondeur.agHit = null;
   if (!CHART.grid) return;
 
   // ---- profondeur, contour de sécurité, échouement
@@ -55,19 +59,19 @@ export function navStep(dt: number): void {
   }
   if (dHere < sc) cond.push({ id: 'ecdis-depth', cat: 'alarm', text: `ECDIS : fonds de ${dHere.toFixed(0)} m, inférieurs au contour de sécurité (${sc} m)` });
   else {
-    const sog = Math.hypot(o.vx, o.vy), cog = brgOf(o.vx, o.vy), dist = sog * (S.ecdis.look / 60);
-    if (sog > 0.5) {
-      const u = { x: Math.sin((cog * Math.PI) / 180), y: Math.cos((cog * Math.PI) / 180) }, n = { x: u.y, y: -u.x };
-      for (let s = 0.1; s <= dist; s += 0.1) {
-        let hit = false;
-        for (const l of [-0.1, 0, 0.1]) if (depthAt(o.x + u.x * s + n.x * l, o.y + u.y * s + n.y * l) < sc) hit = true;
-        if (hit) {
-          cond.push({ id: 'ecdis-sc', cat: 'alarm', text: `ECDIS : contour de sécurité (${sc} m) franchi dans ${fMin((s / sog) * 3600)} sur la route fond` });
-          break;
-        }
-      }
+    // secteur anti-échouement : contour de sécurité, terre, épaves et obstructions dans l'anticipation choisie
+    const hit = agCheck(), sog = Math.hypot(o.vx, o.vy);
+    S.sondeur.agHit = hit;
+    if (hit) {
+      const what = hit.land ? 'terre ou ouvrage' : hit.depth < draft ? `fonds de ${Math.max(0, hit.depth).toFixed(1)} m (tirant d'eau ${draft.toFixed(1)} m)` : `contour de sécurité (${sc} m)`;
+      const when = sog > 0.5 ? `dans ${fMin((hit.dist / sog) * 3600)}` : `à ${hit.dist.toFixed(2)} NM`;
+      cond.push({ id: 'ecdis-sc', cat: 'alarm', text: `ECDIS anti-échouement : ${what} ${when} sur la route fond` });
     }
   }
+  // sondeur : hauteur d'eau sous quille dynamique (squat estimé)
+  const sd = S.sondeur;
+  if (sd.depth < 200 && sd.ukc < S.ecdis.ukcLim)
+    cond.push({ id: 'ukc', cat: sd.ukc < 0.5 * S.ecdis.ukcLim ? 'alarm' : 'warning', text: `Sondeur : ${sd.ukc.toFixed(1)} m sous la quille (squat estimé ${sd.squat.toFixed(1)} m), limite ${S.ecdis.ukcLim} m` });
 
   // ---- règle 9 : chenal étroit, se tenir du côté tribord (moitié droite dans le sens de la marche)
   const fwy = fairwayAt(o.x, o.y), sog9 = Math.hypot(o.vx, o.vy);

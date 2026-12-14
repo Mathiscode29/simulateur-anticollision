@@ -62,8 +62,11 @@ Le simulateur reste un **outil d'entraînement complémentaire, non agréé STCW
 | Fonction | État | Remarque |
 |---|---|---|
 | Position du porteur en latitude / longitude WGS 84 | ✅ | Panneau de navigation, radar (curseur) et ECDIS. |
-| Contour de sécurité choisi par l'utilisateur, mis en valeur | ✅ | 10, 15, 20 ou 30 m ; zones de profondeur colorées par rapport à ce contour. |
-| Alarme de franchissement du contour de sécurité dans un délai réglable | ✅ | 3, 6 ou 12 min sur le vecteur route fond, bande latérale de ± 0,1 NM ; alarme sonore. |
+| Contour de sécurité choisi par l'utilisateur, mis en valeur | ✅ | Saisie libre ; si la valeur n'est pas un contour de la carte (2, 5, 10, 15, 20, 30, 50, 100, 200 m), le contour immédiatement plus profond est retenu et le journal le signale. Bouton de calcul depuis le tirant d'eau, le squat estimé et la limite UKC. |
+| Teintes de profondeur (S-52 : deux ou quatre teintes) | ✅ | Deux teintes de part et d'autre du contour de sécurité, ou quatre avec les contours peu profond et profond réglables ; estran distinct. |
+| Profondeur de sécurité (sondes) | ✅ | Sondes lues dans la grille de fonds (échelle 3 NM et moins), en noir et gras sous la profondeur de sécurité, en gris au-delà ; même règle pour le brassiage des épaves. |
+| Alarme de franchissement du contour de sécurité dans un délai réglable | ✅ | Secteur anti-échouement sur la route fond : anticipation 1, 3, 6 ou 12 min (au moins deux longueurs), ouverture ± 0, 5 ou 10° à partir d'une largeur ; détecte contour de sécurité, terre et épaves ; secteur tracé sur la carte, point de franchissement marqué ; alarme sonore. |
+| Sondeur et hauteur d'eau sous quille (hors exigences MSC.232(82)) | ✅ | Cartouche sondeur sur 10 min (quille en haut, squat estimé, limite UKC), alerte puis alarme sous la limite UKC ; squat estimé par la formule de Barrass (Cb·V²/100, doublé en chenal), sans marée. |
 | Indication d'entrée dans une zone particulière (DST) | ✅ | Alerte « attention » à l'entrée dans une voie ou dans une zone de prudence ; R10 suivie en continu. Zones de prudence (tirets, « ! »), mouillages et phares (étoile, caractère, portée) affichés. |
 | Planification et vérification de route | 🟡 | Tracé à la souris, contrôle des segments par rapport au contour de sécurité ; pas de couloir de route paramétrable par segment. |
 | Prédicteur de position (aide à la manœuvre, hors exigences MSC.232(82)) | ✅ | Trajectoire à 30 s … 6 min calculée avec le modèle du porteur et les ordres en cours (barre ou pilote, machine, propulseur d'étrave), silhouettes à l'échelle ; ECDIS incrusté dans la vue visuelle avec zoom automatique en manœuvre (0,25 NM sous 2,5 kn). |

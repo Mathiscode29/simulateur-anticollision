@@ -55,6 +55,7 @@ Objectif : un simulateur d'anticollision de niveau chef de quart / commandant, s
 - [ ] Erreurs AIS (cap ou vitesse faux, MMSI dupliqué, position décalée), filtrage des cibles AIS
 - [ ] Confrontation à la norme d'essai IEC 62388
 - [x] ECDIS simplifié : position en latitude / longitude, carte de la zone, isobathes et hauts-fonds, contour de sécurité et alarme, DST, AIS/ARPA, EBL/VRM, tracé et vérification de route ; vues Radar / ECDIS / côte à côte
+- [x] ECDIS : paramètres de sécurité (quatre teintes, contours peu profond / de sécurité / profond, profondeur de sécurité, sondes), secteur anti-échouement, sondeur UKC avec squat estimé (Barrass)
 - [ ] ECDIS : couloir de route par segment, alarmes d'arrivée au WP, suivi de route automatique (track control), superposition radar sur la carte
 - [ ] Interface en anglais (langue de travail des équipages internationaux)
 - [ ] Ordres à la barre à la voix en anglais SMCP (reconnaissance vocale du navigateur)
