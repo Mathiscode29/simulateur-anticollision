@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "SISTAW",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000009941500003", "POSACC": 20.0, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATSIW": "12,13", "COMCHA": null, "STATUS": "12" }, "geometry": { "type": "Point", "coordinates": [ 0.31718, 49.43141 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010162800003", "POSACC": 0.2, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATSIW": "13", "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.1098733, 49.4321872 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010896600001", "POSACC": 0.4, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATSIW": "6", "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.1079559, 49.3861812 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000015430900001", "POSACC": 5.0, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATSIW": "12,13", "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.23265, 49.42835 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000017726900003", "POSACC": 5.0, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATSIW": "13", "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.2326322, 49.4267243 ] } }
+]
+}

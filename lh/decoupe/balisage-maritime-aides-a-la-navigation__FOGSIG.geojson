@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "FOGSIG",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000003821600001", "POSACC": 0.2, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATFOG": 7, "VALMXR": null, "SIGGRP": "(1)", "SIGPER": 2.5, "SIGSEQ": null, "SIGFRQ": null, "SIGGEN": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.1017489, 49.4839713 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000004036900001", "POSACC": 0.3, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATFOG": 10, "VALMXR": null, "SIGGRP": "(5)", "SIGPER": 40.0, "SIGSEQ": null, "SIGFRQ": null, "SIGGEN": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.2324172, 49.4279162 ] } }
+]
+}

@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "RADSTA",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000010906700001", "POSACC": 0.3, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATRAS": 2, "VALMXR": null, "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.1028958, 49.4842877 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000010907000001", "POSACC": 0.3, "INFORM": null, "NINFOM": null, "PERSTA": null, "PEREND": null, "CATRAS": 2, "VALMXR": null, "COMCHA": null, "STATUS": null }, "geometry": { "type": "Point", "coordinates": [ 0.23283, 49.427778 ] } }
+]
+}

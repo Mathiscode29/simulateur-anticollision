@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "BUISGL_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000009904200003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.233431167155836, 49.421032105160528 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009903200003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.154080770403852, 49.650548252741267 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009903800003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.097480487402437, 49.489812449062242 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009902700003", "FUNCTN": "11", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.112580562902815, 49.483832419162098 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009903700003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.103380516902585, 49.484312421562109 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012595600003", "FUNCTN": "3", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.085010425052125, 49.360271801359005 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012595700003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.079305396526983, 49.362751813759068 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012595800003", "FUNCTN": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.071785358926795, 49.365631828159138 ] } }
+]
+}

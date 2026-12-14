@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "BOYSAW",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000003802000001", "POSACC": null, "OBJNAM": "LHA", "NOBJNM": null, "INFORM": "Automatic Identification System (AIS) aid to navigation", "NINFOM": "Aide à la navigation équipée du système d'identification automatique (AIS)", "numald": "7600399", "PERSTA": null, "PEREND": null, "BOYSHP": 4, "COLOUR": "3,1", "COLPAT": "2", "STATUS": null, "aisatn": "FR000013382200003", "daymar": null, "topmar": "FR000010181900003", "fogsig": null, "radsta": null, "rtpbcn": "FR000003801900001", "rdosta": null, "sistat": null, "sistaw": null, "lights": "FR000003802300001,FR000050113200003" }, "geometry": { "type": "Point", "coordinates": [ -0.16435, 49.52305 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000003810500001", "POSACC": null, "OBJNAM": "RNA", "NOBJNM": null, "INFORM": null, "NINFOM": null, "numald": "7600404", "PERSTA": null, "PEREND": null, "BOYSHP": 4, "COLOUR": "3,1", "COLPAT": "2", "STATUS": null, "aisatn": null, "daymar": null, "topmar": "FR000003810900001", "fogsig": null, "radsta": null, "rtpbcn": null, "rdosta": null, "sistat": null, "sistaw": null, "lights": "FR000003810800001" }, "geometry": { "type": "Point", "coordinates": [ -0.072, 49.47525 ] } }
+]
+}

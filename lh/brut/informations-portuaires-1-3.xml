@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="fr">
+    <head >
+        <script>
+    var BASE_URL = 'https\u003A\u002F\u002Fdiffusion.shom.fr\u002F';
+    var require = {
+        "baseUrl": "https\u003A\u002F\u002Fdiffusion.shom.fr\u002Fstatic\u002Fversion1796204535\u002Ffrontend\u002FShom\u002Fdefault\u002Ffr_FR"
+    };
+</script>
+        <meta charset="utf-8"/>
+<meta name="description" content="L'espace de diffusion du Shom permet de diffuser les produits et services du Shom."/>
+<meta name="keywords" content="Shom, hydrographie, océanographie, cartes marines, ENC, marée, horaires de marée, courants de marée."/>
+<meta name="robots" content="INDEX,FOLLOW"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"/>
+<meta name="format-detection" content="telephone=no"/>
+<title>L&#039;espace de diffusion</title>
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/mage/calendar.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/css/styles-m.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/MageWorx_SearchSuiteAutocomplete/css/searchsuiteautocomplete.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/Magezon_Core/css/styles.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/Magento_Swatches/css/swatches.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/Amasty_Base/vendor/slick/amslick.min.css" />
+<link  rel="stylesheet" type="text/css"  media="screen and (min-width: 768px)" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/css/styles-l.css" />
+<link  rel="stylesheet" type="text/css"  media="print" href="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/css/print.css" />
+<link  rel="stylesheet" type="text/css"  media="all" href="/static/frontend/Shom/default/fr_FR/css/fontawesome.css" />
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/requirejs/require.js"></script>
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/mage/requirejs/mixins.js"></script>
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/requirejs-config.js"></script>
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/js/jquery.sticky.js"></script>
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/js/jquery.image-scale.js"></script>
+<script  type="text/javascript"  src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/js/jquery.ui.datepicker-fr.js"></script>
+<link  rel="stylesheet" type="text/css" href="/static/frontend/Shom/default/fr_FR/simplebar/simplebar.css" />
+<link  rel="icon" type="image/x-icon" href="https://diffusion.shom.fr/media/favicon/stores/4/favicon.png" />
+<link  rel="shortcut icon" type="image/x-icon" href="https://diffusion.shom.fr/media/favicon/stores/4/favicon.png" />
+        
+<style>
+    .ammenu-nav-sections.-hamburger,
+    .ammenu-menu-wrapper.-desktop,
+    .ammenu-menu-wrapper.-hamburger-top,
+    .ammenu-nav-sections .ammenu-title,
+    .ammenu-main-container .ambrands-popup-filter {
+        background: #F4F4F4 !important;
+    }
+
+    .ammenu-nav-sections .ammenu-title.active {
+        background: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper.-desktop .ammenu-item.-main > .ammenu-link,
+    .ammenu-menu-wrapper.-hamburger-top .ammenu-item.-main .ammenu-link,
+    .ammenu-nav-sections .ammenu-title > .ammenu-link {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper.-desktop .ammenu-submenu-container .ammenu-link,
+    .ammenu-menu-wrapper.-desktop .ammenu-submenu-container,
+    .ammenu-menu-wrapper.-desktop .ammenu-product-list .product-item-info *:not(.-nocolor):not(.swatch-option),
+    .ammenu-menu-wrapper.-hamburger-top .ammenu-submenu-container,
+    .ammenu-nav-sections.-hamburger .ammenu-submenu-container,
+    .ammenu-menu-wrapper.-mobile .ammenu-link,
+    .ammenu-nav-sections .ammenu-tabs-container > .ammenu-content,
+    .ammenu-nav-sections .header.links li > a {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-main-container:not(.swatch-option, .ammenu-menu-header) {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-nav-sections.-accordion .ammenu-icon:focus:before,
+    .ammenu-nav-sections.-accordion .ammenu-icon:focus:after,
+    .ammenu-menu-wrapper.-mobile .ammenu-icon:focus:before,
+    .ammenu-menu-wrapper.-mobile .ammenu-icom:focus:after {
+        background-color: #FFFFFF !important;
+    }
+
+    .nav-sections:not(.-drill) .ammenu-submenu[aria-selected="true"] ~ .ammenu-toggle .ammenu-icon:after,
+    .nav-sections:not(.-drill) .ammenu-submenu[aria-selected="true"] ~ .ammenu-toggle .ammenu-icon:before {
+        background-color: #FFFFFF !important;
+    }
+
+    .nav-sections:not(.-drill) .ammenu-submenu[aria-selected='true'] ~ .ammenu-link {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper.-desktop .ammenu-item.-main:hover > .ammenu-link {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-items .current,
+    .ammenu-nav-sections .ammenu-items .ammenu-link.current,
+    .ammenu-menu-wrapper .ammenu-items .ammenu-item.current > .ammenu-link,
+    .ammenu-items .current > .ammenu-wrapper {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-nav-sections.-accordion:not(.-hamburger) .ammenu-items .current > .ammenu-wrapper {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper.-desktop .ammenu-submenu-container,
+    .ammenu-menu-wrapper.-desktop.ammenu-item.-main:hover,
+    .ammenu-menu-wrapper.-desktop .ammenu-link:not(.-level1) + .ammenu-item.-child,
+    .ammenu-menu-wrapper.-hamburger-top .ammenu-submenu-container,
+    .ammenu-nav-sections .ammenu-content,
+    .ammenu-menu-wrapper.-mobile .ammenu-submenu,
+    .ammenu-menu-wrapper.-mobile .ammenu-link.-main,
+    .ammenu-main-container .brand-images .brands-letter .letter .title,
+    .ammenu-nav-sections:not(.-hamburger) .ammenu-item.-drill-opened {
+        background-color: #FFFFFF !important;
+    }
+
+    .ammenu-nav-sections.-hamburger:not(.-drill) .ammenu-submenu-container {
+        background: #F4F4F4 !important;
+    }
+
+    .-drill-opened .ammenu-toggle .ammenu-icon:not(.-small),
+    .-drill-opened .ammenu-toggle .ammenu-icon:before,
+    .-drill-opened .ammenu-toggle .ammenu-icon:after,
+    .-drill-opened > .ammenu-arrow {
+        background: #FFFFFF !important;
+    }
+
+    .ammenu-nav-sections .ammenu-link,
+    .ammenu-nav-sections .ammenu-link.-main,
+    .ammenu-nav-sections .ammenu-menu-header{
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper .ammenu-icon:after,
+    .ammenu-menu-wrapper .ammenu-icon:before,
+    .ammenu-menu-wrapper .ammenu-icon.-small.-down:before,
+    .ammenu-menu-wrapper .ammenu-submenu.-collapsed + .ammenu-toggle .ammenu-icon:before,
+    .ammenu-menu-wrapper  .ammenu-arrow:before,
+    .ammenu-menu-wrapper  .ammenu-arrow:after {
+        background: #FFFFFF !important;
+    }
+
+        
+    .ammenu-main-container .ambrands-list-popup {
+            background: #ffffff !important;
+    }
+
+    .ammenu-main-container .ambrands-popup-filter .ambrands-letter.-disabled {
+            background: #ffffff !important;
+    }
+
+    .ammenu-menu-wrapper.-desktop .ammenu-link:hover > .ammenu-wrapper,
+    .ammenu-menu-wrapper.-desktop .ammenu-link.-hovered > .ammenu-wrapper,
+    .ammenu-menu-wrapper.-mobile .ammenu-link.-level2:hover,
+    .ammenu-menu-wrapper.-hamburger-top .ammenu-item:hover .ammenu-link,
+    .ammenu-nav-sections.-accordion .ammenu-item:hover > .ammenu-link,
+    .ammenu-nav-sections.-hamburger .ammenu-link:hover .ammenu-wrapper {
+        color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-welcome,
+    .ammenu-menu-wrapper.-desktop .ammenu-main-container .ammenu-link.-level1:hover:before,
+    .ammenu-menu-wrapper.-desktop .ammenu-categories-container .ammenu-arrow,
+    .ammenu-menu-wrapper.-desktop .ammenu-categories-container .ammenu-arrow:before,
+    .ammenu-menu-wrapper.-desktop .ammenu-categories-container .ammenu-arrow:after {
+        background: #FFFFFF !important;
+        border-color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-wrapper.-hamburger .ammenu-wrapper a:hover {
+        border-color: #FFFFFF !important;
+    }
+
+    .ammenu-menu-toggle .ammenu-icon {
+        border-color: #757575 !important;
+    }
+
+    .ammenu-menu-close-btn {
+        color: #757575 !important;
+    }
+
+    .ammenu-nav-sections.-hamburger .ammenu-menu-welcome .message{
+        color: #F4F4F4 !important;
+    }
+</style>
+    </head>
+    <body data-container="body"
+          data-mage-init='{"loaderAjax": {}, "loader": { "icon": "https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/loader-2.gif"}}'
+        class="cms-index-index page-layout-1column">
+        
+<script>
+    try {
+        if (!window.localStorage || !window.sessionStorage) {
+            throw new Error();
+        }
+
+        localStorage.setItem('storage_test', 1);
+        localStorage.removeItem('storage_test');
+    } catch(e) {
+        (function () {
+            var Storage = function (type) {
+                var data;
+
+                function createCookie(name, value, days) {
+                    var date, expires;
+
+                    if (days) {
+                        date = new Date();
+                        date.setTime(date.getTime()+(days * 24 * 60 * 60 * 1000));
+                        expires = '; expires=' + date.toGMTString();
+                    } else {
+                        expires = '';
+                    }
+                    document.cookie = name + '=' + value+expires+'; path=/';
+                }
+
+                function readCookie(name) {
+                    var nameEQ = name + '=',
+                        ca = document.cookie.split(';'),
+                        i = 0,
+                        c;
+
+                    for (i=0; i < ca.length; i++) {
+                        c = ca[i];
+
+                        while (c.charAt(0) === ' ') {
+                            c = c.substring(1,c.length);
+                        }
+
+                        if (c.indexOf(nameEQ) === 0) {
+                            return c.substring(nameEQ.length, c.length);
+                        }
+                    }
+
+                    return null;
+                }
+
+                function setData(data) {
+                    data = encodeURIComponent(JSON.stringify(data));
+                    createCookie(type === 'session' ? getSessionName() : 'localStorage', data, 365);
+                }
+
+                function clearData() {
+                    createCookie(type === 'session' ? getSessionName() : 'localStorage', '', 365);
+                }
+
+                function getData() {
+                    var data = type === 'session' ? readCookie(getSessionName()) : readCookie('localStorage');
+
+                    return data ? JSON.parse(decodeURIComponent(data)) : {};
+                }
+
+                function getSessionName() {
+                    if (!window.name) {
+                        window.name = new Date().getTime();
+                    }
+
+                    return 'sessionStorage' + window.name;
+                }
+
+                data = getData();
+
+                return {
+                    length: 0,
+                    clear: function () {
+                        data = {};
+                        this.length = 0;
+                        clearData();
+                    },
+
+                    getItem: function (key) {
+                        return data[key] === undefined ? null : data[key];
+                    },
+
+                    key: function (i) {
+                        var ctr = 0,
+                            k;
+
+                        for (k in data) {
+                            if (ctr.toString() === i.toString()) {
+                                return k;
+                            } else {
+                                ctr++
+                            }
+                        }
+
+                        return null;
+                    },
+
+                    removeItem: function (key) {
+                        delete data[key];
+                        this.length--;
+                        setData(data);
+                    },
+
+                    setItem: function (key, value) {
+                        data[key] = value.toString();
+                        this.length++;
+                        setData(data);
+                    }
+                };
+            };
+
+            window.localStorage.__proto__ = window.localStorage = new Storage('local');
+            window.sessionStorage.__proto__ = window.sessionStorage = new Storage('session');
+        })();
+    }
+</script>
+    <script>
+        require.config({
+            deps: [
+                'jquery',
+                'mage/translate',
+                'jquery/jquery-storageapi'
+            ],
+            callback: function ($) {
+                'use strict';
+
+                var dependencies = [],
+                    versionObj;
+
+                $.initNamespaceStorage('mage-translation-storage');
+                $.initNamespaceStorage('mage-translation-file-version');
+                versionObj = $.localStorage.get('mage-translation-file-version');
+
+                
+                if (versionObj.version !== '625d131d30b0e2841e8e75a4680391664387f1a3') {
+                    dependencies.push(
+                        'text!js-translation.json'
+                    );
+
+                }
+
+                require.config({
+                    deps: dependencies,
+                    callback: function (string) {
+                        if (typeof string === 'string') {
+                            $.mage.translate.add(JSON.parse(string));
+                            $.localStorage.set('mage-translation-storage', string);
+                            $.localStorage.set(
+                                'mage-translation-file-version',
+                                {
+                                    version: '625d131d30b0e2841e8e75a4680391664387f1a3'
+                                }
+                            );
+                        } else {
+                            $.mage.translate.add($.localStorage.get('mage-translation-storage'));
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "mage/cookies": {
+                "expires": null,
+                "path": "/",
+                "domain": ".diffusion.shom.fr",
+                "secure": false,
+                "lifetime": "3600"
+            }
+        }
+    }
+</script>
+    <noscript>
+        <div class="message global noscript">
+            <div class="content">
+                <p>
+                    <strong>Javascript est désactivé dans votre navigateur.</strong>
+                    <span>Pour une meilleure expérience sur notre site, assurez-vous d’activer JavaScript dans votre navigateur.</span>
+                </p>
+            </div>
+        </div>
+    </noscript>
+<script type="text/x-magento-init">
+{"*":{"Chessio_Matomo\/js\/tracker":{"scriptUrl":"https:\/\/diffusion.shom.fr\/matomo\/matomo.js","trackerUrl":"https:\/\/diffusion.shom.fr\/matomo\/matomo.php","siteId":1,"actions":[["enableLinkTracking",true],["setLinkTrackingTimer",500],["trackPageView"]]}}}</script>
+<script type="text/javascript">
+(function (w, d) {
+    w._paq = w._paq || [];
+    w._paq.push(['setTrackerUrl', 'https://diffusion.shom.fr/matomo/matomo.php']);
+    w._paq.push(['setSiteId', 1]);
+    var g = d.createElement('script'),
+        s = d.getElementsByTagName('script')[0];
+    g.type = 'text/javascript';
+    g.async = true;
+    g.defer = true;
+    g.src = 'https://diffusion.shom.fr/matomo/matomo.js';
+    s.parentNode.insertBefore(g, s);
+})(window, document);
+</script>
+<script type="text/javascript">
+(function (require, undefined) {
+    'use strict';
+    var moduleName = 'Chessio_Matomo/js/tracker';
+    (require !== undefined) && require([moduleName], undefined, function (e) {
+        if (e.requireType === 'scripterror'
+            && (e.requireModules && e.requireModules[0]) === moduleName
+        ) {
+            require.undef(moduleName);
+            define(moduleName, function () {
+                var noop = function () { /* NoOp */ };
+                var error = function () {
+                    throw new Error('Failed to load Matomo module');
+                };
+                var mock = {
+                    createTracker: error,
+                    getMatomo: error,
+                    getTracker: error,
+                    push: noop
+                };
+                mock[moduleName] = noop;
+                return mock;
+            });
+        }
+    });
+})(require);
+</script>
+<noscript>
+    <p>
+        <img src="https://diffusion.shom.fr/matomo/matomo.php?idsite=1&rec=1&url=https%3A%2F%2Fdiffusion.shom.fr%2F"
+             style="border: 0;"
+             alt="" />
+    </p>
+</noscript>
+<div class="page-wrapper"><header class="page-header"><ul class="panel skip-links"><li>
+    <a href="#maincontent">
+        <span>Contenu</span>
+    </a>
+</li>
+
+<li>
+    <a href="#top-ribbon-logo">
+        <span>En-tête</span>
+    </a>
+</li>
+
+<li>
+    <a href="#menu-skip">
+        <span>Menu</span>
+    </a>
+</li>
+
+
+<li>
+    <a href="#footer">
+        <span>Pied de page</span>
+    </a>
+</li>
+</ul><div class="panel top-ribbon"><script type="text/x-magento-init">
+    {
+        "*": {
+            "Shom_Theme/js/topribbon": {}
+        }
+    }
+</script>
+<div class="top-ribbon-left-container">
+    <button class="menu-burger-button"
+            data-ammenu-js="menu-toggle"
+            title="Menu principal"
+            aria-label="Menu principal">
+        <i class="fas fa-lg fa-bars"></i>
+    </button>
+    <a id="top-ribbon-logo"
+       href="https://www.shom.fr/"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Logo site institutionnel"
+       aria-label="Logo site institutionnel">
+        <img class="top-ribbon-logo"
+             src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/logo_shom_small.svg"
+             alt="Logo site institutionnel"/>
+    </a>
+
+    <span class="top-ribbon-separator"></span>
+
+    <a id="top-ribbon-title"
+       href="https://diffusion.shom.fr/"
+       title="DIFFUSION.SHOM.FR - Aller à l'accueil"
+       aria-label="DIFFUSION.SHOM.FR - Aller à l'accueil">
+        <h1 class="top-ribbon-title">DIFFUSION.SHOM.FR</h1>
+    </a>
+</div>
+
+<div class="top-ribbon-right-container">
+
+    <ol class="top-ribbon-buttons-list">
+        <li>
+            <a id="localisation-button"
+               title="Revendeurs"
+               aria-label="Revendeurs"
+               class="top-ribbon-button"
+               href="https://diffusion.shom.fr/carte_revendeurs"
+               target="_blank">
+                <i class="fas fa-lg fa-map-marker-alt"></i>
+            </a>
+        </li>
+        <li>
+            <a id="help-button"
+               title="Aide"
+               aria-label="Aide"
+               class="top-ribbon-button"
+               href="https://shom-support.zendesk.com/hc/fr"
+               target="_blank">
+                <i class="fas fa-lg fa-question"></i>
+            </a>
+        </li>
+        <li>
+            <a id="share-button"
+               href="#"
+               role="button"
+               title="Partager"
+               aria-label="Partager"
+               class="top-ribbon-button">
+                <i class="fas fa-lg fa-share-alt"></i>
+            </a>
+        </li>
+        <li>
+            <a id="minicart-button"
+               href="#"
+               role="button"
+               title="Mon panier"
+               aria-label="Mon panier"
+               class="top-ribbon-button">
+                                                <i class="fas fa-lg fa-shopping-basket"></i>
+            </a>
+        </li>
+        <li>
+            <a id="user-button"
+               href="#"
+               role="button"
+               title="Mon compte"
+               aria-label="Mon compte"
+               class="top-ribbon-button">
+                                <i class="fas fa-lg fa-user"></i>
+            </a>
+        </li>
+            </ol>
+
+    <span class="top-ribbon-separator"></span>
+
+    <a role="button" href="#" class="top-ribbon-sites-button">
+        <span class="top-ribbon-sites-title">Tous nos sites</span>&nbsp;
+        <span id="top-ribbon-triangle"></span>
+    </a>
+
+</div>
+</div><script type="text/x-magento-init">
+{"*":{"Magento_Customer\/js\/customer-data":{"sectionLoadUrl":"https:\/\/diffusion.shom.fr\/customer\/section\/load\/","expirableSectionLifetime":60,"expirableSectionNames":["cart","persistent"],"cookieLifeTime":"3600","updateSessionUrl":"https:\/\/diffusion.shom.fr\/customer\/account\/updateSession\/"}}}</script>
+<script type="text/x-magento-init">
+{"*":{"Magento_Customer\/js\/section-config":{"sections":{"stores\/store\/switch":"*","stores\/store\/switchrequest":"*","directory\/currency\/switch":"*","*":["messages"],"customer\/account\/logout":["recently_viewed_product","recently_compared_product"],"customer\/account\/loginpost":"*","customer\/account\/createpost":"*","customer\/account\/editpost":"*","customer\/ajax\/login":["checkout-data","cart"],"catalog\/product_compare\/add":["compare-products"],"catalog\/product_compare\/remove":["compare-products"],"catalog\/product_compare\/clear":["compare-products"],"sales\/guest\/reorder":["cart"],"sales\/order\/reorder":["cart"],"checkout\/cart\/add":["cart"],"checkout\/cart\/delete":["cart"],"checkout\/cart\/updatepost":["cart"],"checkout\/cart\/updateitemoptions":["cart"],"checkout\/cart\/couponpost":["cart"],"checkout\/cart\/estimatepost":["cart"],"checkout\/cart\/estimateupdatepost":["cart"],"checkout\/onepage\/saveorder":["cart","checkout-data","last-ordered-items"],"checkout\/sidebar\/removeitem":["cart"],"checkout\/sidebar\/updateitemqty":["cart"],"rest\/*\/v1\/carts\/*\/payment-information":["cart","checkout-data","last-ordered-items","instant-purchase"],"rest\/*\/v1\/guest-carts\/*\/payment-information":["cart"],"rest\/*\/v1\/guest-carts\/*\/selected-payment-method":["cart","checkout-data"],"rest\/*\/v1\/carts\/*\/selected-payment-method":["cart","checkout-data","instant-purchase"],"customer\/address\/*":["instant-purchase"],"customer\/account\/*":["instant-purchase"],"vault\/cards\/deleteaction":["instant-purchase"],"multishipping\/checkout\/overviewpost":["cart"],"authorizenet\/directpost_payment\/place":["cart","checkout-data"],"paypal\/express\/placeorder":["cart","checkout-data"],"paypal\/payflowexpress\/placeorder":["cart","checkout-data"],"persistent\/index\/unsetcookie":["persistent"],"review\/product\/post":["review"],"braintree\/paypal\/placeorder":["cart","checkout-data"],"wishlist\/index\/add":["wishlist"],"wishlist\/index\/remove":["wishlist"],"wishlist\/index\/updateitemoptions":["wishlist"],"wishlist\/index\/update":["wishlist"],"wishlist\/index\/cart":["wishlist","cart"],"wishlist\/index\/fromcart":["wishlist","cart"],"wishlist\/index\/allcart":["wishlist","cart"],"wishlist\/shared\/allcart":["wishlist","cart"],"wishlist\/shared\/cart":["cart"]},"clientSideSections":["checkout-data","cart-data"],"baseUrls":["https:\/\/diffusion.shom.fr\/"]}}}</script>
+<div class="flaps">
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Shom_Theme/js/flaps": {
+                "apiSireneUrl": "https://diffusion.shom.fr/connector/launch/Sirenevalidation",
+                "apiViesUrl": "https://diffusion.shom.fr/connector/launch/Vatnumbervalidation",
+                "facebookUrl": "https://www.facebook.com/sharer/sharer.php?u=${link}",
+                "twitterUrl": "https://twitter.com/intent/tweet?url=${link}",
+                "defaultCountry": "",
+                "euCountries": "DE,AT,BE,BG,CY,HR,DK,ES,EE,FI,FR,GR,GP,GF,HU,IE,IT,RE,LV,LT,LU,MT,MQ,YT,MC,NL,PL,PT,RO,SK,SI,SE,CZ",
+                "domTomCountries": "GP,GF,RE,MQ,YT"
+            }
+        }
+    }
+</script>
+
+<div class="flap share-flap hide">
+    <div class="share-flap-content">
+        <a id="share-facebook" rel="noopener noreferrer" href="#">
+            <i class="fab fa-facebook-f"></i>
+            <span>Partager sur Facebook</span>
+        </a>
+        <a id="share-twitter" rel="noopener noreferrer" href="#">
+            <i class="fab fa-twitter"></i>
+            <span>Partager sur Twitter</span>
+        </a>
+    </div>
+</div>
+
+<div class="flap minicart-flap hide">
+    
+<div class="minicart-flap-content">
+    
+        <div class="minicart-empty">
+            Votre panier est vide...        </div>
+
+    
+</div>
+</div>
+
+<div class="user-flap hide">
+    
+<div id="login-flap" class="flap login-flap">
+    <div class="user-flap-content">
+        <form id="login-form"
+              action="https://diffusion.shom.fr/customer/account/loginPost/"
+              method="post"
+              data-mage-init='{"validation":{}}'>
+            <input name="form_key" type="hidden" value="YhiWXzwz7lRq2Txj" />            <div class="form-group">
+                <label for="login-user-email" class="visually-hidden"><span>Email</span></label>
+                <input type="email" id="login-user-email" name="login[username]" placeholder="Email" title="Email" data-validate="{required:true, 'validate-email':true}" />
+            </div>
+
+            <div class="form-group">
+                <label for="login-user-password" class="visually-hidden"><span>Mot de passe</span></label>
+                <input type="password" id="login-user-password" name="login[password]" placeholder="Mot&#x20;de&#x20;passe" title="Mot&#x20;de&#x20;passe" data-validate="{required:true}" />
+            </div>
+
+            <div class="user-flap-message user-flap-message-success"></div>
+
+            <div class="user-flap-message user-flap-message-error"></div>
+
+            <div class="login-form-buttons">
+                <button type="submit" id="login-button">Se connecter</button>
+                <a id="login-forgot-password-button" href="#">Mot de passe oublié ?</a>
+                <a id="login-register-button" href="#">Créer un compte</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="confirmation-flap" class="flap confirmation-flap hide">
+    <div class="user-flap-content">
+        <form id="confirmation-form"
+              action="https://diffusion.shom.fr/customer/account/confirmation/"
+              method="post"
+              data-mage-init='{"validation":{}}'>
+
+            <div class="user-flap-header">
+                <div class="user-flap-title">Confirmation d&#039;email</div>
+                <div class="user-flap-abstract">
+                    Veuillez entrer votre email ci-dessous pour recevoir le lien de confirmation.                </div>
+                <div class="user-flap-message user-flap-message-error"></div>
+            </div>
+
+            <div class="form-group" data-hasrequired="&#x2A;&#x20;Champs&#x20;requis">
+                <div class="field email required">
+                    <label for="confirmation-email-address" class="label"><span>Email</span></label>
+                    <div class="control">
+                        <input type="email" name="email" id="confirmation-email-address" class="input-text" data-mage-init='{"mage/trim-input":{}}' data-validate="{required:true, 'validate-email':true}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-flap-footer">
+                <a class="user-flap-back-button" role="button" href="#">
+                    <i class="fas fa-angle-left"></i>
+                    Retour                </a>
+                <a class="user-flap-next-button" role="button" href="#">
+                    Envoyer&#x20;un&#x20;lien&#x20;de&#x20;confirmation                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="forgot-password-flap" class="flap forgot-password-flap hide">
+    <div class="user-flap-content">
+        <form id="forgot-password-form"
+              action="https://diffusion.shom.fr/customer/account/forgotpasswordpost/"
+              method="post"
+              data-mage-init='{"validation":{}}'>
+            <input name="form_key" type="hidden" value="YhiWXzwz7lRq2Txj" />
+            <div class="user-flap-header">
+                <div class="user-flap-title">Mot de passe oublié ?</div>
+                <div class="user-flap-abstract">
+                    Veuillez entrer votre adresse email ci-dessous pour recevoir un lien de réinitialisation de mot de passe.                </div>
+                <div class="user-flap-message user-flap-message-error"></div>
+            </div>
+
+            <div class="form-group" data-hasrequired="&#x2A;&#x20;Champs&#x20;requis">
+                <div class="field email required">
+                    <label for="forgot-password-email-address" class="label"><span>Email</span></label>
+                    <div class="control">
+                        <input type="email" name="email" id="forgot-password-email-address" class="input-text" value="" data-mage-init='{"mage/trim-input":{}}' data-validate="{required:true, 'validate-email':true}">
+                    </div>
+                </div>
+                <div class="field captcha required" role="user_forgotpassword">
+    <label for="captcha_user_forgotpassword" class="label"><span>Veuillez saisir les lettres et les chiffres ci-dessous</span></label>
+    <div class="control captcha">
+        <input name="captcha[user_forgotpassword]" type="text" class="input-text required-entry" data-validate="{required:true}" id="captcha_user_forgotpassword" autocomplete="off"/>
+        <div class="nested">
+            <div class="field captcha no-label"
+                 data-captcha="user_forgotpassword"
+                 id="captcha-container-user_forgotpassword"
+                 data-mage-init='{"captcha":{"url": "https://diffusion.shom.fr/captcha/refresh/",
+                                            "imageLoader": "https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/loader-2.gif",
+                                             "type": "user_forgotpassword"}}'>
+                <div class="control captcha-image">
+                    <img alt="Veuillez&#x20;saisir&#x20;les&#x20;lettres&#x20;et&#x20;les&#x20;chiffres&#x20;ci-dessous" class="captcha-img" height="50" src="https://diffusion.shom.fr/media/captcha/base/96ed939dfacd94ef0ffee4a18e54ef1c.png"/>
+                    <button type="button" class="action reload captcha-reload" title="Recharger&#x20;le&#x20;CAPTCHA"><span>Recharger le CAPTCHA</span></button>
+                </div>
+            </div>
+                    </div>
+    </div>
+</div>
+            </div>
+
+            <div class="user-flap-footer">
+                <a class="user-flap-back-button" role="button" href="#">
+                    <i class="fas fa-angle-left"></i>
+                    Retour                </a>
+                <a class="user-flap-next-button" role="button" href="#">
+                    R&#xE9;initialiser&#x20;mon&#x20;mot&#x20;de&#x20;passe                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<form class="create account form-create-account"
+      action="https://diffusion.shom.fr/customer/account/createpost/"
+      method="post"
+      id="register-form"
+      enctype="multipart/form-data"
+      autocomplete="off"
+      data-mage-init='{"validation":{}}'>
+    <input name="form_key" type="hidden" value="YhiWXzwz7lRq2Txj" />
+    <div id="register-type-flap" class="flap register-flap hide">
+        <div class="user-flap-content">
+
+            <div class="user-flap-header">
+                <div class="user-flap-title">Étape de création: 1/3</div>
+                <div class="user-flap-abstract">
+                    <p>Vous allez créer un compte commun aux espaces diffusion.shom.fr et data.shom.fr.</p>
+                    Vous aurez les mêmes identifiants pour les deux sites.                </div>
+                <ul class="user-flap-message user-flap-message-error"></ul>
+            </div>
+
+            <div class="form-group create customertype">
+
+                <div class="field typeacc required">
+                    <label for="typeacc" class="label"><span>Type de compte</span></label>
+                    <i id="help_account" class="help-field fas fa-info-circle"></i>
+                    <div class="control">
+                        <select name="typeacc" id="typeacc" class="input-text validate-select" required>
+                                                        <option value="particulier" id="particulier" data-group-id="1">
+                                Particulier                            </option>
+                                                                                    <option value="pro" id="professionnel" data-group-id="40">
+                                Professionnel                            </option>
+                                                                                    <option value="restricted_account" id="restricted-account" data-group-id="8">
+                                Défense                            </option>
+                                                    </select>
+
+                        <input type="hidden" name="typeaccid" id="typeaccid" value="" />
+                    </div>
+                </div>
+
+                <div id="pro-account-fields" class="fields pro-account" style="display:none;">
+                    <div class="field country_step1 required">
+                        <label for="country_step1" class="label"><span>Pays</span></label>
+                        <div class="control">
+                            <select name="" id="country_step1" class="" title="Pays" data-validate="{'validate-select':true}"><option value="" > </option><option value="FR" >France</option><option value="GP" >Guadeloupe</option><option value="GF" >Guyane française</option><option value="RE" >La Réunion</option><option value="MQ" >Martinique</option><option value="YT" >Mayotte</option><option value="NC" >Nouvelle-Calédonie</option><option value="PF" >Polynésie française</option><option value="BL" >Saint-Barthélemy</option><option value="MF" >Saint-Martin</option><option value="PM" >Saint-Pierre-et-Miquelon</option><option value="TF" >Terres australes françaises</option><option value="WF" >Wallis-et-Futuna</option><option value="AF" >Afghanistan</option><option value="ZA" >Afrique du Sud</option><option value="AL" >Albanie</option><option value="DZ" >Algérie</option><option value="DE" >Allemagne</option><option value="AD" >Andorre</option><option value="AO" >Angola</option><option value="AI" >Anguilla</option><option value="AQ" >Antarctique</option><option value="AG" >Antigua-et-Barbuda</option><option value="SA" >Arabie saoudite</option><option value="AR" >Argentine</option><option value="AM" >Arménie</option><option value="AW" >Aruba</option><option value="AU" >Australie</option><option value="AT" >Autriche</option><option value="AZ" >Azerbaïdjan</option><option value="BS" >Bahamas</option><option value="BH" >Bahreïn</option><option value="BD" >Bangladesh</option><option value="BB" >Barbade</option><option value="BE" >Belgique</option><option value="BZ" >Belize</option><option value="BM" >Bermudes</option><option value="BT" >Bhoutan</option><option value="BY" >Biélorussie</option><option value="BO" >Bolivie</option><option value="BA" >Bosnie-Herzégovine</option><option value="BW" >Botswana</option><option value="BN" >Brunei</option><option value="BR" >Brésil</option><option value="BG" >Bulgarie</option><option value="BF" >Burkina Faso</option><option value="BI" >Burundi</option><option value="BJ" >Bénin</option><option value="KH" >Cambodge</option><option value="CM" >Cameroun</option><option value="CA" >Canada</option><option value="CV" >Cap-Vert</option><option value="CL" >Chili</option><option value="CN" >Chine</option><option value="CY" >Chypre</option><option value="CO" >Colombie</option><option value="KM" >Comores</option><option value="CG" >Congo-Brazzaville</option><option value="CD" >Congo-Kinshasa</option><option value="KP" >Corée du Nord</option><option value="KR" >Corée du Sud</option><option value="CR" >Costa Rica</option><option value="HR" >Croatie</option><option value="CU" >Cuba</option><option value="CI" >Côte d’Ivoire</option><option value="DK" >Danemark</option><option value="DJ" >Djibouti</option><option value="DM" >Dominique</option><option value="ES" >Espagne</option><option value="EE" >Estonie</option><option value="SZ" >Eswatini</option><option value="FJ" >Fidji</option><option value="FI" >Finlande</option><option value="GA" >Gabon</option><option value="GM" >Gambie</option><option value="GH" >Ghana</option><option value="GI" >Gibraltar</option><option value="GD" >Grenade</option><option value="GL" >Groenland</option><option value="GR" >Grèce</option><option value="GU" >Guam</option><option value="GT" >Guatemala</option><option value="GG" >Guernesey</option><option value="GN" >Guinée</option><option value="GQ" >Guinée équatoriale</option><option value="GW" >Guinée-Bissau</option><option value="GY" >Guyana</option><option value="GE" >Géorgie</option><option value="GS" >Géorgie du Sud-et-les Îles Sandwich du Sud</option><option value="HT" >Haïti</option><option value="HN" >Honduras</option><option value="HU" >Hongrie</option><option value="IN" >Inde</option><option value="ID" >Indonésie</option><option value="IQ" >Irak</option><option value="IR" >Iran</option><option value="IE" >Irlande</option><option value="IS" >Islande</option><option value="IL" >Israël</option><option value="IT" >Italie</option><option value="JM" >Jamaïque</option><option value="JP" >Japon</option><option value="JE" >Jersey</option><option value="JO" >Jordanie</option><option value="KZ" >Kazakhstan</option><option value="KE" >Kenya</option><option value="KG" >Kirghizstan</option><option value="KI" >Kiribati</option><option value="KW" >Koweït</option><option value="LA" >Laos</option><option value="LS" >Lesotho</option><option value="LV" >Lettonie</option><option value="LB" >Liban</option><option value="LR" >Liberia</option><option value="LY" >Libye</option><option value="LI" >Liechtenstein</option><option value="LT" >Lituanie</option><option value="LU" >Luxembourg</option><option value="MK" >Macédoine du Nord</option><option value="MG" >Madagascar</option><option value="MY" >Malaisie</option><option value="MW" >Malawi</option><option value="MV" >Maldives</option><option value="ML" >Mali</option><option value="MT" >Malte</option><option value="MA" >Maroc</option><option value="MU" >Maurice</option><option value="MR" >Mauritanie</option><option value="MX" >Mexique</option><option value="FM" >Micronésie</option><option value="MD" >Moldavie</option><option value="MC" >Monaco</option><option value="MN" >Mongolie</option><option value="MS" >Montserrat</option><option value="ME" >Monténégro</option><option value="MZ" >Mozambique</option><option value="MM" >Myanmar (Birmanie)</option><option value="NA" >Namibie</option><option value="NR" >Nauru</option><option value="NI" >Nicaragua</option><option value="NE" >Niger</option><option value="NG" >Nigeria</option><option value="NU" >Niue</option><option value="NO" >Norvège</option><option value="NZ" >Nouvelle-Zélande</option><option value="NP" >Népal</option><option value="OM" >Oman</option><option value="UG" >Ouganda</option><option value="UZ" >Ouzbékistan</option><option value="PK" >Pakistan</option><option value="PW" >Palaos</option><option value="PA" >Panama</option><option value="PG" >Papouasie-Nouvelle-Guinée</option><option value="PY" >Paraguay</option><option value="NL" >Pays-Bas</option><option value="PH" >Philippines</option><option value="PL" >Pologne</option><option value="PR" >Porto Rico</option><option value="PT" >Portugal</option><option value="PE" >Pérou</option><option value="QA" >Qatar</option><option value="HK" >R.A.S. chinoise de Hong Kong</option><option value="MO" >R.A.S. chinoise de Macao</option><option value="RO" >Roumanie</option><option value="GB" >Royaume-Uni</option><option value="RU" >Russie</option><option value="RW" >Rwanda</option><option value="CF" >République centrafricaine</option><option value="DO" >République dominicaine</option><option value="EH" >Sahara occidental</option><option value="KN" >Saint-Christophe-et-Niévès</option><option value="SM" >Saint-Marin</option><option value="VC" >Saint-Vincent-et-les Grenadines</option><option value="SH" >Sainte-Hélène</option><option value="LC" >Sainte-Lucie</option><option value="SV" >Salvador</option><option value="WS" >Samoa</option><option value="AS" >Samoa américaines</option><option value="ST" >Sao Tomé-et-Principe</option><option value="RS" >Serbie</option><option value="SC" >Seychelles</option><option value="SL" >Sierra Leone</option><option value="SG" >Singapour</option><option value="SK" >Slovaquie</option><option value="SI" >Slovénie</option><option value="SO" >Somalie</option><option value="SD" >Soudan</option><option value="LK" >Sri Lanka</option><option value="CH" >Suisse</option><option value="SR" >Suriname</option><option value="SE" >Suède</option><option value="SJ" >Svalbard et Jan Mayen</option><option value="SY" >Syrie</option><option value="SN" >Sénégal</option><option value="TJ" >Tadjikistan</option><option value="TZ" >Tanzanie</option><option value="TW" >Taïwan</option><option value="TD" >Tchad</option><option value="CZ" >Tchéquie</option><option value="IO" >Territoire britannique de l’océan Indien</option><option value="PS" >Territoires palestiniens</option><option value="TH" >Thaïlande</option><option value="TL" >Timor oriental</option><option value="TG" >Togo</option><option value="TK" >Tokelau</option><option value="TO" >Tonga</option><option value="TT" >Trinité-et-Tobago</option><option value="TN" >Tunisie</option><option value="TM" >Turkménistan</option><option value="TR" >Turquie</option><option value="TV" >Tuvalu</option><option value="UA" >Ukraine</option><option value="UY" >Uruguay</option><option value="VU" >Vanuatu</option><option value="VE" >Venezuela</option><option value="VN" >Viêt Nam</option><option value="YE" >Yémen</option><option value="ZM" >Zambie</option><option value="ZW" >Zimbabwe</option><option value="EG" >Égypte</option><option value="AE" >Émirats arabes unis</option><option value="EC" >Équateur</option><option value="ER" >Érythrée</option><option value="VA" >État de la Cité du Vatican</option><option value="US" >États-Unis</option><option value="ET" >Éthiopie</option><option value="BV" >Île Bouvet</option><option value="CX" >Île Christmas</option><option value="NF" >Île Norfolk</option><option value="IM" >Île de Man</option><option value="KY" >Îles Caïmans</option><option value="CC" >Îles Cocos</option><option value="CK" >Îles Cook</option><option value="FO" >Îles Féroé</option><option value="HM" >Îles Heard-et-MacDonald</option><option value="FK" >Îles Malouines</option><option value="MP" >Îles Mariannes du Nord</option><option value="MH" >Îles Marshall</option><option value="PN" >Îles Pitcairn</option><option value="SB" >Îles Salomon</option><option value="TC" >Îles Turques-et-Caïques</option><option value="VG" >Îles Vierges britanniques</option><option value="VI" >Îles Vierges des États-Unis</option><option value="UM" >Îles mineures éloignées des États-Unis</option><option value="AX" >Îles Åland</option></select>                            <span class="info dom-tom-info" style="display: none;">France hexagonale et Corse</span>
+                        </div>
+                    </div>
+
+                    <div id="siret-field" class="field siret clear required" style="display:none;">
+                        <label for="siret" id="siretLabel" class="label">N° de SIRET</label>
+                        <div class="control">
+                            <input type="text" name="siret" id="siret" value="" class="input-text required-entry">
+                        </div>
+                        <span class="info">La saisie d&#039;un SIRET est obligatoire pour une entreprise implantée en France.</span>
+                    </div>
+
+                    <div id="vat_id-field" class="field vat_id clear" style="display:none;">
+                        <label for="vat_id" id="vatLabel" class="label">N° TVA Intra-communautaire</label>
+                        <div class="control">
+                            <input type="text" name="vat_id" id="vat_id" value="" class="input-text" data-validate="{'validate-vat-number':true}">
+                        </div>
+                        <span class="info"></span>
+                    </div>
+
+                    <div id="company-number-field" class="field company-number clear required" style="display:none;">
+                        <label for="company_number" id="companyNumberLabel" class="label">N° d&#039;enregistrement de la société</label>
+                        <div class="control">
+                            <input type="text" name="company_number" id="company_number" value="" class="input-text required-entry">
+                        </div>
+                        <span class="info" id="company_number_info" style="display: none;">La saisie du numéro de la société est obligatoire pour une entreprise implantée hors Union Européenne.</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="user-flap-footer">
+                <a class="user-flap-back-button" role="button" href="#">
+                    <i class="fas fa-angle-left"></i>
+                    Retour                </a>
+                <a class="user-flap-next-button" role="button" href="#">
+                    Suivant                    <i class="fas fa-angle-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="register-information-flap" class="flap register-flap hide">
+        <div class="user-flap-content">
+
+            <div class="user-flap-header">
+                <div class="user-flap-title">Étape de création: 2/3</div>
+            </div>
+
+            <div class="form-group create info">
+
+                <input type="hidden" name="ape" id="ape">
+                <input type="hidden" name="pro_synchro" value="1">
+                <input type="hidden" name="is_pro" id="is_pro_hidden" value="0">
+
+                <input type="hidden" name="success_url" value="">
+                <input type="hidden" name="error_url" value="">
+                
+            <div class="field field-name-firstname required">
+            <label class="label" for="firstname"><span>Prénom</span></label>
+            <div class="control">
+                <input type="text" id="firstname"
+                       name="firstname"
+                       value=""
+                       title="Pr&#xE9;nom"
+                       class="input-text required-entry"  data-validate="{required:true}">
+            </div>
+        </div>
+            <div class="field field-name-lastname required">
+            <label class="label" for="lastname"><span>Nom</span></label>
+            <div class="control">
+                <input type="text" id="lastname"
+                       name="lastname"
+                       value=""
+                       title="Nom"
+                       class="input-text required-entry"  data-validate="{required:true}">
+            </div>
+        </div>
+    
+    
+                                
+                <div id="account-etab-fields" class="max-width fields account-etab">
+
+                    <div class="field fonction required clear">
+                        <label for="fonction" class="label"><span>Fonction</span></label>
+                        <div class="control">
+                            <input type="text" name="fonction" id="fonction" value="" class="input-text required-entry">
+                        </div>
+                    </div>
+
+                    <div class="field company required">
+                        <label for="company" class="label"><span>Nom de l&#039;établissement</span></label>
+                        <div class="control">
+                            <input type="text" name="company" id="company" value="" class="input-text required-entry">
+                        </div>
+                    </div>
+                    <div class="field etabcompl">
+                        <label for="etabcompl" class="label"><span>Complément de nom de l&#039;établissement</span></label>
+                        <div class="control">
+                            <input type="text" name="etabcompl" id="etabcompl" value="" class="input-text">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="field siren clear" style="display:none;">
+                    <label for="siren" id="sirenLabel" class="label">N° de SIREN</label>
+                    <div class="control">
+                        <input type="text" name="siren" id="siren" value="" class="input-text required-entry">
+                    </div>
+                </div>
+
+                <input type="hidden" name="create_address" value="1" />
+
+                
+                <div class="address-container">
+                    <div class="field street required">
+                        <label for="street_1" class="label"><span>Adresse</span></label>
+                        <div class="control">
+                            <input type="text" name="street[]" value="" title="Adresse" id="street_1" class="input-text required-entry">
+                        </div>
+                    </div>
+
+                                                                <div class="field additional">
+                            <label class="label" for="street_2">
+                                <span>Complément d&#039;adresse</span>
+                            </label>
+                            <div class="control">
+                                <input type="text" name="street[]" value="" title="Rue&#x20;-&#x20;Voie&#x20;-&#x20;B&#xE2;t.&#x20;2" id="street_2" class="input-text ">
+                            </div>
+                        </div>
+                    
+                    <div class="field zip required">
+                        <label for="zip" class="label"><span>Code postal</span></label>
+                        <div class="control">
+                            <input type="text" name="postcode" value="" title="Code postal" id="zip" class="input-text validate-zip-international ">
+                        </div>
+                    </div>
+
+                    <div class="field city required">
+                        <label for="city" class="label"><span>Ville</span></label>
+                        <div class="control">
+                            <input type="text" name="city" value="" title="Ville" class="input-text required-entry" id="city">
+                        </div>
+                    </div>
+
+                    <div class="field country required">
+                        <label for="country" class="label"><span>Pays</span></label>
+                        <div class="control">
+                            <select name="country_id" id="country" class="" title="Pays" data-validate="{'validate-select':true}"><option value="" > </option><option value="FR" >France</option><option value="GP" >Guadeloupe</option><option value="GF" >Guyane française</option><option value="RE" >La Réunion</option><option value="MQ" >Martinique</option><option value="YT" >Mayotte</option><option value="NC" >Nouvelle-Calédonie</option><option value="PF" >Polynésie française</option><option value="BL" >Saint-Barthélemy</option><option value="MF" >Saint-Martin</option><option value="PM" >Saint-Pierre-et-Miquelon</option><option value="TF" >Terres australes françaises</option><option value="WF" >Wallis-et-Futuna</option><option value="AF" >Afghanistan</option><option value="ZA" >Afrique du Sud</option><option value="AL" >Albanie</option><option value="DZ" >Algérie</option><option value="DE" >Allemagne</option><option value="AD" >Andorre</option><option value="AO" >Angola</option><option value="AI" >Anguilla</option><option value="AQ" >Antarctique</option><option value="AG" >Antigua-et-Barbuda</option><option value="SA" >Arabie saoudite</option><option value="AR" >Argentine</option><option value="AM" >Arménie</option><option value="AW" >Aruba</option><option value="AU" >Australie</option><option value="AT" >Autriche</option><option value="AZ" >Azerbaïdjan</option><option value="BS" >Bahamas</option><option value="BH" >Bahreïn</option><option value="BD" >Bangladesh</option><option value="BB" >Barbade</option><option value="BE" >Belgique</option><option value="BZ" >Belize</option><option value="BM" >Bermudes</option><option value="BT" >Bhoutan</option><option value="BY" >Biélorussie</option><option value="BO" >Bolivie</option><option value="BA" >Bosnie-Herzégovine</option><option value="BW" >Botswana</option><option value="BN" >Brunei</option><option value="BR" >Brésil</option><option value="BG" >Bulgarie</option><option value="BF" >Burkina Faso</option><option value="BI" >Burundi</option><option value="BJ" >Bénin</option><option value="KH" >Cambodge</option><option value="CM" >Cameroun</option><option value="CA" >Canada</option><option value="CV" >Cap-Vert</option><option value="CL" >Chili</option><option value="CN" >Chine</option><option value="CY" >Chypre</option><option value="CO" >Colombie</option><option value="KM" >Comores</option><option value="CG" >Congo-Brazzaville</option><option value="CD" >Congo-Kinshasa</option><option value="KP" >Corée du Nord</option><option value="KR" >Corée du Sud</option><option value="CR" >Costa Rica</option><option value="HR" >Croatie</option><option value="CU" >Cuba</option><option value="CI" >Côte d’Ivoire</option><option value="DK" >Danemark</option><option value="DJ" >Djibouti</option><option value="DM" >Dominique</option><option value="ES" >Espagne</option><option value="EE" >Estonie</option><option value="SZ" >Eswatini</option><option value="FJ" >Fidji</option><option value="FI" >Finlande</option><option value="GA" >Gabon</option><option value="GM" >Gambie</option><option value="GH" >Ghana</option><option value="GI" >Gibraltar</option><option value="GD" >Grenade</option><option value="GL" >Groenland</option><option value="GR" >Grèce</option><option value="GU" >Guam</option><option value="GT" >Guatemala</option><option value="GG" >Guernesey</option><option value="GN" >Guinée</option><option value="GQ" >Guinée équatoriale</option><option value="GW" >Guinée-Bissau</option><option value="GY" >Guyana</option><option value="GE" >Géorgie</option><option value="GS" >Géorgie du Sud-et-les Îles Sandwich du Sud</option><option value="HT" >Haïti</option><option value="HN" >Honduras</option><option value="HU" >Hongrie</option><option value="IN" >Inde</option><option value="ID" >Indonésie</option><option value="IQ" >Irak</option><option value="IR" >Iran</option><option value="IE" >Irlande</option><option value="IS" >Islande</option><option value="IL" >Israël</option><option value="IT" >Italie</option><option value="JM" >Jamaïque</option><option value="JP" >Japon</option><option value="JE" >Jersey</option><option value="JO" >Jordanie</option><option value="KZ" >Kazakhstan</option><option value="KE" >Kenya</option><option value="KG" >Kirghizstan</option><option value="KI" >Kiribati</option><option value="KW" >Koweït</option><option value="LA" >Laos</option><option value="LS" >Lesotho</option><option value="LV" >Lettonie</option><option value="LB" >Liban</option><option value="LR" >Liberia</option><option value="LY" >Libye</option><option value="LI" >Liechtenstein</option><option value="LT" >Lituanie</option><option value="LU" >Luxembourg</option><option value="MK" >Macédoine du Nord</option><option value="MG" >Madagascar</option><option value="MY" >Malaisie</option><option value="MW" >Malawi</option><option value="MV" >Maldives</option><option value="ML" >Mali</option><option value="MT" >Malte</option><option value="MA" >Maroc</option><option value="MU" >Maurice</option><option value="MR" >Mauritanie</option><option value="MX" >Mexique</option><option value="FM" >Micronésie</option><option value="MD" >Moldavie</option><option value="MC" >Monaco</option><option value="MN" >Mongolie</option><option value="MS" >Montserrat</option><option value="ME" >Monténégro</option><option value="MZ" >Mozambique</option><option value="MM" >Myanmar (Birmanie)</option><option value="NA" >Namibie</option><option value="NR" >Nauru</option><option value="NI" >Nicaragua</option><option value="NE" >Niger</option><option value="NG" >Nigeria</option><option value="NU" >Niue</option><option value="NO" >Norvège</option><option value="NZ" >Nouvelle-Zélande</option><option value="NP" >Népal</option><option value="OM" >Oman</option><option value="UG" >Ouganda</option><option value="UZ" >Ouzbékistan</option><option value="PK" >Pakistan</option><option value="PW" >Palaos</option><option value="PA" >Panama</option><option value="PG" >Papouasie-Nouvelle-Guinée</option><option value="PY" >Paraguay</option><option value="NL" >Pays-Bas</option><option value="PH" >Philippines</option><option value="PL" >Pologne</option><option value="PR" >Porto Rico</option><option value="PT" >Portugal</option><option value="PE" >Pérou</option><option value="QA" >Qatar</option><option value="HK" >R.A.S. chinoise de Hong Kong</option><option value="MO" >R.A.S. chinoise de Macao</option><option value="RO" >Roumanie</option><option value="GB" >Royaume-Uni</option><option value="RU" >Russie</option><option value="RW" >Rwanda</option><option value="CF" >République centrafricaine</option><option value="DO" >République dominicaine</option><option value="EH" >Sahara occidental</option><option value="KN" >Saint-Christophe-et-Niévès</option><option value="SM" >Saint-Marin</option><option value="VC" >Saint-Vincent-et-les Grenadines</option><option value="SH" >Sainte-Hélène</option><option value="LC" >Sainte-Lucie</option><option value="SV" >Salvador</option><option value="WS" >Samoa</option><option value="AS" >Samoa américaines</option><option value="ST" >Sao Tomé-et-Principe</option><option value="RS" >Serbie</option><option value="SC" >Seychelles</option><option value="SL" >Sierra Leone</option><option value="SG" >Singapour</option><option value="SK" >Slovaquie</option><option value="SI" >Slovénie</option><option value="SO" >Somalie</option><option value="SD" >Soudan</option><option value="LK" >Sri Lanka</option><option value="CH" >Suisse</option><option value="SR" >Suriname</option><option value="SE" >Suède</option><option value="SJ" >Svalbard et Jan Mayen</option><option value="SY" >Syrie</option><option value="SN" >Sénégal</option><option value="TJ" >Tadjikistan</option><option value="TZ" >Tanzanie</option><option value="TW" >Taïwan</option><option value="TD" >Tchad</option><option value="CZ" >Tchéquie</option><option value="IO" >Territoire britannique de l’océan Indien</option><option value="PS" >Territoires palestiniens</option><option value="TH" >Thaïlande</option><option value="TL" >Timor oriental</option><option value="TG" >Togo</option><option value="TK" >Tokelau</option><option value="TO" >Tonga</option><option value="TT" >Trinité-et-Tobago</option><option value="TN" >Tunisie</option><option value="TM" >Turkménistan</option><option value="TR" >Turquie</option><option value="TV" >Tuvalu</option><option value="UA" >Ukraine</option><option value="UY" >Uruguay</option><option value="VU" >Vanuatu</option><option value="VE" >Venezuela</option><option value="VN" >Viêt Nam</option><option value="YE" >Yémen</option><option value="ZM" >Zambie</option><option value="ZW" >Zimbabwe</option><option value="EG" >Égypte</option><option value="AE" >Émirats arabes unis</option><option value="EC" >Équateur</option><option value="ER" >Érythrée</option><option value="VA" >État de la Cité du Vatican</option><option value="US" >États-Unis</option><option value="ET" >Éthiopie</option><option value="BV" >Île Bouvet</option><option value="CX" >Île Christmas</option><option value="NF" >Île Norfolk</option><option value="IM" >Île de Man</option><option value="KY" >Îles Caïmans</option><option value="CC" >Îles Cocos</option><option value="CK" >Îles Cook</option><option value="FO" >Îles Féroé</option><option value="HM" >Îles Heard-et-MacDonald</option><option value="FK" >Îles Malouines</option><option value="MP" >Îles Mariannes du Nord</option><option value="MH" >Îles Marshall</option><option value="PN" >Îles Pitcairn</option><option value="SB" >Îles Salomon</option><option value="TC" >Îles Turques-et-Caïques</option><option value="VG" >Îles Vierges britanniques</option><option value="VI" >Îles Vierges des États-Unis</option><option value="UM" >Îles mineures éloignées des États-Unis</option><option value="AX" >Îles Åland</option></select>                        </div>
+                        <span class="info dom-tom-info" style="display: none;">France hexagonale et Corse</span>
+                    </div>
+
+                    <div class="field region required">
+                        <label for="region_id" class="label"><span>État/Province</span></label>
+                        <div class="control">
+                            <select id="region_id" name="region_id" title="État/Province" class="validate-select" style="display:none;">
+                                <option value="" disabled></option>
+                            </select>
+                            <input type="text" id="region" name="region" value="" title="État/Province" class="input-text " style="display:none;">
+                        </div>
+                    </div>
+                </div>
+
+                                                <input type="hidden" name="default_billing" value="1">
+                <input type="hidden" name="default_shipping" value="1">
+
+            </div>
+
+            <div class="user-flap-footer">
+                <a class="user-flap-back-button" role="button" href="#">
+                    <i class="fas fa-angle-left"></i>
+                    Retour                </a>
+                <a class="user-flap-next-button" role="button" href="#">
+                    Suivant                    <i class="fas fa-angle-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="register-connection-flap" class="flap register-flap hide">
+        <div class="user-flap-content">
+
+            <div class="user-flap-header">
+                <div class="user-flap-title">Étape de création: 3/3</div>
+                <ul class="user-flap-message user-flap-message-error" tabindex="0"></ul>
+            </div>
+
+            <div class="form-group create account" id="deferredOptions"  style="display:none">
+
+                <div class="field">
+                    <input type="checkbox" name="deferred_candidate" title="Je suis candidat au paiement par mandat administratif" value="1" id="deferred_candidate" class="checkbox" />
+                    <label for="deferred_candidate"> Je suis candidat au paiement par mandat administratif</label>
+                </div>
+                <p class="deffered_candidate_paragraph">
+                    Si vous candidatez pour le paiement par mandat administratif, vous recevrez un e-mail suite à votre inscription vous indiquant les étapes à suivre.
+                </p>
+            </div>
+
+            <div class="form-group create account">
+                <div class="user-flap-subtitle">Compte data.shom.fr</div>
+                <p>
+                    Si vous possédez déjà une ou plusieurs clés data.shom.fr, vous pouvez les associer à ce compte <a id="other-keys-show" href="#">en cliquant ici</a>.
+                    Tous les dessins de vos clés seront associés à ce compte commun et vous les retrouverez sur data.shom.fr en vous connectant avec l'adresse email et le mot de passe choisi ci-dessus.                </p>
+                <div id="other-keys-container" style="display:none">
+                    <p>Afin de pouvoir associer votre(vos) clé(s), veuillez indiquer, pour chacune d'elle, la clé, l'identifiant et le mot de passe :  </p>
+                    <div>
+                        <div id="other-keys" class="fields">
+                            <div class="synchro-other-key">
+                                <label for="portal_shom_key_key" class="visually-hidden"><span>Clé</span></label>
+                                <input type="text" placeholder="Clé #1" name="portal_shom_key" id="portal_shom_key_key" class="input-text" />
+                                <label for="portal_shom_key_login" class="visually-hidden"><span>Nom d'utilisateur</span></label>
+                                <input type="text" placeholder="Nom d'utilisateur #1" name="portal_shom_key_login" id="portal_shom_key_login" class="input-text" />
+                                <label for="portal_shom_key_password" class="visually-hidden"><span>Rechercher</span></label>
+                                <input type="password" placeholder="Mot de passe #1" name="portal_shom_key_password" id="portal_shom_key_password" class="input-text" />
+                            </div>
+                            <div class="synchro-other-key">
+                                <label for="other_key_2_key" class="visually-hidden"><span>Clé</span></label>
+                                <input type="text" placeholder="Clé #2" name="other_key_2_key" id="other_key_2_key" class="input-text" />
+                                <label for="other_key_2_login" class="visually-hidden"><span>Nom d'utilisateur</span></label>
+                                <input type="text" placeholder="Nom d'utilisateur #2" name="other_key_2_login" id="other_key_2_login" class="input-text" />
+                                <label for="other_key_2_password" class="visually-hidden"><span>Mot de passe</span></label>
+                                <input type="password" placeholder="Mot de passe #2" name="other_key_2_password" id="other_key_2_password" class="input-text" />
+                            </div>
+                            <div class="synchro-other-key">
+                                <label for="other_key_3_key" class="visually-hidden"><span>Clé</span></label>
+                                <input type="text" placeholder="Clé #3" name="other_key_3_key" id="other_key_3_key" class="input-text" />
+                                <label for="other_key_3_login" class="visually-hidden"><span>Nom d'utilisateur</span></label>
+                                <input type="text" placeholder="Nom d'utilisateur #3" name="other_key_3_login" id="other_key_3_login" class="input-text" />
+                                <label for="other_key_3_password" class="visually-hidden"><span>Mot de passe</span></label>
+                                <input type="password" placeholder="Mot de passe #3" name="other_key_3_password" id="other_key_3_password" class="input-text" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group create account" data-hasrequired="&#x2A;&#x20;Champs&#x20;requis">
+                <div class="field required">
+                    <label for="email_address" class="label"><span>Email</span></label>
+                    <div class="control">
+                        <input type="email" name="email" autocomplete="email" id="email_address" value="" title="Email" class="input-text" data-mage-init='{"mage/trim-input":{}}' data-validate="{required:true, 'validate-email':true}">
+                    </div>
+                </div>
+
+                <div class="field password clear required">
+                    <label for="register-password" class="label"><span>Mot de passe</span></label>
+                    <div class="control">
+                        <input type="password" name="password" id="register-password"
+                               title="Mot&#x20;de&#x20;passe"
+                               class="input-text"
+                               data-password-min-length="8"
+                               data-password-min-character-sets="3"
+                               data-validate="{required:true, 'validate-customer-password':true}"
+                               autocomplete="off">
+                        <div id="password-strength-meter-container" data-role="password-strength-meter" aria-live="polite">
+                            <div id="password-strength-meter" class="password-strength-meter">
+                                Fiabilité du mot de passe:
+                                <span id="password-strength-meter-label" data-role="password-strength-meter-label">
+                                    Aucun mot de passe                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="field confirmation required">
+                    <label for="register-password-confirmation" class="label"><span>Confirmer le mot de passe</span></label>
+                    <div class="control">
+                        <input type="password" name="password_confirmation" title="Confirmer&#x20;le&#x20;mot&#x20;de&#x20;passe" id="register-password-confirmation" class="input-text" data-validate="{required:true, equalTo:'#register-password'}" autocomplete="off">
+                    </div>
+                </div>
+                <div class="field captcha required" role="user_create">
+    <label for="captcha_user_create" class="label"><span>Veuillez saisir les lettres et les chiffres ci-dessous</span></label>
+    <div class="control captcha">
+        <input name="captcha[user_create]" type="text" class="input-text required-entry" data-validate="{required:true}" id="captcha_user_create" autocomplete="off"/>
+        <div class="nested">
+            <div class="field captcha no-label"
+                 data-captcha="user_create"
+                 id="captcha-container-user_create"
+                 data-mage-init='{"captcha":{"url": "https://diffusion.shom.fr/captcha/refresh/",
+                                            "imageLoader": "https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/loader-2.gif",
+                                             "type": "user_create"}}'>
+                <div class="control captcha-image">
+                    <img alt="Veuillez&#x20;saisir&#x20;les&#x20;lettres&#x20;et&#x20;les&#x20;chiffres&#x20;ci-dessous" class="captcha-img" height="50" src="https://diffusion.shom.fr/media/captcha/base/97f801c24fd942ca6c254464da049c24.png"/>
+                    <button type="button" class="action reload captcha-reload" title="Recharger&#x20;le&#x20;CAPTCHA"><span>Recharger le CAPTCHA</span></button>
+                </div>
+            </div>
+                    </div>
+    </div>
+</div>
+            </div>
+
+    <div class="form-group create generalconditions" >
+        <div class="user-flap-subtitle">Conditions générales</div>
+        <p>Nous collectons ces données afin de gérer votre commande. Aussi pour finaliser la création de votre compte veuillez cocher la case ci-dessous :</p>
+        <div class="field choice generalconditions max-width">
+            <input type="checkbox" name="is_cgv" title="Je&#x20;reconnais&#x20;avoir&#x20;pris&#x20;connaissance&#x20;des&#x20;conditions&#x20;g&#xE9;n&#xE9;rales&#x20;de&#x20;vente&#x20;et&#x20;je&#x20;les&#x20;accepte" value="1" id="is_cgv" class="checkbox required-entry">
+            <label for="is_cgv" class="label"><span>Je reconnais avoir pris connaissance des conditions générales de vente et je les accepte</span></label>
+        </div>
+                    </div>
+
+            <div class="form-group create notifications" >
+
+                <p>Ces données peuvent également nous permettre de vous adresser par courriel des informations sur le Shom. Pour le permettre, vous devez cocher la case ci-dessous :</p>
+                <div class="field choice newsletter max-width">
+                    <input type="hidden" value="1" name="accept_shom_notifications" />
+                    <input type="checkbox" name="accept_shom_partner_notif" title="J&#x27;accepte&#x20;de&#x20;recevoir&#x20;des&#x20;informations&#x20;sur&#x20;le&#x20;Shom" value="1" id="accept_shom_partner_notif" class="checkbox">
+                    <label for="accept_shom_partner_notif" class="label"><span>J&#039;accepte de recevoir des informations sur le Shom</span></label>
+                </div>
+                <p><a target="_blank" href="https://diffusion.shom.fr/donnees-personnelles/">En savoir plus sur la gestion de vos données et vos droits.</a></p>
+            </div>
+
+            <div class="user-flap-footer">
+                <a class="user-flap-back-button" role="button" href="#">
+                    <i class="fas fa-angle-left"></i>
+                    Retour                </a>
+                <a class="user-flap-next-button" role="button" href="#">
+                    Cr&#xE9;er&#x20;un&#x20;compte                </a>
+            </div>
+
+        </div>
+    </div>
+    <div class="help_dialog" style="display:none;" title="Chargement en cours ...">
+        <p class="help_dialog_content"><img src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/opc-ajax-loader.gif" alt="Chargement en cours" title="Chargement en cours"/></p>
+    </div>
+
+</form>
+
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Shom_Customer/js/create-account-form": {
+            "deferred": {"1":"0","8":"0","40":"0"},
+            "defaultCountry": "",
+            "euCountries": ["DE","AT","BE","BG","CY","HR","DK","ES","EE","FI","FR","GR","GP","GF","HU","IE","IT","RE","LV","LT","LU","MT","MQ","YT","MC","NL","PL","PT","RO","SK","SI","SE","CZ"],
+            "domTomCountries": ["GP","GF","RE","MQ","YT"]        },
+        "Shom_Multiproduct/js/help": {
+          "helpUrl": "https://diffusion.shom.fr/help/help",
+          "loaderUrl": "https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/opc-help-loader.gif"
+        }
+    }
+}
+</script>
+
+<script>
+    require([
+        'jquery',
+        'mage/mage',
+        'mage/cookies'
+    ], function($){
+
+        var dataForm = $('#form-validate');
+        var ignore = null;
+
+        dataForm.mage('validation', {
+                        ignore: ignore ? ':hidden:not(' + ignore + ')' : ':hidden'
+                    }).find('input:text').attr('autocomplete', 'off');
+
+        $('#other-keys-show').click(function(evt) {
+            evt.preventDefault();
+            $('#other-keys-container').show();
+        });
+
+        function setFormFromData() {
+            console.log("fromData");
+            var expire = new Date();
+            expire.setTime(expire.getTime() + (5 * 60 * 1000));
+            $.cookie('from_data', true, { path: '/', expires: expire });
+            $('.customertype').hide();
+            $('.address-container').hide();
+            $('input[name="create_address"]').val(0);
+        }
+
+                    // we check if a cookie from_data is set to manage error cases
+            var fromDataCookie = $.cookie('from_data');
+            if (fromDataCookie) {
+                setFormFromData();
+            }
+            });
+</script>
+
+<script type="text/x-magento-init">
+    {
+        "#country": {
+            "regionUpdater": {
+                "optionalRegionAllowed": false,
+                "regionListId": "#region_id",
+                "regionInputId": "#region",
+                "postcodeId": "#zip",
+                "form": "#form-validate",
+                "regionJson": {"config":{"show_all_regions":false,"regions_required":["DE","AU","AT","CA","ES","EE","LV","LT","RO","CH","US"]},"ES":{"130":{"code":"A Coru\u0441a","name":"A Coru\u00f1a"},"131":{"code":"Alava","name":"Alava"},"132":{"code":"Albacete","name":"Albacete"},"133":{"code":"Alicante","name":"Alicante"},"134":{"code":"Almeria","name":"Almeria"},"135":{"code":"Asturias","name":"Asturias"},"136":{"code":"Avila","name":"Avila"},"137":{"code":"Badajoz","name":"Badajoz"},"138":{"code":"Baleares","name":"Baleares"},"139":{"code":"Barcelona","name":"Barcelona"},"140":{"code":"Burgos","name":"Burgos"},"141":{"code":"Caceres","name":"Caceres"},"142":{"code":"Cadiz","name":"Cadiz"},"143":{"code":"Cantabria","name":"Cantabria"},"144":{"code":"Castellon","name":"Castellon"},"145":{"code":"Ceuta","name":"Ceuta"},"146":{"code":"Ciudad Real","name":"Ciudad Real"},"147":{"code":"Cordoba","name":"Cordoba"},"148":{"code":"Cuenca","name":"Cuenca"},"149":{"code":"Girona","name":"Girona"},"150":{"code":"Granada","name":"Granada"},"151":{"code":"Guadalajara","name":"Guadalajara"},"152":{"code":"Guipuzcoa","name":"Guipuzcoa"},"153":{"code":"Huelva","name":"Huelva"},"154":{"code":"Huesca","name":"Huesca"},"155":{"code":"Jaen","name":"Jaen"},"156":{"code":"La Rioja","name":"La Rioja"},"157":{"code":"Las Palmas","name":"Las Palmas"},"158":{"code":"Leon","name":"Leon"},"159":{"code":"Lleida","name":"Lleida"},"160":{"code":"Lugo","name":"Lugo"},"161":{"code":"Madrid","name":"Madrid"},"162":{"code":"Malaga","name":"Malaga"},"163":{"code":"Melilla","name":"Melilla"},"164":{"code":"Murcia","name":"Murcia"},"165":{"code":"Navarra","name":"Navarra"},"166":{"code":"Ourense","name":"Ourense"},"167":{"code":"Palencia","name":"Palencia"},"168":{"code":"Pontevedra","name":"Pontevedra"},"169":{"code":"Salamanca","name":"Salamanca"},"170":{"code":"Santa Cruz de Tenerife","name":"Santa Cruz de Tenerife"},"171":{"code":"Segovia","name":"Segovia"},"172":{"code":"Sevilla","name":"Sevilla"},"173":{"code":"Soria","name":"Soria"},"174":{"code":"Tarragona","name":"Tarragona"},"175":{"code":"Teruel","name":"Teruel"},"176":{"code":"Toledo","name":"Toledo"},"177":{"code":"Valencia","name":"Valencia"},"178":{"code":"Valladolid","name":"Valladolid"},"179":{"code":"Vizcaya","name":"Vizcaya"},"180":{"code":"Zamora","name":"Zamora"},"181":{"code":"Zaragoza","name":"Zaragoza"}},"CH":{"104":{"code":"AG","name":"Aargau"},"106":{"code":"AR","name":"Appenzell Ausserrhoden"},"105":{"code":"AI","name":"Appenzell Innerrhoden"},"108":{"code":"BL","name":"Basel-Landschaft"},"109":{"code":"BS","name":"Basel-Stadt"},"107":{"code":"BE","name":"Bern"},"110":{"code":"FR","name":"Freiburg"},"111":{"code":"GE","name":"Genf"},"112":{"code":"GL","name":"Glarus"},"113":{"code":"GR","name":"Graub\u00fcnden"},"114":{"code":"JU","name":"Jura"},"115":{"code":"LU","name":"Luzern"},"116":{"code":"NE","name":"Neuenburg"},"117":{"code":"NW","name":"Nidwalden"},"118":{"code":"OW","name":"Obwalden"},"120":{"code":"SH","name":"Schaffhausen"},"122":{"code":"SZ","name":"Schwyz"},"121":{"code":"SO","name":"Solothurn"},"119":{"code":"SG","name":"St. Gallen"},"124":{"code":"TI","name":"Tessin"},"123":{"code":"TG","name":"Thurgau"},"125":{"code":"UR","name":"Uri"},"126":{"code":"VD","name":"Waadt"},"127":{"code":"VS","name":"Wallis"},"128":{"code":"ZG","name":"Zug"},"129":{"code":"ZH","name":"Z\u00fcrich"}},"LV":{"471":{"code":"\u0100da\u017eu novads","name":"\u0100da\u017eu novads"},"366":{"code":"Aglonas novads","name":"Aglonas novads"},"367":{"code":"LV-AI","name":"Aizkraukles novads"},"368":{"code":"Aizputes novads","name":"Aizputes novads"},"369":{"code":"Akn\u012bstes novads","name":"Akn\u012bstes novads"},"370":{"code":"Alojas novads","name":"Alojas novads"},"371":{"code":"Alsungas novads","name":"Alsungas novads"},"372":{"code":"LV-AL","name":"Al\u016bksnes novads"},"373":{"code":"Amatas novads","name":"Amatas novads"},"374":{"code":"Apes novads","name":"Apes novads"},"375":{"code":"Auces novads","name":"Auces novads"},"376":{"code":"Bab\u012btes novads","name":"Bab\u012btes novads"},"377":{"code":"Baldones novads","name":"Baldones novads"},"378":{"code":"Baltinavas novads","name":"Baltinavas novads"},"379":{"code":"LV-BL","name":"Balvu novads"},"380":{"code":"LV-BU","name":"Bauskas novads"},"381":{"code":"Bever\u012bnas novads","name":"Bever\u012bnas novads"},"382":{"code":"Broc\u0113nu novads","name":"Broc\u0113nu novads"},"383":{"code":"Burtnieku novads","name":"Burtnieku novads"},"384":{"code":"Carnikavas novads","name":"Carnikavas novads"},"387":{"code":"LV-CE","name":"C\u0113su novads"},"385":{"code":"Cesvaines novads","name":"Cesvaines novads"},"386":{"code":"Ciblas novads","name":"Ciblas novads"},"388":{"code":"Dagdas novads","name":"Dagdas novads"},"355":{"code":"LV-DGV","name":"Daugavpils"},"389":{"code":"LV-DA","name":"Daugavpils novads"},"390":{"code":"LV-DO","name":"Dobeles novads"},"391":{"code":"Dundagas novads","name":"Dundagas novads"},"392":{"code":"Durbes novads","name":"Durbes novads"},"393":{"code":"Engures novads","name":"Engures novads"},"472":{"code":"\u0112rg\u013cu novads","name":"\u0112rg\u013cu novads"},"394":{"code":"Garkalnes novads","name":"Garkalnes novads"},"395":{"code":"Grobi\u0146as novads","name":"Grobi\u0146as novads"},"396":{"code":"LV-GU","name":"Gulbenes novads"},"397":{"code":"Iecavas novads","name":"Iecavas novads"},"398":{"code":"Ik\u0161\u0137iles novads","name":"Ik\u0161\u0137iles novads"},"399":{"code":"Il\u016bkstes novads","name":"Il\u016bkstes novads"},"400":{"code":"In\u010dukalna novads","name":"In\u010dukalna novads"},"401":{"code":"Jaunjelgavas novads","name":"Jaunjelgavas novads"},"402":{"code":"Jaunpiebalgas novads","name":"Jaunpiebalgas novads"},"403":{"code":"Jaunpils novads","name":"Jaunpils novads"},"357":{"code":"J\u0113kabpils","name":"J\u0113kabpils"},"405":{"code":"LV-JK","name":"J\u0113kabpils novads"},"356":{"code":"LV-JEL","name":"Jelgava"},"404":{"code":"LV-JL","name":"Jelgavas novads"},"358":{"code":"LV-JUR","name":"J\u016brmala"},"406":{"code":"Kandavas novads","name":"Kandavas novads"},"412":{"code":"K\u0101rsavas novads","name":"K\u0101rsavas novads"},"473":{"code":"\u0136eguma novads","name":"\u0136eguma novads"},"474":{"code":"\u0136ekavas novads","name":"\u0136ekavas novads"},"407":{"code":"Kokneses novads","name":"Kokneses novads"},"410":{"code":"LV-KR","name":"Kr\u0101slavas novads"},"408":{"code":"Krimuldas novads","name":"Krimuldas novads"},"409":{"code":"Krustpils novads","name":"Krustpils novads"},"411":{"code":"LV-KU","name":"Kuld\u012bgas novads"},"413":{"code":"Lielv\u0101rdes novads","name":"Lielv\u0101rdes novads"},"359":{"code":"LV-LPX","name":"Liep\u0101ja"},"360":{"code":"LV-LE","name":"Liep\u0101jas novads"},"417":{"code":"L\u012bgatnes novads","name":"L\u012bgatnes novads"},"414":{"code":"LV-LM","name":"Limba\u017eu novads"},"418":{"code":"L\u012bv\u0101nu novads","name":"L\u012bv\u0101nu novads"},"415":{"code":"Lub\u0101nas novads","name":"Lub\u0101nas novads"},"416":{"code":"LV-LU","name":"Ludzas novads"},"419":{"code":"LV-MA","name":"Madonas novads"},"421":{"code":"M\u0101lpils novads","name":"M\u0101lpils novads"},"422":{"code":"M\u0101rupes novads","name":"M\u0101rupes novads"},"420":{"code":"Mazsalacas novads","name":"Mazsalacas novads"},"423":{"code":"Nauk\u0161\u0113nu novads","name":"Nauk\u0161\u0113nu novads"},"424":{"code":"Neretas novads","name":"Neretas novads"},"425":{"code":"N\u012bcas novads","name":"N\u012bcas novads"},"426":{"code":"LV-OG","name":"Ogres novads"},"427":{"code":"Olaines novads","name":"Olaines novads"},"428":{"code":"Ozolnieku novads","name":"Ozolnieku novads"},"432":{"code":"P\u0101rgaujas novads","name":"P\u0101rgaujas novads"},"433":{"code":"P\u0101vilostas novads","name":"P\u0101vilostas novads"},"434":{"code":"P\u013cavi\u0146u novads","name":"P\u013cavi\u0146u novads"},"429":{"code":"LV-PR","name":"Prei\u013cu novads"},"430":{"code":"Priekules novads","name":"Priekules novads"},"431":{"code":"Prieku\u013cu novads","name":"Prieku\u013cu novads"},"435":{"code":"Raunas novads","name":"Raunas novads"},"361":{"code":"LV-REZ","name":"R\u0113zekne"},"442":{"code":"LV-RE","name":"R\u0113zeknes novads"},"436":{"code":"Riebi\u0146u novads","name":"Riebi\u0146u novads"},"362":{"code":"LV-RIX","name":"R\u012bga"},"363":{"code":"LV-RI","name":"R\u012bgas novads"},"437":{"code":"Rojas novads","name":"Rojas novads"},"438":{"code":"Ropa\u017eu novads","name":"Ropa\u017eu novads"},"439":{"code":"Rucavas novads","name":"Rucavas novads"},"440":{"code":"Rug\u0101ju novads","name":"Rug\u0101ju novads"},"443":{"code":"R\u016bjienas novads","name":"R\u016bjienas novads"},"441":{"code":"Rund\u0101les novads","name":"Rund\u0101les novads"},"444":{"code":"Salacgr\u012bvas novads","name":"Salacgr\u012bvas novads"},"445":{"code":"Salas novads","name":"Salas novads"},"446":{"code":"Salaspils novads","name":"Salaspils novads"},"447":{"code":"LV-SA","name":"Saldus novads"},"448":{"code":"Saulkrastu novads","name":"Saulkrastu novads"},"455":{"code":"S\u0113jas novads","name":"S\u0113jas novads"},"449":{"code":"Siguldas novads","name":"Siguldas novads"},"451":{"code":"Skr\u012bveru novads","name":"Skr\u012bveru novads"},"450":{"code":"Skrundas novads","name":"Skrundas novads"},"452":{"code":"Smiltenes novads","name":"Smiltenes novads"},"453":{"code":"Stopi\u0146u novads","name":"Stopi\u0146u novads"},"454":{"code":"Stren\u010du novads","name":"Stren\u010du novads"},"456":{"code":"LV-TA","name":"Talsu novads"},"458":{"code":"T\u0113rvetes novads","name":"T\u0113rvetes novads"},"457":{"code":"LV-TU","name":"Tukuma novads"},"459":{"code":"Vai\u0146odes novads","name":"Vai\u0146odes novads"},"460":{"code":"LV-VK","name":"Valkas novads"},"364":{"code":"Valmiera","name":"Valmiera"},"461":{"code":"LV-VM","name":"Valmieras novads"},"462":{"code":"Varak\u013c\u0101nu novads","name":"Varak\u013c\u0101nu novads"},"469":{"code":"V\u0101rkavas novads","name":"V\u0101rkavas novads"},"463":{"code":"Vecpiebalgas novads","name":"Vecpiebalgas novads"},"464":{"code":"Vecumnieku novads","name":"Vecumnieku novads"},"365":{"code":"LV-VEN","name":"Ventspils"},"465":{"code":"LV-VE","name":"Ventspils novads"},"466":{"code":"Vies\u012btes novads","name":"Vies\u012btes novads"},"467":{"code":"Vi\u013cakas novads","name":"Vi\u013cakas novads"},"468":{"code":"Vi\u013c\u0101nu novads","name":"Vi\u013c\u0101nu novads"},"470":{"code":"Zilupes novads","name":"Zilupes novads"}},"FI":{"339":{"code":"Ahvenanmaa","name":"Ahvenanmaa"},"333":{"code":"Etel\u00e4-Karjala","name":"Etel\u00e4-Karjala"},"326":{"code":"Etel\u00e4-Pohjanmaa","name":"Etel\u00e4-Pohjanmaa"},"325":{"code":"Etel\u00e4-Savo","name":"Etel\u00e4-Savo"},"337":{"code":"It\u00e4-Uusimaa","name":"It\u00e4-Uusimaa"},"322":{"code":"Kainuu","name":"Kainuu"},"335":{"code":"Kanta-H\u00e4me","name":"Kanta-H\u00e4me"},"330":{"code":"Keski-Pohjanmaa","name":"Keski-Pohjanmaa"},"331":{"code":"Keski-Suomi","name":"Keski-Suomi"},"338":{"code":"Kymenlaakso","name":"Kymenlaakso"},"320":{"code":"Lappi","name":"Lappi"},"334":{"code":"P\u00e4ij\u00e4t-H\u00e4me","name":"P\u00e4ij\u00e4t-H\u00e4me"},"328":{"code":"Pirkanmaa","name":"Pirkanmaa"},"327":{"code":"Pohjanmaa","name":"Pohjanmaa"},"323":{"code":"Pohjois-Karjala","name":"Pohjois-Karjala"},"321":{"code":"Pohjois-Pohjanmaa","name":"Pohjois-Pohjanmaa"},"324":{"code":"Pohjois-Savo","name":"Pohjois-Savo"},"329":{"code":"Satakunta","name":"Satakunta"},"336":{"code":"Uusimaa","name":"Uusimaa"},"332":{"code":"Varsinais-Suomi","name":"Varsinais-Suomi"}},"FR":{"182":{"code":"01","name":"Ain"},"183":{"code":"02","name":"Aisne"},"184":{"code":"03","name":"Allier"},"185":{"code":"04","name":"Alpes-de-Haute-Provence"},"187":{"code":"06","name":"Alpes-Maritimes"},"188":{"code":"07","name":"Ard\u00e8che"},"189":{"code":"08","name":"Ardennes"},"190":{"code":"09","name":"Ari\u00e8ge"},"191":{"code":"10","name":"Aube"},"192":{"code":"11","name":"Aude"},"193":{"code":"12","name":"Aveyron"},"249":{"code":"67","name":"Bas-Rhin"},"194":{"code":"13","name":"Bouches-du-Rh\u00f4ne"},"195":{"code":"14","name":"Calvados"},"196":{"code":"15","name":"Cantal"},"197":{"code":"16","name":"Charente"},"198":{"code":"17","name":"Charente-Maritime"},"199":{"code":"18","name":"Cher"},"200":{"code":"19","name":"Corr\u00e8ze"},"201":{"code":"2A","name":"Corse-du-Sud"},"203":{"code":"21","name":"C\u00f4te-d'Or"},"204":{"code":"22","name":"C\u00f4tes-d'Armor"},"205":{"code":"23","name":"Creuse"},"261":{"code":"79","name":"Deux-S\u00e8vres"},"206":{"code":"24","name":"Dordogne"},"207":{"code":"25","name":"Doubs"},"208":{"code":"26","name":"Dr\u00f4me"},"273":{"code":"91","name":"Essonne"},"209":{"code":"27","name":"Eure"},"210":{"code":"28","name":"Eure-et-Loir"},"211":{"code":"29","name":"Finist\u00e8re"},"212":{"code":"30","name":"Gard"},"214":{"code":"32","name":"Gers"},"215":{"code":"33","name":"Gironde"},"250":{"code":"68","name":"Haut-Rhin"},"202":{"code":"2B","name":"Haute-Corse"},"213":{"code":"31","name":"Haute-Garonne"},"225":{"code":"43","name":"Haute-Loire"},"234":{"code":"52","name":"Haute-Marne"},"252":{"code":"70","name":"Haute-Sa\u00f4ne"},"256":{"code":"74","name":"Haute-Savoie"},"269":{"code":"87","name":"Haute-Vienne"},"186":{"code":"05","name":"Hautes-Alpes"},"247":{"code":"65","name":"Hautes-Pyr\u00e9n\u00e9es"},"274":{"code":"92","name":"Hauts-de-Seine"},"216":{"code":"34","name":"H\u00e9rault"},"217":{"code":"35","name":"Ille-et-Vilaine"},"218":{"code":"36","name":"Indre"},"219":{"code":"37","name":"Indre-et-Loire"},"220":{"code":"38","name":"Is\u00e8re"},"221":{"code":"39","name":"Jura"},"222":{"code":"40","name":"Landes"},"223":{"code":"41","name":"Loir-et-Cher"},"224":{"code":"42","name":"Loire"},"226":{"code":"44","name":"Loire-Atlantique"},"227":{"code":"45","name":"Loiret"},"228":{"code":"46","name":"Lot"},"229":{"code":"47","name":"Lot-et-Garonne"},"230":{"code":"48","name":"Loz\u00e8re"},"231":{"code":"49","name":"Maine-et-Loire"},"232":{"code":"50","name":"Manche"},"233":{"code":"51","name":"Marne"},"235":{"code":"53","name":"Mayenne"},"236":{"code":"54","name":"Meurthe-et-Moselle"},"237":{"code":"55","name":"Meuse"},"238":{"code":"56","name":"Morbihan"},"239":{"code":"57","name":"Moselle"},"240":{"code":"58","name":"Ni\u00e8vre"},"241":{"code":"59","name":"Nord"},"242":{"code":"60","name":"Oise"},"243":{"code":"61","name":"Orne"},"257":{"code":"75","name":"Paris"},"244":{"code":"62","name":"Pas-de-Calais"},"245":{"code":"63","name":"Puy-de-D\u00f4me"},"246":{"code":"64","name":"Pyr\u00e9n\u00e9es-Atlantiques"},"248":{"code":"66","name":"Pyr\u00e9n\u00e9es-Orientales"},"251":{"code":"69","name":"Rh\u00f4ne"},"253":{"code":"71","name":"Sa\u00f4ne-et-Loire"},"254":{"code":"72","name":"Sarthe"},"255":{"code":"73","name":"Savoie"},"259":{"code":"77","name":"Seine-et-Marne"},"258":{"code":"76","name":"Seine-Maritime"},"275":{"code":"93","name":"Seine-Saint-Denis"},"262":{"code":"80","name":"Somme"},"263":{"code":"81","name":"Tarn"},"264":{"code":"82","name":"Tarn-et-Garonne"},"272":{"code":"90","name":"Territoire-de-Belfort"},"277":{"code":"95","name":"Val-d'Oise"},"276":{"code":"94","name":"Val-de-Marne"},"265":{"code":"83","name":"Var"},"266":{"code":"84","name":"Vaucluse"},"267":{"code":"85","name":"Vend\u00e9e"},"268":{"code":"86","name":"Vienne"},"270":{"code":"88","name":"Vosges"},"271":{"code":"89","name":"Yonne"},"260":{"code":"78","name":"Yvelines"}},"US":{"1":{"code":"AL","name":"Alabama"},"2":{"code":"AK","name":"Alaska"},"3":{"code":"AS","name":"American Samoa"},"4":{"code":"AZ","name":"Arizona"},"5":{"code":"AR","name":"Arkansas"},"6":{"code":"AF","name":"Armed Forces Africa"},"7":{"code":"AA","name":"Armed Forces Americas"},"8":{"code":"AC","name":"Armed Forces Canada"},"9":{"code":"AE","name":"Armed Forces Europe"},"10":{"code":"AM","name":"Armed Forces Middle East"},"11":{"code":"AP","name":"Armed Forces Pacific"},"12":{"code":"CA","name":"California"},"13":{"code":"CO","name":"Colorado"},"14":{"code":"CT","name":"Connecticut"},"15":{"code":"DE","name":"Delaware"},"16":{"code":"DC","name":"District of Columbia"},"17":{"code":"FM","name":"Federated States Of Micronesia"},"18":{"code":"FL","name":"Florida"},"19":{"code":"GA","name":"Georgia"},"20":{"code":"GU","name":"Guam"},"21":{"code":"HI","name":"Hawaii"},"22":{"code":"ID","name":"Idaho"},"23":{"code":"IL","name":"Illinois"},"24":{"code":"IN","name":"Indiana"},"25":{"code":"IA","name":"Iowa"},"26":{"code":"KS","name":"Kansas"},"27":{"code":"KY","name":"Kentucky"},"28":{"code":"LA","name":"Louisiana"},"29":{"code":"ME","name":"Maine"},"30":{"code":"MH","name":"Marshall Islands"},"31":{"code":"MD","name":"Maryland"},"32":{"code":"MA","name":"Massachusetts"},"33":{"code":"MI","name":"Michigan"},"34":{"code":"MN","name":"Minnesota"},"35":{"code":"MS","name":"Mississippi"},"36":{"code":"MO","name":"Missouri"},"37":{"code":"MT","name":"Montana"},"38":{"code":"NE","name":"Nebraska"},"39":{"code":"NV","name":"Nevada"},"40":{"code":"NH","name":"New Hampshire"},"41":{"code":"NJ","name":"New Jersey"},"42":{"code":"NM","name":"New Mexico"},"43":{"code":"NY","name":"New York"},"44":{"code":"NC","name":"North Carolina"},"45":{"code":"ND","name":"North Dakota"},"46":{"code":"MP","name":"Northern Mariana Islands"},"47":{"code":"OH","name":"Ohio"},"48":{"code":"OK","name":"Oklahoma"},"49":{"code":"OR","name":"Oregon"},"50":{"code":"PW","name":"Palau"},"51":{"code":"PA","name":"Pennsylvania"},"52":{"code":"PR","name":"Puerto Rico"},"53":{"code":"RI","name":"Rhode Island"},"54":{"code":"SC","name":"South Carolina"},"55":{"code":"SD","name":"South Dakota"},"56":{"code":"TN","name":"Tennessee"},"57":{"code":"TX","name":"Texas"},"58":{"code":"UT","name":"Utah"},"59":{"code":"VT","name":"Vermont"},"60":{"code":"VI","name":"Virgin Islands"},"61":{"code":"VA","name":"Virginia"},"62":{"code":"WA","name":"Washington"},"63":{"code":"WV","name":"West Virginia"},"64":{"code":"WI","name":"Wisconsin"},"65":{"code":"WY","name":"Wyoming"}},"RO":{"278":{"code":"AB","name":"Alba"},"279":{"code":"AR","name":"Arad"},"280":{"code":"AG","name":"Arge\u015f"},"281":{"code":"BC","name":"Bac\u0103u"},"282":{"code":"BH","name":"Bihor"},"283":{"code":"BN","name":"Bistri\u0163a-N\u0103s\u0103ud"},"284":{"code":"BT","name":"Boto\u015fani"},"286":{"code":"BR","name":"Br\u0103ila"},"285":{"code":"BV","name":"Bra\u015fov"},"287":{"code":"B","name":"Bucure\u015fti"},"288":{"code":"BZ","name":"Buz\u0103u"},"290":{"code":"CL","name":"C\u0103l\u0103ra\u015fi"},"289":{"code":"CS","name":"Cara\u015f-Severin"},"291":{"code":"CJ","name":"Cluj"},"292":{"code":"CT","name":"Constan\u0163a"},"293":{"code":"CV","name":"Covasna"},"294":{"code":"DB","name":"D\u00e2mbovi\u0163a"},"295":{"code":"DJ","name":"Dolj"},"296":{"code":"GL","name":"Gala\u0163i"},"297":{"code":"GR","name":"Giurgiu"},"298":{"code":"GJ","name":"Gorj"},"299":{"code":"HR","name":"Harghita"},"300":{"code":"HD","name":"Hunedoara"},"301":{"code":"IL","name":"Ialomi\u0163a"},"302":{"code":"IS","name":"Ia\u015fi"},"303":{"code":"IF","name":"Ilfov"},"304":{"code":"MM","name":"Maramure\u015f"},"305":{"code":"MH","name":"Mehedin\u0163i"},"306":{"code":"MS","name":"Mure\u015f"},"307":{"code":"NT","name":"Neam\u0163"},"308":{"code":"OT","name":"Olt"},"309":{"code":"PH","name":"Prahova"},"311":{"code":"SJ","name":"S\u0103laj"},"310":{"code":"SM","name":"Satu-Mare"},"312":{"code":"SB","name":"Sibiu"},"313":{"code":"SV","name":"Suceava"},"314":{"code":"TR","name":"Teleorman"},"315":{"code":"TM","name":"Timi\u015f"},"316":{"code":"TL","name":"Tulcea"},"318":{"code":"VL","name":"V\u00e2lcea"},"317":{"code":"VS","name":"Vaslui"},"319":{"code":"VN","name":"Vrancea"}},"CA":{"66":{"code":"AB","name":"Alberta"},"67":{"code":"BC","name":"British Columbia"},"68":{"code":"MB","name":"Manitoba"},"70":{"code":"NB","name":"New Brunswick"},"69":{"code":"NL","name":"Newfoundland and Labrador"},"72":{"code":"NT","name":"Northwest Territories"},"71":{"code":"NS","name":"Nova Scotia"},"73":{"code":"NU","name":"Nunavut"},"74":{"code":"ON","name":"Ontario"},"75":{"code":"PE","name":"Prince Edward Island"},"76":{"code":"QC","name":"Quebec"},"77":{"code":"SK","name":"Saskatchewan"},"78":{"code":"YT","name":"Yukon Territory"}},"LT":{"475":{"code":"LT-AL","name":"Alytaus Apskritis"},"476":{"code":"LT-KU","name":"Kauno Apskritis"},"477":{"code":"LT-KL","name":"Klaip\u0117dos Apskritis"},"478":{"code":"LT-MR","name":"Marijampol\u0117s Apskritis"},"479":{"code":"LT-PN","name":"Panev\u0117\u017eio Apskritis"},"480":{"code":"LT-SA","name":"\u0160iauli\u0173 Apskritis"},"481":{"code":"LT-TA","name":"Taurag\u0117s Apskritis"},"482":{"code":"LT-TE","name":"Tel\u0161i\u0173 Apskritis"},"483":{"code":"LT-UT","name":"Utenos Apskritis"},"484":{"code":"LT-VL","name":"Vilniaus Apskritis"}},"AU":{"485":{"code":"ACT","name":"Australian Capital Territory"},"486":{"code":"NSW","name":"New South Wales"},"492":{"code":"NT","name":"Northern Territory"},"488":{"code":"QLD","name":"Queensland"},"489":{"code":"SA","name":"South Australia"},"490":{"code":"TAS","name":"Tasmania"},"487":{"code":"VIC","name":"Victoria"},"491":{"code":"WA","name":"Western Australia"}},"DE":{"80":{"code":"BAW","name":"Baden-W\u00fcrttemberg"},"81":{"code":"BAY","name":"Bayern"},"82":{"code":"BER","name":"Berlin"},"83":{"code":"BRG","name":"Brandenburg"},"84":{"code":"BRE","name":"Bremen"},"85":{"code":"HAM","name":"Hamburg"},"86":{"code":"HES","name":"Hessen"},"87":{"code":"MEC","name":"Mecklenburg-Vorpommern"},"79":{"code":"NDS","name":"Niedersachsen"},"88":{"code":"NRW","name":"Nordrhein-Westfalen"},"89":{"code":"RHE","name":"Rheinland-Pfalz"},"90":{"code":"SAR","name":"Saarland"},"91":{"code":"SAS","name":"Sachsen"},"92":{"code":"SAC","name":"Sachsen-Anhalt"},"93":{"code":"SCN","name":"Schleswig-Holstein"},"94":{"code":"THE","name":"Th\u00fcringen"}},"AT":{"102":{"code":"BL","name":"Burgenland"},"99":{"code":"KN","name":"K\u00e4rnten"},"96":{"code":"NO","name":"Nieder\u00f6sterreich"},"97":{"code":"OO","name":"Ober\u00f6sterreich"},"98":{"code":"SB","name":"Salzburg"},"100":{"code":"ST","name":"Steiermark"},"101":{"code":"TI","name":"Tirol"},"103":{"code":"VB","name":"Voralberg"},"95":{"code":"WI","name":"Wien"}},"EE":{"340":{"code":"EE-37","name":"Harjumaa"},"341":{"code":"EE-39","name":"Hiiumaa"},"342":{"code":"EE-44","name":"Ida-Virumaa"},"344":{"code":"EE-51","name":"J\u00e4rvamaa"},"343":{"code":"EE-49","name":"J\u00f5gevamaa"},"346":{"code":"EE-59","name":"L\u00e4\u00e4ne-Virumaa"},"345":{"code":"EE-57","name":"L\u00e4\u00e4nemaa"},"348":{"code":"EE-67","name":"P\u00e4rnumaa"},"347":{"code":"EE-65","name":"P\u00f5lvamaa"},"349":{"code":"EE-70","name":"Raplamaa"},"350":{"code":"EE-74","name":"Saaremaa"},"351":{"code":"EE-78","name":"Tartumaa"},"352":{"code":"EE-82","name":"Valgamaa"},"353":{"code":"EE-84","name":"Viljandimaa"},"354":{"code":"EE-86","name":"V\u00f5rumaa"}}},
+                "defaultRegion": "0",
+                "countriesWithOptionalZip": ["AF","ZA","AL","DZ","DE","AD","AO","AI","AQ","AG","SA","AR","AM","AW","AU","AT","AZ","BS","BH","BD","BB","BE","BZ","BM","BT","BY","BO","BA","BW","BN","BR","BG","BF","BI","BJ","KH","CM","CA","CV","CL","CN","CY","CO","KM","CG","CD","KP","KR","CR","HR","CU","CI","DK","DJ","DM","ES","EE","FJ","FI","GA","GM","GH","GI","GD","GL","GR","GP","GU","GT","GG","GN","GQ","GW","GY","GF","GE","GS","HT","HN","HU","IN","ID","IQ","IR","IE","IS","IL","IT","JM","JP","JE","JO","KZ","KE","KG","KI","KW","RE","LA","LS","LV","LB","LY","LR","LI","LT","LU","MK","MG","MY","MW","MV","ML","MT","MA","MQ","MU","MR","YT","MX","MD","MC","MN","MS","ME","MZ","MM","NA","NR","NI","NE","NG","NU","NO","NC","NZ","NP","OM","UG","UZ","PK","PW","PA","PG","PY","NL","PH","PL","PF","PR","PT","PE","QA","HK","MO","RO","GB","RU","RW","CF","DO","EH","BL","KN","SM","MF","PM","VC","SH","LC","SV","WS","AS","ST","RS","SC","SL","SG","SK","SI","SO","SD","LK","CH","SR","SE","SJ","SZ","SY","SN","TJ","TZ","TW","TD","CZ","TF","IO","PS","TH","TL","TG","TK","TO","TT","TN","TM","TR","TV","UA","UY","VU","VE","VN","WF","YE","ZM","ZW","EG","AE","EC","ER","VA","FM","US","ET","BV","CX","NF","IM","KY","CC","CK","FO","HM","FK","MP","MH","PN","SB","TC","VG","VI","UM","AX"]            }
+        }
+    }
+</script>
+
+<script type="text/x-magento-init">
+    {
+        ".field.password": {
+            "passwordStrengthIndicator": {
+                "formSelector": "form.form-create-account"
+            }
+        }
+    }
+</script>
+</div>
+
+<div class="sites-flap hide">
+    <ul>
+        <li>
+            <a href="https://www.shom.fr/"
+               target="_blank"
+               rel="noopener noreferrer">Site institutionnel</a>
+        </li>
+        <li>
+            <a href="https://data.shom.fr/"
+               target="_blank"
+               rel="noopener noreferrer">Portail data.shom.fr</a>
+        </li>
+        <li>
+            <a href="https://maree.shom.fr/"
+               target="_blank"
+               rel="noopener noreferrer">Portail horaires des marées</a>
+        </li>
+        <li>
+            <a href="https://portail.ping-info-nautique.fr/"
+               target="_blank"
+               title="Plateforme nationale de l'information nautique"
+               rel="noopener noreferrer">PING</a>
+        </li>
+    </ul>
+</div>
+</div><div class="carrousel">
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Shom_Theme/js/carrousel": {},
+            "Shom_Theme/js/swipe": {}
+        }
+    }
+</script>
+
+<section class="carrousel">
+  <div class="imgEspace__container">
+    <img class="imgEspace" src="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/logo_big.svg" alt="L'espace de diffusion" />
+  </div>
+  <div class="carrousel relative mb2">
+    <div id="carrouselSHom" class="carrousel__container mod--hidden mb1"
+         style="visibility:hidden"
+         data-carrousel-btn-previous-img="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/picto_flech_L.png"
+         data-carrousel-btn-next-img="https://diffusion.shom.fr/static/version1796204535/frontend/Shom/default/fr_FR/images/picto_flech_R.png"
+         data-carrousel-btn-previous-text="Voir le slide précédent"
+         data-carrousel-btn-next-text="Voir le slide suivant"
+         data-carrousel-prefix-classes="news"
+         data-carrousel-span-text="Contenu"
+         data-carrousel-span-text-class="txt-hidden"
+         data-carrousel-transition="slide"
+         data-carrousel-hx="h2">
+          </div>
+  </div>
+</section>
+</div></header>    <div id='main-menu' class="ammenu-nav-sections hide nav-sections -hamburger"
+         data-mage-init='{"amastyMenuOpenType":{
+            "openType": "drill",
+            "hamburgerStatus": "1"
+            }}'
+         data-ammenu-js='nav-sections'>
+                <div id="menu-skip" class="ammenu-tabs-container"
+             data-ammenu-js="tabs-container"
+             data-mage-init='{&quot;tabs&quot;:{&quot;openedState&quot;:&quot;active&quot;}}'>
+                                                                <div id="store.menu" >
+                        
+    <section class="ammenu-menu-wrapper -hamburger"
+             data-mage-init='{"amastyMegaMenu":{}}'>
+        <div class="block block-search">
+    <div class="block block-content">
+        <form class="form minisearch" id="search_mini_form" action="https://diffusion.shom.fr/catalogsearch/result/" method="get">
+            <div class="field search">
+                <div class="control">
+                    <label for="search" class="visually-hidden"><span>Rechercher</span></label>
+                    <input id="search"
+                           data-mage-init='{"quickSearch":{
+                                "formSelector":"#search_mini_form",
+                                "url":"https://diffusion.shom.fr/search/ajax/suggest/",
+                                "destinationSelector":"#search_autocomplete"}
+                           }'
+                           type="text"
+                           name="q"
+                           value=""
+                           placeholder="Rechercher..."
+                           class="input-text"
+                           maxlength="128"
+                           role="combobox"
+                           aria-haspopup="false"
+                           aria-autocomplete="both"
+                           autocomplete="off"
+                           aria-expanded="false"/>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit"
+                        title="Rechercher"
+                        class="action search">
+                    <span>Rechercher</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+        
+<div data-bind="scope: 'searchsuiteautocomplete_form'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "searchsuiteautocomplete_form": {
+                    "component": "MageWorx_SearchSuiteAutocomplete/js/autocomplete"
+                },
+                "searchsuiteautocompleteBindEvents": {
+                    "component": "MageWorx_SearchSuiteAutocomplete/js/bindEvents",
+                    "config": {
+                        "searchFormSelector": "#search_mini_form",
+                        "searchButtonSelector": "button.search",
+                        "inputSelector": "#search, #mobile_search, .minisearch input[type=\"text\"]",
+                        "searchDelay": "500"
+                    }
+                },
+                "searchsuiteautocompleteDataProvider": {
+                    "component": "MageWorx_SearchSuiteAutocomplete/js/dataProvider",
+                    "config": {
+                        "url": "https://diffusion.shom.fr/mageworx_searchsuiteautocomplete/ajax/index/"
+                    }
+                }
+            }
+        }
+    }
+}
+</script>
+        <nav aria-labelledby="main-menu-label"
+             class="ammenu-main-container"
+             data-action="navigation"
+             data-ammenu-js="tab-content">
+            <h2 id="main-menu-label"
+                class="visually-hidden"
+                data-i18n="menu.mainMenu">
+                Menu principal
+            </h2>
+            <ul class="ammenu-items" data-ammenu-js="menu-items">
+                                    
+                                            <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-1"
+                            data-ammenu-js="item">
+                            <div data-ammenu-js="collapse-trigger"
+                               class="ammenu-link -main -parent                               ">
+                                Cartes
+                                                                <span title="Ouvrir/fermer la catégorie"
+                                      aria-label="Ouvrir/fermer la catégorie"
+                                      class="menu-collapse-icon"
+                                      data-ammenu-js="collapse-indicator">
+                                    <i class="fas open-arrow fa-chevron-right"></i>
+                                </span>
+                            </div>
+                                                            <div class="ammenu-submenu-container ammenu-submenu"
+                                     data-ammenu-js="collapse-content"
+                                     aria-selected="true"
+                                     style="display:none;">
+                                    <div class="ammenu-submenu-content -desktop">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-1" >
+            <a href="https://diffusion.shom.fr/cartes/cartes-marines.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Cartes Marines</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-2" >
+            <a href="https://diffusion.shom.fr/cartes/assemblages-cartographiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Assemblages cartographiques</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-3" >
+            <a href="https://diffusion.shom.fr/cartes/cartes-speciales-aem.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Cartes spéciales</span></a></li></ul></div>                                    </div>
+                                    <div class="ammenu-submenu-content -mobile">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-1" >
+            <a href="https://diffusion.shom.fr/cartes/cartes-marines.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Cartes Marines</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-2" >
+            <a href="https://diffusion.shom.fr/cartes/assemblages-cartographiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Assemblages cartographiques</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-1-3" >
+            <a href="https://diffusion.shom.fr/cartes/cartes-speciales-aem.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Cartes spéciales</span></a></li></ul></div>                                    </div>
+                                </div>
+                                                    </li>
+                                                        
+                                            <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-2"
+                            data-ammenu-js="item">
+                            <div data-ammenu-js="collapse-trigger"
+                               class="ammenu-link -main -parent                               ">
+                                Ouvrages
+                                                                <span title="Ouvrir/fermer la catégorie"
+                                      aria-label="Ouvrir/fermer la catégorie"
+                                      class="menu-collapse-icon"
+                                      data-ammenu-js="collapse-indicator">
+                                    <i class="fas open-arrow fa-chevron-right"></i>
+                                </span>
+                            </div>
+                                                            <div class="ammenu-submenu-container ammenu-submenu"
+                                     data-ammenu-js="collapse-content"
+                                     aria-selected="true"
+                                     style="display:none;">
+                                    <div class="ammenu-submenu-content -desktop">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-1" >
+            <a href="https://diffusion.shom.fr/ouvrages/ouvrages-generaux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Ouvrages généraux</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-2" >
+            <a href="https://diffusion.shom.fr/ouvrages/instructions-nautiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Instructions nautiques</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-3" >
+            <a href="https://diffusion.shom.fr/ouvrages/livres-des-feux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Livres des feux</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-4" >
+            <a href="https://diffusion.shom.fr/ouvrages/radiosignaux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Radiosignaux</span></a></li></ul></div>                                    </div>
+                                    <div class="ammenu-submenu-content -mobile">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-1" >
+            <a href="https://diffusion.shom.fr/ouvrages/ouvrages-generaux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Ouvrages généraux</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-2" >
+            <a href="https://diffusion.shom.fr/ouvrages/instructions-nautiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Instructions nautiques</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-3" >
+            <a href="https://diffusion.shom.fr/ouvrages/livres-des-feux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Livres des feux</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-2-4" >
+            <a href="https://diffusion.shom.fr/ouvrages/radiosignaux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Radiosignaux</span></a></li></ul></div>                                    </div>
+                                </div>
+                                                    </li>
+                                                        
+                                            <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-3"
+                            data-ammenu-js="item">
+                            <div data-ammenu-js="collapse-trigger"
+                               class="ammenu-link -main -parent                               ">
+                                Marée &amp; Courants de marée
+                                                                <span title="Ouvrir/fermer la catégorie"
+                                      aria-label="Ouvrir/fermer la catégorie"
+                                      class="menu-collapse-icon"
+                                      data-ammenu-js="collapse-indicator">
+                                    <i class="fas open-arrow fa-chevron-right"></i>
+                                </span>
+                            </div>
+                                                            <div class="ammenu-submenu-container ammenu-submenu"
+                                     data-ammenu-js="collapse-content"
+                                     aria-selected="true"
+                                     style="display:none;">
+                                    <div class="ammenu-submenu-content -desktop">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-1" >
+            <a href="https://diffusion.shom.fr/marees/horaires-des-marees.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Horaires des marées</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-2" >
+            <a href="https://diffusion.shom.fr/marees/courants-de-maree.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Courants de marée</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-3" >
+            <a href="https://diffusion.shom.fr/marees/observations.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Observations des hauteurs d&#039;eau</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-4" >
+            <a href="https://diffusion.shom.fr/marees/calcul-avance.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Calcul avancé</span></a></li></ul></div>                                    </div>
+                                    <div class="ammenu-submenu-content -mobile">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-1" >
+            <a href="https://diffusion.shom.fr/marees/horaires-des-marees.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Horaires des marées</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-2" >
+            <a href="https://diffusion.shom.fr/marees/courants-de-maree.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Courants de marée</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-3" >
+            <a href="https://diffusion.shom.fr/marees/observations.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Observations des hauteurs d&#039;eau</span></a></li></ul><ul class="ammenu-item -child -col-4"><li class="ammenu-wrapper category-item nav-3-4" >
+            <a href="https://diffusion.shom.fr/marees/calcul-avance.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Calcul avancé</span></a></li></ul></div>                                    </div>
+                                </div>
+                                                    </li>
+                                                        
+                                    <li class="ammenu-item -main
+                                                                    -category                                  nav-4"
+                    data-ammenu-js="item">
+                        <a href="https://diffusion.shom.fr/gan-et-avertissements-de-navigation.html"
+                           class="ammenu-link -main                            ">
+                            GAN &amp; avertissements de navigation                        </a>
+                </li>
+                                                        
+                                            <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-5"
+                            data-ammenu-js="item">
+                            <div data-ammenu-js="collapse-trigger"
+                               class="ammenu-link -main -parent                               ">
+                                Données de référence
+                                                                <span title="Ouvrir/fermer la catégorie"
+                                      aria-label="Ouvrir/fermer la catégorie"
+                                      class="menu-collapse-icon"
+                                      data-ammenu-js="collapse-indicator">
+                                    <i class="fas open-arrow fa-chevron-right"></i>
+                                </span>
+                            </div>
+                                                            <div class="ammenu-submenu-container ammenu-submenu"
+                                     data-ammenu-js="collapse-content"
+                                     aria-selected="true"
+                                     style="display:none;">
+                                    <div class="ammenu-submenu-content -desktop">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-1" >
+            <a href="https://diffusion.shom.fr/donnees/limites-maritimes.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Limites maritimes</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-2" >
+            <a href="https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Base de données maritimes et littorales</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-3" >
+            <a href="https://diffusion.shom.fr/donnees/altimetrie-littorale.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Lidar - Litto3D</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-4" >
+            <a href="https://diffusion.shom.fr/donnees/bathymerie.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Bathymétrie</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-5" >
+            <a href="https://diffusion.shom.fr/donnees/references-verticales.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Références verticales</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-6" >
+            <a href="https://diffusion.shom.fr/donnees/sedimentologie.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Sédimentologie</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-7" >
+            <a href="https://diffusion.shom.fr/donnees/geophysique.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Géophysique</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-8" >
+            <a href="https://diffusion.shom.fr/donnees/donnees-historiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Données historiques</span></a></li></ul></div>                                    </div>
+                                    <div class="ammenu-submenu-content -mobile">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-1" >
+            <a href="https://diffusion.shom.fr/donnees/limites-maritimes.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Limites maritimes</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-2" >
+            <a href="https://diffusion.shom.fr/donnees/base-de-donnees-maritimes-et-littorales.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Base de données maritimes et littorales</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-3" >
+            <a href="https://diffusion.shom.fr/donnees/altimetrie-littorale.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Lidar - Litto3D</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-4" >
+            <a href="https://diffusion.shom.fr/donnees/bathymerie.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Bathymétrie</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-5" >
+            <a href="https://diffusion.shom.fr/donnees/references-verticales.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Références verticales</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-6" >
+            <a href="https://diffusion.shom.fr/donnees/sedimentologie.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Sédimentologie</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-7" >
+            <a href="https://diffusion.shom.fr/donnees/geophysique.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Géophysique</span></a></li></ul><ul class="ammenu-item -child -col-8"><li class="ammenu-wrapper category-item nav-5-8" >
+            <a href="https://diffusion.shom.fr/donnees/donnees-historiques.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Données historiques</span></a></li></ul></div>                                    </div>
+                                </div>
+                                                    </li>
+                                                        
+                                            <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-6"
+                            data-ammenu-js="item">
+                            <div data-ammenu-js="collapse-trigger"
+                               class="ammenu-link -main -parent                               ">
+                                Océanographie
+                                                                <span title="Ouvrir/fermer la catégorie"
+                                      aria-label="Ouvrir/fermer la catégorie"
+                                      class="menu-collapse-icon"
+                                      data-ammenu-js="collapse-indicator">
+                                    <i class="fas open-arrow fa-chevron-right"></i>
+                                </span>
+                            </div>
+                                                            <div class="ammenu-submenu-container ammenu-submenu"
+                                     data-ammenu-js="collapse-content"
+                                     aria-selected="true"
+                                     style="display:none;">
+                                    <div class="ammenu-submenu-content -desktop">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-1" >
+            <a href="https://diffusion.shom.fr/oceanographie/previsions.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Prévisions océanographiques</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-2" >
+            <a href="https://diffusion.shom.fr/oceanographie/observations-cotieres.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Observations côtières</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-3" >
+            <a href="https://diffusion.shom.fr/oceanographie/rejeux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Rejeux</span></a></li></ul></div>                                    </div>
+                                    <div class="ammenu-submenu-content -mobile">
+                                        <div class="ammenu-categories-container ammenu-categories"><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-1" >
+            <a href="https://diffusion.shom.fr/oceanographie/previsions.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Prévisions océanographiques</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-2" >
+            <a href="https://diffusion.shom.fr/oceanographie/observations-cotieres.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Observations côtières</span></a></li></ul><ul class="ammenu-item -child -col-3"><li class="ammenu-wrapper category-item nav-6-3" >
+            <a href="https://diffusion.shom.fr/oceanographie/rejeux.html" class="ammenu-link -level1 "><span class="ammenu-wrapper">Rejeux</span></a></li></ul></div>                                    </div>
+                                </div>
+                                                    </li>
+                                                        
+                                    <li class="ammenu-item -main
+                                                                    -category                                  nav-7"
+                    data-ammenu-js="item">
+                        <a href="https://diffusion.shom.fr/services-numeriques.html"
+                           class="ammenu-link -main                            ">
+                            Services numériques                        </a>
+                </li>
+                                                        
+                                    <li class="ammenu-item -main
+                                  -parent                                  -category                                  nav-8"
+                    data-ammenu-js="item">
+                        <a href="https://diffusion.shom.fr/expertises-formation.html"
+                           class="ammenu-link -main -parent                           ">
+                            Expertises &amp; formation                         </a>
+                </li>
+                                                </ul>
+        </nav>
+    </section>
+                    </div>
+                                                                                <div id="store.links" >
+                        <!-- Account links -->                    </div>
+                                                                    </div>
+    </div>
+    <div class="ammenu-menu-overlay" data-ammenu-js="menu-overlay"></div>
+<!--Glossary-Skip--><!--/Glossary-Skip--><script type="text/x-magento-init">
+        {
+            ".widget-product-carousel": {
+                "amastyProductSlider": {}
+            }
+        }
+</script>
+<main id="maincontent" class="page-main"><a id="contentarea" tabindex="-1"></a>
+<div class="page messages"><div data-placeholder="messages"></div>
+<div data-bind="scope: 'messages'">
+    <!-- ko if: cookieMessages && cookieMessages.length > 0 -->
+    <div role="alert" data-bind="foreach: { data: cookieMessages, as: 'message' }" class="messages">
+        <div data-bind="attr: {
+            class: 'message-' + message.type + ' ' + message.type + ' message',
+            'data-ui-id': 'message-' + message.type
+        }">
+            <div data-bind="html: message.text"></div>
+        </div>
+    </div>
+    <!-- /ko -->
+    <!-- ko if: messages().messages && messages().messages.length > 0 -->
+    <div role="alert" data-bind="foreach: { data: messages().messages, as: 'message' }" class="messages">
+        <div data-bind="attr: {
+            class: 'message-' + message.type + ' ' + message.type + ' message',
+            'data-ui-id': 'message-' + message.type
+        }">
+            <div data-bind="html: message.text"></div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                        "messages": {
+                            "component": "Magento_Theme/js/view/messages"
+                        }
+                    }
+                }
+            }
+    }
+</script>
+</div><div class="home-wrapper"><div class="home-title"><h2>
+    Les produits et services du Shom pour les professionnels et les particuliers</h2></div><div class="home-container"><section class="bloc"><p>
+    <h2>Nouveautés et indispensables</h2>
+    <ul class="highlight vignette">
+                                                <li>
+                    <a href="https://diffusion.shom.fr/services-numeriques/pavillon_a_la_carte.html">
+                                                    <img alt="Nouveau service "Pavillon à la carte""
+                                 src="https://diffusion.shom.fr/media/highlight/vignette/resized/vignette_service_ITP.jpg">
+                                                <p class="title">Nouveau service "Pavillon à la carte"</p>
+                        <p>
+                            Venez découvrir le nouveau service du Shom "Pavillon à la carte"                        </p>
+                        <div class="buttons-set btn-discover-step">
+                            <span class="button button-vignette">
+                                Découvrir<small> »</small>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                                                            <li>
+                    <a href="https://portail.ping-info-nautique.fr/" target="_blank">
+                                                    <img alt="PING"
+                                 src="https://diffusion.shom.fr/media/highlight/vignette/resized/ping_vignette_1.png">
+                                                <p class="title">PING</p>
+                        <p>
+                            PING - la plateforme nationale de l’information nautique - présente sur une carte marine interactive les renseignements de sécurité maritime en...                        </p>
+                        <div class="buttons-set btn-discover-step">
+                            <span class="button button-vignette">
+                                Découvrir<small> »</small>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                                                            <li>
+                    <a href="https://diffusion.shom.fr/expertises-formation/jeux-de-donnees-test-s-100.html">
+                                                    <img alt="S-100"
+                                 src="https://diffusion.shom.fr/media/highlight/vignette/resized/S-100_accueil.png">
+                                                <p class="title">S-100</p>
+                        <p>
+                            Accéder à des jeux d'essai des produits S-101, S-102, S-111                        </p>
+                        <div class="buttons-set btn-discover-step">
+                            <span class="button button-vignette">
+                                Découvrir<small> »</small>
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                        </ul>
+</p></section></div></div></main><footer class="page-footer"><div id="footer" class="megafooter content">
+
+<ul class="inline">
+<li><a href="https://diffusion.shom.fr/mentions-legales">Mentions légales</a></li>
+<li><a href="https://diffusion.shom.fr/donnees-personnelles">Données personnelles</a></li>
+<li><a href="https://diffusion.shom.fr/cgv">CGV</a></li>
+<li><a href="https://diffusion.shom.fr/catalogues">Catalogues</a></li>
+<li><a href="https://diffusion.shom.fr/Licences">Répertoire et licences</a></li>
+<li><a href="https://diffusion.shom.fr/contact/">Contact</a></li>
+<li><a href="https://diffusion.shom.fr/accessibilite/">Accessibilité : partiellement conforme</a></li>
+<li><a title="aide" href="https://shom-support.zendesk.com/hc/fr/" target="_blank">Aide</a></li>
+</ul>
+
+</div></footer><script type="text/x-magento-init">
+        {
+            "*": {
+                "Magento_Ui/js/core/app": {
+                    "components": {
+                        "storage-manager": {
+                            "component": "Magento_Catalog/js/storage-manager",
+                            "appendTo": "",
+                            "storagesConfiguration" : {"recently_viewed_product":{"requestConfig":{"syncUrl":"https:\/\/diffusion.shom.fr\/catalog\/product\/frontend_action_synchronize\/"},"lifetime":"1000","allowToSendRequest":null},"recently_compared_product":{"requestConfig":{"syncUrl":"https:\/\/diffusion.shom.fr\/catalog\/product\/frontend_action_synchronize\/"},"lifetime":"1000","allowToSendRequest":null},"product_data_storage":{"updateRequestConfig":{"url":"https:\/\/diffusion.shom.fr\/rest\/default\/V1\/products-render-info"},"allowToSendRequest":null}}                        }
+                    }
+                }
+            }
+        }
+</script>
+<script>
+require([
+    'jquery',
+    'mage/template',
+    'prototype'
+], function(jQuery, mageTemplate){
+
+setSettings = function(urlTemplate, codeElement, themeElement) {
+    var url;
+
+    if (!jQuery('#edit_form').valid()) {
+        return false;
+    }
+    codeElement = $F(codeElement);
+    themeElement = $F(themeElement);
+
+    url = mageTemplate(urlTemplate, {
+        data: {
+            'code': codeElement,
+            'theme_id': themeElement
+        }
+    });
+
+    setLocation(url);
+};
+});
+</script></div><script>
+    window.isGdprCookieEnabled = true;
+    window.amCookieGroups = [{"groupId":"1","isEssential":true,"name":"n\u00e9cessaires","description":"Les cookies n\u00e9cessaires permettent la fonctionnalit\u00e9 de base du site web. Sans ces cookies, le site web ne peut pas fonctionner correctement. Ils contribuent \u00e0 rendre un site web utilisable en permettant une fonctionnalit\u00e9 de base. ","checked":true,"cookies":[{"name":"PHPSESSID","description":"G\u00e9n\u00e8re les informations n\u00e9cessaires pour permettre \u00e0 un utilisateur de rester connect\u00e9 \u00e0 un site Web sans avoir \u00e0 soumettre son nom d'utilisateur et son mot de passe \u00e0 chaque page visit\u00e9e. Sans ce cookie, l'utilisateur ne peut pas acc\u00e9der aux zones du site Web qui n\u00e9cessitent un acc\u00e8s authentifi\u00e9.","lifetime":""},{"name":"private_content_version","description":"Ajoute un num\u00e9ro unique al\u00e9atoire et une heure aux pages contenant du contenu client afin d'\u00e9viter qu'elles ne soient mises en cache sur le serveur.","lifetime":""},{"name":"persistent_shopping_cart","description":"Stocke la cl\u00e9 (ID) du panier persistant pour permettre de restaurer le panier d'un acheteur anonyme.","lifetime":""},{"name":"form_key","description":"Une mesure de s\u00e9curit\u00e9 qui ajoute une cha\u00eene al\u00e9atoire \u00e0 toutes les soumissions de formulaire afin de prot\u00e9ger les donn\u00e9es contre la falsification des requ\u00eates intersites (CSRF).","lifetime":""},{"name":"store","description":"Suit la vue du magasin \/ le lieu s\u00e9lectionn\u00e9 par l'acheteur.","lifetime":""},{"name":"login_redirect","description":"Pr\u00e9serve la page de destination vers laquelle le client naviguait avant d'\u00eatre invit\u00e9 \u00e0 se connecter.","lifetime":""},{"name":"mage-messages","description":"Suivre les messages d'erreur et autres notifications qui sont montr\u00e9s \u00e0 l'utilisateur, comme le message de consentement au cookie, et divers messages d'erreur, Le message est supprim\u00e9 du cookie apr\u00e8s avoir \u00e9t\u00e9 montr\u00e9 \u00e0 l'acheteur.","lifetime":""},{"name":"mage-cache-storage","description":"Stockage local du contenu sp\u00e9cifique au visiteur qui permet les fonctions de commerce \u00e9lectronique.","lifetime":""},{"name":"mage-cache-storage-section-invalidation","description":"Force le stockage local de sections de contenu sp\u00e9cifiques qui doivent \u00eatre invalid\u00e9es.","lifetime":""},{"name":"mage-cache-sessid","description":"D\u00e9clenche le nettoyage de la m\u00e9moire cache locale.","lifetime":""},{"name":"product_data_storage","description":"Stocke la configuration pour les donn\u00e9es de produits li\u00e9es aux produits r\u00e9cemment vus \/ compar\u00e9s.","lifetime":""},{"name":"user_allowed_save_cookie","description":"Indique si l'acheteur autorise l'enregistrement des cookies.","lifetime":""},{"name":"mage-translation-storage","description":"Stocke le contenu traduit \u00e0 la demande de l'acheteur.","lifetime":""},{"name":"mage-translation-file-version","description":"Stocke la version du fichier du contenu traduit.","lifetime":""},{"name":"section_data_ids","description":"Stocke les informations sp\u00e9cifiques au client li\u00e9es aux actions initi\u00e9es par l'acheteur, telles que l'affichage de la liste de souhaits, les informations relatives \u00e0 la caisse, etc.","lifetime":""}]}]</script>
+    <!-- ko scope: 'gdpr-cookie-container' -->
+    <div data-role="gdpr-cookie-container" class="amgdprcookie-bar-template" data-bind="css: {'-bottom' : isScrollBottom}">
+        <!-- ko template: getTemplate() --><!-- /ko -->
+    </div>
+    <!-- /ko -->
+    <script type="text/x-magento-init">
+    {
+        "[data-role=gdpr-cookie-container]": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "gdpr-cookie-container": {
+                        "component": "Amasty_GdprCookie/js/cookies",
+                        "noticeType": 0,
+                        "isNotice": 1,
+                        "policyText": "En poursuivant votre navigation sur ce site, vous acceptez l'utilisation de cookies y compris des cookies d\u2019audience, n\u00e9cessaires au bon fonctionnement et \u00e0 l\u2019am\u00e9lioration du site. Pour en savoir plus consultez notre <a href=\"https:\/\/diffusion.shom.fr\/donnees-personnelles\/#cookies\" title=\"Politique de confidentialit\u00e9\">politique de confidentialit\u00e9<\/a>.",
+                        "allowLink": "https://diffusion.shom.fr/gdprcookie/cookie/allow/",
+                        "settingsLink": "https://diffusion.shom.fr/cookie-settings/",
+                        "websiteInteraction": "0",
+                        "firstShowProcess": "0",
+                        "barLocation": "",
+                        "groups": [{"groupId":"1","isEssential":true,"name":"n\u00e9cessaires","description":"Les cookies n\u00e9cessaires permettent la fonctionnalit\u00e9 de base du site web. Sans ces cookies, le site web ne peut pas fonctionner correctement. Ils contribuent \u00e0 rendre un site web utilisable en permettant une fonctionnalit\u00e9 de base. ","checked":true,"cookies":[{"name":"PHPSESSID","description":"G\u00e9n\u00e8re les informations n\u00e9cessaires pour permettre \u00e0 un utilisateur de rester connect\u00e9 \u00e0 un site Web sans avoir \u00e0 soumettre son nom d'utilisateur et son mot de passe \u00e0 chaque page visit\u00e9e. Sans ce cookie, l'utilisateur ne peut pas acc\u00e9der aux zones du site Web qui n\u00e9cessitent un acc\u00e8s authentifi\u00e9.","lifetime":""},{"name":"private_content_version","description":"Ajoute un num\u00e9ro unique al\u00e9atoire et une heure aux pages contenant du contenu client afin d'\u00e9viter qu'elles ne soient mises en cache sur le serveur.","lifetime":""},{"name":"persistent_shopping_cart","description":"Stocke la cl\u00e9 (ID) du panier persistant pour permettre de restaurer le panier d'un acheteur anonyme.","lifetime":""},{"name":"form_key","description":"Une mesure de s\u00e9curit\u00e9 qui ajoute une cha\u00eene al\u00e9atoire \u00e0 toutes les soumissions de formulaire afin de prot\u00e9ger les donn\u00e9es contre la falsification des requ\u00eates intersites (CSRF).","lifetime":""},{"name":"store","description":"Suit la vue du magasin \/ le lieu s\u00e9lectionn\u00e9 par l'acheteur.","lifetime":""},{"name":"login_redirect","description":"Pr\u00e9serve la page de destination vers laquelle le client naviguait avant d'\u00eatre invit\u00e9 \u00e0 se connecter.","lifetime":""},{"name":"mage-messages","description":"Suivre les messages d'erreur et autres notifications qui sont montr\u00e9s \u00e0 l'utilisateur, comme le message de consentement au cookie, et divers messages d'erreur, Le message est supprim\u00e9 du cookie apr\u00e8s avoir \u00e9t\u00e9 montr\u00e9 \u00e0 l'acheteur.","lifetime":""},{"name":"mage-cache-storage","description":"Stockage local du contenu sp\u00e9cifique au visiteur qui permet les fonctions de commerce \u00e9lectronique.","lifetime":""},{"name":"mage-cache-storage-section-invalidation","description":"Force le stockage local de sections de contenu sp\u00e9cifiques qui doivent \u00eatre invalid\u00e9es.","lifetime":""},{"name":"mage-cache-sessid","description":"D\u00e9clenche le nettoyage de la m\u00e9moire cache locale.","lifetime":""},{"name":"product_data_storage","description":"Stocke la configuration pour les donn\u00e9es de produits li\u00e9es aux produits r\u00e9cemment vus \/ compar\u00e9s.","lifetime":""},{"name":"user_allowed_save_cookie","description":"Indique si l'acheteur autorise l'enregistrement des cookies.","lifetime":""},{"name":"mage-translation-storage","description":"Stocke le contenu traduit \u00e0 la demande de l'acheteur.","lifetime":""},{"name":"mage-translation-file-version","description":"Stocke la version du fichier du contenu traduit.","lifetime":""},{"name":"section_data_ids","description":"Stocke les informations sp\u00e9cifiques au client li\u00e9es aux actions initi\u00e9es par l'acheteur, telles que l'affichage de la liste de souhaits, les informations relatives \u00e0 la caisse, etc.","lifetime":""}]}]                    }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        .amgdprcookie-bar-template {
+                z-index: 15;
+                            bottom: 0;
+                    }
+    </style>
+<style>
+    .amgdprcookie-modal-template,
+    .amgdprcookie-bar-container {
+            bottom: unset;
+            background-color: #FFFFFF;
+    }
+    .amgdprcookie-modal-template .amgdprcookie-policy,
+    .amgdprcookie-bar-container .amgdprcookie-policy {
+        color: #000000;
+    }
+
+    .amgdprcookie-modal-template .amgdprcookie-text,
+    .amgdprcookie-bar-container .amgdprcookie-text {
+        color: #000000;
+    }
+
+    .amgdprcookie-modal-template .amgdprcookie-header,
+    .amgdprcookie-bar-container .amgdprcookie-header {
+        color: #0c224c;
+    }
+
+    .amgdprcookie-modal-template .amgdprcookie-link,
+    .amgdprcookie-modal-template .amgdprcookie-policy a,
+    .amgdprcookie-bar-container .amgdprcookie-policy a {
+        color: #0033A0;
+    }
+
+    .amgdprcookie-modal-template .amgdprcookie-button.-allow,
+    .amgdprcookie-bar-container .amgdprcookie-button.-allow {
+        background-color: #0c224c;
+        border-color: #0c224c;
+        color: #FFFFFF;
+    }
+
+    .amgdprcookie-bar-container .amgdprcookie-button.-settings {
+        background-color: #FFFFFF;
+        border-color: #FFFFFF;
+        color: #0c224c;
+    }
+
+    .amgdprcookie-modal-template .amgdprcookie-button.-save {
+        background-color: ;
+        border-color: ;
+        color: ;
+    }
+</style>
+    </body>
+</html>

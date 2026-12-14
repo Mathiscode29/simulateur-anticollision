@@ -1,0 +1,30 @@
+<PAMDataset>
+  <Metadata>
+    <MDI key="AREA_OR_POINT">Area</MDI>
+    <MDI key="NC_GLOBAL#Conventions">COARDS, CF-1.5</MDI>
+    <MDI key="NC_GLOBAL#GMT_version">5.1.1 (r12968) [64-bit]</MDI>
+    <MDI key="NC_GLOBAL#history">grdcut Surface_BATHY_TOPO_V02072015_GEO_refPBMA_ZNEG_TC_clip50.grd -R-6/5.85/43.25/52.90 -V -GMNT_ATL100m_HOMONIM_GEO_refPBMA_ZNEG_FINAL.grd</MDI>
+    <MDI key="NC_GLOBAL#title">Produced by grdcut</MDI>
+    <MDI key="x#actual_range">{-6,5.85}</MDI>
+    <MDI key="x#long_name">x</MDI>
+    <MDI key="y#actual_range">{43.25,52.9}</MDI>
+    <MDI key="y#long_name">y</MDI>
+    <MDI key="z#actual_range">{-4839.05322265625,49.97537612915039}</MDI>
+    <MDI key="z#long_name">z</MDI>
+    <MDI key="z#_FillValue">nan</MDI>
+  </Metadata>
+  <PAMRasterBand band="1">
+    <ColorInterp>Gray</ColorInterp>
+    <Metadata>
+      <MDI key="actual_range">{-4839.05322265625,49.97537612915039}</MDI>
+      <MDI key="long_name">z</MDI>
+      <MDI key="NETCDF_VARNAME">z</MDI>
+      <MDI key="STATISTICS_MAXIMUM">49.643840789795</MDI>
+      <MDI key="STATISTICS_MEAN">-18.300233782992</MDI>
+      <MDI key="STATISTICS_MINIMUM">-42.310153961182</MDI>
+      <MDI key="STATISTICS_STDDEV">10.392107903206</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">68.12</MDI>
+      <MDI key="_FillValue">nan</MDI>
+    </Metadata>
+  </PAMRasterBand>
+</PAMDataset>

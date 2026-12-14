@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "PILBOP_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000009935000003", "CATPIL": 1, "PILDST": "Le Havre - Fécamp", "COMCHA": null, "OBJNAM": "Le Havre", "NOBJNM": null, "INFORM": "For vessels 16 metres draught bound for Le Havre harbour: pilot boards from a cruising vessel or by helicopter (see French sailing directions).", "NINFOM": "Pour navires de 16 mètres de tirant d'eau à destination du port du Havre : le pilote embarque à partir d'une vedette ou par hélicoptère (voir Instructions Nautiques)." }, "geometry": { "type": "Point", "coordinates": [ -0.164040820204101, 49.549057745288728 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009934500003", "CATPIL": 1, "PILDST": "Le Havre - Fécamp", "COMCHA": null, "OBJNAM": "Le Havre", "NOBJNM": null, "INFORM": "For vessels 12 metres draught bound for Le Havre harbour: pilot boards from a cruising vessel or by helicopter (see French sailing directions).", "NINFOM": "Pour navires de 12 mètres de tirant d'eau à destination du port du Havre : le pilote embarque à partir d'une vedette ou par hélicoptère (voir Instructions Nautiques)." }, "geometry": { "type": "Point", "coordinates": [ -0.098170490852454, 49.52712763563818 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009934600003", "CATPIL": 1, "PILDST": null, "COMCHA": null, "OBJNAM": "Rouen", "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ -0.044740223701119, 49.478112390561954 ] } }
+]
+}

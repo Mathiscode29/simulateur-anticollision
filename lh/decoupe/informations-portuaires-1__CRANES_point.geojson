@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "CRANES_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000022345400003", "CATCRN": 4, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.26118630593153, 49.465132325661628 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000022345500003", "CATCRN": 4, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.261686308431542, 49.465057325286629 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000022345600003", "CATCRN": 4, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.293941469707349, 49.464522322611614 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000022345700003", "CATCRN": 4, "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.294581472907365, 49.464477322386614 ] } }
+]
+}

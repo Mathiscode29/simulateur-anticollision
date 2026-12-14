@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "RSCSTA_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000000684100003", "CATRSC": "1", "PEREND": null, "PERSTA": null, "STATUS": null, "OBJNAM": "Le Havre" }, "geometry": { "type": "Point", "coordinates": [ 0.095540477702389, 49.488132440662206 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000018036400003", "CATRSC": "1", "PEREND": null, "PERSTA": null, "STATUS": null, "OBJNAM": "Position de la vedette SNSM d'Honfleur" }, "geometry": { "type": "Point", "coordinates": [ 0.233136165680828, 49.426402132010658 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000000683900003", "CATRSC": "1", "PEREND": null, "PERSTA": null, "STATUS": null, "OBJNAM": "Trouville-sur-Mer" }, "geometry": { "type": "Point", "coordinates": [ 0.070970354851774, 49.362976814884071 ] } }
+]
+}

@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "SMCFAC_point",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "inspireId": "FR000009936800003", "CATSCF": "1", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.234221171105856, 49.422512112560561 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009936900003", "CATSCF": "1", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.232671163355817, 49.420172100860505 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009937200003", "CATSCF": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.234131170655853, 49.41968209841049 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000009937000003", "CATSCF": "3", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.097930489652448, 49.486722433612165 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012596400003", "CATSCF": "13", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.070030350151751, 49.366876834384172 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012596200003", "CATSCF": "1", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.069665348326742, 49.365906829534147 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012596300003", "CATSCF": "3", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.070040350201751, 49.36640183200916 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012596100003", "CATSCF": "1", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.080855404277021, 49.363766818834094 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012596000003", "CATSCF": "2", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.079710398551993, 49.361856809284049 ] } },
+{ "type": "Feature", "properties": { "inspireId": "FR000012595900003", "CATSCF": "13", "OBJNAM": null, "NOBJNM": null, "INFORM": null, "NINFOM": null }, "geometry": { "type": "Point", "coordinates": [ 0.081670408352042, 49.360201801009005 ] } }
+]
+}
