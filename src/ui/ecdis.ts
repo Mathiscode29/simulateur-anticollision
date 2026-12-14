@@ -36,9 +36,9 @@ export const EPAL: Record<PalKey, EPal> = {
   DAY: { deep: '#d4eaee', md: '#bad5e1', ms: '#98c5f2', vs: '#73b6ef', it: '#83b295', land: '#c9b97a', coast: '#525a5c', contour: '#7d8b93', safety: '#1d2326',
     mag: '#c545c3', text: '#0b1a24', dim: '#3b4a55', own: '#000000', ais: '#1e1e1e', arpa: '#c76b00', route: '#e0521f', danger: '#e01f1f',
     hud: 'rgba(255,255,255,.86)', hudTxt: '#0b1a24', grid: 'rgba(60,80,95,.35)', ebl: '#0a6b3a' },
-  NIGHT: { deep: '#0e0e0e', md: '#141b21', ms: '#1c2834', vs: '#26394c', it: '#233126', land: '#403823', coast: '#737b7e', contour: '#4e5b66', safety: '#91a1ac',
-    mag: '#a151a0', text: '#aec6d6', dim: '#7c91a0', own: '#d3ebfc', ais: '#b1c4d1', arpa: '#eb9e28', route: '#eb6b3b', danger: '#ff3131',
-    hud: 'rgba(0,0,0,.86)', hudTxt: '#bcd6e8', grid: 'rgba(80,95,105,.16)', ebl: '#6ed69b' },
+  NIGHT: { deep: '#1a1a1a', md: '#222a32', ms: '#2c3a4a', vs: '#385068', it: '#344638', land: '#584e34', coast: '#98a2a6', contour: '#6a7a88', safety: '#bed2e0',
+    mag: '#d26ed0', text: '#e2ffff', dim: '#a4bed0', own: '#e8ffff', ais: '#e6feff', arpa: '#ffbd37', route: '#ff834d', danger: '#ff3b3b',
+    hud: 'rgba(0,0,0,.86)', hudTxt: '#e2ffff', grid: 'rgba(80,95,105,.16)', ebl: '#92ffca' },
 };
 
 export const E_RANGES = [0.25, 0.5, 0.75, 1.5, 3, 6, 12, 24];
