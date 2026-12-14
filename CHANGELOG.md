@@ -7,6 +7,9 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V3.4 — 14 décembre 2026
+- **Mode Nuit aussi lumineux que le Jour**, à la demande de Mathis, en gardant ses teintes : chaque couleur de l'ancien mode nuit est éclaircie sans changer de teinte (rapport des composantes conservé, jusqu'à ×2), et les fonds passent du noir à un gris anthracite. Interface, barre supérieure, console et scope radar, ECDIS, débrief.
+
 ## V3.3 — 14 décembre 2026
 Deux palettes au lieu de trois, à la demande de Mathis.
 - **Nouveau mode Nuit** : il garde les couleurs et teintes de l'ancien mode nuit (fonds sombres, inscriptions grises, échos ambre, vert de console), avec une luminosité relevée entre celle du crépuscule et celle du jour, dans toute l'interface : panneaux, barre supérieure, console et scope radar, ECDIS et son bandeau, débrief. Les atténuations propres à l'ancien mode nuit (répétiteurs de barre, transmetteur, console de manœuvre, balisage de l'ECDIS) sont retirées.

@@ -11,7 +11,7 @@
    (état actif, alerte, bâbord / tribord), action principale en aplat neutre contrasté (`--br`, plus de laiton depuis la V3.0).
    Palettes jour / nuit (V3.3) : la nuit garde des teintes sombres et peu saturées, avec une luminosité relevée. */
 body.pal-day  { --bg:#c8ced3; --hd:#e1e5e8; --pn:#edf0f2; --pn2:#f8f9fa; --pn3:#ffffff; --ln:#b4bdc5; --ln2:#98a3ad; --tx:#141a1f; --dm:#55616b; --ac:#1d6c88; --on:#d3e3ea; --br:#0b1726; --brt:#ffffff; --wn:#a86400; --bd:#c0262d; --ok:#17783f; --rbg:#c8ced3; --key:inset 0 -1px 0 rgba(0,0,0,.06) }
-body.pal-night{ --bg:#0e0e0e; --hd:#141618; --pn:#181b1e; --pn2:#1e2328; --pn3:#242b31; --ln:#313c46; --ln2:#41515e; --tx:#e6f6ff; --dm:#91a1ae; --ac:#70c8e1; --on:#233b48; --br:#51616e; --brt:#ffffff; --wn:#eb9e28; --bd:#ff3131; --ok:#56b97c; --rbg:#0e0e0e; --key:none }
+body.pal-night{ --bg:#1a1a1a; --hd:#222426; --pn:#262a2e; --pn2:#2e343a; --pn3:#363e46; --ln:#465460; --ln2:#5a6e7e; --tx:#f5ffff; --dm:#bed2e2; --ac:#8ef6ff; --on:#345262; --br:#6e8292; --brt:#faffff; --wn:#ffbd37; --bd:#ff3b3b; --ok:#74f0a4; --rbg:#1a1a1a; --key:none }
 
 * { box-sizing: border-box }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); font: 500 14px/1.38 "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; -webkit-font-smoothing: antialiased }
@@ -22,7 +22,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tx); f
 /* Barre supérieure (V3.0) : bandeau sobre de site institutionnel ; navigation en texte, sans cadre ni témoin coloré ;
    l'élément actif est un aplat plein contrasté. Aucune couleur d'accent (pas de laiton ni de bleu). */
 body.pal-day   { --hbg:#e6eaee; --htx:#0b1726; --hdm:#4a5560; --hln:#cdd4db; --hhv:#d8dee4; --hon:#0b1726; --hont:#ffffff }
-body.pal-night { --hbg:#0e0e0e; --htx:#e6f6ff; --hdm:#8998a4; --hln:#2b333b; --hhv:#1c2126; --hon:#3c4954; --hont:#ffffff }
+body.pal-night { --hbg:#1a1a1a; --htx:#f5ffff; --hdm:#b4c6d6; --hln:#3e4852; --hhv:#2c3238; --hon:#546472; --hont:#faffff }
 header { display: flex; align-items: center; gap: 4px; padding: 0 14px 0 0; height: 46px; background: var(--hbg); border-bottom: 1px solid var(--hln); flex: none; color: var(--htx) }
 .brand { display: inline-flex; align-items: center; gap: 10px; height: 100%; padding: 0 20px 0 16px; margin-right: 8px; border-right: 1px solid var(--hln); white-space: nowrap; text-decoration: none }
 .brand svg { width: 22px; height: 22px; flex: none; color: var(--htx) }
@@ -153,7 +153,7 @@ button:has(> .ico) { display: inline-flex; align-items: center; justify-content:
 .tele { position: relative; flex: 0 0 132px }
 .tele button { position: absolute; left: 0; right: 0; height: 26px; padding: 0 8px; font-size: 12px; text-align: left }
 #telegraph { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3px; background: #121518; box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; touch-action: none }
-body.pal-night #telegraph { background: #161819 }
+body.pal-night #telegraph { background: #242628 }
 .tele button.ast { border-color: #6b3a3a }
 input[type=range] { width: 100%; accent-color: var(--ac) }
 input.num { width: 64px; font: 600 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: var(--tx); background: var(--pn2); border: 1px solid var(--ln); border-radius: 3px; padding: 4px 6px; text-align: right }
@@ -292,7 +292,7 @@ button.p { color: var(--bd) } button.s { color: var(--ok) }
 .modeHead .seg button { flex: 1; padding: 9px 6px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
 .dials { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px }
 .dials canvas { flex: 1; max-width: 200px; aspect-ratio: 1; border-radius: 3px; background: #121518; box-shadow: inset 0 0 0 1px var(--ln) }
-body.pal-night .dials canvas { background: #161819 }
+body.pal-night .dials canvas { background: #242628 }
 
 #nav b .sub { display: block; font-size: 11px; font-weight: 500; color: var(--dm) }
 .horn button[data-v^=P] { grid-column: span 2 }
@@ -317,7 +317,7 @@ body.pal-night .dials canvas { background: #161819 }
 /* Style de console radar : inscriptions et cadres vert phosphore, angles droits, capitales, sur pupitre noir ;
    seul le fond du scope garde la palette (jour / nuit). --rcg / --rcb : mêmes valeurs que CONSOLE (render.ts). */
 body { --rcb: #050706; --rcg: #41d94b; --rcl: color-mix(in srgb, var(--rcg) 70%, var(--rcb)) }
-body.pal-night { --rcb: #0e0e0e; --rcg: #39b844 }
+body.pal-night { --rcb: #1a1a1a; --rcg: #50ee5e }
 @media (min-width: 1000px) { body.view-radar #rcon, body.view-radar #left, body.view-ecdis #econ, body.view-ecdis #left { background: var(--rcb) } }
 .rcol { font: 600 14px/1.2 "Barlow Semi Condensed", "Arial Narrow", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--rcg) }
 .rcol .sp { flex: 1 }

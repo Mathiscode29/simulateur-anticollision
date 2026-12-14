@@ -86,13 +86,13 @@ export const cursor: { x: number | null; y: number | null } = { x: null, y: null
 interface Pal { frame: string; ppi: string; echo: string; ring: string; scale: string; lbl: string; text: string; dim: string; sym: string; head: string; danger: string; lost: string; ebl: string; eblTxt: string; trial: string; own: string; zone: string; route: string; cog: string; vec: string }
 export const PALETTES: Record<'DAY' | 'NIGHT', Pal> = {
   DAY: { frame: '#c8ced3', ppi: '#0b2c4d', echo: '#ffd84a', ring: '#4f86ab', scale: '#25384a', lbl: '#a9c9e0', text: '#0d1b26', dim: '#4d6475', sym: '#33e6ff', head: '#ffffff', danger: '#ff2b2b', lost: '#ffb020', ebl: '#86ffbe', eblTxt: '#0a6b3a', trial: '#ff9f1c', own: '#ffffff', zone: '#c38bff', route: '#ff3b30', cog: '#ffffff', vec: '#5ee82f' },
-  NIGHT: { frame: '#0e0e0e', ppi: '#111418', echo: '#ffc82e', ring: '#305163', scale: '#86a4b9', lbl: '#86a4b9', text: '#bcd6e8', dim: '#849bab', sym: '#54e6fe', head: '#d3ebfc', danger: '#ff3131', lost: '#eb9e28', ebl: '#6ed69b', eblTxt: '#6ed69b', trial: '#eb9e28', own: '#d3ebfc', zone: '#a184db', route: '#eb3b3b', cog: '#d3ebfc', vec: '#59b944' },
+  NIGHT: { frame: '#1a1a1a', ppi: '#1e2226', echo: '#ffd63a', ring: '#446e84', scale: '#b0d6f0', lbl: '#b0d6f0', text: '#e2ffff', dim: '#aecade', sym: '#63fbff', head: '#e8ffff', danger: '#ff3b3b', lost: '#ffbd37', ebl: '#92ffca', eblTxt: '#92ffca', trial: '#ffbd37', own: '#e8ffff', zone: '#ceabff', route: '#ff4d4d', cog: '#e8ffff', vec: '#78f05e' },
 };
 
 /** Console radar (vue Radar sur ordinateur) : fond du pupitre et vert des inscriptions, repris par style.css (--rcb, --rcg). */
 export const CONSOLE: Record<'DAY' | 'NIGHT', { bg: string; g: string }> = {
   DAY: { bg: '#050706', g: '#41d94b' },
-  NIGHT: { bg: '#0e0e0e', g: '#39b844' },
+  NIGHT: { bg: '#1a1a1a', g: '#50ee5e' },
 };
 
 export function initRender(canvas: HTMLCanvasElement): void {
