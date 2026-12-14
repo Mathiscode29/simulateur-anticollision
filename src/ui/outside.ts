@@ -17,18 +17,16 @@
  *   mouvements de plate-forme (roulis, tangage) d'amplitude modeste pour un VLCC.
  * - Feux de nuit avec halo et reflet sur l'eau, éclairage des emménagements et projecteurs de pont des chalutiers,
  *   vague d'étrave et sillage ; bouées avec voyants et rythmes IALA simplifiés, qui dansent à la houle.
- * - Instruments en haut de la vue (V3.9, vue Passerelle) : répétiteur gyro, axiomètre, ROT, loch, machine, anémomètre, sondeur,
- *   en bandeau compact ; la couronne des relèvements n'apparaît qu'aux jumelles. Le pupitre (HTML) couvre le bas de la vue.
+ * - Répétiteurs en haut de la vue Passerelle (`repeaters.ts`) ; couronne des relèvements aux jumelles seulement.
  * Niveau de détail volontairement limité pour rester fluide.
  */
-import { MONO, SANS } from './theme';
+import { MONO } from './theme';
+import { drawRepeaters, repeaterClick } from './repeaters';
 import { S, type Target } from '../core/state';
-import { TELE } from '../core/data';
 import { D2R, K2N, adiff, brgOf, clamp, n360, p3 } from '../core/util';
-import { CHART, NRAYS, depthAt, rayIndex, type BlockG } from '../sim/chart';
+import { CHART, NRAYS, rayIndex, type BlockG } from '../sim/chart';
 import { simFrac } from './render';
 import { dayShapes, lightColour, lightOn, mastH, navLights3D, shipKind } from '../sim/visual';
-import { engineTxt } from '../sim/physics';
 import { drawOwnDeck } from './owndeck';
 import { rainAt, rainK, rainPath } from '../sim/radar';
 
@@ -38,12 +36,11 @@ let EYE = 32;
 export const FOV = 62, FOV_BINO = 7.5;
 
 /** Regard : relèvement relatif (± 90°), vue arrière, jumelles. */
-export const look = { rel: 0, aft: false, binoc: false, inst: true };
+export const look = { rel: 0, aft: false, binoc: false };
 export function lookBy(d: number): void { look.rel = clamp(look.rel + d, -90, 90); }
 
 let cv: HTMLCanvasElement, ctx: CanvasRenderingContext2D;
 let W = 0, H = 0, DPR = 1;
-let hover: number | null = null;
 
 export function initOutside(canvas: HTMLCanvasElement): void {
   cv = canvas;
@@ -51,14 +48,16 @@ export function initOutside(canvas: HTMLCanvasElement): void {
   new ResizeObserver(resize).observe(cv);
   resize();
   let drag: { x: number; rel: number } | null = null;
-  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, rel: look.rel }; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => {
+  cv.addEventListener('pointerdown', (e) => {
+    // clic sur un répétiteur (cadran du vent : vrai / relatif) : pas de déplacement du regard
     const r = cv.getBoundingClientRect();
-    hover = e.clientX - r.left;
+    if (!look.binoc && repeaterClick(e.clientX - r.left, e.clientY - r.top)) return;
+    drag = { x: e.clientX, rel: look.rel }; cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', (e) => {
     if (drag) look.rel = clamp(drag.rel - ((e.clientX - drag.x) * fov()) / W, -90, 90);
   });
   cv.addEventListener('pointerup', () => { drag = null; });
-  cv.addEventListener('pointerleave', () => { hover = null; });
   cv.addEventListener('wheel', (e) => { e.preventDefault(); look.binoc = e.deltaY < 0; }, { passive: false });
 }
 
@@ -187,10 +186,12 @@ export function drawOutside(): void {
   // mouvements de plate-forme : inclinaison apparente et déplacement vertical de l'horizon selon la direction du regard
   const m = motion(), damp = look.binoc ? 0.6 : 1, cr = Math.cos(rel * D2R), sr = Math.sin(rel * D2R);
   const tilt = (m.roll * cr - m.pitch * sr) * damp * D2R, lift = (m.pitch * cr + m.roll * sr) * damp * D2R;
-  const cy0 = H * (look.binoc ? 0.5 : 0.34), cy = cy0 + Math.tan(lift) * F, yH = cy + Math.sqrt((2 * EYE) / RE) * F;
+  const cy0 = look.binoc ? binocGeom().cy : H * 0.34, cy = cy0 + Math.tan(lift) * F, yH = cy + Math.sqrt((2 * EYE) / RE) * F;
   cam = { ex: o.x * NM + eyeA * Math.sin(o.hdg * D2R), ey: o.y * NM + eyeA * Math.cos(o.hdg * D2R), yaw, F, cy, cy0, yH, sy: Math.sin(yaw * D2R), cyw: Math.cos(yaw * D2R), tilt };
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  // état de dessin remis à zéro à chaque image : rien ne doit dépendre de l'image précédente (V4.3)
+  ctx.fillStyle = '#000'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.font = `600 12px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 
   // monde (incliné par le roulis apparent)
   ctx.save();
@@ -223,7 +224,7 @@ export function drawOutside(): void {
   ctx.restore();
   if (!look.aft && !look.binoc) ownDeck(sk);
   if (wx.rain > 0.02) rainOnGlass(sk);
-  if (look.binoc) binocMask(); else { bridgeFrame(sk); if (look.inst) instruments(bf); }
+  if (look.binoc) binocMask(); else drawRepeaters(ctx, W, H, bf);
   hud(hf);
   drawMs = drawMs * 0.9 + (performance.now() - now) * 0.1;
 }
@@ -1221,23 +1222,16 @@ function ownDeck(sk: Sky): void {
   });
 }
 
-function bridgeFrame(sk: Sky): void {
-  const c = sk.night ? '#020203' : '#16191c';
-  ctx.fillStyle = c;
-  ctx.fillRect(0, 0, W, Math.max(6, H * 0.035));
-  for (const m of [-90, -54, -18, 18, 54, 90]) { // montants des vitres de passerelle, tous les 36°
-    const rel = m - look.rel;
-    if (Math.abs(rel) > fov() / 2 + 3) continue;
-    const x = W / 2 + Math.tan(rel * D2R) * cam.F;
-    ctx.fillRect(x - 2.5, 0, 5, H);
-  }
-}
-
 /** Masque des jumelles sur le calque 2D transparent posé sur le rendu WebGL. */
+/** Oculaires des jumelles (V4.3) : sous la couronne et le relèvement jaune, qui restent au-dessus sans empiéter. */
+function binocGeom(): { R: number; cy: number; dx: number; top: number } {
+  const top = Math.round(clamp(W / 110, 11, 14) * 1.4 + 18) + 46, R = Math.min((H - top - 8) / 2, W * 0.26);
+  return { R, cy: top + R, dx: R * 0.62, top };
+}
 function binocMask(): void {
-  const R = Math.min(H * 0.47, W * 0.26), dx = R * 0.62;
+  const { R, cy, dx } = binocGeom();
   ctx.globalCompositeOperation = 'destination-in';
-  ctx.beginPath(); ctx.arc(W / 2 - dx, H / 2, R, 0, 7); ctx.arc(W / 2 + dx, H / 2, R, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(W / 2 - dx, cy, R, 0, 7); ctx.arc(W / 2 + dx, cy, R, 0, 7); ctx.fill();
   ctx.globalCompositeOperation = 'destination-over';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over';
@@ -1273,102 +1267,11 @@ function hud(hf: number): void {
   ctx.fillStyle = 'rgba(240,244,246,.98)';
   ctx.beginPath(); ctx.moveTo(W / 2, base + 2); ctx.lineTo(W / 2 - 6, base + 11); ctx.lineTo(W / 2 + 6, base + 11); ctx.fill();
   const txt = `${n360(cam.yaw).toFixed(1).padStart(5, '0')}°`;
-  ctx.font = `600 ${fs * 1.2}px ${MONO}`;
-  const tw = ctx.measureText(txt).width + 12;
-  ctx.fillStyle = 'rgba(6,8,10,.74)'; ctx.fillRect(W / 2 - tw / 2, base + 13, tw, fs * 1.2 + 8);
-  ctx.fillStyle = '#ffd23f'; ctx.fillText(txt, W / 2, base + 17);
-  // curseur : trait sur la couronne et relèvement au dixième sous le trait
-  if (hover !== null && Math.abs(hover - W / 2) > 30) {
-    const hb = n360(cam.yaw + Math.atan((hover - W / 2) / cam.F) / D2R);
-    ctx.strokeStyle = 'rgba(236,242,246,.75)'; ctx.beginPath(); ctx.moveTo(hover + 0.5, base - 16); ctx.lineTo(hover + 0.5, base + 8); ctx.stroke();
-    ctx.font = `500 ${fs}px ${MONO}`; ctx.fillStyle = 'rgba(236,242,246,.9)'; ctx.fillText(`${hb.toFixed(1).padStart(5, '0')}°`, hover, base + 10);
-  }
+  ctx.font = `600 ${fs * 1.3}px ${MONO}`;
+  ctx.fillStyle = '#ffd23f'; ctx.fillText(txt, W / 2, base + 15);
+  // ligne de visée : trait jaune fin dans l'axe, à travers les oculaires
+  const bg = binocGeom();
+  ctx.fillStyle = 'rgba(255,210,63,.8)'; ctx.fillRect(Math.round(W / 2), bg.cy - bg.R, 1, bg.R * 2);
 }
 /** Mode jumelles signalé au DOM (le pupitre s'efface, V4.2). */
 let binocOn = false;
-
-// ---------------------------------------------------------------- console d'instruments
-
-/** Instruments de passerelle en bandeau compact sous le haut des vitres (V3.9 : à la place de la couronne des relèvements ;
- *  présentation générique, sans charte de constructeur). */
-function instruments(bf: number): void {
-  const o = S.own, pal = S.radar.palette, night = pal === 'NIGHT';
-  const y0 = Math.max(6, H * 0.035), hp = clamp(H * 0.135, 72, 106), cy = y0 + hp * 0.57, r = hp * 0.36;
-  const n = 7, gap = Math.min((W - 16) / n, r * 2.75), x0 = W / 2 - (gap * (n - 1)) / 2, pw = gap * n + 8;
-  // plaque des répétiteurs suspendue sous le haut des vitres : la vue reste dégagée de part et d'autre
-  const g = ctx.createLinearGradient(0, y0, 0, y0 + hp);
-  g.addColorStop(0, night ? '#0c0d0e' : '#22272c'); g.addColorStop(1, night ? '#050505' : '#15181b');
-  ctx.fillStyle = g; ctx.fillRect(W / 2 - pw / 2, y0, pw, hp);
-  ctx.fillStyle = night ? '#1c1f22' : '#3a4148'; ctx.fillRect(W / 2 - pw / 2, y0 + hp - 2, pw, 2);
-  const C = { face: night ? '#030202' : '#0a0d10', ink: night ? '#d9e4ea' : '#eaf4f8', acc: night ? '#e0a040' : '#ffb000', dim: night ? '#8794a0' : '#8698a6', red: night ? '#c0403a' : '#e5484d', grn: night ? '#3fa864' : '#3fbf6f' };
-  const fs = Math.max(10, r * 0.27);
-  const dialFace = (x: number) => { ctx.fillStyle = C.face; ctx.beginPath(); ctx.arc(x, cy, r, 0, 7); ctx.fill(); ctx.strokeStyle = C.dim; ctx.lineWidth = 1.5; ctx.stroke(); };
-  const title = (x: number, t: string) => { ctx.fillStyle = C.dim; ctx.font = `600 ${fs * 0.85}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y0 + fs * 1.05); };
-  const digit = (x: number, y: number, t: string, big = 1) => { ctx.fillStyle = C.ink; ctx.font = `600 ${fs * big}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
-  const needle = (x: number, ang: number, len: number, col: string) => {
-    ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, cy + r * 0.25); ctx.lineTo(x + Math.sin(ang) * len, cy + r * 0.25 - Math.cos(ang) * len); ctx.stroke();
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, cy + r * 0.25, 3, 0, 7); ctx.fill();
-  };
-  /** Cadran en arc de ± 75° pour une grandeur symétrique (barre, giration). */
-  const arcDial = (x: number, v: number, max: number, step: number, label: string, unit: string) => {
-    dialFace(x);
-    const A = 75 * D2R, R0 = r * 0.82, cyy = cy + r * 0.25, map = (u: number) => (clamp(u, -max, max) / max) * A;
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = C.red; ctx.beginPath(); ctx.arc(x, cyy, R0, -Math.PI / 2 - A, -Math.PI / 2); ctx.stroke();
-    ctx.strokeStyle = C.grn; ctx.beginPath(); ctx.arc(x, cyy, R0, -Math.PI / 2, -Math.PI / 2 + A); ctx.stroke();
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.font = `${fs * 0.7}px ${MONO}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (let u = -max; u <= max + 1e-6; u += step) {
-      const a = map(u), s = Math.sin(a), c = Math.cos(a);
-      ctx.beginPath(); ctx.moveTo(x + s * R0 * 0.88, cyy - c * R0 * 0.88); ctx.lineTo(x + s * R0, cyy - c * R0); ctx.stroke();
-      if (Math.abs(u) % (step * 2) < 1e-6) ctx.fillText(String(Math.abs(Math.round(u))), x + s * R0 * 0.68, cyy - c * R0 * 0.68);
-    }
-    needle(x, map(v), R0 * 0.92, C.acc);
-    digit(x, cy + r * 0.62, `${Math.abs(v).toFixed(0)}${unit} ${Math.abs(v) < 0.5 ? '' : v > 0 ? 'Td' : 'Bd'}`, 0.85);
-    title(x, label);
-  };
-  const lcd = (x: number, lines: string[], label: string) => {
-    const w = r * 2.1, h = r * 1.45;
-    ctx.fillStyle = C.face; ctx.fillRect(x - w / 2, cy - h / 2, w, h); ctx.strokeStyle = C.dim; ctx.lineWidth = 1.2; ctx.strokeRect(x - w / 2, cy - h / 2, w, h);
-    lines.forEach((l, i) => digit(x, cy - h / 2 + (h / (lines.length + 1)) * (i + 1), l, i === 0 ? 1.05 : 0.8));
-    title(x, label);
-  };
-  // 1. répétiteur gyro : rose qui tourne, ligne de foi en haut
-  let x = x0;
-  dialFace(x);
-  ctx.save(); ctx.beginPath(); ctx.arc(x, cy, r - 1, 0, 7); ctx.clip();
-  ctx.strokeStyle = C.ink; ctx.fillStyle = C.ink; ctx.font = `600 ${fs * 0.72}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let dg = 0; dg < 360; dg += 5) {
-    const a = (dg - o.hdg) * D2R, s = Math.sin(a), c = Math.cos(a), l = dg % 10 ? 0.08 : 0.15;
-    ctx.lineWidth = dg % 30 ? 0.8 : 1.4;
-    ctx.beginPath(); ctx.moveTo(x + s * r * (0.95 - l), cy - c * r * (0.95 - l)); ctx.lineTo(x + s * r * 0.95, cy - c * r * 0.95); ctx.stroke();
-    if (dg % 30 === 0) ctx.fillText(({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' } as Record<number, string>)[dg] ?? String(dg / 10).padStart(2, '0'), x + s * r * 0.62, cy - c * r * 0.62);
-  }
-  ctx.restore();
-  ctx.fillStyle = C.acc; ctx.beginPath(); ctx.moveTo(x, cy - r + 1); ctx.lineTo(x - 5, cy - r - 6); ctx.lineTo(x + 5, cy - r - 6); ctx.fill();
-  ctx.fillStyle = C.face; ctx.fillRect(x - r * 0.5, cy - fs * 0.6, r, fs * 1.2);
-  digit(x, cy, `${o.hdg.toFixed(1)}°`, 0.95);
-  title(x, 'GYRO');
-  // 2. axiomètre, 3. indicateur de giration
-  arcDial((x += gap), o.rud, 35, 5, 'BARRE', '°');
-  arcDial((x += gap), o.rot * 60, 30, 5, 'ROT', '°/mn');
-  // 4. loch
-  const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.2 ? n360(brgOf(o.vx, o.vy)) : o.hdg;
-  lcd((x += gap), [`VS ${o.stw.toFixed(1)} kn`, `VF ${sog.toFixed(1)} kn`, `RF ${cog.toFixed(0)}°`], 'LOCH / GNSS');
-  // 5. machine
-  lcd((x += gap), [engineTxt(o).replace('tr/min', 'tr/mn'), TELE[o.tele].n], 'MACHINE');
-  // 6. anémomètre (vent apparent)
-  x += gap; dialFace(x);
-  const wt = { x: Math.sin((S.env.windFrom + 180) * D2R) * S.env.windKn, y: Math.cos((S.env.windFrom + 180) * D2R) * S.env.windKn };
-  const ax = wt.x - o.vx, ay = wt.y - o.vy, aspd = Math.hypot(ax, ay), afrom = n360(brgOf(-ax, -ay) - o.hdg);
-  ctx.strokeStyle = C.dim; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(x, cy - r * 0.35); ctx.lineTo(x + r * 0.12, cy - r * 0.1); ctx.lineTo(x + r * 0.12, cy + r * 0.35); ctx.lineTo(x - r * 0.12, cy + r * 0.35); ctx.lineTo(x - r * 0.12, cy - r * 0.1); ctx.closePath(); ctx.stroke();
-  const wa = afrom * D2R, ex = x + Math.sin(wa) * r * 0.85, ey = cy - Math.cos(wa) * r * 0.85, ix = x + Math.sin(wa) * r * 0.45, iy = cy - Math.cos(wa) * r * 0.45;
-  ctx.strokeStyle = C.acc; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ix, iy); ctx.stroke();
-  ctx.fillStyle = C.acc; ctx.beginPath(); ctx.arc(ix, iy, 3, 0, 7); ctx.fill();
-  digit(x, cy + r * 0.62, `${aspd.toFixed(0)} kn ${afrom <= 180 ? 'Td' : 'Bd'} ${Math.round(afrom <= 180 ? afrom : 360 - afrom)}°`, 0.72);
-  title(x, `VENT APP. · F${bf}`);
-  // 7. sondeur
-  const dp = depthAt(o.x, o.y), ukc = S.sondeur.ukc;
-  lcd((x += gap), dp > 200 ? ['> 200 m', 'sous quille'] : [`${ukc.toFixed(1)} m`, `fonds ${dp.toFixed(0)} m`], 'SONDEUR · UKC');
-  ctx.textBaseline = 'alphabetic';
-}

@@ -7,6 +7,15 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V4.3 — 14 décembre 2026
+Troisième série de retouches de la vue Passerelle demandées par Mathis.
+- **Vue dégagée** : plus de montants de sabords ni de bande noire sous la barre du haut.
+- **Répétiteurs en haut**, toujours affichés (plus de touche I ni de réglage « Instruments ») sur une plaque brossée travaillée (pré-rendue une fois) : cap gyro et vitesse (loch et GNSS) en afficheurs rouges à segments avec bande de cap défilante ; angle de barre et ROT sur échelles rétroéclairées lisibles, barre ordonnée en repère ; vent en bleu, silhouette du navire et rose simplifiée (N, NE, E…), vrai ou relatif d'un clic. Gyro classique, sondeur et machine retirés de ce bandeau.
+- **Pupitre** : fond sur toute la largeur, bord supérieur légèrement bombé ; alarmes à gauche, barre au centre, machine à droite ; bannière Menu / Instruments retirée (regard au clavier Q / D / Z / X / B, à la souris et à la molette ; le Menu reste accessible par Journal).
+- **Écrans du pupitre** : un clic agrandit l'écran radar ou ECDIS ×3 sur place (nouveau clic ou Échap pour le réduire) ; les vues complètes ne s'ouvrent que par la barre du haut. Radar sans couronne des relèvements, ECDIS sans cartouches ni touche AUTO (seul l'avertissement de carte schématique reste).
+- **Sondeur** à droite de l'ECDIS : échogramme des fonds sous la quille sur 15 min (résolution OMI MSC.74(69), annexe 4), échelle automatique 20 / 50 / 100 / 200 m, tendance « fond qui monte » en m/min, réglage d'un clic de l'alarme SHALLOW (sous quille, la seule alarme de profondeur exigée par la norme) et de la SAFETY depth de l'ECDIS. Historique du sondeur porté de 10 à 15 min.
+- **Jumelles** : image aussi claire partout (l'éclaircissement quand le curseur passait dans l'axe venait d'un état de dessin hérité d'une image à l'autre) ; plus de relèvement au curseur, fine ligne de visée jaune ; le relèvement jaune reste au-dessus des oculaires, sans fond.
+
 ## V4.2 — 14 décembre 2026
 Retouches de la vue jumelles demandées par Mathis.
 - **Pupitre masqué aux jumelles** : écrans, barre, transmetteur et volets s'effacent ; une touche « Quitter les jumelles » (ou B, ou la molette) ramène la vue normale.

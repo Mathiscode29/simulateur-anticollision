@@ -8,6 +8,7 @@ import { initRender, draw, setSimFrac } from './ui/render';
 import { initEcdis, drawEcdis, initMini, drawMini } from './ui/ecdis';
 import { initOutside, drawOutside, drawStats } from './ui/outside';
 import { initDebrief, drawDebrief } from './ui/debrief';
+import { drawSounderScreen } from './ui/sounder';
 import { currentView, initControls, upd } from './ui/controls';
 import { initRudder, drawRudder } from './ui/rudder';
 import { initTelegraph, drawTelegraph } from './ui/telegraph';
@@ -43,7 +44,7 @@ function frame(now: number): void {
   // vue Passerelle : vue extérieure + écrans réduits du pupitre (scope radar, ECDIS à zoom automatique)
   if (v === 'radar' || v === 'bridge') draw();
   if (v === 'ecdis') drawEcdis();
-  if (v === 'bridge') { drawOutside(); drawMini(); }
+  if (v === 'bridge') { drawOutside(); drawMini(); drawSounderScreen(); }
   if (v === 'debrief') drawDebrief();
   drawRudder();
   drawTelegraph();

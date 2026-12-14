@@ -265,7 +265,7 @@ function drawAgSector(pal: EPal): void {
 }
 
 /**
- * Sondeur (cartouche en bas à gauche) : hauteur d'eau sous la quille sur 10 min (quille en haut), squat estimé
+ * Sondeur (cartouche en bas à gauche) : hauteur d'eau sous la quille sur 15 min (quille en haut), squat estimé
  * en trait plein, limite UKC (squat + limite) en tireté, valeurs numériques.
  */
 function drawSounder(pal: EPal, fs: number, x0: number, y0: number, w: number, h: number, bg: string, fg = pal.hudTxt): void {
@@ -301,7 +301,7 @@ function drawSounder(pal: EPal, fs: number, x0: number, y0: number, w: number, h
   ctx.font = `${fs * 0.7}px ${MONO}`; ctx.fillStyle = pal.dim; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillText('quille', px0 + 2, py0 + 1);
   ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-  ctx.fillText(`${maxU.toFixed(0)} m sous quille · 10 min`, px0 + pw - 2, py0 + ph - 1);
+  ctx.fillText(`${maxU.toFixed(0)} m sous quille · 15 min`, px0 + pw - 2, py0 + ph - 1);
 }
 
 /** Couleur d'une variable CSS de la palette (bandeau ECDIS), relue au changement de palette. */
@@ -334,7 +334,6 @@ function drawSounderPanel(pal: EPal, fs: number): void {
 
 export const mini = { cv: null as HTMLCanvasElement | null, ctx: null as CanvasRenderingContext2D | null, W: 0, H: 0, DPR: 1,
   view: { cx: 0, cy: 0, range: 0.5, follow: true, lead: 0.12 } as View, mode: 'AUTO' as 'AUTO' | number };
-const MINI_STEPS: ('AUTO' | number)[] = ['AUTO', 0.25, 0.5, 0.75, 1.5, 3];
 
 export function initMini(canvas: HTMLCanvasElement): void {
   mini.cv = canvas; mini.ctx = canvas.getContext('2d')!;
@@ -348,7 +347,6 @@ export function initMini(canvas: HTMLCanvasElement): void {
   rs();
 }
 /** Clic sur l'incrustation : échelle suivante (AUTO, puis échelles fixes). */
-export function miniCycle(): void { mini.mode = MINI_STEPS[(MINI_STEPS.indexOf(mini.mode) + 1) % MINI_STEPS.length]; }
 /** Échelle automatique de l'incrustation : zoom sur le navire quand il manœuvre à faible vitesse. */
 export function miniAutoRange(sog: number): number { return sog < 2.5 ? 0.25 : sog < 5 ? 0.5 : sog < 9 ? 0.75 : 1.5; }
 
@@ -361,16 +359,11 @@ export function drawMini(): void {
   try { drawEcdis(); } finally { ({ cv, ctx, W, H, DPR, view } = save); isMini = false; }
 }
 
+/** Écran ECDIS du pupitre (V4.3, demande de Mathis) : carte seule, sans cartouches ; l'avertissement réglementaire reste,
+ *  en petit texte rouge sans fond. */
 function drawMiniHud(pal: EPal, fs: number): void {
-  const o = S.own, E = S.ecdis, sog = Math.hypot(o.vx, o.vy);
-  ctx.font = `600 ${fs * 0.85}px ${MONO}`;
-  box(4, 4, [
-    `ECDIS ${view.range} NM${mini.mode === 'AUTO' ? ' AUTO' : ''}`,
-    `VF ${sog.toFixed(1)} kn  ROT ${(o.rot * 60 >= 0 ? '+' : '') + Math.round(o.rot * 60)}°/min`,
-    E.pred > 0 ? `Prédicteur ${E.pred >= 60 ? E.pred / 60 + ' min' : E.pred + ' s'}` : 'Prédicteur arrêté',
-  ], pal, fs * 0.85, 'left', pal.text);
-  ctx.font = `${fs * 0.68}px ${SANS}`;
-  box(4, H - fs * 1.3 - 6, ['CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION'], pal, fs * 0.68, 'left', pal.danger);
+  ctx.font = `600 ${fs * 0.62}px ${SANS}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = pal.danger;
+  ctx.fillText('CARTE SCHÉMATIQUE — NON DESTINÉE À LA NAVIGATION', 4, H - 3);
 }
 
 function drawGraticule(pal: EPal, fs: number): void {

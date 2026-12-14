@@ -442,9 +442,10 @@ body { --rcb: #050706; --rcg: #41d94b; --rcl: color-mix(in srgb, var(--rcg) 70%,
 .eckv b { font: 500 12.5px "IBM Plex Mono", ui-monospace, monospace; text-align: right }
 .ecattr { padding: 6px 12px 7px; font-size: 10.5px; line-height: 1.3; color: var(--dm); border-top: 1px solid var(--ln) }
 
-/* Vue Passerelle (V3.9, demande de Mathis) : vue extérieure en pleine largeur, instruments en haut (canvas),
-   pupitre en bas : écran radar et écran ECDIS inclinés vers le chef de quart, barre, transmetteur d'ordres, alarme.
-   Un clic sur un écran ouvre la vue complète ; un clic sur la barre ou le transmetteur ouvre son volet au-dessus du pupitre.
+/* Vue Passerelle (V3.9, demande de Mathis ; V4.3) : vue extérieure en pleine largeur, répétiteurs en haut (canvas),
+   pupitre en bas : écran radar et alarmes à gauche, barre au centre, transmetteur d'ordres, écran ECDIS et sondeur à droite.
+   Un clic sur un écran l'agrandit ×3 sur place (les vues complètes s'ouvrent par la barre du haut) ; un clic sur la barre
+   ou le transmetteur ouvre son volet au-dessus du pupitre.
    Effet de relief par des transformations CSS fixes (aucun calcul à chaque image). */
 body.pal-day   { --dk1:#2f363c; --dk2:#1f2428; --dk3:#14171a; --dkln:#4c5660; --dktx:#e6ebef; --dkdm:#9ba7b1; --dkon:#e6eaee; --dkont:#0b1726 }
 body.pal-night { --dk1:#26292c; --dk2:#1a1c1e; --dk3:#101112; --dkln:#424a52; --dktx:#eef3f6; --dkdm:#a3b1bc; --dkon:#cfd8de; --dkont:#0b1726 }
@@ -452,31 +453,43 @@ body.pal-night { --dk1:#26292c; --dk2:#1a1c1e; --dk3:#101112; --dkln:#424a52; --
 #desk, .dkpop { display: none }
 body.view-bridge #desk { display: block }
 #desk { position: absolute; left: 0; right: 0; bottom: 0; height: var(--dkh); pointer-events: none; z-index: 3 }
-.dkbody { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 1.8vw, 30px); padding: 0 2vw 8px }
-/* plateau du pupitre en trapèze : bord éloigné plus étroit que le bord proche */
-.dkbody::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 74%; background: linear-gradient(180deg, var(--dk1), var(--dk2) 40%, var(--dk3)); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%) }
-.dkbody::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: 74%; height: 2px; background: var(--dkln) }
-.dkbody > * { position: relative; z-index: 1; pointer-events: auto }
-.dkscr { display: flex; flex-direction: column; height: calc(var(--dkh) - 10px); background: #07090a; border: 5px solid #0d1012; border-radius: 4px; box-shadow: 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px #2b3238 }
-.dkl { transform: perspective(800px) rotateY(16deg); transform-origin: right center }
-.dkr { transform: perspective(800px) rotateY(-16deg); transform-origin: left center; width: calc((var(--dkh) - 26px) * 1.55); position: relative }
+.dkbody { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: clamp(8px, 1.2vw, 22px); padding: 0 1.2vw 8px }
+/* plateau du pupitre sur toute la largeur, bord supérieur légèrement bombé vers l'extérieur (V4.3, demande de Mathis) */
+.dkbody::before { content: ""; position: absolute; left: -6%; right: -6%; bottom: 0; height: 74%; background: linear-gradient(180deg, var(--dk1), var(--dk2) 34%, var(--dk3)); border-top: 2px solid var(--dkln); border-radius: 50% 50% 0 0 / 64px 64px 0 0 }
+.dkbody > * { position: relative; z-index: 1 }
+.dkside { display: flex; align-items: flex-end; gap: clamp(8px, 1.1vw, 20px); pointer-events: none; min-width: 0 }
+.dkleft { justify-content: flex-end } .dkright { justify-content: flex-start }
+.dkside > *, .dkcenter > * { pointer-events: auto }
+.dkcenter { display: flex; align-items: flex-end }
+.dkscr { position: relative; flex: none; height: calc(var(--dkh) - 10px); background: #07090a; border: 5px solid #0d1012; border-radius: 4px; box-shadow: 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px #2b3238 }
+.dkin { position: absolute; inset: 0; display: flex; flex-direction: column; background: #07090a }
+.dkl { width: calc(var(--dkh) - 26px); transform: perspective(800px) rotateY(16deg); transform-origin: right center }
+.dkr { transform: perspective(800px) rotateY(-16deg); transform-origin: left center; width: calc((var(--dkh) - 26px) * 1.36) }
+.dksnd { width: calc((var(--dkh) - 26px) * 0.92); transform: perspective(800px) rotateY(-22deg) }
 .dkslot { height: calc(100% - 16px); aspect-ratio: 1 / 1; position: relative; overflow: hidden }
 #dkRadarSlot > #radarWrap { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; display: block }
-.dkr > canvas { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; width: 100%; height: calc(100% - 16px) }
-.dkscr { position: relative }
-.dkhit { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; z-index: 2; cursor: pointer }
+.dkr .dkin > canvas { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; width: 100%; height: calc(100% - 16px) }
+.dkhit { position: absolute; left: 0; right: 0; top: 0; bottom: 16px; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; z-index: 2; cursor: zoom-in }
 .dkhit:hover { background: rgba(255,255,255,.05); border: 0; outline: 1px solid rgba(230,235,240,.35); outline-offset: -1px }
 .dklab { margin-top: auto; height: 16px; line-height: 16px; text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--dkdm) }
-.dkzoom { position: absolute; right: 4px; top: 4px; z-index: 3; padding: 1px 6px; font: 500 10.5px "IBM Plex Mono", ui-monospace, monospace; background: rgba(10,12,14,.85); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 2px; box-shadow: none }
-.dkmid { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 2px }
-.dkkeys { display: flex; gap: 0 }
-.dkkeys button, .dkpop button { background: rgba(10,12,14,.88); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 2px; padding: 3px 10px; font-size: 12.5px; letter-spacing: .03em; box-shadow: none }
-.dkkeys button { border-radius: 0; margin-left: -1px; display: inline-flex; align-items: center; height: 26px }
-.dkkeys button:first-child { border-radius: 3px 0 0 3px } .dkkeys button:last-child { border-radius: 0 3px 3px 0 }
-.dkkeys button:hover, .dkpop button:hover { background: #262c32; border-color: var(--dkdm) }
-.dkkeys button.on, .dkpop button.on { background: var(--dkon); color: var(--dkont); border-color: var(--dkon); position: relative; z-index: 1 }
-.dkunits { display: flex; gap: 10px; align-items: stretch; height: calc(var(--dkh) * .74 - 46px); min-height: 92px }
-.dkunit { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 150px; padding: 6px 8px; background: linear-gradient(180deg, #171b1f, #0b0d0f); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 4px 10px rgba(0,0,0,.45) }
+/* écran agrandi ×3 d'un clic, sans quitter la passerelle (V4.3) : redressé, ancré au bas du pupitre */
+.dkscr.big { transform: none; z-index: 6 }
+.dkside:has(.big) { z-index: 5 }
+.dkscr.big .dkin { inset: auto; bottom: -5px; width: calc(300% + 10px); height: calc(300% + 10px); border: 5px solid #0d1012; border-radius: 4px; box-shadow: 0 14px 40px rgba(0,0,0,.6), inset 0 0 0 1px #2b3238 }
+.dkl.big .dkin { left: -5px } .dkr.big .dkin { right: -5px }
+.dkscr.big .dkhit { cursor: zoom-out } .dkscr.big .dkhit:hover { background: transparent }
+/* sondeur : échogramme (canvas) et réglage des deux seuils */
+.dksnd .dkin > canvas { bottom: 40px; height: calc(100% - 40px) }
+.dksset { margin-top: auto; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 4px; background: #0b1a28; border-top: 1px solid #23384a }
+.dkss { display: grid; grid-template-columns: 1fr 20px 54px 20px; align-items: center; gap: 2px; font: 700 10px "Barlow Semi Condensed", sans-serif; letter-spacing: .12em }
+.dkss.sh { color: #ff6b6b } .dkss.sf { color: #ffbd37 }
+.dkss b { font: 500 11.5px "IBM Plex Mono", ui-monospace, monospace; color: #e8f4ff; text-align: center }
+.dkss button { height: 17px; padding: 0; font: 600 12px/1 "IBM Plex Mono", ui-monospace, monospace; background: #12273a; color: #cfe3f3; border: 1px solid #2e4a62; border-radius: 2px; box-shadow: none }
+.dkss button:hover { background: #1b3650 }
+.dkpop button { background: rgba(10,12,14,.88); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 2px; padding: 3px 10px; font-size: 12.5px; letter-spacing: .03em; box-shadow: none }
+.dkpop button:hover { background: #262c32; border-color: var(--dkdm) }
+.dkpop button.on { background: var(--dkon); color: var(--dkont); border-color: var(--dkon); position: relative; z-index: 1 }
+.dkunit { flex: none; height: calc(var(--dkh) * .74 - 14px); min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: clamp(128px, 9.5vw, 160px); padding: 6px 8px; background: linear-gradient(180deg, #171b1f, #0b0d0f); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 4px 10px rgba(0,0,0,.45) }
 .dkunit:hover { background: linear-gradient(180deg, #1e2328, #101316); border-color: var(--dkdm) }
 .dkunit.on { border-color: var(--dkon); box-shadow: inset 0 0 0 1px var(--dkon), 0 4px 10px rgba(0,0,0,.45) }
 .dkh { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dkdm) }
@@ -494,7 +507,7 @@ body.view-bridge #desk { display: block }
 .dkdial text { fill: var(--dkdm); font: 700 8.5px "Barlow Semi Condensed", sans-serif; text-anchor: middle; letter-spacing: .1em }
 #dkLever { transform-box: view-box; transform-origin: 50px 52px; transition: transform .25s }
 #dkLever path { stroke: var(--dktx); stroke-width: 3 } #dkLever circle { fill: var(--dktx) } .dkdial .hub { fill: var(--dkln) }
-.dkalarm { width: 230px; align-items: flex-start; justify-content: center; text-align: left; white-space: normal; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--dkdm); padding: 8px 11px }
+.dkalarm { width: clamp(150px, 12vw, 220px); align-items: flex-start; justify-content: center; text-align: left; white-space: normal; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--dkdm); padding: 8px 11px }
 .dkalarm.alarm { color: #fff; background: var(--bd); border-color: var(--bd) }
 .dkalarm.warning { color: #1a1200; background: var(--wn); border-color: var(--wn) }
 .dkalarm.caution { color: var(--dktx); border-color: var(--wn); box-shadow: inset 3px 0 0 var(--wn) }
@@ -536,3 +549,4 @@ body.view-bridge #visualWrap { height: 64vh; height: 64dvh }
 body.view-bridge.binoc-on #desk, body.view-bridge.binoc-on .dkpop { display: none }
 body.view-bridge.binoc-on #binocOff { display: block; position: absolute; right: 12px; bottom: 12px; z-index: 4; background: rgba(10,12,14,.88); color: var(--dktx); border: 1px solid var(--dkln); border-radius: 3px; padding: 5px 12px; font-size: 13px; box-shadow: none }
 body.view-bridge.binoc-on #binocOff:hover { background: #262c32; border-color: var(--dkdm) }
+#dkHelm { width: clamp(150px, 11vw, 190px) } #dkHelm b { font-size: 25px }

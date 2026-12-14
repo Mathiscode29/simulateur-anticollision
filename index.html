@@ -30,26 +30,32 @@
     <button id="binocOff" data-act="binoc" title="Quitter les jumelles (B ou molette vers soi)">Quitter les jumelles</button>
     <div id="desk">
       <div class="dkbody">
-        <div class="dkscr dkl" id="dkRadar"><div class="dkslot" id="dkRadarSlot"></div><button class="dkhit" data-act="goView" data-v="radar" title="Radar : cliquer pour passer à la console radar complète"></button><span class="dklab">Radar</span></div>
-        <div class="dkmid">
-          <div class="dkkeys"><button data-act="look" data-v="-10" title="Regard à gauche (Q)"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button data-act="lookFwd" title="Regard sur l'avant (Z)">Avant</button><button data-act="look" data-v="10" title="Regard à droite (D)"><svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button data-act="lookAft" title="Regard sur l'arrière depuis l'aileron (X)">Arrière</button><button data-act="binoc" title="Jumelles 7× (B ou molette) : la couronne des relèvements apparaît">Jumelles</button><button data-act="inst" title="Instruments en haut de la vue (I)">Instruments</button><button data-act="drawer" data-v="conduite" title="Conduite complète : signaux sonores, transmetteur, propulseur">Menu</button></div>
-          <div class="dkunits">
-            <button class="dkunit" id="dkHelm" data-act="pop" data-v="helm" title="Barre : pilote automatique ou barre manuelle, cap ordonné, propulseur d'étrave">
-              <span class="dkh">Barre <em id="dkMode">AUTO</em></span>
-              <b id="dkCmd">000°</b>
-              <span class="dkrud"><i id="dkRudFill"></i><u id="dkRudCmd"></u><s></s></span>
-              <small id="dkRudTxt">barre 0°</small>
-            </button>
-            <button class="dkunit dkchad" id="dkTeleU" data-act="pop" data-v="tele" title="Transmetteur d'ordres (chadburn) : ↑ ↓ au clavier">
-              <span class="dkh">Machine</span>
-              <svg class="dkdial" viewBox="0 0 100 56" aria-hidden="true"><path class="ast" d="M10.4 47.1A40 40 0 0 1 43.1 12.6"/><path class="fw" d="M56.9 12.6A40 40 0 0 1 89.6 47.1"/><g id="dkTicks"></g><text x="16" y="54">AR</text><text x="84" y="54">AV</text><g id="dkLever"><path d="M50 52V16"/><circle cx="50" cy="14" r="4"/></g><circle class="hub" cx="50" cy="52" r="4"/></svg>
-              <b id="dkTeleN">Stop</b>
-              <small id="dkRpm"></small>
-            </button>
-            <button class="dkunit dkalarm" id="dkAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">Aucune alarme</button>
-          </div>
+        <div class="dkside dkleft">
+          <div class="dkscr dkl" id="dkRadar"><div class="dkin"><div class="dkslot" id="dkRadarSlot"></div><button class="dkhit" data-act="scrBig" data-v="radar" title="Radar : cliquer pour l'agrandir (×3) sans quitter la passerelle, cliquer de nouveau pour le réduire"></button><span class="dklab">Radar</span></div></div>
+          <button class="dkunit dkalarm" id="dkAlarm" data-act="ackAll" title="Cliquer pour acquitter (Entrée)">Aucune alarme</button>
         </div>
-        <div class="dkscr dkr" id="dkEcdis"><canvas id="miniEc"></canvas><button class="dkhit" data-act="goView" data-v="ecdis" title="ECDIS : cliquer pour passer à l'ECDIS complet"></button><button class="dkzoom" data-act="miniScale" id="dkEcScale" title="Échelle de l'écran ECDIS (AUTO = zoom selon la vitesse)">AUTO</button><span class="dklab">ECDIS</span></div>
+        <div class="dkcenter">
+          <button class="dkunit" id="dkHelm" data-act="pop" data-v="helm" title="Barre : pilote automatique ou barre manuelle, cap ordonné, propulseur d'étrave">
+            <span class="dkh">Barre <em id="dkMode">AUTO</em></span>
+            <b id="dkCmd">000°</b>
+            <span class="dkrud"><i id="dkRudFill"></i><u id="dkRudCmd"></u><s></s></span>
+            <small id="dkRudTxt">barre 0°</small>
+          </button>
+        </div>
+        <div class="dkside dkright">
+          <button class="dkunit dkchad" id="dkTeleU" data-act="pop" data-v="tele" title="Transmetteur d'ordres (chadburn) : ↑ ↓ au clavier">
+            <span class="dkh">Machine</span>
+            <svg class="dkdial" viewBox="0 0 100 56" aria-hidden="true"><path class="ast" d="M10.4 47.1A40 40 0 0 1 43.1 12.6"/><path class="fw" d="M56.9 12.6A40 40 0 0 1 89.6 47.1"/><g id="dkTicks"></g><text x="16" y="54">AR</text><text x="84" y="54">AV</text><g id="dkLever"><path d="M50 52V16"/><circle cx="50" cy="14" r="4"/></g><circle class="hub" cx="50" cy="52" r="4"/></svg>
+            <b id="dkTeleN">Stop</b>
+            <small id="dkRpm"></small>
+          </button>
+          <div class="dkscr dkr" id="dkEcdis"><div class="dkin"><canvas id="miniEc"></canvas><button class="dkhit" data-act="scrBig" data-v="ecdis" title="ECDIS : cliquer pour l'agrandir (×3) sans quitter la passerelle, cliquer de nouveau pour le réduire"></button><span class="dklab">ECDIS</span></div></div>
+          <div class="dkscr dkr dksnd" id="dkSounder"><div class="dkin"><canvas id="dkSnd"></canvas>
+            <div class="dksset">
+              <span class="dkss sh" title="Alarme petits fonds du sondeur : profondeur sous la quille (MSC.74(69), 5.3.1)">SHALLOW<button data-act="ecStep" data-v="ecUkc" data-to="-1">−</button><b id="dkShal">2,0 m</b><button data-act="ecStep" data-v="ecUkc" data-to="1">+</button></span>
+              <span class="dkss sf" title="Profondeur de sécurité de l'ECDIS (fonds sous la surface)">SAFETY<button data-act="ecStep" data-v="ecSafetyDepth" data-to="-1">−</button><b id="dkSafe">12 m</b><button data-act="ecStep" data-v="ecSafetyDepth" data-to="1">+</button></span>
+            </div></div></div>
+        </div>
       </div>
     </div>
     <div class="dkpop" id="dkPop-helm">
@@ -179,7 +185,7 @@
       <div class="ecseg" data-seg="ecAg" title="Demi-ouverture du secteur de veille"><button data-v="0">±0°</button><button data-v="5">±5°</button><button data-v="10">±10°</button></div></div>
       <div class="ecsec">Affichage</div>
       <div class="ecseg ecLay"><button data-act="layer" data-v="soundings" title="Sondes">Soundings</button><button data-act="layer" data-v="ag" title="Secteur anti-échouement">Sector</button><button data-act="layer" data-v="sounder" title="Sondeur">Sounder</button></div>
-      <canvas id="ecSounder" title="Sondeur : hauteur d'eau sous la quille sur 10 min, squat estimé (trait plein), limite UKC (tireté)"></canvas>
+      <canvas id="ecSounder" title="Sondeur : hauteur d'eau sous la quille sur 15 min, squat estimé (trait plein), limite UKC (tireté)"></canvas>
     </div>
     <div class="ecpane" id="ecP-route">
       <div class="ecsec">Route</div>
@@ -381,7 +387,6 @@
   </details>
   <details open><summary>Affichage</summary>
     <div class="row"><span class="lbl">Palette</span><div class="seg" data-seg="palette"><button data-v="DAY">Jour</button><button data-v="NIGHT">Nuit</button></div></div>
-    <div class="row"><span class="lbl">Vue Passerelle</span><div class="seg" data-seg="inst"><button data-v="1">Instruments</button><button data-v="0">Sans</button></div></div>
   </details>
   <details open><summary>Son</summary>
     <div class="row"><span class="lbl">Sons entendus</span><div class="seg" data-seg="hornOn" title="Jouer les signaux sonores (le vôtre et ceux des navires à portée d'audibilité)"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
@@ -449,7 +454,6 @@
         <tr><td>Clic sur les inscriptions du scope</td><td>orientation, mouvement, vecteurs, stabilisation, sillages, limites CPA / TCPA, AIS, bande, anti-clutter mer</td></tr>
         <tr><td>Q / D, Z, X</td><td>regard à gauche / à droite, sur l'avant, sur l'arrière</td></tr>
         <tr><td>B, molette (passerelle)</td><td>jumelles 7× (avec la couronne des relèvements)</td></tr>
-        <tr><td>I</td><td>instruments en haut de la vue Passerelle</td></tr>
         <tr><td>ECDIS : glisser, molette</td><td>déplacer la carte, échelle (E : recentrer)</td></tr>
         <tr><td>Espace</td><td>lecture / pause</td></tr>
         <tr><td>?</td><td>cette aide</td></tr>
