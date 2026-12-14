@@ -25,6 +25,13 @@ obstructions répertoriées par le Shom », © SHOM, sous licence Creative Commo
 conditions (CC-BY-SA) : https://creativecommons.org/licenses/by-sa/4.0/deed.fr . Ce fichier reste soumis à cette
 licence ; la réserve de droits ci-dessus ne s'y applique pas.
 
+Les fichiers src/core/charts/calais-shom.ts (fonds et bouées de Calais) et src/core/charts/calais-land.ts (trait de côte de
+Calais, « Limite terre-mer » du SHOM) sont compilés à partir de données du SHOM diffusées sous Licence Ouverte 2.0 (Etalab).
+Source : © SHOM. Ces fichiers restent soumis à cette licence ; la réserve de droits ci-dessus ne s'y applique pas.
+
+Le fichier src/core/charts/calais-epaves.ts (épaves et obstructions de Calais) est extrait de la base « Épaves et
+obstructions répertoriées par le Shom », © SHOM, sous licence CC-BY-SA ; il reste soumis à cette licence.
+
 Polices embarquées (dossier src/ui/fonts) : Barlow Semi Condensed (© The Barlow Project Authors) et IBM Plex Mono
 (© IBM Corp.), distribuées sous la SIL Open Font License 1.1 (textes joints : OFL-Barlow.txt, OFL-IBMPlexMono.txt).
 Ces fichiers de police, et eux seuls, restent soumis à l'OFL ; la réserve de droits ci-dessus ne s'y applique pas.

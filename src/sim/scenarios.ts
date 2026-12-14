@@ -23,7 +23,7 @@ export type Kind = 'headon' | 'gw' | 'so' | 'overtake' | 'overtaken' | 'fish' | 
 export interface Scenario {
   n: string; d: string;
   /** 1 = fondamentaux, 2 = situations combinées, 3 = avancé, 4 = Pas-de-Calais (DST), 5 = détroit de Gibraltar (DST) */
-  lvl: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  lvl: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   /** Carte : large (défaut, cap initial aléatoire), Pas-de-Calais ou Gibraltar (départ et route géographiques imposés). */
   chart?: ChartKey;
   /** Départ [latitude, longitude] et points tournants géographiques (degrés décimaux, WGS 84). */
@@ -42,7 +42,7 @@ export interface Scenario {
 /** Référence de placement : porteur réel maintenant, ou porteur virtuel à un point tournant à l'instant t0 (s). */
 interface Ref { x: number; y: number; hdg: number; stw: number; vx: number; vy: number; t0: number }
 
-export const LEVELS: Record<number, string> = { 1: 'Fondamentaux', 2: 'Situations combinées', 3: 'Avancé', 4: 'Pas-de-Calais (DST, règle 10)', 5: 'Détroit de Gibraltar (DST, règle 10)', 6: 'Le Havre (port, chenal, règle 9)', 7: 'Ouessant (DST, règle 10)' };
+export const LEVELS: Record<number, string> = { 1: 'Fondamentaux', 2: 'Situations combinées', 3: 'Avancé', 4: 'Pas-de-Calais (DST, règle 10)', 5: 'Détroit de Gibraltar (DST, règle 10)', 6: 'Le Havre (port, chenal, règle 9)', 7: 'Ouessant (DST, règle 10)', 8: 'Calais (port, chenal, règle 9)' };
 
 const dm = (d: number, m: number): number => d + m / 60;
 /** Longitude ouest : degrés et minutes → degrés décimaux négatifs. */
@@ -241,6 +241,19 @@ export const SCEN: Record<string, Scenario> = {
       const a = laneShip('P2in', 2.2, 0, 11); if (a) { a.name = 'Porte-conteneurs'; a.L = 366; }
       const b = laneShip('LHin', 3, 0, 12); if (b) b.name = 'Pétrolier';
       add('fish', rnd(18, 22), pm(0.3, 0.6));
+    } },
+
+  // ----- Calais (données SHOM ; bassin Calais Port 2015 à sa cote d'exploitation de 10 m ; navire allégé à 8 m)
+  cal_entree: { n: 'Entrée à Calais Port 2015, postes ferries', lvl: 8, vis: 'good', chart: 'cal', draft: 8, startKn: 10, tele: 5, xte: 0.06,
+    d: 'Chenal d\'accès ouest, des bouées CA 1 / CA 2 à l\'entrée du bassin Calais Port 2015 : laisser CA 4 et CA 6 à bâbord, venir au 071° sur le feu directionnel de la digue des Ridens, passer entre la jetée Est et la digue, suivre les balises B 1 à B 6 en tenant la droite (R9), croiser un ferry sortant, se laisser dépasser par un ferry entrant, réduire l\'erre et s\'arrêter devant les postes ferries 10 à 12. Navire allégé (tirant d\'eau d\'exercice 8 m).',
+    start: [50.9655, 1.7740], wpts: [[50.9705, 1.8108], [50.9732, 1.8335], [50.97588, 1.84604], [50.97925, 1.85882], [50.9793, 1.8630]],
+    // points tournants : au sud de CA 4, au sud de CA 6 (axe du feu directionnel des Ridens), milieux de B 1 / B 2 et de B 3 / B 4, devant les postes 10 à 12
+    env: { windFrom: 240, windKn: 18, curSet: 75, curKn: 1.2, night: false },
+    build() {
+      const o = laneShip('CALout', 1.2, 0, 12); if (o) { o.name = 'Ferry'; o.L = 213; }
+      const me = S.own, q = vec(me.hdg, -1.6), f = mkT('power', me.hdg, 17, me.x + q.x, me.y + q.y);
+      f.name = 'Ferry'; f.L = 230; f.lane = 'CALin'; f.laneDir = 1; f.laneOff = 0;
+      add('fish', rnd(10, 13), pm(0.3, 0.6));
     } },
 
   // ----- Ouessant (DST « Off Ushant »)
@@ -511,8 +524,8 @@ export function newScenario(): void {
     ebl: [null, null], vrm: [null, null], pi: [null, null, null, null],
   });
   if (sc.xte) S.radar.range = 1.5; // exercice de port : échelle courte
-  // contour de sécurité : 15 m pour un navire allégé (chenal dragué à 17,5 m), 30 m sinon
-  S.ecdis.safety = sc.draft ? 15 : S.ecdis.safety === 15 ? 30 : S.ecdis.safety;
+  // contour de sécurité : navire allégé 10 m sous 10 m de tirant d'eau (Calais, bassin à 10 m), 15 m au-delà (Le Havre, 17,5 m), 30 m sinon
+  S.ecdis.safety = sc.draft ? (sc.draft < 10 ? 10 : 15) : [10, 15].includes(S.ecdis.safety) ? 30 : S.ecdis.safety;
   sc.build();
   logE(`Exercice : ${sc.n} — ${sh.n}, route ${p3(H)}°, ${TELE[tele0].n}${sc.draft ? `, tirant d'eau d'exercice ${sc.draft.toFixed(1)} m` : ''}`);
 }

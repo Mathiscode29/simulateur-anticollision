@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       zone:
-        description: 'Zone (lh = Le Havre)'
+        description: 'Zone (lh = Le Havre, cal = Calais)'
         default: lh
         required: true
       etapes:
@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: donnees-cartes
+  group: donnees-cartes-${{ github.event.inputs.zone || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      ZONE: ${{ github.event.inputs.zone || 'lh' }}
+      # sur un push, la zone se déduit de la branche (cartes/donnees-calais → cal)
+      ZONE: ${{ github.event.inputs.zone || (contains(github.ref_name, 'calais') && 'cal') || 'lh' }}
       # sur push : étapes lues dans scripts/cartes/etapes.txt (pour ne relancer que ce qui change)
       ETAPES_IN: ${{ github.event.inputs.etapes }}
     steps:

@@ -690,7 +690,7 @@ function initEcdisInput(ec: HTMLCanvasElement): void {
 
 export function initControls(canvas: HTMLCanvasElement, ec: HTMLCanvasElement): void {
   initEcdisInput(ec);
-  document.querySelector('.lvgrid')!.innerHTML = [1, 2, 3, 4, 5, 6, 7].map((l) => {
+  document.querySelector('.lvgrid')!.innerHTML = Object.keys(LEVELS).map(Number).map((l) => {
     const list = Object.entries(SCEN).filter(([, s]) => s.lvl === l);
     return `<div class="lvcard"><div class="lvt">Niveau ${l} · ${esc(LEVELS[l])}</div><div class="lvn">${list.length} exercice${list.length > 1 ? 's' : ''}</div>`
       + list.map(([k, s]) => `<button data-v="${k}" title="${esc(s.d)}">${esc(s.n)}</button>`).join('') + '</div>';

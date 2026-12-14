@@ -21,7 +21,7 @@ Simulateur web pour s'entraîner à l'anticollision et à l'application du RIPAM
 
 ## Prise en main
 
-- **☰ Exercices** (s'ouvre au démarrage) : les sept niveaux en cartes ; choisir un exercice, puis « Lancer ». L'environnement (vent, courant, trafic, avaries) est dans « Options avancées ».
+- **☰ Exercices** (s'ouvre au démarrage) : les huit niveaux en cartes ; choisir un exercice, puis « Lancer ». L'environnement (vent, courant, trafic, avaries) est dans « Options avancées ».
 - Panneau de droite en quatre onglets : **Conduite** (barre, propulseur d'étrave, transmetteur, sifflet), **Radar** (échelle, vidéo, outils, cibles suivies, manœuvre d'essai), **ECDIS** (échelle, prédicteur, outils, route), **Journal** (journal de passerelle, mémo RIPAM, fin de l'exercice).
 - **Vue Radar en console** (ordinateur) : scope au centre, commandes autour sur le modèle des consoles de passerelle (RANGE, RINGS, GAIN / RAIN / SEA, HL, RM(T) / RM(R) / TM, N UP, VECTORS, TRAILS, EBL orientable à la souris, VRM au dixième de mille, TARGET (CPA), CENTRE / MAX VIEW, décentrage au clic droit, AZ, PI, TRIAL…). Les touches BARRE, ECDIS, VISUEL, PASSERELLE, EXERCICE, JOURNAL et RÉGLAGES renvoient aux autres outils.
 - Dans les autres vues, les inscriptions du scope radar se règlent d'un clic ; les réglages qu'on fixe une fois (présentation radar, alertes, ECDIS, affichage, son) sont dans **⚙ Réglages**.
@@ -29,7 +29,7 @@ Simulateur web pour s'entraîner à l'anticollision et à l'application du RIPAM
 
 ## Exercices
 
-Trente-deux exercices sur sept niveaux, chacun avec une route prévue (affichée en rouge sur le radar, écart latéral suivi dans le bilan) :
+Trente-trois exercices sur huit niveaux, chacun avec une route prévue (affichée en rouge sur le radar, écart latéral suivi dans le bilan) :
 
 - **Fondamentaux** : face à face (R14), croisement non privilégié (R15/16), croisement privilégié (R17), rattrapement (R13), responsabilités réciproques (R18), visibilité réduite (R19).
 - **Situations combinées** : changement de route au point tournant, double croisement, face à face et rattrapant, non privilégié qui ne manœuvre pas, manœuvre à contresens, avarie en croisement (le privilégié devient non privilégié, R18), trafic mixte, navires au mouillage de nuit (R30).
@@ -38,6 +38,7 @@ Trente-deux exercices sur sept niveaux, chacun avec une route prévue (affichée
 - **Détroit de Gibraltar (DST, règle 10)** : transit vers l'Atlantique dans la voie ouest avec les transbordeurs rapides Tarifa / Tanger, appareillage de nuit de Tanger-Med par la zone de prudence, arrivée à Algeciras en brume de Levant en coupant la voie ouest.
 - **Le Havre (port, chenal, règle 9)** : entrée par le chenal jusqu'à l'avant-port, appareillage de nuit de l'avant-port par vent de travers, appareillage de Port 2000 ; navire allégé (tirant d'eau d'exercice), heurt de quai ou de digue détecté à l'étrave et à la poupe.
 - **Ouessant (DST, règle 10)** : remontée dans la voie montante, descente de nuit dans la voie descendante, rejoindre la voie montante par brume.
+- **Calais (port, chenal, règle 9)** : entrée par le chenal d'accès ouest (bouées CA) et le bassin Calais Port 2015 jusqu'aux postes ferries, sur carte tirée des données ouvertes du SHOM ([docs/carte-calais.md](docs/carte-calais.md)).
 
 La carte du Pas-de-Calais est **schématique et non destinée à la navigation** : trait de côte © contributeurs OpenStreetMap (ODbL), dispositif de séparation du trafic d'après les positions officielles de l'OMI, bancs et isobathes modélisés. Sources et limites : [docs/carte-pas-de-calais.md](docs/carte-pas-de-calais.md). Même principe pour le détroit de Gibraltar (DST d'après COLREG.2/Circ.66) : [docs/carte-gibraltar.md](docs/carte-gibraltar.md), pour Le Havre (fonds et bouées réels du SHOM, port et ville schématiques) : [docs/carte-le-havre.md](docs/carte-le-havre.md), et pour Ouessant (DST d'après SN/Circ.232) : [docs/carte-ouessant.md](docs/carte-ouessant.md).
 
@@ -60,4 +61,4 @@ Architecture, conventions et références : [CLAUDE.md](CLAUDE.md). Suite du pro
 
 ## Droits
 
-© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA.
+© 2026 Mathis THOMAS — tous droits réservés. Voir [LICENSE](LICENSE). Le trait de côte extrait d'OpenStreetMap reste sous licence ODbL (© contributeurs OpenStreetMap) ; les fonds et bouées du Havre (© SHOM) sous Licence Ouverte 2.0, ses épaves (© SHOM) sous CC-BY-SA ; de même pour Calais (trait de côte, fonds et bouées © SHOM sous Licence Ouverte 2.0, épaves sous CC-BY-SA).
