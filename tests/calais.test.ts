@@ -55,7 +55,7 @@ describe('Calais : carte sur données SHOM', () => {
       start(k);
       expect(depthAt(S.own.x, S.own.y)).toBeGreaterThan(S.own.draft!);
       for (const d of bowStern()) expect(d).toBeGreaterThan(S.own.draft!);
-      expect(S.own.draft).toBeLessThan(S.own.ship.mmg.d);
+      expect(S.own.draft).toBeLessThan(S.own.ship.d);
     }
   });
   it('entrée complète : en suivant les points tournants, on s’arrête devant les postes ferries sans toucher', () => {

@@ -92,7 +92,7 @@ describe('Le Havre : carte, chenal et bassins', () => {
       start(k);
       expect(depthAt(S.own.x, S.own.y)).toBeGreaterThan(S.own.draft!);
       for (const d of bowStern()) expect(d).toBeGreaterThan(0);
-      expect(S.own.draft).toBeLessThan(S.own.ship.mmg.d);
+      expect(S.own.draft).toBeLessThan(S.own.ship.d);
     }
   });
   it('entrée complète : en suivant les points tournants à petite allure, on atteint l’avant-port sans toucher', () => {

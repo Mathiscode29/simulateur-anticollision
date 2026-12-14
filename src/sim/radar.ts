@@ -15,6 +15,7 @@
  *   (falaises, arrière-pays) ; tout ce qui est situé derrière la première terre rencontrée est masqué, cibles comprises.
  * - Bouées (≈ 0,4 m² équivalents avec réflecteur) et bateaux-feux : échos fixes, soumis au clutter et au masquage.
  */
+import { trialPathCached } from './predict';
 import { S, logE, type Target, type Track, type TrialResult } from '../core/state';
 import { K2N, R2D, brgOf, clamp, cpaOf, gauss, vec, type Vec } from '../core/util';
 import { ownWater } from './physics';
@@ -267,12 +268,23 @@ export function trialRemaining(): number {
   return Math.max(0, S.radar.trialDelay * 60 - (S.t - S.radar.trialT0));
 }
 
-/** Manœuvre d'essai : cap / vitesse surface d'essai après le délai restant, dérive actuelle conservée. */
+/**
+ * Manœuvre d'essai : CPA / TCPA si le porteur exécute, à la fin du décompte, le cap et la vitesse d'essai.
+ * La trajectoire du porteur est simulée avec son modèle de manœuvre (predict.trialPath) : délai de réponse, giration
+ * et variation de vitesse sont pris en compte, la cible est supposée garder sa route et sa vitesse.
+ * px, py : position relative de la cible à la fin de la manœuvre ; rvx, rvy : vitesse relative ensuite.
+ */
 export function trialCalc(tr: Track): TrialResult | undefined {
   if (!tr.est) return undefined;
-  const o = S.own, R = S.radar, w = ownWater();
-  const dr = { x: o.vx - w.x, y: o.vy - w.y }, tw = vec(R.trialHdg, R.trialSpd), tg = { x: tw.x + dr.x, y: tw.y + dr.y }, D = trialRemaining();
-  const px = tr.est.x - o.x + (tr.est.vx - o.vx) * K2N * D, py = tr.est.y - o.y + (tr.est.vy - o.vy) * K2N * D;
-  const rvx = tr.est.vx - tg.x, rvy = tr.est.vy - tg.y, c = cpaOf(px, py, rvx * K2N, rvy * K2N);
-  return { cpa: c.cpa, tcpa: c.tcpa + D, px, py, rvx, rvy };
+  const path = trialPathCached(), e = tr.est;
+  let cpa = Infinity, tcpa = 0;
+  for (const p of path.poses) {
+    const d = Math.hypot(e.x + e.vx * K2N * p.t - p.x, e.y + e.vy * K2N * p.t - p.y);
+    if (d < cpa) { cpa = d; tcpa = p.t; }
+  }
+  const last = path.poses[path.poses.length - 1], T = last.t;
+  const px = e.x + e.vx * K2N * T - last.x, py = e.y + e.vy * K2N * T - last.y;
+  const rvx = e.vx - path.vx, rvy = e.vy - path.vy, c = cpaOf(px, py, rvx * K2N, rvy * K2N);
+  if (c.tcpa > 0 && c.cpa < cpa) { cpa = c.cpa; tcpa = T + c.tcpa; }
+  return { cpa, tcpa, px, py, rvx, rvy, resp: path.resp };
 }

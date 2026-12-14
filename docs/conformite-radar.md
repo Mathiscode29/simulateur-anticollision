@@ -31,7 +31,7 @@ Le simulateur reste un **outil d'entraînement complémentaire, non agréé STCW
 | 5.29.1 | Alarme CPA / TCPA, cible clairement signalée | ✅ | Cercle rouge épais clignotant jusqu'à l'acquittement, puis fixe. |
 | 5.29.3 | Alarme à l'entrée dans la zone d'acquisition | ✅ | |
 | 5.29.4 | Alerte de cible perdue, dernière position affichée | ✅ | Cercle barré clignotant jusqu'à l'acquittement. |
-| 5.31 | Manœuvre d'essai clairement identifiée, avec décompte, poursuite maintenue | ✅ | Grand « T », décompte jusqu'à l'exécution, vecteurs d'essai. |
+| 5.31 | Manœuvre d'essai clairement identifiée, avec décompte, poursuite maintenue | ✅ | Grand « T », décompte jusqu'à l'exécution, vecteurs d'essai. Depuis la V2.8, le CPA d'essai tient compte de la dynamique du porteur (délai de réponse, giration, variation de vitesse simulées avec son modèle) ; trajectoire d'essai courbe du porteur affichée. |
 | 5.34 / 6.1.4 | Alertes, acquittement en commande principale | 🟡 | Liste des alertes (alarme / avertissement / attention), acquittement individuel ou global (Entrée), signal sonore coupable 30 s. Gestion simplifiée par rapport à MSC.302(87). |
 | 5.26 / 5.28.3 | Cibles AIS (endormies, activées), données AIS | 🟡 | Superposition AIS au radar (triangles), symbole barré si cible perdue ; activation et données AIS détaillées dans la vue ECDIS (MMSI, nom, statut, RF/VF, âge du message). Filtrage AIS et alarme CPA sur cible AIS seule non proposés. |
 | 5.33 | Association radar / AIS, priorité par défaut à l'AIS | 🟡 | Association sur écarts de position, route et vitesse ; symbole AIS affiché pour la piste associée, source « R+A » dans la table. Critères non réglables. |

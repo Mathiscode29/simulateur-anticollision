@@ -4,7 +4,7 @@
  * d'horizon, nuages en couches pré-rendues une fois pour toutes, teintes de pont et d'équipement désaturées.
  * La fluidité prime sur le photoréalisme : aucun flou ni ombre calculés à chaque image.
  *
- * - Œil à 32 m au-dessus de l'eau, à l'arrière (passerelle du VLCC), regard orientable sur 180° (± 90° autour de
+ * - Œil à la hauteur et à la position de la passerelle du porteur (32 m à l'arrière pour le VLCC), regard orientable sur 180° (± 90° autour de
  *   l'avant, ou autour de l'arrière en vue « aileron »), jumelles 7× (champ ≈ 7,5°).
  * - Rotondité de la Terre avec réfraction standard (rayon effectif 7/6 R) : horizon à ≈ 11,8 NM, les coques
  *   au-delà sont coupées par l'horizon, les superstructures et les feux restent visibles.
@@ -28,8 +28,11 @@ import { CHART, NRAYS, depthAt, rayIndex, type BlockG } from '../sim/chart';
 import { simFrac } from './render';
 import { dayShapes, lightColour, lightOn, mastH, navLights3D, shipKind } from '../sim/visual';
 import { OWN, audibleRange, patText, sideOf } from '../sim/sound';
+import { engineTxt } from '../sim/physics';
 
-export const NM = 1852, RE = (6371000 * 7) / 6, EYE = 32;
+export const NM = 1852, RE = (6371000 * 7) / 6;
+/** Hauteur de l'œil au-dessus de l'eau (m) : celle de la passerelle du porteur, mise à jour à chaque image. */
+let EYE = 32;
 export const FOV = 62, FOV_BINO = 7.5;
 
 /** Regard : relèvement relatif (± 90°), vue arrière, jumelles. */
@@ -96,11 +99,13 @@ export const HS = [0, 0.1, 0.2, 0.6, 1, 2, 3, 4, 5.5, 7, 9, 11.5, 14];
 export function beaufort(kn: number): number { let b = 0; while (b < 12 && kn > BF[b]) b++; return b; }
 const CAPS = [0, 0, 0, 0.01, 0.04, 0.1, 0.18, 0.28, 0.38, 0.48, 0.55, 0.6, 0.65];
 
-/** Roulis et tangage du porteur (degrés) : amplitude modeste pour un VLCC chargé, périodes 14 s et 9 s. */
+/** Roulis et tangage du porteur (degrés) : amplitude modeste pour un VLCC chargé, plus forte et plus rapide pour un petit navire. */
 export function motion(): { roll: number; pitch: number } {
   const hs = HS[beaufort(S.env.windKn)], t = TV;
-  const ar = Math.min(3, 0.32 * hs), ap = Math.min(1.2, 0.12 * hs);
-  return { roll: ar * (Math.sin((2 * Math.PI * t) / 14) + 0.3 * Math.sin((2 * Math.PI * t) / 23 + 1)), pitch: ap * Math.sin((2 * Math.PI * t) / 9 + 0.7) };
+  // facteur de taille : 1 pour un navire de 320 m, ≈ 1,9 pour un caboteur de 90 m (amplitudes) ; périodes plus courtes
+  const k = Math.sqrt(320 / S.own.L), pk = Math.min(1, 1 / Math.sqrt(k));
+  const ar = Math.min(3 * k, 0.32 * hs * k), ap = Math.min(1.2 * k, 0.12 * hs * k);
+  return { roll: ar * (Math.sin((2 * Math.PI * t) / (14 * pk)) + 0.3 * Math.sin((2 * Math.PI * t) / (23 * pk) + 1)), pitch: ap * Math.sin((2 * Math.PI * t) / (9 * pk) + 0.7) };
 }
 
 // ---------------------------------------------------------------- caméra
@@ -166,7 +171,8 @@ export function drawOutside(): void {
   TV = S.t + fr;
   const O = S.own, o = { ...O, x: O.x + O.vx * K2N * fr, y: O.y + O.vy * K2N * fr, hdg: n360(O.hdg + O.rot * fr) }, sk = sky(), hf = fov();
   const rel = look.rel + (look.aft ? 180 : 0), yaw = n360(o.hdg + rel);
-  const eyeA = -o.L / 2 + 50; // passerelle à l'arrière
+  EYE = O.ship.bridge.eye;
+  const eyeA = O.ship.bridge.x * o.L; // position de la passerelle (m sur l'avant du milieu)
   const F = W / 2 / Math.tan((hf / 2) * D2R);
   // mouvements de plate-forme : inclinaison apparente et déplacement vertical de l'horizon selon la direction du regard
   const m = motion(), damp = look.binoc ? 0.6 : 1, cr = Math.cos(rel * D2R), sr = Math.sin(rel * D2R);
@@ -929,9 +935,53 @@ function drawBlocks(sk: Sky): void {
   }
 }
 
-/** Pont du porteur vu de la passerelle (VLCC : pont long, mât avant, poteaux de manifold). */
+type Poly = (pts: [number, number, number][], fill: string | CanvasGradient) => void;
+type Pipe = (a: number, b: number, z: number, a2: number, b2: number, z2: number, wm: number, c: string) => void;
+
+/** Pont des porteurs autres que le pétrolier (coordonnées navire : a sur l'avant du milieu, b sur tribord, z au-dessus de l'eau). */
+function otherDeck(kind: 'pc' | 'ferry' | 'coaster', poly: Poly, pipe: Pipe, col: (c: string) => string, a0: number, fb: number, L: number, B: number): void {
+  const box = (a1: number, a2: number, b1: number, b2: number, z1: number, z2: number, top: string, face: string) => {
+    poly([[a1, b1, z1], [a1, b2, z1], [a1, b2, z2], [a1, b1, z2]], col(face)); // face tournée vers la passerelle
+    poly([[a1, b1, z2], [a2, b1, z2], [a2, b2, z2], [a1, b2, z2]], col(top));
+  };
+  ctx.lineCap = 'butt';
+  if (kind === 'pc') {
+    // pontée : baies de 40 pieds (≈ 13 m), 7 étages, du château jusqu'au brise-lames avant ; de la plus lointaine à la plus proche
+    const COLS = ['#8a2f28', '#2f4f6e', '#c9c3b5', '#3f5a32', '#a26a2a', '#5a5f66'], aEnd = L / 2 - 40, h = 7 * 2.6;
+    poly([[aEnd + 1, -B / 2 + 2, fb], [aEnd + 1, B / 2 - 2, fb], [aEnd + 1, B / 2 - 2, fb + 9], [aEnd + 1, -B / 2 + 2, fb + 9]], col('#7c8186')); // brise-lames
+    const bays: number[] = [];
+    for (let a = a0 + 4; a + 13 <= aEnd; a += 14) bays.push(a);
+    for (let k = bays.length - 1; k >= 0; k--) {
+      const a = bays[k], n = 6, w = (B - 4) / n;
+      for (let i = 0; i < n; i++) {
+        const b1 = -B / 2 + 2 + i * w, c = COLS[(i * 7 + k * 3) % COLS.length];
+        box(a, a + 13, b1, b1 + w - 0.3, fb, fb + h - ((i + k) % 3 === 0 ? 2.6 : 0), c, c);
+      }
+    }
+    for (const b of [-6, 6]) poly([[L / 2 - 26, b - 2, fb + 1], [L / 2 - 22, b - 2, fb + 1], [L / 2 - 22, b + 2, fb + 1], [L / 2 - 26, b + 2, fb + 1]], col('#3b3f43')); // guindeaux
+    pipe(L / 2 - 15, 0, fb + 1, L / 2 - 15, 0, fb + 22, 0.8, '#c9c3b5'); // mât avant
+  } else if (kind === 'ferry') {
+    // plage avant : guindeaux, bittes, mât de feu de tête
+    for (const b of [-5, 5]) box(L / 2 - 20, L / 2 - 16, b - 1.8, b + 1.8, fb, fb + 1.2, '#3b3f43', '#2c3034');
+    for (const b of [-9, 9]) pipe(a0 + 6, b, fb, a0 + 6, b, fb + 1, 0.6, '#2c3034');
+    poly([[a0 + 1, -B / 2 + 1, fb + 1.1], [a0 + 1, B / 2 - 1, fb + 1.1], [a0 + 1, B / 2 - 1, fb], [a0 + 1, -B / 2 + 1, fb]], col('#d9dcdc')); // pavois
+    pipe(L / 2 - 10, 0, fb, L / 2 - 10, 0, fb + 12, 0.5, '#c9c3b5');
+  } else {
+    // caboteur : panneaux de cale, gaillard d'avant, mât
+    const aG = L / 2 - 12;
+    box(a0 + 4, aG - 3, -B / 2 + 1.5, B / 2 - 1.5, fb, fb + 1.6, '#4a5a3c', '#3c4a30');
+    for (let a = a0 + 14; a < aG - 3; a += 10) pipe(a, -B / 2 + 1.5, fb + 1.65, a, B / 2 - 1.5, fb + 1.65, 0.15, '#2e3a26'); // joints de panneaux
+    box(aG, L / 2 - 2, -B / 2 + 1, B / 2 - 1, fb, fb + 2.4, '#5e4037', '#d9dcdc');
+    pipe(aG + 2, 0, fb + 2.4, aG + 2, 0, fb + 10, 0.35, '#c9c3b5');
+  }
+}
+
+/**
+ * Pont du porteur vu de la passerelle, selon le navire : pétrolier (tuyautage, manifold), porte-conteneurs (pontée),
+ * ferry (plage avant courte, apparaux de mouillage) ou caboteur (panneaux de cale, gaillard).
+ */
 function ownDeck(sk: Sky): void {
-  const o = S.own, L = o.L, B = 58, eyeA = -L / 2 + 50, rel = look.rel * D2R, cr = Math.cos(rel), sr = Math.sin(rel);
+  const o = S.own, L = o.L, B = o.ship.B, eyeA = o.ship.bridge.x * L, rel = look.rel * D2R, cr = Math.cos(rel), sr = Math.sin(rel);
   const P = (a: number, b: number, z: number): [number, number] | null => {
     const da = a - eyeA, f = da * cr + b * sr;
     if (f < 3) return null;
@@ -953,7 +1003,7 @@ function ownDeck(sk: Sky): void {
   const lightK = sk.night ? 0.07 : S.env.vis === 'poor' ? 0.8 : 1;
   const fogV = veil(150, sk.vis); // le pont s'estompe dans la brume
   const deck = mix(dark(hex('#5e4037'), lightK), sk.hor, fogV), side = mix(dark(hex('#262a2e'), lightK), sk.hor, fogV);
-  const fb = 8, a0 = eyeA + 8;
+  const kind = o.ship.deck, fb = kind === 'pc' ? 17 : kind === 'ferry' ? 12 : kind === 'coaster' ? 4 : 8, a0 = eyeA + (kind === 'ferry' ? 4 : 8);
   poly([[a0, -B / 2, 0], [L / 2 - 30, -B / 2, 0], [L / 2, 0, 0], [L / 2 - 30, B / 2, 0], [a0, B / 2, 0], [a0, B / 2, fb], [L / 2 - 30, B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, -B / 2, fb], [a0, -B / 2, fb]], side);
   poly([[a0, -B / 2, fb], [L / 2 - 30, -B / 2, fb], [L / 2, 0, fb + 3], [L / 2 - 30, B / 2, fb], [a0, B / 2, fb]], deck);
   // lumière rasante sur le pont : plus clair vers l'étrave (voile et reflet du ciel), plus sombre au pied de la passerelle
@@ -984,6 +1034,7 @@ function ownDeck(sk: Sky): void {
     }
   };
   const aF = L / 2 - 32;
+  if (kind !== 'tanker') { otherDeck(kind, poly, pipe, col, a0, fb, L, B); ctx.lineWidth = 1; return; }
   // panneaux de citerne (plaques sur le pont, de part et d'autre de l'axe)
   for (const a of [-80, -45, 25, 60, 95]) for (const b of [-12, 12]) poly([[a - 2, b - 2, fb + 0.4], [a + 2, b - 2, fb + 0.4], [a + 2, b + 2, fb + 0.4], [a - 2, b + 2, fb + 0.4]], col('#4f352e'));
   ctx.lineCap = 'butt';
@@ -1130,7 +1181,7 @@ function instruments(bf: number): void {
   const sog = Math.hypot(o.vx, o.vy), cog = sog > 0.2 ? n360(brgOf(o.vx, o.vy)) : o.hdg;
   lcd((x += gap), [`VS ${o.stw.toFixed(1)} kn`, `VF ${sog.toFixed(1)} kn`, `RF ${cog.toFixed(0)}°`], 'LOCH / GNSS');
   // 5. machine
-  lcd((x += gap), [`${Math.round(o.n * 60)} tr/mn`, TELE[o.tele].n], 'MACHINE');
+  lcd((x += gap), [engineTxt(o).replace('tr/min', 'tr/mn'), TELE[o.tele].n], 'MACHINE');
   // 6. anémomètre (vent apparent)
   x += gap; dialFace(x);
   const wt = { x: Math.sin((S.env.windFrom + 180) * D2R) * S.env.windKn, y: Math.cos((S.env.windFrom + 180) * D2R) * S.env.windKn };

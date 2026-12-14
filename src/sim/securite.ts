@@ -43,7 +43,7 @@ export function shadeOf(d: number, E: Pick<EcdisSettings, 'safety' | 'shallow' |
 
 /** Coefficient de bloc du porteur (déplacement / L·B·T). */
 export function blockCoef(o: OwnShip = S.own): number {
-  const m = o.ship.mmg, cb = m.displ / (m.L * m.B * m.d);
+  const m = (o.ship.mmg ?? o.ship.nomoto)!, cb = m.displ / (m.L * m.B * m.d);
   return Math.min(0.9, Math.max(0.5, cb));
 }
 
@@ -78,7 +78,7 @@ export interface AgSector {
 export function agSector(o: OwnShip = S.own, E: EcdisSettings = S.ecdis): AgSector {
   const sog = Math.hypot(o.vx, o.vy), axis = sog > 0.5 ? brgOf(o.vx, o.vy) : o.hdg;
   const len = Math.max((sog * E.look) / 60, (2 * o.L) / 1852);
-  const w0 = Math.max(o.ship.mmg.B / 1852, 0.02), w1 = w0 + len * Math.tan((E.agAngle * Math.PI) / 180);
+  const w0 = Math.max(o.ship.B / 1852, 0.02), w1 = w0 + len * Math.tan((E.agAngle * Math.PI) / 180);
   const u = { x: Math.sin((axis * Math.PI) / 180), y: Math.cos((axis * Math.PI) / 180) }, n = { x: u.y, y: -u.x };
   const at = (s: number, l: number): XY => ({ x: o.x + u.x * s + n.x * l, y: o.y + u.y * s + n.y * l });
   return { axis, len, w0, w1, poly: [at(0, -w0), at(len, -w1), at(len, w1), at(0, w0)] };

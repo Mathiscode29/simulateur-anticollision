@@ -1,6 +1,7 @@
 /** Types et état global de la simulation. Aucun accès au DOM ici. */
 import { DEFAULT_SHIP, SHIPS } from './data';
 import type { MMGParams } from '../sim/mmg';
+import type { NomotoParams } from '../sim/nomoto';
 
 /** anchor : navire au mouillage (R30, R35g). */
 export type TargetType = 'power' | 'small' | 'fish' | 'sail' | 'nuc' | 'ram' | 'anchor';
@@ -12,10 +13,26 @@ export type Compliance = 'disc' | 'real' | 'hostile';
 export type MsgLevel = 'ok' | 'warn' | 'bad' | 'info';
 export type Msg = [MsgLevel, string];
 
-/** Navire porteur : modèle MMG 3 DDL (src/sim/mmg.ts). max = vitesse de service (kn). */
+/**
+ * Navire porteur : modèle MMG 3 DDL (src/sim/mmg.ts, coefficients publiés) ou modèle de Nomoto (src/sim/nomoto.ts,
+ * valeurs d'entraînement estimées). max = vitesse de service (kn). L, B, d : longueur, largeur, tirant d'eau en charge (m).
+ */
 export interface ShipModel {
-  n: string; L: number; max: number;
-  mmg: MMGParams;
+  n: string; L: number; B: number; d: number; max: number;
+  /** Nom court pour le sélecteur de navire. */
+  short: string;
+  mmg?: MMGParams;
+  nomoto?: NomotoParams;
+  /** Machine : hélice à pas variable (pas d'attente au renversement), temps de zéro à pleine allure (s), attente au renversement (s), régime de l'arbre en allure mer (tr/min, hélice à pas fixe). */
+  engine?: { cpp: boolean; ramp: number; rev: number; rpm?: number };
+  /** Vitesse de l'appareil à gouverner (°/s, défaut 2,5). */
+  rudRate?: number;
+  /** Facteur sur le gain dérivé du pilote automatique (défaut 1). */
+  apGain?: number;
+  /** Passerelle : position de l'œil (fraction de L sur l'avant du milieu), hauteur de l'œil au-dessus de l'eau (m). */
+  bridge: { x: number; eye: number };
+  /** Pont vu de la passerelle (vue extérieure). */
+  deck: 'tanker' | 'pc' | 'ferry' | 'coaster';
   /** Source des données, affichée dans l'interface. */
   src: string;
   /** Propulseur d'étrave : puissance (kW), poussée au point fixe (kN), position (fraction de L sur l'avant du milieu). */
@@ -33,10 +50,12 @@ export interface OwnShip {
   draft?: number;
   /** Propulseur d'étrave : ordre (−1 = pleine poussée étrave sur bâbord, +1 = sur tribord) et poussée réelle (même échelle). */
   thr?: number; thrAct?: number;
+  /** Régime ordonné en fraction de l'allure mer, à la place du cran du transmetteur (manœuvre d'essai simulée). */
+  teleF?: number;
 }
 
 /** Tirant d'eau effectif du porteur (m). */
-export const ownDraft = (o: OwnShip = S.own): number => o.draft ?? o.ship.mmg.d;
+export const ownDraft = (o: OwnShip = S.own): number => o.draft ?? o.ship.d;
 
 /** Écho radar tel que peint au dernier passage du faisceau : position géographique (NM), relèvement et distance depuis le porteur. */
 export interface Echo { x: number; y: number; b: number; r: number; t: number }
@@ -84,7 +103,8 @@ export interface Target {
   astern?: boolean;
 }
 
-export interface TrialResult { cpa: number; tcpa: number; px: number; py: number; rvx: number; rvy: number }
+/** Manœuvre d'essai : CPA (NM), TCPA (s), position et vitesse relatives après la manœuvre, temps de réponse du porteur (s). */
+export interface TrialResult { cpa: number; tcpa: number; px: number; py: number; rvx: number; rvy: number; resp: number }
 
 export interface Track {
   n: number; tid: number; t0: number; obs: { t: number; x: number; y: number }[]; last: number;

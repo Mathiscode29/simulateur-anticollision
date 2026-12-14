@@ -8,7 +8,7 @@
  * Navires au mouillage : anchorAhead (sur l'avant du porteur) et anchorGeo (position géographique).
  */
 import { S, logE, newSoundState, newSounder, newTssWatch, ownDraft, type Behaviour, type Env, type Route, type Target, type TargetType, type Visibility } from '../core/state';
-import { DEFAULT_SHIP, SHIPS, SHIP_NAMES, TELE, TELE_SEA, TT } from '../core/data';
+import { DEFAULT_SHIP, SHIPS, SHIP_NAMES, TARGET_L, TELE, TELE_SEA, TT, targetDyn } from '../core/data';
 import { K2N, adiff, brgOf, clamp, n360, p3, pick, pm, rnd, vec } from '../core/util';
 import { gv, initOwnDynamics } from './physics';
 import { pickBeh, roleOf } from './rules';
@@ -150,7 +150,7 @@ export const SCEN: Record<string, Scenario> = {
       laneAhead('NE', -2.8, rnd(0.4, 0.6), 19);
       laneAhead('NE', 9.5, pm(0.5, 0.9), 11);
       const f = add('gw', rnd(17, 21), pm(0, 0.3));
-      if (f) { f.name = 'Transbordeur'; f.L = 190; }
+      if (f) { retype(f, 'Transbordeur', 190); }
       laneFill('SW', 4);
     } },
   pdc_rogue: { n: 'Navire à contresens (voie SW)', lvl: 4, vis: 'good', chart: 'pdc',
@@ -175,9 +175,9 @@ export const SCEN: Record<string, Scenario> = {
       laneAhead('W', 4.2, pm(0, 0.12), 8);
       laneAhead('W', -3, rnd(0.4, 0.6), 19);
       const f = add('gw', rnd(15, 18), pm(0, 0.25), ownRef(), 27);
-      if (f) { f.name = 'Transbordeur rapide'; f.L = 90; }
+      if (f) { retype(f, 'Transbordeur rapide', 90); }
       const g = addAfterWp(4, 'so', rnd(8, 11), pm(0, 0.3), 25);
-      if (g) { g.name = 'Transbordeur rapide'; g.L = 100; g.beh = Math.random() < 0.5 ? 'late' : g.beh; }
+      if (g) { retype(g, 'Transbordeur rapide', 100); g.beh = Math.random() < 0.5 ? 'late' : g.beh; }
       laneFill('E', 5); laneFill('W', 2);
       anchorZone(2);
     } },
@@ -205,7 +205,7 @@ export const SCEN: Record<string, Scenario> = {
       laneMeetRoute('W', rnd(0.2, 0.4), rnd(12, 15));
       laneMeetRoute('W', -rnd(0.4, 0.7), rnd(10, 13));
       const f = addAfterWp(4, 'headon', rnd(4, 6), pm(0.3, 0.5), 24);
-      if (f) { f.name = 'Transbordeur rapide'; f.L = 95; }
+      if (f) { retype(f, 'Transbordeur rapide', 95); }
       laneFill('W', 4);
       // baie d'Algeciras : navires au mouillage de part et d'autre de la route finale (positions indicatives)
       anchorGeo(dm(36, 3.6), dmW(5, 21.4)); anchorGeo(dm(36, 4.4), dmW(5, 24.6)); anchorGeo(dm(36, 2.6), dmW(5, 25.0));
@@ -219,9 +219,9 @@ export const SCEN: Record<string, Scenario> = {
     // courant de marée de l'atlas du SHOM : BM + 1 h au Havre, coefficient 70
     env: { windFrom: 230, windKn: 15, night: false, tide: { hour: 1, coef: 70 } },
     build() {
-      const c = laneShip('LHout', 0.2, 0, 10); if (c) { c.name = 'Porte-conteneurs'; c.L = 300; }
+      const c = laneShip('LHout', 0.2, 0, 10); if (c) { retype(c, 'Porte-conteneurs', 300); }
       const o = S.own, q = vec(o.hdg, -1.5), f = mkT('power', o.hdg, 17, o.x + q.x, o.y + q.y);
-      f.name = 'Transbordeur'; f.L = 185; f.lane = 'LHin'; f.laneDir = 1; f.laneOff = 0;
+      retype(f, 'Transbordeur', 185); f.lane = 'LHin'; f.laneDir = 1; f.laneOff = 0;
       add('fish', rnd(9, 12), pm(0.2, 0.5));
       anchorZone(3);
     } },
@@ -230,8 +230,8 @@ export const SCEN: Record<string, Scenario> = {
     start: [49.4829, 0.1030], wpts: [[49.4859, 0.0905], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165], [49.5330, -0.2150]],
     env: { windFrom: 250, windKn: 20, night: true, tide: { hour: 4, coef: 95 } },
     build() {
-      const a = laneShip('LHin', 4.5, 0, 12); if (a) { a.name = 'Porte-conteneurs'; a.L = 330; }
-      const f = laneShip('LHin', 8.5, 0, 18); if (f) { f.name = 'Transbordeur'; f.L = 185; }
+      const a = laneShip('LHin', 4.5, 0, 12); if (a) { retype(a, 'Porte-conteneurs', 330); }
+      const f = laneShip('LHin', 8.5, 0, 18); if (f) { retype(f, 'Transbordeur', 185); }
       const o = laneShip('LHout', 6, 0, 10); if (o) o.name = 'Vraquier';
       anchorZone(3);
     } },
@@ -240,7 +240,7 @@ export const SCEN: Record<string, Scenario> = {
     start: [49.4628, 0.1480], wpts: [[49.4636, 0.1060], [49.4719, 0.0977], [49.4772, 0.0890], [49.4913, 0.0584], [49.4979, 0.0248], [49.5060, -0.0145], [49.5112, -0.0409], [49.5164, -0.0679], [49.5233, -0.165]],
     env: { windFrom: 270, windKn: 22, night: false, tide: { hour: -1, coef: 45 } },
     build() {
-      const a = laneShip('P2in', 2.2, 0, 11); if (a) { a.name = 'Porte-conteneurs'; a.L = 366; }
+      const a = laneShip('P2in', 2.2, 0, 11); if (a) { retype(a, 'Porte-conteneurs', 366); }
       const b = laneShip('LHin', 3, 0, 12); if (b) b.name = 'Pétrolier';
       add('fish', rnd(18, 22), pm(0.3, 0.6));
     } },
@@ -252,9 +252,9 @@ export const SCEN: Record<string, Scenario> = {
     // points tournants : au sud de CA 4, au sud de CA 6 (axe du feu directionnel des Ridens), milieux de B 1 / B 2 et de B 3 / B 4, devant les postes 10 à 12
     env: { windFrom: 240, windKn: 18, curSet: 75, curKn: 1.2, night: false },
     build() {
-      const o = laneShip('CALout', 1.2, 0, 12); if (o) { o.name = 'Ferry'; o.L = 213; }
+      const o = laneShip('CALout', 1.2, 0, 12); if (o) { retype(o, 'Ferry', 213); }
       const me = S.own, q = vec(me.hdg, -1.6), f = mkT('power', me.hdg, 17, me.x + q.x, me.y + q.y);
-      f.name = 'Ferry'; f.L = 230; f.lane = 'CALin'; f.laneDir = 1; f.laneOff = 0;
+      retype(f, 'Ferry', 230); f.lane = 'CALin'; f.laneDir = 1; f.laneOff = 0;
       add('fish', rnd(10, 13), pm(0.3, 0.6));
     } },
 
@@ -486,12 +486,17 @@ function shipName(type: TargetType): string {
   return free.length ? pick(free) : `${pick(list)} ${S.nextTid}`;
 }
 
+/** Change le genre de navire d'une cible déjà créée (nom, longueur) et sa dynamique. */
+function retype(t: Target, name: string, L: number): void {
+  t.name = name; t.L = L; t.rcs = clamp(L / 70, 0.3, 5);
+  Object.assign(t, targetDyn(name, t.type, L));
+}
+
 export function mkT(type: TargetType, hdg: number, stw: number, x: number, y: number): Target {
-  const T = TT[type], L = Math.round(rnd(T.L[0], T.L[1]));
+  const T = TT[type], name = pick(T.n), LR = TARGET_L[name] ?? T.L, L = Math.round(rnd(LR[0], LR[1]));
   const t: Target = {
-    id: S.nextTid++, type, name: pick(T.n), L, x, y, hdg, stw, cmdHdg: hdg, cmdStw: stw, baseHdg: hdg, baseStw: stw, rot: 0,
-    maxRot: L > 250 ? 0.45 : L > 150 ? 0.7 : L > 60 ? 1.1 : 2.5, tau: L > 150 ? 25 : L > 60 ? 14 : 6,
-    acc: L > 150 ? 220 : 90, dec: L > 150 ? 380 : 130, wind: wOf(type), rcs: clamp(L / 70, 0.3, 5), beh: pickBeh(),
+    id: S.nextTid++, type, name, L, x, y, hdg, stw, cmdHdg: hdg, cmdStw: stw, baseHdg: hdg, baseStw: stw, rot: 0,
+    ...targetDyn(name, type, L), wind: wOf(type), rcs: clamp(L / 70, 0.3, 5), beh: pickBeh(),
     ai: { state: 'transit', role: null, cool: 0 }, echo: null, nextFish: S.t + rnd(600, 1200), vx: 0, vy: 0,
     ais: null, vname: shipName(type),
   };

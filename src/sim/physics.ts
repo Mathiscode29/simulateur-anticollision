@@ -1,15 +1,16 @@
 /**
  * Cinématique et manœuvrabilité.
  *
- * Porteur : modèle MMG 3 DDL (voir mmg.ts), appareil à gouverner, pilote automatique et machine.
+ * Porteur : modèle MMG 3 DDL (voir mmg.ts) ou modèle de Nomoto (nomoto.ts), appareil à gouverner, pilote automatique et machine.
  * Cibles : cinématique simplifiée (giration à taux limité, vitesse du 1er ordre) ; leur dérive au vent
  * est approchée par un coefficient de prise au vent perpendiculaire au cap, plus le courant.
  */
-import { S, type OwnShip, type Target } from '../core/state';
+import { S, type OwnShip, type ShipModel, type Target } from '../core/state';
 import { TELE } from '../core/data';
 import { D2R, K2N, MS, R2D, adiff, clamp, n360, vec, type Vec } from '../core/util';
 import { mmgStep, rpsForSpeed, type MMGParams } from './mmg';
 import { tideAt } from './chart';
+import { nomotoStep } from './nomoto';
 
 /**
  * Courant au point (kn) : atlas de marée de la carte si l'exercice l'active (S.env.tide), sinon courant uniforme de l'environnement.
@@ -31,10 +32,27 @@ export function nSea(p: MMGParams): number {
   return n;
 }
 
-/** Initialise l'état MMG du porteur à une vitesse surface donnée (kn), en ligne droite. */
+/** Régime « allure mer » d'un navire : tr/s pour un modèle MMG, 1 pour un modèle de Nomoto (régime en fraction). */
+export function shipNSea(ship: ShipModel): number {
+  return ship.mmg ? nSea(ship.mmg) : 1;
+}
+
+/**
+ * Indication machine : régime de l'arbre (tr/min) pour une hélice à pas fixe, pas de l'hélice (% du pas en allure mer)
+ * pour une hélice à pas variable (régime constant). Régime en allure mer du porte-conteneurs : 80 tr/min, estimé.
+ */
+export function engineTxt(o: OwnShip): string {
+  const sh = o.ship;
+  if (sh.mmg) return `${Math.round(o.n * 60)} tr/min`;
+  if (sh.engine?.cpp) return `pas ${Math.round(o.n * 100)} %`;
+  return `${Math.round(o.n * (sh.engine?.rpm ?? 60))} tr/min`;
+}
+
+/** Initialise l'état du porteur à une vitesse surface donnée (kn), en ligne droite. */
 export function initOwnDynamics(o: OwnShip, stwKn: number): void {
   o.u = stwKn * MS; o.v = 0; o.r = 0; o.rot = 0; o.rud = 0; o.revUntil = 0;
-  o.n = stwKn > 0 ? rpsForSpeed(o.ship.mmg, o.u) : 0;
+  const m = o.ship.mmg;
+  o.n = stwKn > 0 ? (m ? rpsForSpeed(m, o.u) : (stwKn * MS) / o.ship.nomoto!.Us) : 0;
 }
 
 /** Vecteur vitesse fond (kn) pour un cap, une vitesse surface et un coefficient de prise au vent. */
@@ -59,33 +77,38 @@ export function ownWater(): Vec {
 export const THR_RAMP = 8;
 
 export function stepOwn(dt: number): void {
-  stepOwnMMG(S.own, S.own.ship.mmg, dt);
+  stepShip(S.own, dt);
 }
 
 /**
- * Porteur MMG : appareil à gouverner 2,5 °/s, pilote automatique PD (gains rapportés à L/U),
- * machine à régime limité en variation (pleine allure atteinte en ~60 s) et attente de 20 s
- * au renversement de marche (moteur lent deux temps).
+ * Un pas du porteur, quel que soit son modèle (MMG ou Nomoto) : appareil à gouverner (2,5 °/s par défaut,
+ * `ship.rudRate`), pilote automatique PD (gains rapportés à L/U), machine, propulseur d'étrave, vent et courant.
+ * Machine MMG ou à hélice à pas fixe : régime limité en variation (pleine allure en `ramp` s, 60 s par défaut) et
+ * attente au renversement de marche (`rev` s, 20 s par défaut : moteur lent deux temps). Hélice à pas variable :
+ * le pas passe d'avant en arrière sans arrêt de la machine.
+ * `o.teleF` remplace le cran du transmetteur (fraction de l'allure mer) : sert à la manœuvre d'essai.
  */
-export function stepOwnMMG(o: OwnShip, p: MMGParams, dt: number, now = S.t): void {
-  const f = TELE[o.tele].f, ns = nSea(p);
+export function stepShip(o: OwnShip, dt: number, now = S.t): void {
+  const ship = o.ship, p = ship.mmg, L = ship.L;
+  const f = o.teleF ?? TELE[o.tele].f, ns = shipNSea(ship), eng = ship.engine ?? { cpp: false, ramp: 60, rev: 20 };
   // barre
   let rc: number;
   if (o.ap) {
-    const U = Math.max(Math.hypot(o.u, o.v), 1), tL = p.L / U;
+    const U = Math.max(Math.hypot(o.u, o.v), 1), tL = L / U, g = ship.apGain ?? 1;
     const e = adiff(o.cmdHdg, o.hdg);
-    rc = clamp(1.2 * e - 1.6 * tL * o.rot, -o.rudLim, o.rudLim);
+    rc = clamp(1.2 * e - 1.6 * g * tL * o.rot, -o.rudLim, o.rudLim);
   } else rc = o.manRud;
-  const rr = 2.5 * dt;
+  const rr = (ship.rudRate ?? 2.5) * dt;
   o.rudCmd = rc;
   o.rud += clamp(rc - o.rud, -rr, rr);
   // machine
-  const nT = f * ns;
-  if (Math.sign(nT) !== Math.sign(o.n) && Math.abs(o.n) < 0.02 * ns && nT !== 0) {
-    if (o.revUntil === 0) o.revUntil = now + 20;
+  const nT = f * ns, rate = (ns / eng.ramp) * dt;
+  if (eng.cpp) {
+    o.n += clamp(nT - o.n, -rate, rate);
+  } else if (Math.sign(nT) !== Math.sign(o.n) && Math.abs(o.n) < 0.02 * ns && nT !== 0) {
+    if (o.revUntil === 0) o.revUntil = now + eng.rev;
     if (now >= o.revUntil) { o.n = Math.sign(nT) * 0.03 * ns; o.revUntil = 0; }
   } else {
-    const rate = (ns / 60) * dt;
     const target = Math.sign(nT) !== Math.sign(o.n) && o.n !== 0 ? 0 : nT;
     o.n += clamp(target - o.n, -rate, rate);
   }
@@ -104,7 +127,9 @@ export function stepOwnMMG(o: OwnShip, p: MMGParams, dt: number, now = S.t): voi
     o.thrAct = act + clamp(cmd - act, -dt / THR_RAMP, dt / THR_RAMP);
     thrust = o.thrAct * th.kN * 1000;
   }
-  const s = mmgStep(p, { u: o.u, v: o.v, r: o.r }, { delta: o.rud * D2R, n: o.n, windSpeed, windAngle, thrust, xT: th ? th.x * p.L : 0 }, dt);
+  const st = { u: o.u, v: o.v, r: o.r }, xT = th ? th.x * L : 0;
+  const s = p ? mmgStep(p, st, { delta: o.rud * D2R, n: o.n, windSpeed, windAngle, thrust, xT }, dt)
+    : nomotoStep(ship.nomoto!, st, { delta: o.rud * D2R, e: o.n, windSpeed, windAngle, thrust, xT }, dt);
   o.u = s.u; o.v = s.v; o.r = s.r;
   o.rot = o.r * R2D;
   o.hdg = n360(o.hdg + o.rot * dt);
