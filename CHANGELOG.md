@@ -7,6 +7,16 @@ La **version initiale** (état du 23 novembre 2026, avant les mises à jour V1.x
 - dans la branche `version-initiale` de ce dépôt ;
 - dans un dépôt de sauvegarde séparé, `simulateur-anticollision-version-initiale`.
 
+## V4.4 — 15 décembre 2026
+Suite de la V4.1 à la demande de Mathis : les ports restants, avec la même méthode (données ouvertes).
+- **Le Havre** : trait de côte entier repris de la « Limite terre-mer » du SHOM (Licence Ouverte 2.0) au lieu des polygones OSM à 100 m : digues, avant-port, bassin Théophile-Ducrocq, bassins et Antifer à leur vrai tracé. Le pilote automatique de l'essai d'entrée au port casse l'erre au dernier point, l'avant-port réel étant plus étroit pour un VLCC.
+- **Détroit du Pas-de-Calais** : bâti réel de Boulogne-sur-Mer et Dunkerque (BD TOPO, ≈ 1 300 et 2 800 volumes ou îlots), de Folkestone et Ramsgate (OSM, hauteurs estimées) ; grues et ≈ 500 réservoirs des dépôts de Dunkerque ; trait de côte fin (jetées, digues, bassins) autour de Douvres, Folkestone, Ramsgate, Boulogne, Dunkerque, et limite terre-mer du SHOM à Calais.
+- **Détroit de Gibraltar** : bâti et ouvrages d'OSM à Gibraltar, Algésiras (182 grues et portiques, 315 réservoirs), Tanger-Med (51 grues), Ceuta et Tarifa ; jetées, darses et terre-pleins au trait de côte fin d'OSM (le trait à 100 m ne montrait aucun port).
+- **Ouessant et Le Conquet** : bâti BD TOPO (Lampaul, Le Conquet), trait de côte fin d'OSM avec roches et cales autour des deux ports.
+- **Vue extérieure** : terre-pleins portuaires (`flats`) à la hauteur des quais, le relief schématique de la carte de Gibraltar (60 à 160 m) perchant sinon les terminaux d'Algésiras et de Tanger-Med sur une falaise. Mesures (Chrome sans GPU, 1 600 × 900) : 2 à 5 ms par image devant ces ports, ≈ 7 ms devant Algésiras et dans l'avant-port du Havre.
+- **Chaîne de données** : zones `bou`, `dun`, `fol`, `ram`, `gbz`, `alg`, `tng`, `ceu`, `tar`, `oue`, `cqt` dans l'Action « Données des cartes » ; trait de côte et jetées OSM pour toutes les zones ; `scripts/cartes/terre_ports.py` (nouveau) ; test de point dans un polygone accéléré par boîte englobante (trait de côte d'Ouessant à ≈ 13 500 sommets).
+- Hauteurs OSM absentes à l'étranger : estimées selon le type de bâtiment et signalées `approx`.
+
 ## V4.3 — 14 décembre 2026
 Troisième série de retouches de la vue Passerelle demandées par Mathis.
 - **Vue dégagée** : plus de montants de sabords ni de bande noire sous la barre du haut.

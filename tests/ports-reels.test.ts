@@ -36,3 +36,43 @@ describe('Ports représentés d’après les données ouvertes', () => {
     for (const b of CHART.blocks.filter((k) => !k.name)) expect(onLand(b.x, b.y)).toBe(true);
   });
 });
+
+/** V4.4 : ports restants (Boulogne, Dunkerque, Folkestone, Ramsgate, Gibraltar, Algésiras, Tanger-Med, Ceuta, Tarifa, Ouessant, Le Conquet). */
+describe('Ports restants d’après les données ouvertes', () => {
+  const cranesNear = (la: number, lo: number, r: number) => near(la, lo, r).filter((b) => b.kind === 'crane');
+  it('Le Havre : trait de côte entier repris de la limite terre-mer du SHOM (avant-port, bassins)', () => {
+    loadChart('lh');
+    const avp = at(49.4830, 0.1000), digue = at(49.4870, 0.0905);
+    expect(onLand(avp.x, avp.y)).toBe(false); // plan d’eau de l’avant-port
+    expect(onLand(digue.x, digue.y)).toBe(false); // passe entre les digues
+    for (const b of CHART.blocks.filter((k) => !k.name)) expect(onLand(b.x, b.y)).toBe(true);
+  });
+  it('Détroit du Pas-de-Calais : Boulogne, Dunkerque, Folkestone et Ramsgate bâtis', () => {
+    loadChart('pdc');
+    expect(near(50.725, 1.600, 0.6).length).toBeGreaterThan(100); // Boulogne
+    expect(near(51.035, 2.370, 1.0).length).toBeGreaterThan(100); // Dunkerque
+    expect(near(51.080, 1.180, 0.6).length).toBeGreaterThan(30); // Folkestone
+    expect(near(51.335, 1.415, 0.6).length).toBeGreaterThan(30); // Ramsgate
+    expect(CHART.blocks.filter((b) => b.kind === 'tank').length).toBeGreaterThan(300); // dépôts pétroliers de Dunkerque
+    for (const b of CHART.blocks.filter((k) => !k.name)) expect(onLand(b.x, b.y)).toBe(true);
+  });
+  it('Détroit de Gibraltar : grues d’Algésiras et de Tanger-Med, ville et port de Gibraltar', () => {
+    loadChart('gib');
+    expect(cranesNear(36.125, -5.435, 2).length).toBeGreaterThan(50); // Algésiras (Isla Verde, Juan Carlos I)
+    expect(cranesNear(35.885, -5.505, 2.5).length).toBeGreaterThan(20); // Tanger-Med
+    const ville = at(36.140, -5.352), port = at(36.142, -5.360);
+    expect(onLand(ville.x, ville.y)).toBe(true);
+    expect(onLand(port.x, port.y)).toBe(false); // plan d’eau du port de Gibraltar
+    expect(near(36.140, -5.352, 0.5).length).toBeGreaterThan(100);
+    expect(near(35.890, -5.315, 0.5).length).toBeGreaterThan(50); // Ceuta
+    for (const b of CHART.blocks.filter((k) => !k.name)) expect(onLand(b.x, b.y)).toBe(true);
+  });
+  it('Ouessant et Le Conquet : bourgs bâtis, baie de Lampaul en eau', () => {
+    loadChart('ush');
+    const baie = at(48.448, -5.100), ile = at(48.460, -5.090);
+    expect(onLand(baie.x, baie.y)).toBe(false);
+    expect(onLand(ile.x, ile.y)).toBe(true);
+    expect(near(48.460, -5.090, 0.5).length).toBeGreaterThan(20); // Lampaul
+    expect(near(48.360, -4.770, 0.5).length).toBeGreaterThan(50); // Le Conquet
+  });
+});

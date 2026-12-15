@@ -1,7 +1,8 @@
 /**
  * Ouvrages portuaires d'une zone pour la vue extérieure, d'après OpenStreetMap (osm__ouvrages.json, produit par
  * scripts/cartes/telecharger.sh, étape ouvrages, branche donnees/<zone>) : grues et portiques, réservoirs, silos,
- * cheminées, tours, château ; à Douvres (pas de BD TOPO au Royaume-Uni), aussi le bâti, en îlots comme compiler-bati.ts.
+ * cheminées, tours, château ; hors de France (pas de BD TOPO), aussi le bâti, en îlots comme compiler-bati.ts. Le trait de côte
+ * fin des ports (jetées, digues) est fusionné dans la terre de la carte par terre_ports.py.
  *
  * Usage : npx tsx scripts/cartes/compiler-ouvrages.ts <zone> <dossier des données découpées>
  *   ex. : npx tsx scripts/cartes/compiler-ouvrages.ts dov ../donnees-dov/dov/decoupe
@@ -14,11 +15,23 @@ import { Bati, CELL, r5, rect } from './bati-commun';
 
 const [zone = 'dov', dir = 'donnees/dov/decoupe'] = process.argv.slice(2);
 /** berths : orientation (°) de la passerelle d'un poste ferry selon sa position (quai connu de la zone) ; absent = pas de passerelles. */
-const FILES: Record<string, { out: string; name: string; prefix: string; bati: boolean; berths?: (lat: number, lon: number) => number }> = {
+/** hYes : hauteur retenue pour un bâtiment sans type ni hauteur (« yes ») ; villes méditerranéennes en immeubles de 4 étages. */
+const FILES: Record<string, { out: string; name: string; prefix: string; bati: boolean; berths?: (lat: number, lon: number) => number; hYes?: number }> = {
   lh: { out: 'src/core/charts/lehavre-ouvrages.ts', name: 'LH', prefix: 'Le Havre', bati: false },
   // Calais : postes 5 à 9 de l'avant-port est (navires étrave au sud), postes 10 à 12 de Calais Port 2015 (quai orienté nord-sud)
   cal: { out: 'src/core/charts/calais-ouvrages.ts', name: 'CAL', prefix: 'Calais', bati: false, berths: (la) => (la > 50.973 ? 90 : 0) },
   dov: { out: 'src/core/charts/douvres-osm.ts', name: 'DOV', prefix: 'Douvres', bati: true },
+  bou: { out: 'src/core/charts/boulogne-ouvrages.ts', name: 'BOU', prefix: 'Boulogne-sur-Mer', bati: false },
+  dun: { out: 'src/core/charts/dunkerque-ouvrages.ts', name: 'DUN', prefix: 'Dunkerque', bati: false },
+  oue: { out: 'src/core/charts/ouessant-ouvrages.ts', name: 'OUE', prefix: 'Ouessant', bati: false },
+  cqt: { out: 'src/core/charts/conquet-ouvrages.ts', name: 'CQT', prefix: 'Le Conquet', bati: false },
+  fol: { out: 'src/core/charts/folkestone-osm.ts', name: 'FOL', prefix: 'Folkestone', bati: true },
+  ram: { out: 'src/core/charts/ramsgate-osm.ts', name: 'RAM', prefix: 'Ramsgate', bati: true },
+  gbz: { out: 'src/core/charts/gibraltar-osm.ts', name: 'GBZ', hYes: 13, prefix: 'Gibraltar', bati: true },
+  alg: { out: 'src/core/charts/algesiras-osm.ts', name: 'ALG', hYes: 13, prefix: 'Algésiras', bati: true },
+  tng: { out: 'src/core/charts/tangermed-osm.ts', name: 'TNG', hYes: 10, prefix: 'Tanger-Med', bati: true },
+  ceu: { out: 'src/core/charts/ceuta-osm.ts', name: 'CEU', hYes: 13, prefix: 'Ceuta', bati: true },
+  tar: { out: 'src/core/charts/tarifa-osm.ts', name: 'TAR', hYes: 9, prefix: 'Tarifa', bati: true },
 };
 const Z = FILES[zone];
 if (!Z) throw new Error(`zone inconnue : ${zone}`);
@@ -75,38 +88,7 @@ for (const e of els) {
   }
 }
 
-// ------------------------------------------------------------------ trait de côte détaillé (Douvres) : jetées et digues du port
-/**
- * Les polygones terrestres de la carte du détroit (maille ≈ 100 m) ignorent les ouvrages minces : Admiralty Pier, digue sud,
- * Eastern Arm, jetées des Eastern Docks. On assemble ici les chemins natural=coastline (terre à gauche) en une chaîne, fermée par
- * l'intérieur des terres, plus les îlots fermés (digue sud) et les jetées et quais cartographiés en surface.
- */
-const land: number[][][] = [];
-if (Z.bati) {
-  const [S0, N0, W0, E0] = [51.08, 51.16, 1.20, 1.42];
-  let chains: number[][][] = els.filter((e) => e.tags?.natural === 'coastline' && e.type === 'way' && e.geometry).map((e) => e.geometry!.map((q) => [q.lon, q.lat]));
-  const same = (a: number[], b: number[]) => a[0] === b[0] && a[1] === b[1];
-  for (let joined = true; joined;) {
-    joined = false;
-    for (let i = 0; i < chains.length && !joined; i++) for (let j = 0; j < chains.length && !joined; j++) {
-      if (i === j || same(chains[i][0], chains[i][chains[i].length - 1])) continue;
-      if (same(chains[i][chains[i].length - 1], chains[j][0])) { chains[i] = [...chains[i], ...chains[j].slice(1)]; chains.splice(j, 1); joined = true; }
-    }
-  }
-  for (const c of chains) {
-    if (same(c[0], c[c.length - 1])) { land.push(c); continue; }
-    // chaîne ouverte : de bord à bord d'emprise, terre à gauche (au nord-ouest de la côte du Kent) : fermée par les terres
-    land.push([...c, [c[c.length - 1][0], N0 + 0.02], [W0 - 0.02, N0 + 0.02], [W0 - 0.02, c[0][1]], c[0]]);
-  }
-  for (const e of els) {
-    const mm = e.tags?.man_made;
-    if ((mm === 'pier' || mm === 'breakwater' || mm === 'quay') && e.type === 'way') { const r = ring(e); if (r) land.push(r); }
-  }
-  void S0; void E0;
-  console.log(`trait de côte : ${land.length} anneaux (${land.reduce((n, r) => n + r.length, 0)} sommets)`);
-}
-
-// ------------------------------------------------------------------ bâti (Douvres) : hauteur OSM, étages × 3,2 m, sinon selon le type
+// ------------------------------------------------------------------ bâti hors de France (pas de BD TOPO) : hauteur OSM, étages × 3,2 m, sinon selon le type
 const bati = new Bati();
 let nb = 0, nest = 0;
 if (Z.bati) {
@@ -119,7 +101,7 @@ if (Z.bati) {
     const q = rect(r); if (q.area < 25) continue;
     let h = num(t.height), est = false;
     if (!Number.isFinite(h) && Number.isFinite(num(t['building:levels']))) { h = num(t['building:levels']) * 3.2 + 1; est = true; }
-    if (!Number.isFinite(h)) { h = H[b] ?? (q.area >= 2500 ? 11 : q.area >= 600 ? 9 : 7); est = true; }
+    if (!Number.isFinite(h)) { h = H[b] ?? (q.area >= 2500 ? 11 : (Z.hYes ?? 7) + (q.area >= 600 ? 2 : 0)); est = true; }
     if (est) nest++;
     const col = /church|cathedral|chapel|castle/.test(b) || t.historic ? 2 : /industrial|warehouse|hangar|transportation|port/.test(b) ? 1 : 0;
     bati.add(q, h, col, h >= 18 && q.area >= 150 || q.area >= 2500 || col === 2 && h >= 12);
@@ -169,10 +151,6 @@ ${bati.rows.map((r) => `  ${JSON.stringify(r)},`).join('\n')}
 ];
 export const ${Z.name}_BATI: Landmark[] = BATI.map(([lat, lon, k, w, d, h, rot, c]) => ({ name: '', lat, lon, kind: KINDS[k], w, d, h, rot, col: BCOLS[c], approx: true, src: SRC }));
 
-/** Trait de côte détaillé du port (jetées, digues, quais) : anneaux [lon, lat, lon, lat, …], terre à l'intérieur. */
-export const ${Z.name}_LAND: number[][] = [
-${land.map((r) => `  [${r.map(([lo, la]) => `${r5(lo)},${r5(la)}`).join(',')}],`).join('\n')}
-];
 ` : ''}`;
 function KINDS_IDX(k: string): number { return ['bld', 'tower', 'crane', 'tank', 'deck'].indexOf(k); }
 writeFileSync(Z.out, out);

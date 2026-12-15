@@ -483,6 +483,11 @@ export function landHeight(x: number, y: number): { h: number; cliff: number } {
     h += c.h * k;
     if (c.cliff) cl = Math.max(cl, k);
   }
+  // terre-pleins portuaires : plateau à la hauteur des quais dans le rayon, raccord progressif au-delà (0,5 r)
+  for (const f of CHART.flats) {
+    const d = Math.hypot(x - f.x, y - f.y), e = d <= f.r ? 1 : Math.exp(-(((d - f.r) / (0.5 * f.r)) ** 2));
+    if (e > 0.01) { h = h * (1 - e) + f.h * e; cl *= 1 - e; }
+  }
   return { h: Math.max(3, h), cliff: cl }; // une vallée (relief négatif, ex. la Dour à Douvres) reste au-dessus de l'eau
 }
 

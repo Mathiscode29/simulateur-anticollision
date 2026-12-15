@@ -8,7 +8,8 @@
 |---|---|---|
 | DST « Off Ushant » | OMI SN/Circ.232, annexe A (positions WGS 84, en vigueur le 1er mai 2003) ; arrêté du préfet maritime de l'Atlantique n° 2003/11 ; usage de la route à double sens : COLREG.2/Circ.64 et COLREG.2/Circ.75. Coquille du texte corrigée : le point 3 de la zone de séparation extérieure est imprimé « 005°60'.60 W », on retient 005°50'.60 W (point commun avec la voie descendante) | `src/core/charts/ouessant.ts` |
 | Phares (Créac'h, Stiff, Nividic, Jument, Men-Korn, Kéréon, Four, Trézien, Kermorvan, Saint-Mathieu, Pierres Noires) | NGA List of Lights, Pub. 113 (2021), domaine public | idem |
-| Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 (mêmes tuiles que Le Havre, ≈ 100 m) ; îlots de moins de 0,3 ha omis | `src/core/charts/ouessant-land.ts` (reste sous ODbL) |
+| Trait de côte | © contributeurs OpenStreetMap, ODbL 1.0 (tuiles « land-polygons-split », ≈ 100 m) ; îlots de moins de 0,3 ha omis. V4.4 : autour d'Ouessant (baies de Lampaul et du Stiff) et du Conquet, trait de côte fin d'OSM avec les roches et les cales (`scripts/cartes/terre_ports.py`) | `src/core/charts/ouessant-land.ts` (reste sous ODbL) |
+| Bâti d'Ouessant et du Conquet (V4.4) | IGN BD TOPO (Licence Ouverte 2.0), même méthode qu'au Havre (volumes et îlots de 80 m, seuil de remplissage abaissé pour l'habitat dispersé) ; ouvrages OSM (ODbL) | `ouessant-bati.ts`, `conquet-bati.ts`, `ouessant-ouvrages.ts`, `conquet-ouvrages.ts` |
 
 ## Ce qui est modélisé
 

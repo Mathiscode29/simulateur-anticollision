@@ -13,6 +13,10 @@
 import type { ChartSource, LL } from './types';
 import { P } from './types';
 import { USH_LAND } from './ouessant-land';
+import { OUE_BATI } from './ouessant-bati';
+import { OUE_OUVRAGES } from './ouessant-ouvrages';
+import { CQT_BATI } from './conquet-bati';
+import { CQT_OUVRAGES } from './conquet-ouvrages';
 
 const W = (d: number, m: number): number => -(d + m / 60);
 const N = (d: number, m: number): number => d + m / 60;
@@ -74,5 +78,7 @@ export const OUESSANT: ChartSource = {
     [48.395, -4.950, 15, 1.0, false], // Molène
     [48.40, -4.72, 45, 4.0, false], // pointe de Saint-Mathieu, Le Conquet
   ],
-  attribution: '© contributeurs OpenStreetMap (ODbL) · DST : OMI SN/Circ.232 · phares : NGA Pub. 113 · bathymétrie schématique',
+  // vue extérieure : bâti réel d'Ouessant (Lampaul) et du Conquet (BD TOPO), ouvrages (OSM)
+  landmarks: [...OUE_BATI, ...OUE_OUVRAGES, ...CQT_BATI, ...CQT_OUVRAGES],
+  attribution: '© contributeurs OpenStreetMap (ODbL) · DST : OMI SN/Circ.232 · phares : NGA Pub. 113 · bâti : IGN BD TOPO (Licence Ouverte 2.0) · bathymétrie schématique',
 };

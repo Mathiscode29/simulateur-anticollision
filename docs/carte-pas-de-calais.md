@@ -16,6 +16,9 @@ Les ENC du SHOM et de l'UKHO ne sont pas utilisées (données non libres).
 
 | Douvres (V4.1) : bâti, château, ouvrages, jetées et digues du port | © contributeurs OpenStreetMap, ODbL 1.0 (étape « ouvrages » de l'Action, zone `dov`) ; hauteurs des bâtiments estimées selon le type (maison 7 m, immeuble 14 m…), OSM ne les donnant presque jamais | `douvres-osm.ts` (généré par `scripts/cartes/compiler-ouvrages.ts`) |
 | Calais vu du détroit (V4.1) | Bâti BD TOPO et ouvrages OSM de la carte de Calais | `calais-bati.ts`, `calais-ouvrages.ts` |
+| Boulogne-sur-Mer et Dunkerque (V4.4) | Bâti IGN BD TOPO (Licence Ouverte 2.0), ouvrages OSM (ODbL : grues, ≈ 500 réservoirs des dépôts de Dunkerque) | `boulogne-bati.ts`, `dunkerque-bati.ts`, `boulogne-ouvrages.ts`, `dunkerque-ouvrages.ts` |
+| Folkestone et Ramsgate (V4.4) | Bâti et ouvrages OSM (ODbL), hauteurs estimées comme à Douvres | `folkestone-osm.ts`, `ramsgate-osm.ts` |
+| Trait de côte fin des ports (V4.4) | Autour de Douvres, Folkestone, Ramsgate, Boulogne et Dunkerque : trait de côte OSM polygonisé et jetées, digues et quais d'OSM ; autour de Calais : « Limite terre-mer » du SHOM (celle de la carte de Calais) ; `scripts/cartes/terre_ports.py`. Les jetées de Douvres ne sont plus ajoutées à part | `pasdecalais-land.ts` (reste sous ODbL) |
 
 ## Ce qui est modélisé
 

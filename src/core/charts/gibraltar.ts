@@ -17,6 +17,11 @@
  *    dont Los Cabezos, ne figurent pas sur cette carte).
  */
 import { GIB_LAND } from './gibraltar-land';
+import { GBZ_BATI, GBZ_OUVRAGES } from './gibraltar-osm';
+import { ALG_BATI, ALG_OUVRAGES } from './algesiras-osm';
+import { TNG_BATI, TNG_OUVRAGES } from './tangermed-osm';
+import { CEU_BATI, CEU_OUVRAGES } from './ceuta-osm';
+import { TAR_BATI, TAR_OUVRAGES } from './tarifa-osm';
 import { P, band, mid, offsetLine, type ChartSource, type LL } from './types';
 
 // ---------- Positions du DST (COLREG.2/Circ.66, annexe 1, WGS 84). Longitudes ouest : degrés négatifs.
@@ -99,7 +104,14 @@ export const GIBRALTAR: ChartSource = {
   baseDepth: 400, coastScale: 1.5,
   // relief schématique : Rocher de Gibraltar (426 m), Djebel Moussa (851 m), colline de Punta Carnero (≈ 200 m)
   landBase: 60,
+  // terre-pleins portuaires (quais ≈ 6 m) : Algésiras, Tanger-Med I et II, Gibraltar (port et ville au pied du Rocher), Ceuta, Tarifa
+  flats: [[36.138, -5.433, 0.7, 6], [35.893, -5.495, 0.6, 6], [35.866, -5.530, 0.8, 6], [36.145, -5.360, 0.25, 6], [36.128, -5.356, 0.12, 6],
+    [36.139, -5.353, 0.2, 25], [36.130, -5.351, 0.15, 30], // ville de Gibraltar, au pied du Rocher
+    [35.894, -5.314, 0.3, 6], [36.009, -5.605, 0.15, 5]],
   relief: [[36.1286, -5.3436, 330, 0.35, true], [36.1150, -5.3450, 250, 0.35, true], [35.899, -5.412, 740, 1.1, false], [36.075, -5.44, 140, 0.9, false]],
+  // vue extérieure : bâti et ouvrages réels (OSM) de Gibraltar, Algésiras, Tanger-Med, Ceuta et Tarifa ; hauteurs estimées
+  landmarks: [...GBZ_BATI, ...GBZ_OUVRAGES, ...ALG_BATI, ...ALG_OUVRAGES, ...TNG_BATI, ...TNG_OUVRAGES,
+    ...CEU_BATI, ...CEU_OUVRAGES, ...TAR_BATI, ...TAR_OUVRAGES],
   attribution: '© contributeurs OpenStreetMap (ODbL) · DST : OMI COLREG.2/Circ.66 · bathymétrie schématique',
 };
 

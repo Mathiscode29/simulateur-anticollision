@@ -43,7 +43,7 @@ export interface Chart {
   tide: TideAtlas | null;
   fairways: FairwayG[]; fwLanes: LaneG[]; dredged: { poly: XY[]; depth: number }[]; maxDredged: number; blocks: BlockG[]; urban: { name: string; poly: XY[] }[];
   /** Relief de la vue extérieure (plan local) : altitude de base et sommets. */
-  landBase: number; relief: { x: number; y: number; h: number; r: number; cliff: boolean }[];
+  landBase: number; relief: { x: number; y: number; h: number; r: number; cliff: boolean }[]; flats: { x: number; y: number; r: number; h: number }[];
   grid: Grid | null;
   /** Segments de côte (x1, y1, x2, y2) pour le lancer de rayons. */
   edges: Float64Array;
@@ -55,7 +55,7 @@ export interface Chart {
 /** Zone d'entraînement au large : 47°30'N 006°30'W, plus de 2 000 m d'eau (pas de terre). */
 const OPEN: Chart = {
   key: 'open', name: 'Zone d\'entraînement au large (eau profonde)', lat0: 47.5, lon0: -6.5,
-  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], dangers: [], dangerCells: new Map(), tide: null, grid: null, landBase: 18, relief: [],
+  land: [], lanes: [], zones: [], lines: [], itz: [], dw: [], prec: [], anch: [], marks: [], banks: [], dangers: [], dangerCells: new Map(), tide: null, grid: null, landBase: 18, relief: [], flats: [],
   fairways: [], fwLanes: [], dredged: [], maxDredged: 0, blocks: [], urban: [],
   edges: new Float64Array(0), deep: 2000, attribution: 'Zone d\'entraînement fictive en eau profonde',
 };
@@ -87,6 +87,7 @@ function compile(s: ChartSource): Chart {
     anch: (s.anch ?? []).map((a) => ({ name: a.name, r: a.r, ...toXY(a.lat, a.lon, ref) })),
     landBase: s.landBase ?? 18,
     relief: (s.relief ?? []).map(([la, lo, h, r, cliff]: Relief) => ({ ...toXY(la, lo, ref), h, r, cliff })),
+    flats: (s.flats ?? []).map(([la, lo, r, h]) => ({ ...toXY(la, lo, ref), r, h })),
     zones: s.zones.map((z) => ({ id: z.id, name: z.name, poly: z.pts.map(llxy) })),
     lines: s.lines.map((l) => l.map(llxy)), itz: s.itz.map((z) => ({ id: z.id, name: z.name, poly: z.pts.map(llxy) })),
     dw: s.dw.map((l) => l.map(llxy)),
@@ -226,7 +227,17 @@ function offsetLL(pts: [number, number][], dd: number | number[]): [number, numb
 
 // ---------------------------------------------------------------- géométrie
 
+/** Emprise de chaque polygone, calculée au premier test (les anneaux de terre détaillés des ports en comptent des centaines). */
+const polyBox = new WeakMap<XY[], [number, number, number, number]>();
+
 export function inPoly(p: XY[], x: number, y: number): boolean {
+  let bb = polyBox.get(p);
+  if (!bb) {
+    bb = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const q of p) { if (q.x < bb[0]) bb[0] = q.x; if (q.y < bb[1]) bb[1] = q.y; if (q.x > bb[2]) bb[2] = q.x; if (q.y > bb[3]) bb[3] = q.y; }
+    polyBox.set(p, bb);
+  }
+  if (x < bb[0] || x > bb[2] || y < bb[1] || y > bb[3]) return false;
   let inside = false;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
     const a = p[i], b = p[j];
