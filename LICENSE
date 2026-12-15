@@ -9,9 +9,9 @@ Les données publiques de référence citées dans le code (coefficients du navi
 Yasukawa et Yoshimura, 2015 ; positions du dispositif de séparation du trafic publiées par l'OMI) restent
 la propriété de leurs auteurs respectifs.
 
-Données tierces sous licence propre : les traits de côte du Pas-de-Calais, du détroit de Gibraltar, du Havre et
-d'Ouessant (fichiers src/core/charts/pasdecalais-land.ts, gibraltar-land.ts, lehavre-land.ts et ouessant-land.ts) sont extraits
-d'OpenStreetMap. © contributeurs OpenStreetMap, données disponibles sous la licence Open Database
+Données tierces sous licence propre : les traits de côte du Pas-de-Calais, du détroit de Gibraltar et
+d'Ouessant (fichiers src/core/charts/pasdecalais-land.ts, gibraltar-land.ts et ouessant-land.ts) sont extraits
+d'OpenStreetMap (autour des ports, trait de côte fin d'OSM et, pour Calais, « Limite terre-mer » du SHOM sous Licence Ouverte 2.0). © contributeurs OpenStreetMap, données disponibles sous la licence Open Database
 License (ODbL) 1.0 : https://opendatacommons.org/licenses/odbl/
 Ces fichiers, et eux seuls, restent soumis à l'ODbL ; la réserve de droits ci-dessus ne s'y applique pas.
 
@@ -35,14 +35,17 @@ obstructions répertoriées par le Shom », © SHOM, sous licence CC-BY-SA ; il 
 Le fichier src/core/charts/southampton-osm.ts (trait de côte, balisage, chenaux balisés et bâtiments de Southampton) est
 extrait d'OpenStreetMap et d'OpenSeaMap. © contributeurs OpenStreetMap, ODbL 1.0 ; il reste soumis à cette licence.
 
-Les fichiers src/core/charts/lehavre-ouvrages.ts et calais-ouvrages.ts (grues, réservoirs, tours, postes ferries) et
-src/core/charts/douvres-osm.ts (bâti, ouvrages et jetées du port de Douvres) sont extraits d'OpenStreetMap.
+Les fichiers src/core/charts/lehavre-ouvrages.ts, calais-ouvrages.ts, boulogne-ouvrages.ts, dunkerque-ouvrages.ts,
+ouessant-ouvrages.ts et conquet-ouvrages.ts (grues, réservoirs, tours, postes ferries) et src/core/charts/douvres-osm.ts,
+folkestone-osm.ts, ramsgate-osm.ts, gibraltar-osm.ts, algesiras-osm.ts, tangermed-osm.ts, ceuta-osm.ts et tarifa-osm.ts
+(bâti et ouvrages de ces ports) sont extraits d'OpenStreetMap.
 © contributeurs OpenStreetMap, ODbL 1.0 ; ils restent soumis à cette licence.
 
-Les fichiers src/core/charts/lehavre-bati.ts et calais-bati.ts (bâtiments du Havre et de Calais) sont compilés à partir de
-la BD TOPO® de l'IGN diffusée sous Licence Ouverte 2.0 (Etalab). Source : IGN. Ces fichiers restent soumis à cette licence ;
-la réserve de droits ci-dessus ne s'y applique pas. Le fichier lehavre-land.ts reprend en outre, pour la darse de Port 2000,
-des points de la « Limite terre-mer » IGN / SHOM (Licence Ouverte 2.0).
+Les fichiers src/core/charts/lehavre-bati.ts, calais-bati.ts, boulogne-bati.ts, dunkerque-bati.ts, ouessant-bati.ts et
+conquet-bati.ts (bâtiments de ces ports) sont compilés à partir de la BD TOPO® de l'IGN diffusée sous Licence Ouverte 2.0
+(Etalab). Source : IGN. Ces fichiers restent soumis à cette licence ; la réserve de droits ci-dessus ne s'y applique pas.
+Le fichier src/core/charts/lehavre-land.ts (trait de côte du Havre et de ses abords) est compilé à partir de la « Limite
+terre-mer » du SHOM diffusée sous Licence Ouverte 2.0 (Etalab). Source : SHOM.
 
 Le fichier src/core/charts/southampton-fonds.ts (fonds et épaves de Southampton) est compilé à partir du MNT EMODnet
 Bathymetry (© EMODnet Bathymetry Consortium, licence CC-BY 4.0 : https://creativecommons.org/licenses/by/4.0/) et de la

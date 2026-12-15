@@ -19,9 +19,14 @@ import { gunzipSync } from 'node:zlib';
 import { Bati, CELL, rect } from './bati-commun';
 
 const [zone = 'lh', dir = 'donnees/lh/decoupe'] = process.argv.slice(2);
-const FILES: Record<string, { out: string; name: string; prefix: string }> = {
+/** min : part bâtie minimale d'un îlot (habitat dispersé des îles et du Léon : plus bas). */
+const FILES: Record<string, { out: string; name: string; prefix: string; min?: number }> = {
   lh: { out: 'src/core/charts/lehavre-bati.ts', name: 'LH', prefix: 'Le Havre' },
   cal: { out: 'src/core/charts/calais-bati.ts', name: 'CAL', prefix: 'Calais' },
+  bou: { out: 'src/core/charts/boulogne-bati.ts', name: 'BOU', prefix: 'Boulogne-sur-Mer' },
+  dun: { out: 'src/core/charts/dunkerque-bati.ts', name: 'DUN', prefix: 'Dunkerque' },
+  oue: { out: 'src/core/charts/ouessant-bati.ts', name: 'OUE', prefix: 'Ouessant', min: 0.06 },
+  cqt: { out: 'src/core/charts/conquet-bati.ts', name: 'CQT', prefix: 'Le Conquet', min: 0.08 },
 };
 const Z = FILES[zone];
 if (!Z) throw new Error(`zone inconnue : ${zone}`);
@@ -44,7 +49,7 @@ for (const f of feats) {
   const col = colOf(p);
   bati.add(q, h, col, (h >= 18 && q.area >= 150) || (q.area >= 2500 && h >= 4) || (col === 2 && h >= 12));
 }
-const { ind, cells } = bati.finish(), rows = bati.rows;
+const { ind, cells } = bati.finish(Z.min), rows = bati.rows;
 console.log(`${Z.prefix} : ${feats.length} bâtiments BD TOPO → ${ind} volumes individuels + ${cells} îlots = ${rows.length}`);
 
 const out = `/**

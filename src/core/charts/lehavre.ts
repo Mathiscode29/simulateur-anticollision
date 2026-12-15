@@ -2,7 +2,7 @@
  * Le Havre et ses abords : chenal d'accès, avant-port, Port 2000, cap de la Hève, Antifer (carte schématique).
  *
  * Sources :
- *  - trait de côte : © contributeurs OpenStreetMap (ODbL), voir lehavre-land.ts ;
+ *  - trait de côte : © SHOM, « Limite terre-mer » (Licence Ouverte 2.0), avant-port, bassins et Antifer compris, voir lehavre-land.ts ;
  *  - feux et bouée LHA : NGA Pub. 114 (2016), domaine public ;
  *  - repères de la ville : église Saint-Joseph (107 m, 49°29'27,5"N 0°06'04"E, Wikipedia / Structurae), hôtel de ville (≈ 72 m),
  *    Porte Océane, sémaphore (hauteurs : pss-archi), pont de Normandie (pylônes de 214,77 m, travée de 856 m, Structurae) ;
@@ -133,5 +133,5 @@ export const LE_HAVRE: ChartSource = {
     [49.408, 0.232, 100, 1.2, false], // côte de Grâce (Honfleur)
   ],
   landmarks: LANDMARKS,
-  attribution: '© contributeurs OpenStreetMap (ODbL) · fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bâti : IGN BD TOPO (Licence Ouverte 2.0) · avant-port et bassins schématiques',
+  attribution: '© contributeurs OpenStreetMap (ODbL) · trait de côte, fonds, bouées et courants : © SHOM, Litto3D © SHOM / IGN (Licence Ouverte 2.0) · feux : NGA Pub. 114 · bâti : IGN BD TOPO (Licence Ouverte 2.0) · bathymétrie de l\'avant-port et des bassins schématique',
 };

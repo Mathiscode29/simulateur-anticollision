@@ -6,7 +6,7 @@
 # Licences : SHOM et IGN sous Licence Ouverte 2.0 (sauf épaves SHOM : CC-BY-SA), OpenStreetMap sous ODbL 1.0.
 set -uo pipefail
 
-ZONE="${1:-lh}"; OUT="${2:-donnees/$ZONE}"
+ZONE="${1:-lh}"; OUT="${2:-donnees/$ZONE}"; COURANTS=""; NC="__aucun__"
 case "$ZONE" in
   # emprise : lat min, lat max, lon min, lon max (identique à src/core/charts/lehavre.ts)
   lh) S=49.36; N=49.74; W=-0.22; E=0.32; COURANTS=atlas-de-courants-de-maree-2d-au-format-netcdf-baie-de-seine; NC='*LE-HAVRE*'; PAYS=fr ;;
@@ -17,6 +17,20 @@ case "$ZONE" in
   # Douvres : ville, Eastern et Western Docks, falaises (sur la carte du Pas-de-Calais, src/core/charts/pasdecalais.ts) ;
   # seuls les ouvrages et bâtiments OSM sont téléchargés (étape ouvrages), les fonds et la côte venant de la carte du détroit
   dov) S=51.08; N=51.16; W=1.20; E=1.42; PAYS=ouvrages ;;
+  # autres ports de la carte du Pas-de-Calais : Boulogne et Dunkerque (BD TOPO + OSM), Folkestone et Ramsgate (OSM)
+  bou) S=50.69; N=50.77; W=1.54; E=1.65; PAYS=fr ;;
+  dun) S=50.99; N=51.08; W=2.10; E=2.44; PAYS=fr ;;
+  fol) S=51.06; N=51.11; W=1.12; E=1.22; PAYS=ouvrages ;;
+  ram) S=51.31; N=51.36; W=1.37; E=1.45; PAYS=ouvrages ;;
+  # détroit de Gibraltar (OSM seulement : Royaume-Uni, Espagne, Maroc)
+  gbz) S=36.10; N=36.18; W=-5.38; E=-5.32; PAYS=ouvrages ;;
+  alg) S=36.10; N=36.22; W=-5.48; E=-5.38; PAYS=ouvrages ;;
+  tng) S=35.84; N=35.92; W=-5.56; E=-5.44; PAYS=ouvrages ;;
+  ceu) S=35.86; N=35.92; W=-5.36; E=-5.27; PAYS=ouvrages ;;
+  tar) S=35.99; N=36.04; W=-5.63; E=-5.58; PAYS=ouvrages ;;
+  # Ouessant (Lampaul, Le Stiff) et Le Conquet (BD TOPO + OSM)
+  oue) S=48.42; N=48.49; W=-5.16; E=-5.02; PAYS=fr ;;
+  cqt) S=48.33; N=48.40; W=-4.81; E=-4.70; PAYS=fr ;;
   *) echo "Zone inconnue : $ZONE" >&2; exit 1 ;;
 esac
 
@@ -79,7 +93,7 @@ DATASETS=(
   litto3d-partie-maritime-normandie-et-hauts-de-france-2016-2018
   mnt-bathymetrique-de-facade-atlantique-projet-homonim-1
   balisage-maritime-aides-a-la-navigation
-  "$COURANTS"
+  ${COURANTS:+"$COURANTS"}
   epaves-et-obstructions-repertoriees-par-le-shom
   "@Limite terre-mer"
   "@Informations portuaires"
@@ -271,7 +285,9 @@ if etape ouvrages || [ "$PAYS" = ouvrages ]; then
 log "## OpenStreetMap (ouvrages portuaires pour la vue extérieure)"
 B="($S,$W,$N,$E)"
 Q="[out:json][timeout:600];(nwr[\"man_made\"~\"^(crane|storage_tank|silo|chimney|tower|gantry|mast|water_tower|lighthouse|bunker_silo)$\"]$B;nwr[\"seamark:type\"~\"^(crane|building|landmark|silo_tank)$\"]$B;nwr[\"amenity\"=\"ferry_terminal\"]$B;nwr[\"landuse\"=\"port\"]$B;nwr[\"building\"][\"height\"]$B;nwr[\"building\"][\"building:levels\"]$B;"
-[ "$PAYS" = ouvrages ] && Q="$Q way[\"building\"]$B;way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]$B;way[\"natural\"~\"^(cliff|coastline)$\"]$B;nwr[\"historic\"=\"castle\"]$B;"
+# trait de côte, jetées et digues (toutes zones : géométrie fine des ports) ; bâtiments seulement hors de France (pas de BD TOPO)
+Q="$Q way[\"man_made\"~\"^(pier|breakwater|groyne|quay)$\"]$B;way[\"natural\"~\"^(cliff|coastline)$\"]$B;nwr[\"historic\"=\"castle\"]$B;"
+[ "$PAYS" = ouvrages ] && Q="$Q way[\"building\"]$B;"
 Q="$Q);out body geom;"
 ok=""
 for srv in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass-api.de/api/interpreter; do

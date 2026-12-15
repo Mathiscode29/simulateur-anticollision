@@ -31,6 +31,8 @@ export interface ChartSource {
   baseDepth: number; coastScale?: number;
   /** Relief : altitude de base des terres (m) et sommets notables. */
   landBase?: number; relief?: Relief[];
+  /** Terre-pleins portuaires [lat, lon, rayon (NM), altitude (m)] : le relief schématique y retombe à la hauteur des quais. */
+  flats?: [number, number, number, number][];
   attribution: string;
   /** Pas de la grille de profondeur (NM), 0,2 par défaut ; plus fin pour une carte de port. */
   gridStep?: number;
